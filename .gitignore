@@ -1,0 +1,9 @@
+node_modules
+.yarn
+docs/.vitepress/cache
+docs/.vitepress/dist
+.pnp.*
+raw
+tools/__pycache__
+*.log
+.DS_Store

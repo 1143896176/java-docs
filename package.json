@@ -1,0 +1,14 @@
+{
+  "name": "dujubin-java-docs",
+  "version": "1.0.0",
+  "description": "杜聚斌 Java 全栈学习笔记（语雀扒取转 VitePress）",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}
