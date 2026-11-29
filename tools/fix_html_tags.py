@@ -63,8 +63,8 @@ def process_md(text: str) -> str:
                 new_parts.append(p)
             else:
                 p = escape_inline_html(p)
-                # 转义 Vue 插值 {{ }} → \{\{ \}\}
-                p = p.replace("{{", "\\{\\{").replace("}}", "\\}\\}")
+                # 转义 Vue 插值 {{ }} → HTML 实体（不用 \{\{ 因为 Vue 编译器不认反斜杠转义）
+                p = p.replace("{{", "&#123;&#123;").replace("}}", "&#125;&#125;")
                 new_parts.append(p)
         out.append("".join(new_parts))
     return "\n".join(out)

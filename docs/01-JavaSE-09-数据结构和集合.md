@@ -1532,7 +1532,7 @@ public class Test02 {
 ![](/images/95f67f0f8154959b.jpeg)
 
 ### entrySet()方法
-在Map接口中，提供了“Set&lt;Map.Entry&lt;K, V&gt;&gt; entrySet();”方法来遍历Map中的键值对。调用entrySet()方法，获得存储Map.Entry对象的Set集合，而Map.Entry对象存储就是Map集合中的键值对。
+在Map接口中，提供了“Set&lt;Map.Entry&lt;K, V&gt;> entrySet();”方法来遍历Map中的键值对。调用entrySet()方法，获得存储Map.Entry对象的Set集合，而Map.Entry对象存储就是Map集合中的键值对。
 
 Map.Entry接口在java.util包中，它是定义在Map接口中的一个内部接口，getKey()和getValue()是接口Map.Entry&lt;K,V&gt;中的方法，返回对应的key和对应的value。
 
