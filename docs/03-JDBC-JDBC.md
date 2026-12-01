@@ -3310,7 +3310,7 @@ import java.util.ResourceBundle;
  * ClassName: DbUtils
  * Description: JDBC工具类
  * Datetime: 2024/4/10 22:29
- * Author: 老杜@极课未来
+ * Author: 示例作者
  * Version: 1.0
  */
 public class DbUtils {
@@ -3421,7 +3421,7 @@ import java.sql.SQLException;
  * ClassName: JDBCTest19
  * Description: 实现账户转账
  * Datetime: 2024/4/12 15:20
- * Author: 老杜@极课未来
+ * Author: 示例作者
  * Version: 1.0
  */
 public class JDBCTest19 {
@@ -3666,7 +3666,7 @@ import java.sql.Types;
  * ClassName: JDBCTest21
  * Description:
  * Datetime: 2024/4/12 17:42
- * Author: 老杜@极课未来
+ * Author: 示例作者
  * Version: 1.0
  */
 public class JDBCTest21 {
@@ -4218,7 +4218,7 @@ package com.test.jdbc.beans;
  * ClassName: Employee
  * Description:
  * Datetime: 2024/4/14 23:32
- * Author: 老杜@极课未来
+ * Author: 示例作者
  * Version: 1.0
  */
 public class Employee {
@@ -4328,7 +4328,7 @@ import java.util.List;
  * ClassName: EmployeeDao
  * Description:
  * Datetime: 2024/4/14 23:34
- * Author: 老杜@极课未来
+ * Author: 示例作者
  * Version: 1.0
  */
 public class EmployeeDao {
@@ -4496,7 +4496,7 @@ import java.util.List;
  * ClassName: BaseDao
  * Description: 最基础的Dao，所有的Dao应该去继承该BaseDao
  * Datetime: 2024/4/15 11:08
- * Author: 老杜@极课未来
+ * Author: 示例作者
  * Version: 1.0
  */
 public class BaseDao {

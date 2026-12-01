@@ -2,24 +2,23 @@ import { defineConfig } from 'vitepress'
 import sidebar from './sidebar.json'
 
 export default defineConfig({
-  title: '杜聚斌 Java 全栈笔记',
-  description: '杜聚斌（dujubin）Java 全栈学习笔记 — JavaSE / MySQL / JDBC / JavaWeb / Spring 全家桶 / Vue3 / Linux',
+  title: 'Java 全栈笔记',
+  description: 'Java 全栈学习笔记 — JavaSE / MySQL / JDBC / JavaWeb / Spring 全家桶 / Vue3 / Linux',
   lang: 'zh-CN',
   lastUpdated: true,
   cleanUrls: true,
   base: '/',
   head: [
-    ['meta', { name: 'keywords', content: 'Java, Spring, SpringBoot, MyBatis, Vue3, MySQL, Linux, 杜聚斌, dujubin' }],
+    ['meta', { name: 'keywords', content: 'Java, Spring, SpringBoot, MyBatis, Vue3, MySQL, Linux' }],
   ],
   themeConfig: {
-    siteTitle: '杜聚斌 Java 全栈笔记',
+    siteTitle: 'Java 全栈笔记',
     nav: [
       { text: '首页', link: '/' },
       { text: 'JavaSE', link: '/01-JavaSE-01-初识Java' },
       { text: 'Spring 全家桶', link: '/10-Spring-Spring' },
       { text: 'Vue3', link: '/15-Vue3-Vue3' },
       { text: '数据库题库', link: '/19-数据库练级题库/题目卷' },
-      { text: '语雀原站', link: 'https://www.yuque.com/dujubin/java' },
     ],
     sidebar,
     outline: {
@@ -54,8 +53,8 @@ export default defineConfig({
       { icon: 'github', link: 'https://github.com/1143896176/java-docs' },
     ],
     footer: {
-      message: '本站内容抓取自语雀 dujubin/java 知识库，仅用于学习用途。',
-      copyright: '内容版权归原作者所有',
+      message: '本站内容为 Java 全栈学习笔记整理，仅用于学习用途。',
+      copyright: '内容仅用于学习交流',
     },
   },
   markdown: {

@@ -1125,9 +1125,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"dujubin-java-docs@workspace:.":
+"java-docs@workspace:.":
   version: 0.0.0-use.local
-  resolution: "dujubin-java-docs@workspace:."
+  resolution: "java-docs@workspace:."
   dependencies:
     vitepress: "npm:^1.6.4"
   languageName: unknown

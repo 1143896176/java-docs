@@ -4540,7 +4540,7 @@ nav a.active {
   import { ref } from 'vue';
 
   // 公司名
-  let company = ref('极课未来');
+  let company = ref('示例公司');
   // 成员数量
   let members = ref(1);
   // 成立年份
@@ -4722,7 +4722,7 @@ export default router
   import { ref } from 'vue';
 
   // 公司名
-  let company = ref('极课未来');
+  let company = ref('示例公司');
   // 成员数量
   let members = ref(1);
   // 成立年份
@@ -4826,7 +4826,7 @@ nav a.active {
 加上这个 `props: true`之后，等同于有这样一个配置：
 
 ```vue
-<TeamView company="极课未来" members="1">
+<TeamView company="示例公司" members="1">
 ```
 
 因此，在子路由组件中，就可以使用 `**defineProps()**`来获取参数，代码如下：
@@ -4967,7 +4967,7 @@ nav a.active {
   import { ref } from 'vue';
   import { useRouter } from 'vue-router';
 
-  let company = ref('极课未来');
+  let company = ref('示例公司');
   let members = ref(1);
   let establishYear = ref('2025');
 
@@ -7947,7 +7947,7 @@ import App from "./App.vue";
 const app = createApp(App);
 
 // 全局属性
-app.config.globalProperties.globalName = '极课未来';
+app.config.globalProperties.globalName = '示例公司';
 
 // 全局属性在其他位置使用时，编译器有报错信息，以下代码解决这个报错信息。
 declare module 'vue' {

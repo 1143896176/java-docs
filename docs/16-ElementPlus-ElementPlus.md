@@ -294,7 +294,7 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
         // 如果你需要再 openMsg() 函数外面操作消息框架：可以使用return将消息框实例返回，这样在外部就可以拿到实例。
         return ElMessage({
             type: 'success', // success | warning | info | error  消息的类型
-            message: '极课未来', // 具体的消息
+            message: '示例公司', // 具体的消息
             duration: 2000,
             showClose: true, // 是否显示关闭按钮，true表示显示
             onClose: ()=>{
@@ -359,7 +359,7 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
     <!-- @select 选中菜单项时触发回调 -->
     <el-menu mode="horizontal" :default-active="selectedIndex" @select="selected"> 
         <!-- 菜单项 -->
-        <el-menu-item index="1">极课未来</el-menu-item>
+        <el-menu-item index="1">示例公司</el-menu-item>
         <el-menu-item index="2">免费课</el-menu-item>
         <el-menu-item index="3">体系课</el-menu-item>
         <!-- 子菜单项 -->
@@ -403,7 +403,7 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
             text-color="#fff"
             active-text-color="#ffd04b"
         > 
-        <el-menu-item index="1">极课未来</el-menu-item>
+        <el-menu-item index="1">示例公司</el-menu-item>
         <el-menu-item index="2">免费课</el-menu-item>
         <el-menu-item index="3">体系课</el-menu-item>
         <el-sub-menu index="4">
@@ -495,7 +495,7 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
             active-text-color="#ffd04b"
             style="width: 200px;"
         > 
-        <el-menu-item index="1">极课未来</el-menu-item>
+        <el-menu-item index="1">示例公司</el-menu-item>
         <el-menu-item index="2">免费课</el-menu-item>
         <el-menu-item index="3">体系课</el-menu-item>
         <el-sub-menu index="4">
@@ -534,7 +534,7 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
         <el-menu-item index="1">
             <!-- 菜单项也可以使用图标 -->
             <el-icon><Search/></el-icon>
-            极课未来
+            示例公司
         </el-menu-item>
         <el-menu-item index="2">免费课</el-menu-item>
         <el-menu-item index="3">体系课</el-menu-item>
@@ -579,7 +579,7 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
         > 
         <el-menu-item index="1">
             <el-icon><Search/></el-icon>
-            极课未来
+            示例公司
         </el-menu-item>
         <el-menu-item index="2">免费课</el-menu-item>
         <el-menu-item index="3">体系课</el-menu-item>
@@ -832,8 +832,8 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 
     let name = ref('');
     let password = ref('');
-    let content = ref('极课未来');
-    let content2 = ref('极课未来');
+    let content = ref('示例公司');
+    let content2 = ref('示例公司');
     let url = ref('www.jkweilai.com');
     let email = ref('3181786880');
     let url2 = ref('jkweilai');
@@ -1405,7 +1405,7 @@ const fetchData = () => {
         {id: '2', name: '李四', age: 22, birth: '2001-10-11'},
         {id: '3', name: '王五', age: 23, birth: '2002-10-11'},
         {id: '4', name: '赵六', age: 24, birth: '2003-10-11'},
-        {id: '5', name: '老杜', age: 25, birth: '2000-10-11'}
+        {id: '5', name: '示例用户', age: 25, birth: '2000-10-11'}
     ]);
 
     // 参数val就是被选中的那些行对应的数据
@@ -1548,7 +1548,7 @@ let username = ref('jackson');
 function openMsg() {
     return ElMessage({
         type: 'success',
-        message: '极课未来', 
+        message: '示例公司', 
         showClose: true
     });
 }

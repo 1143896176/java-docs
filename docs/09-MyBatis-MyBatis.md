@@ -319,7 +319,7 @@ import java.io.IOException;
 
 /**
  * 比较完整的第一个mybatis程序写法
- * @author 老杜
+ * @author example
  */
 public class MyBatisCompleteCodeTest {
     public static void main(String[] args) {
@@ -439,7 +439,7 @@ import org.apache.ibatis.session.SqlSessionFactoryBuilder;
 /**
  * MyBatis工具类
  *
- * @author 老杜
+ * @author example
  */
 public class SqlSessionUtil {
     private static SqlSessionFactory sqlSessionFactory;
@@ -548,7 +548,7 @@ import java.util.Map;
 
 /**
  * 测试MyBatis的CRUD
- * @author 老杜
+ * @author example
  */
 public class CarMapperTest {
     @Test
@@ -652,7 +652,7 @@ package com.jkweilai.mybatis.pojo;
 
 /**
  * POJOs，简单普通的Java对象。封装数据用的。
- * @author 老杜
+ * @author example
  */
 public class Car {
     private Long id;
@@ -1527,7 +1527,7 @@ package com.jkweilai.bank.pojo;
 
 /**
  * 银行账户类
- * @author 老杜
+ * @author example
  */
 public class Account {
     private Long id;
@@ -1592,7 +1592,7 @@ import com.jkweilai.bank.pojo.Account;
 
 /**
  * 账户数据访问对象
- * @author 老杜
+ * @author example
  */
 public interface AccountDao {
 
@@ -1665,7 +1665,7 @@ package com.jkweilai.bank.exception;
 
 /**
  * 余额不足异常
- * @author 老杜
+ * @author example
  */
 public class MoneyNotEnoughException extends Exception{
     public MoneyNotEnoughException(){}
@@ -1679,7 +1679,7 @@ package com.jkweilai.bank.exception;
 
 /**
  * 应用异常
- * @author 老杜
+ * @author example
  */
 public class AppException extends Exception{
     public AppException(){}
@@ -1696,7 +1696,7 @@ import com.jkweilai.bank.exception.MoneyNotEnoughException;
 
 /**
  * 账户业务类。
- * @author 老杜
+ * @author example
  */
 public interface AccountService {
 
@@ -1769,7 +1769,7 @@ import java.io.PrintWriter;
 
 /**
  * 账户控制器
- * @author 老杜
+ * @author example
  */
 @WebServlet("/transfer")
 public class AccountController extends HttpServlet {
@@ -1910,7 +1910,7 @@ import org.apache.ibatis.session.SqlSessionFactoryBuilder;
 /**
  * MyBatis工具类
  *
- * @author 老杜
+ * @author example
  */
 public class SqlSessionUtil {
     private static SqlSessionFactory sqlSessionFactory;
@@ -2146,7 +2146,7 @@ import java.util.List;
 
 /**
  * Car的sql映射对象
- * @author 老杜
+ * @author example
  */
 public interface CarMapper {
 
@@ -2199,7 +2199,7 @@ import java.util.List;
 
 /**
  * CarMapper测试类
- * @author 老杜
+ * @author example
  */
 public class CarMapperTest {
 
@@ -2609,7 +2609,7 @@ import java.util.Date;
 
 /**
  * 学生类
- * @author 老杜
+ * @author example
  */
 public class Student {
     private Long id;
@@ -2648,7 +2648,7 @@ import java.util.List;
 
 /**
  * 学生数据Sql映射器
- * @author 老杜
+ * @author example
  */
 public interface StudentMapper {
     /**
@@ -3011,7 +3011,7 @@ import com.jkweilai.mybatis.pojo.Car;
 
 /**
  * Car SQL映射器
- * @author 老杜
+ * @author example
  */
 public interface CarMapper {
 
@@ -4034,7 +4034,7 @@ package com.jkweilai.mybatis.pojo;
 
 /**
  * 学生类
- * @author 老杜
+ * @author example
  */
 public class Student {
     private Integer sid;
@@ -4049,7 +4049,7 @@ package com.jkweilai.mybatis.pojo;
 
 /**
  * 班级类
- * @author 老杜
+ * @author example
  */
 public class Clazz {
     private Integer cid;
@@ -4078,7 +4078,7 @@ package com.jkweilai.mybatis.pojo;
 
 /**
  * 学生类
- * @author 老杜
+ * @author example
  */
 public class Student {
     private Integer sid;
@@ -4220,7 +4220,7 @@ import com.jkweilai.mybatis.pojo.Clazz;
 
 /**
  * Clazz映射器接口
- * @author 老杜
+ * @author example
  */
 public interface ClazzMapper {
 
@@ -4398,7 +4398,7 @@ import com.jkweilai.mybatis.pojo.Clazz;
 
 /**
  * Clazz映射器接口
- * @author 老杜
+ * @author example
  */
 public interface ClazzMapper {
 

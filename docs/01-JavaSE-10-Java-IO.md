@@ -1407,7 +1407,7 @@ public class OutputStreamWriterDemo {
             // 创建转换流对象，并指定编码为“GBK”
             osw = new OutputStreamWriter(fos, "GBK");
             // 存储数据
-            osw.write("极课未来");
+            osw.write("示例公司");
         } catch (IOException e) {
             e.printStackTrace();
         } finally {

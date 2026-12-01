@@ -2,9 +2,9 @@
 layout: home
 
 hero:
-  name: "杜聚斌 Java 全栈笔记"
+  name: "Java 全栈笔记"
   text: "JavaSE → Spring → Vue3 全栈学习路线"
-  tagline: 内容抓取自语雀 dujubin/java 知识库，37 篇系统化笔记
+  tagline: 37 篇系统化 Java 全栈学习笔记
   actions:
     - theme: brand
       text: 开始阅读

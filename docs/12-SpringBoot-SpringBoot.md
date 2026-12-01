@@ -7584,8 +7584,8 @@ public class Knife4jConfig {
                         .description("用户信息管理接口文档")
                         .version("1.0.0")
                         .contact(new Contact()
-                                .name("老杜")
-                                .email("dujubin@126.com")
+                                .name("示例作者")
+                                .email("example@example.com")
                                 .url("http://localhost:8080")));
     }
 }
