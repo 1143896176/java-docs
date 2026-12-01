@@ -51,7 +51,7 @@ export default defineConfig({
       },
     },
     socialLinks: [
-      { icon: 'github', link: 'https://gitee.com/wchaowei/dujubin-java-docs' },
+      { icon: 'github', link: 'https://github.com/1143896176/java-docs' },
     ],
     footer: {
       message: '本站内容抓取自语雀 dujubin/java 知识库，仅用于学习用途。',
@@ -61,15 +61,6 @@ export default defineConfig({
   markdown: {
     lineNumbers: true,
     image: { lazyLoading: true },
-  },
-  vue: {
-    template: {
-      compilerOptions: {
-        // 改掉插值定界符，避免文档正文里的 {{ }} 被 Vue 当表达式解析
-        // （Java/JS 代码示例里大量 {{ }} 是模板字符串或对象字面量）
-        delimiters: ['⟦⟦', '⟧⟧'],
-      },
-    },
   },
   ignoreDeadLinks: true,
 })

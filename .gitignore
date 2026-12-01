@@ -7,3 +7,5 @@ raw
 tools/__pycache__
 *.log
 .DS_Store
+.idea
+docs/.vitepress/.temp
