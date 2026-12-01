@@ -19,6 +19,7 @@ export default defineConfig({
       { text: 'Spring 全家桶', link: '/10-Spring-Spring' },
       { text: 'Vue3', link: '/15-Vue3-Vue3' },
       { text: '数据库题库', link: '/19-数据库练级题库/题目卷' },
+      { text: '语雀原站', link: 'https://www.yuque.com/dujubin/java' },
     ],
     sidebar,
     outline: {
