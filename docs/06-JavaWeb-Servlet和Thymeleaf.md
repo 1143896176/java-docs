@@ -3,8 +3,6 @@ title: "Servlet和Thymeleaf"
 ---
 
 # BS与CS系统结构解析
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 什么是BS结构
 BS（Browser/Server，浏览器/服务器）结构是一种基于Web的应用程序架构模式。在这种模式下，用户通过浏览器（如Chrome、Firefox等）访问应用程序，而业务逻辑和数据存储则集中在服务器端。
 
@@ -61,8 +59,6 @@ CS（Client/Server，客户端/服务器）结构是一种传统的应用程序�
 **Web3 就是"可读可写+可拥有"的互联网**——你的数据、数字资产归你自己所有，不依赖任何中心化平台（比如微信、淘宝）。
 
 # BS 结构通信原理
-![](/images/95f67f0f8154959b.jpeg)
-
 ## URL
 一个标准的 **URL（统一资源定位符）** 由多个部分组成，用于精确标识网络上的资源位置。
 
@@ -147,8 +143,6 @@ CS（Client/Server，客户端/服务器）结构是一种传统的应用程序�
 
 
 # JavaEE 概述
-![](/images/95f67f0f8154959b.jpeg)
-
 JavaEE（Java Platform, Enterprise Edition）是Sun Microsystems（后被Oracle收购）推出的企业级Java平台，现演变为**Jakarta EE**。
 
 ## 什么是JavaEE
@@ -203,8 +197,6 @@ JavaEE包含以下关键规范（不同版本略有增减）：
 ![](/images/af4d42e9a009230b.png)
 
 # Tomcat 服务器
-![](/images/95f67f0f8154959b.jpeg)
-
 ## Web 服务器&应用服务器
 ### Web Server
 **Web服务器**是专门用于处理HTTP请求的软件，主要功能是存储、处理和传递网页给客户端（通常是浏览器）。
@@ -438,8 +430,6 @@ windows 环境中执行 shutdown.bat 来关闭 Tomcat：
 提醒：`127.0.0.1` 和 `localhost` 都表示本机。
 
 # 开发静态网站
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 创建项目
 在任意位置创建目录 `dept`。
 
@@ -1339,8 +1329,6 @@ windows 环境中执行 shutdown.bat 来关闭 Tomcat：
 + **第二个问题**：这些页面目前都是静态的，我们怎么能让页面变成动态网页，这里所说的动态网页不是说页面中有 flash 动画，指的是页面中的数据是动态的，假设数据库表中有 10 条记录，则部门列表页面显示 10 个部门信息。如果有 100 条则页面也显示 100 条。这就需要编写 Java 程序了，让 Java 程序去连接数据库，动态查询数据就搞定了，那么这个服务器端的 Java 程序通常被我们称为 Servlet。（Servlet：Server Applet 表示服务器端的 Java 小程序。）
 
 # 深入理解 Servlet
-![](/images/95f67f0f8154959b.jpeg)
-
 ## BS 系统涉及的角色与协议
 **详细图：**
 
@@ -1584,8 +1572,6 @@ Servlet 规范中规定了 web 应用的配置文件不能随意编写，因为 
 
 
 # 开发第一个 Servlet
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 创建项目的标准目录
 在任意位置创建一个目录 `web01`，作为项目的根目录。然后在该目录下按照以下目录结构创建：
 
@@ -1846,8 +1832,6 @@ response.setContentType("text/html;charset=UTF-8");
 
 
 # Servlet 连接数据库
-![](/images/95f67f0f8154959b.jpeg)
-
 继续在 `web01`项目中实现连接数据库的效果。实现功能：以列表形式显示部门名称。
 
 ## 添加 mysql 驱动
@@ -1975,8 +1959,6 @@ public class DeptListServlet implements Servlet{
 ![](/images/43db6674272edc86.png)
 
 # IDEA 开发 Servlet
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 创建空项目
 ![](/images/17604c8587527b00.png)
 
@@ -2102,8 +2084,6 @@ Artifact 是构件的意思，通常指代** 可部署的输出文件**。
 ![](/images/fa5558aa3dbdfcfd.png)
 
 # HTTP协议
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 什么是HTTP协议
 **HTTP（HyperText Transfer Protocol，超文本传输协议）** 是一种用于分布式、协作式超媒体信息系统的应用层协议。它是万维网（WWW）数据通信的基础，基于**客户端-服务器模型**，通过请求-响应模式工作。  
 
@@ -2310,8 +2290,6 @@ System.out.println(decoded);
 ```
 
 # Servlet 对象生命周期
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 生命周期及管理者
 Servlet 生命周期指的是：Servlet 对象从创建到最终被销毁的整个过程。
 
@@ -2482,8 +2460,6 @@ destroy 方法只会被调用一次，该方法没有任何参数。该方法被
 可以看到，服务器启动的时候会调用 `LifecycleServlet`的无参数构造方法，完成 Servlet 对象的实例化。
 
 # GenericServlet
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 适配器设计模式
 在GoF（Gang of Four）提出的23种经典设计模式中，**适配器模式(Adapter Pattern)**是**结构型模式**的一种。
 
@@ -2777,8 +2753,6 @@ public class WelcomeServlet extends GenericServlet {
 可以看到，编写 Servlet 类更加的方便了。只需要继承 `GenericServlet`，重写 `service`方法即可。
 
 # ServletConfig
-![](/images/95f67f0f8154959b.jpeg)
-
 ## ServletConfig 对象的实例化
 我们在学习 `GenericServlet`的时候，有两个 init 方法，一个是 `init(ServletConfig)`，另一个是 `init()`。
 
@@ -3072,8 +3046,6 @@ out.print("<h1>ServletContext = " + application + "</h1>");
 运行结果和之前一样。
 
 # ServletContext
-![](/images/95f67f0f8154959b.jpeg)
-
 ## ServletContext 是什么
 1. ServletContext 是 Servlet 规范中的一员。全接口名为：jakarta.servlet.ServletContext。
 2. ServletContext 被称为 Servlet 上下文对象。所有 Servlet 共享的一个对象。ServletContext 类型的变量名一般叫做：application
@@ -3433,8 +3405,6 @@ public class LogServlet extends GenericServlet {
 3. `Servlet`本身是处理请求的核心组件，它能通过`ServletConfig`获取`ServletContext`。
 
 # HttpServlet
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 模板方法设计模式
 模板方法模式（Template Method Pattern）是GoF 23种设计模式中的一种** 行为型 **设计模式，它定义了一个操作中的算法骨架，而将一些步骤延迟到子类中实现。
 
@@ -3765,8 +3735,6 @@ public class MyHttpServlet extends HttpServlet {
 3. 前端发送 post 请求，则重写 doPost 方法。
 
 # 实现部门管理
-![](/images/95f67f0f8154959b.jpeg)
-
 在项目的开发过程中会融入新知识点的讲解，请务必注意新知识点的吸收。（**以项目驱动教学。**）
 
 ## 环境搭建
@@ -4816,8 +4784,6 @@ public class DeptSaveServlet extends HttpServlet {
 到此为止，我们已经完成了基本的 CRUD 操作。
 
 # 转发与重定向
-![](/images/95f67f0f8154959b.jpeg)
-
 **转发**和**重定向**是 Servlet 中完成资源跳转的重要手段。
 
 ## 关于 request 域
@@ -5061,8 +5027,6 @@ JavaWeb 开发中，任何一个 Web 服务器都会内置一个默认的 Servle
 **结论：尽量不要自定义默认 Servlet，也就是说定义资源时不要占用 **`**<url-pattern>/</url-pattern>**`**请求路径。**
 
 # 监听器 Listener
-![](/images/95f67f0f8154959b.jpeg)
-
 Servlet 监听器是 Servlet 规范中的一部分，主要用于监听 Web 应用中的特定事件，当这些事件发生时执行预定义的操作。监听器提供了一种事件驱动的编程模型，允许开发者在应用生命周期的关键点插入自定义逻辑。
 
 ## 主要监听器类型
@@ -5147,8 +5111,6 @@ public class MyServletContextListener implements ServletContextListener {
 ![](/images/e6a1f47ab76e3d1e.png)
 
 # 过滤器 Filter
-![](/images/95f67f0f8154959b.jpeg)
-
 在Servlet中，**Filter（过滤器）是一种****可重用****的组件，用于在请求到达Servlet或响应返回客户端之前拦截并处理**HTTP请求和响应。它允许开发者在不修改核心业务逻辑的情况下，对Web应用的请求/响应流程进行统一处理。
 
 ## Filter的核心作用
@@ -5431,8 +5393,6 @@ public class Client {
     - **双向处理**：支持请求前/后的拦截（经典模式通常单向）。
 
 # Thymeleaf
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 当前项目弊端
 1. **代码耦合性高，难以维护**
 
@@ -5941,8 +5901,6 @@ thymeleaf 的模板文件中是这样写的：
 ```
 
 # 改造部门管理
-![](/images/95f67f0f8154959b.jpeg)
-
 Servlet + Thymeleaf 改造之前的部门管理系统。
 
 Servlet 负责核心业务的处理，将处理完成的数据收集起来。交给 Thymeleaf 来负责数据的展示。各司其职，分工协作。
@@ -6624,8 +6582,6 @@ public class DeptUpdateServlet extends HttpServlet {
 到此为止，我们之前实现的所有功能，就使用 thymeleaf 完成了所有的改造。大家记得跑通之后，让页面中所有的操作按钮，全部能用。
 
 # 会话管理
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 项目存在的问题
 部门管理系统现在任何人都可以访问，只要知道请求路径，假设知道部门列表页面的请求路径 `http://localhost:8080/dept/list`
 
@@ -8135,8 +8091,6 @@ DELETE FROM user_remember_tokens WHERE expires_at < NOW() OR revoked = 1;
 + 重要操作（如支付）要求重新输入密码
 
 # request 常用方法总结
-![](/images/95f67f0f8154959b.jpeg)
-
 ## ServletRequest 接口
 以下是 ServletRequest 接口中的方法：
 
@@ -8192,8 +8146,6 @@ HttpSession getSession();
 ```
 
 # Servlet 线程安全问题
-![](/images/95f67f0f8154959b.jpeg)
-
 ## Tomcat 线程池
 ### 什么是线程池
 线程池（Thread Pool）是一种**多线程处理机制**，它预先创建一组线程并管理它们的生命周期，避免频繁创建和销毁线程带来的性能开销。线程池的核心思想是**复用线程**，减少系统资源消耗，提高任务处理效率。  
@@ -8240,8 +8192,6 @@ HttpSession getSession();
 4. 实际开发中不建议在 Servlet 中定义成员变量，尽量使用局部变量。如果使用成员变量，尽量不要做修改操作，如果做修改操作，需要使用线程同步机制保证数据的安全。
 
 # 软件架构模式
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 三层架构模式
 三层架构是一种常见的软件架构模式。它将应用程序划分为三个逻辑层次，每层有明确的职责：
 
@@ -9953,8 +9903,6 @@ MVC（Model-View-Controller）是一种软件架构模式，它将应用程序�
 3. MVC的Model在三层架构中可能对应业务逻辑层+数据访问层
 
 # 关于路径的总结及作业
-![](/images/95f67f0f8154959b.jpeg)
-
 1. 前端发送请求的路径：以 `/`开始，添加项目名。
 2. `web.xml`中 `<url-pattern>` 配置的路径：以 `/` 开始，不添加项目名。
 3. `String realPath = application.getRealPath("/WEB-INF/web.xml");` 以 `/` 开始，不添加项目名
@@ -10004,8 +9952,6 @@ MVC（Model-View-Controller）是一种软件架构模式，它将应用程序�
 **另外，在这种环境下标准错误流通常也需要设置一下，不然在出现的异常中异常的描述信息是中文的话也会乱码，可以通过 **`**System.err.charset()**`**代码来查看标准错误流的字符编码方式，它应该也是 GBK。因此也需要在 **`**vm options**`**中进行配置：**`**-Dstderr.encoding=UTF-8**`
 
 # 附录：HTTP状态信息
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 1xx: 信息
 | **消息** | **描述** |
 | --- | --- |

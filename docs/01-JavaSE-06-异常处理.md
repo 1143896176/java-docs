@@ -2,8 +2,6 @@
 title: "06-异常处理"
 ---
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # 异常概述
 ## 异常的引入
 现实生活中万物在发展和变化会出现各种各样不正常的现象，例如：人的成长过程中会生病。
@@ -42,8 +40,6 @@ public static int getValue(int[] arr, int index) {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 异常的概念
 实际开发中，异常从面向对象的角度考虑也是一类事物，我们可以向上抽取为异常类。这个异常类可以对一些不正常的现象进行描述，并封装为对象。
 
@@ -73,8 +69,6 @@ public class ExceptionTest {
 
 java是采用面向对象的方式来处理异常的。当程序出现问题时，就会创建异常类对象并抛出异常相关的信息（如异常出现的位置、原因等）。
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # 异常分类
 ## 异常体系
 JDK 中定义了很多异常类，这些类对应了各种各样可能出现的异常事件，所有异常对象都是派生于Throwable类的一个实例。如果内置的异常类不能够满足需要，还可以创建自己的异常类。
@@ -86,8 +80,6 @@ Thorwable类（表示可抛出）是所有异常和错误的超类，两个直�
 ![](/images/77127bd6f33256d0.png)
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## Throwable
 Throwable类是所有异常或错误的超类，它有两个子类：Error和Exception，分别表示错误和异常。其中异常Exception又分为运行时异常(RuntimeException)和编译时异常。
@@ -161,8 +153,6 @@ Exception in thread "main" java.lang.StackOverflowError
 	...
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## Exception(异常)
 Exception类所有异常类的父类，其子类对应了各种各样可能出现的异常事件。Error是程序无法处理的错误，但是Exception是程序本身可以处理的异常，在程序中应当尽可能去处理这些异常。
 
@@ -179,8 +169,6 @@ Exception又分为两大类：
 
 1. UncheckedException 未检查异常（运行时异常）
 2. CheckedException 检查异常（编译时异常）
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 运行时异常
 RuntimeException及其子类异常，都属于运行时期异常。例如：ClassCastException、NullPointerException、IndexOutOfBoundsException、ArithmeticException等。因为程序编译时异常不能被检查出，所以又称为不检查异常（UnCheckedException）。
@@ -286,8 +274,6 @@ public static void main(String[] args) {
 Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 3
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ### 编译时异常
 Exception及其子类（不包含运行异常），统称为编译时异常。因为程序编译时异常可以被检查出，所以又称为检查异常（CheckedException）。
 
@@ -308,8 +294,6 @@ public class CheckedExceptionDemo {
 ```
 
 可以看看是不是编译报错了，具体报错信息也可以看一下。FileNotFoundException是一个编译时异常，必须在编写阶段进行预处理，不处理，编译器报错。
-
-![](/images/95f67f0f8154959b.jpeg)
 
 # 异常处理
 ## 抛出异常(throw)
@@ -359,8 +343,6 @@ Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: 索引不�
 	at com.jkweilai.exceprion.ArraysTool.getValue(ExceptionDemo.java:10)
 	at com.jkweilai.exceprion.ExceptionDemo.main(ExceptionDemo.java:20)	
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 声明异常(throws)
 声明：将问题标识出来，报告给调用者。如果方法内通过throw 抛出了编译时异常，而没有捕获处理（稍后讲解该方式），那么必须通过throws关键字进行声明，让调用者去处理。
@@ -442,8 +424,6 @@ public class ThrowsExceptionDemo {
 	}
 }
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 捕获异常(try-catch-finally)
 如果程序出现了异常，自己又解决不了，那么可以把异常声明出来（throws），报告给调用者，让调用者来做处理。
@@ -557,8 +537,6 @@ public class TryCatchDemo {
 
 注意:这种异常处理方式，要求多个 catch 中的异常不能相同，并且若 catch 中的多个异常之间有子父类异常的关系，那么子类异常要求在上面的 catch 处理，父类异常在下面的 catch 处理。
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ### try-catch-finally组合方式
 try-catch-finally组合：检测异常，并把捕捉到的异常传递给catch代码块处理，然后在finally中进行资源释放。
 
@@ -665,8 +643,6 @@ public static void main(String[] args) {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ### try-finally组合方式
 try-finally 组合: 对代码进行异常检测，检测到异常后因为没有catch，所以一样会被默认 jvm 抛出。异常是没有捕获处理的。但是功能所开启资源需要进行关闭，所有finally只为关闭资源。
 
@@ -695,8 +671,6 @@ public static void main(String[] args) throws Exception {
 ```
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 # 自定义异常
 ## 自定义异常格式
@@ -773,8 +747,6 @@ public class MyException {
 1. 继承Exception属于非运行时异常，如果没有对其异常进行捕获处理（try-catch），那么必须在方法上声明异常（throws），以便告知调用者进行捕获。
 2. 继承RuntimeException属于运行时异常，方法上不需要声明异常（throws ），调用者也可以不捕获异常（try-catch）。代码一旦抛出异常，那么程序就会挂掉，并有JVM把异常信息显示到日志窗口上，让调用者看到异常并修改代码。
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # 异常技能补充
 ## 方法重写中的异常
 **原则：**子类声明的异常范围不能超过父类声明范围。
@@ -815,8 +787,6 @@ class Child extends Parent {
 ```
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 关于异常链
 异常需要封装，但是仅仅封装还是不够的，还需要传递异常。一个系统的友好型的标识，友好的界面功能是一方面，另一方面就是系统出现非预期的情况的处理方式了。

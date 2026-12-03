@@ -3,8 +3,6 @@ title: "MyBatis-Plus"
 ---
 
 # MyBatis-Plus概述
-![](/images/95f67f0f8154959b.jpeg)
-
 MyBatis-Plus不是用来替代MyBatis的，是对MyBatis的一种增强。注意：只做增强不做改变。
 
 MyBatis-Plus为简化开发而生，为提高效率而生。
@@ -30,8 +28,6 @@ MyBatis-Plus 项目托管在中国的代码平台 [**Gitee**](https://gitee.com/
 ![](/images/fe5547f0e63a1eae.png)
 
 # 第一个MyBatis-Plus
-![](/images/95f67f0f8154959b.jpeg)
-
 提示：MyBatis-Plus是基于SpringBoot框架的。
 
 
@@ -239,8 +235,6 @@ class Mp01ApplicationTests {
 ```
 
 # MyBatis-Plus常用注解
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 实体类和表是如何对应的
 在第一个`MyBatis-Plus`程序中可以看到，没有编写`Mapper xml`文件，仅仅只编写了`CarMapper`继承`BaseMapper`。那`MyBatis-Plus`底层是怎么让`实体类`和`表`对应起来的呢？原理如下：
 
@@ -329,8 +323,6 @@ create table t_customer(
 ![](/images/f348df6ca0dba3a3.png)
 
 # MyBatis-Plus常用配置
-![](/images/95f67f0f8154959b.jpeg)
-
 mp的配置可以参考官方文档：
 
 ![](/images/d60f6c283122c545.png)
@@ -374,8 +366,6 @@ mybatis-plus:
 classpath*: 的星号表示跨模块/跨 JAR 加载资源，确保不会遗漏分散在不同位置的 XML 文件。但是要注意，这种方式效率较低，不要滥用。
 
 # MyBatis-Plus条件构造器
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 初识条件构造器
 mp默认生成的CRUD的SQL语句，都是基于主键id的，例如：deleteById、updateById、selectById等。
 
@@ -572,8 +562,6 @@ void testLambdaUpdateWrapper(){
 3. 尽量使用`LambdaQueryWrapper`和`LambdaUpdateWrapper`，避免硬编码。
 
 # 自定义SQL
-![](/images/95f67f0f8154959b.jpeg)
-
 ![](/images/f957d888eef55875.png)
 
 在Java程序中直接编写SQL这是不建议的，怎么解决这个问题？自定义SQL可以解决。
@@ -625,8 +613,6 @@ public interface CarMapper extends BaseMapper<Car> {
 
 
 # IService接口
-![](/images/95f67f0f8154959b.jpeg)
-
 mp不仅提供了持久层的代码，还提供了service层的代码。
 
 ## 自己写的service层代码
@@ -1440,8 +1426,6 @@ void testSaveBatch() {
 这是mysql驱动实现的，不是mp的功能。
 
 # 代码生成器/逆向工程
-![](/images/95f67f0f8154959b.jpeg)
-
 
 
 `MyBatis-Plus`官方为我们推荐了两种方式：
@@ -1472,8 +1456,6 @@ void testSaveBatch() {
 就这样，代码就轻松的生成了。
 
 # 静态工具类Db
-![](/images/95f67f0f8154959b.jpeg)
-
 静态工具类`Db`的功能和`IService接口`功能一样。
 
 ## Db中的方法
@@ -1673,8 +1655,6 @@ public CarVO queryCarAndWeiXiuById(Long id) {
 **课后练习：给定多个车辆的id，查询这些车辆的信息以及每个车辆关联的维修记录信息。**
 
 # 逻辑删除
-![](/images/95f67f0f8154959b.jpeg)
-
 逻辑删除指的不是真正的删除数据，执行逻辑删除时，表中的数据仍然存在，只是这条记录被标记为`已删除`。怎么标记的？可以添加一个标记字段，例如：deleted，当deleted=1表示已删除，deleted=0表示未删除。
 
 
@@ -1778,8 +1758,6 @@ public void logicDelete(){
 **注意：保存数据时，可以不用指定 deleted 字段的值，设计数据库表的时候，将 deleted 字段设置默认值为 0 即可。**
 
 # 枚举处理器
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 使用枚举增强可读性
 假设汽车有一个状态属性，状态包括：在售(1)、已售(2)、维修中(3)、报废(4)，在数据库表中对应的字段为`status`，数据库中字段的类型为`int`，如下：
 
@@ -1893,8 +1871,6 @@ mybatis-plus:
 **重点注意事项****：当添加了 **`**@JsonValue**`**注解之后，前端系统提交 JSON 给 DTO 对象时，JSON 字符串中的 **`**status**`**需要使用中文：**`**"status":"在售"**`**，这样才能解决新增时的报错问题。**
 
 # json 处理器
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 为什么需要 json 处理器
 假设汽车表中有一个字段是 json 类型，存储了车主的信息。如下：
 
@@ -2000,8 +1976,6 @@ public void testSave(){
 ![](/images/41f74b9b248777e7.png)
 
 # MP 分页插件的使用
-![](/images/95f67f0f8154959b.jpeg)
-
 MyBatis-Plus的分页插件能自动将Page对象参数转换为数据库分页SQL，无需手写LIMIT语句。
 
 ## 第一步：引入额外的依赖

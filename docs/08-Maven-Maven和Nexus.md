@@ -3,8 +3,6 @@ title: "Maven和Nexus"
 ---
 
 # 什么是Maven
-![](/images/95f67f0f8154959b.jpeg)
-
 ## Maven的概念
 Maven 是自动化构建工具。
 
@@ -55,8 +53,6 @@ Maven 是目前最流行的自动化构建工具，对于生产环境下多框�
 ![](/images/f6915a71a262cfc2.png)
 
 # Maven的核心概念
-![](/images/95f67f0f8154959b.jpeg)
-
 ## POM
 POM(Project Object Model)项目对象模型，它是Maven的核心组件。它是Maven中的基本工作单元。它是一个xml文件，以pom.xml驻留在项目的根目录中。POM不仅包含**有关项目的信息**及Maven用于**构建项目的各种配置**的详细信息，还包含**目标和插件**。
 
@@ -325,8 +321,6 @@ Maven 为核心阶段预绑定了常用插件。例如：
 + **无插件 = 空流程**：若阶段未绑定插件，Maven 会直接跳过它。
 
 # Maven命令
-![](/images/95f67f0f8154959b.jpeg)
-
 在 Maven的生命周期中，用户通过执行 **Maven 命令（即指定某个阶段）** 来触发构建流程。每个命令实际上对应生命周期中的一个或多个阶段，Maven 会按顺序执行**从初始阶段到目标阶段的所有步骤**。  
 
 ## 生命周期上的核心命令
@@ -421,8 +415,6 @@ mvn compiler:compile  # 不依赖生命周期，仅执行编译插件的compile�
 ![](/images/ce1ba80ed9e62046.png)
 
 # Maven的使用
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 下载Maven
 官网：[http://maven.apache.org/](http://maven.apache.org/)
 
@@ -762,8 +754,6 @@ public class HelloServlet extends HttpServlet {
 第四步：打开IDEA工具，在`pom.xml`文件上右键，然后点击`+ Add as Maven Project`。
 
 # Maven的依赖管理
-![](/images/95f67f0f8154959b.jpeg)
-
 在JAVA开发中,项目的依赖管理是一项重要任务。通过合理管理项目的依赖关系，我们可以有效的管理第三方库，模块的引用及版本控制。而Maven作为一个强大的构建工具和依赖管理工具，为我们提供了便捷的方式来管理项目的依赖。
 
 ## 什么是依赖范围
@@ -1629,8 +1619,6 @@ maven项目有权利决定自己的直接依赖或者间接依赖是否继续传
 ```
 
 # Maven的继承和聚合
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 什么是Maven的继承
 当一个项目的多个模块**都依赖于相同版本的 jar 包**，且这些**模块之间不存在依赖关系**，这就导致同**一个依赖需要在多个模块中重复声明**
 
@@ -1884,8 +1872,6 @@ Maven 在设计时，借鉴了 Java 面向对象中的继承思想，提出了 P
 ![](/images/342367b4606d03db.png)
 
 # Maven私服
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 什么是私服
 **Maven 私服是一种特殊的远程仓库，它是架设在局域网内的仓库服务**，用来代理位于外部的远程仓库（中央仓库、其他远程公共仓库）。一些无法从外部仓库下载到的构件，也能从本地上传到私服供其他人使用。
 

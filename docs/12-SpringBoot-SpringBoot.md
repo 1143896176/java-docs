@@ -3,8 +3,6 @@ title: "SpringBoot"
 ---
 
 # 认识Spring Boot
-![](/images/95f67f0f8154959b.jpeg)
-
 我们来看看官方是如何介绍的：
 
 [https://docs.spring.io/spring-boot/index.html](https://docs.spring.io/spring-boot/index.html)
@@ -38,8 +36,6 @@ Spring Boot的开箱即用和约定优于配置：
 + 约定优于配置：“约定优于配置”（Convention Over Configuration, CoC）是一种软件设计哲学，核心思想是通过提供一组合理的默认行为来减少配置的数量，从而简化开发流程。
 
 # First Spring Boot
-![](/images/95f67f0f8154959b.jpeg)
-
 需求：在浏览器上输入请求路径 http://localhost:8080/hello，在浏览器上显示 HelloWorld!
 
 使用**Spring Boot 开发web应用**，实现步骤如下：
@@ -160,8 +156,6 @@ public class HelloController {
 ![](/images/98061c62fbdb9b9e.png)
 
 # 便捷的部署方式
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 打jar包运行
 Spring Boot提供了打包插件，可以将Spring Boot项目打包为**可执行 jar 包**。Web服务器（Tomcat）也会连同一块打入jar包中。只要电脑上安装了Java的运行环境（JDK），就可以启动Spring Boot项目。
 
@@ -246,8 +240,6 @@ SpringBoot的可执行jar包目录结构：
 
 
 # Spring Boot脚手架
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 什么是脚手架
 ### 软件开发中的脚手架
 在软件开发领域，“脚手架”指的是用于快速创建项目基本结构的工具或模板。它帮助开发者初始化项目，设置必要的目录结构、文件模板以及依赖项。 
@@ -432,8 +424,6 @@ Spring Initializr：[https://start.spring.io](https://start.spring.io)
 
 
 # 为何以继承方式引入SpringBoot
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 提出疑问
 以前我们在开发项目时，需要什么，引入对应的依赖就行，比如我们需要连接mysql数据，则引入mysql驱动的依赖，如下：
 
@@ -555,8 +545,6 @@ Spring Boot 框架的一个重要特性就是简化了项目依赖管理。它�
 
 
 # Starter-启动器
-![](/images/95f67f0f8154959b.jpeg)
-
 在 Spring Boot 中，启动器（Starter）本质上是一个简化依赖管理的概念。
 
 Spring Boot 的启动器本质上就是一组预定义的依赖集合，它们被组织成一个个 Maven的依赖，方便开发者快速集成特定的功能模块。
@@ -660,8 +648,6 @@ Spring Boot 的启动器本质上就是一组预定义的依赖集合，它们�
 
 
 # Spring Boot核心注解
-![](/images/95f67f0f8154959b.jpeg)
-
 创建一个新的模块，来学习Spring Boot核心注解：
 
 ![](/images/80540009c428edf6.png)
@@ -855,8 +841,6 @@ public class UserController {
 `@SpringBootApplication(scanBasePackages = "com")`
 
 # Spring Boot的单元测试
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 不使用单元测试怎么调用service
 ### 创建模块
 使用脚手架创建sb3-06-test模块，不添加任何启动器：
@@ -960,8 +944,6 @@ class Sb306TestApplicationTests {
 
 
 # 外部化配置
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 什么是外部化配置
 外部化配置是指：将`配置信息`存储在`应用程序代码`之外的地方（不把配置打到 jar 包/war 包中，就是外部化配置）。这样`配置信息`可以独立于代码进行管理。这样方便了配置的修改，并且修改后不需要重新编译代码，也不需要重新部署项目。
 
@@ -2293,8 +2275,6 @@ public class SomeBean {
 通过这种方式，你可以根据环境的不同灵活地配置你的应用程序。`Environment`是一个非常有用的工具，它可以帮助你管理各种类型的配置信息，并根据不同的运行时条件做出相应的调整。
 
 # Spring Boot中如何进行AOP的开发
-![](/images/95f67f0f8154959b.jpeg)
-
 ## Spring Boot AOP概述
 Spring Boot的AOP编程和Spring框架中AOP编程的唯一区别是：引入依赖的方式不同。其他内容完全一样。Spring Boot中AOP编程需要引入aop启动器：
 
@@ -2462,8 +2442,6 @@ class Sb308AopApplicationTests {
 
 
 # 整合持久层框架MyBatis
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 准备数据库表及数据
 创建数据库：springboot
 
@@ -2922,8 +2900,6 @@ logging.level.com.jkweilai.demo.mapper=DEBUG
 1. **Lombok 是一个 Java 库。自动帮我们生成构造方法，setter 和 getter，equals 和 hashCode，toString 等。**
 2. **Lombok 只在编译阶段起作用，因此不影响程序的执行效率。**
 3. **可以通过查看字节码，看看 Lombok 都帮我们生成了什么。**
-
-![](/images/95f67f0f8154959b.jpeg)
 
 Lombok 是一个 Java 库，它可以通过注解的方式减少 Java 代码中的样板代码。Lombok 自动为你生成构造函数、getter、setter、equals、hashCode、toString 方法等，从而避免了手动编写这些重复性的代码。这不仅减少了出错的机会，还让代码看起来更加简洁。
 
@@ -3394,8 +3370,6 @@ public class LombokLog {
 ```
 
 # MyBatis逆向生成
-![](/images/95f67f0f8154959b.jpeg)
-
 MyBatis逆向工程：使用IDEA插件可以根据数据库表的设计逆向生成MyBatis的Mapper接口 与 MapperXML文件。
 
 ## 安装插件`free mybatis tools`
@@ -3499,8 +3473,6 @@ public class Sb306SpringbootMybatisGeneratorApplication {
 
 
 # 整合SpringMVC（SSM整合）
-![](/images/95f67f0f8154959b.jpeg)
-
 SSM整合：Spring + SpringMVC + MyBatis
 
 Spring Boot项目本身就是基于Spring框架实现的。因此SSM整合时，只需要在整合MyBatis框架之后，引入`web启动器`即可完成SSM整合。
@@ -3641,8 +3613,6 @@ public class VipController {
 
 
 # 自动配置概述
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 体验自动配置
 Spring Boot 框架的两大核心特性可以概括为“启动器”（Starter）和“自动配置”（Auto-configuration）。
 
@@ -4150,8 +4120,6 @@ public class MyConfig {
 以上程序自行测试！
 
 # 自动配置实现原理
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 自动配置类的三个来源
 1. 以前配置是写在 XML 文件中的，现在的配置都是配置类。一个配置类对应一套配置。springboot 通过加载配置类来加载该配置。
 2. 一个 springboot 项目的配置类在哪？来源有三个
@@ -4472,8 +4440,6 @@ boolean[] match = filter.match(candidates, this.autoConfigurationMetadata);
 **思考：****为什么要把 914 个条件放到一个属性文件中？这些条件不应该都在自动配置类上吗？直接通过反射读取 156 个配置类动态获取配置类上的条件不行吗？答案是：不行，原因是效率太低。**
 
 # Web 中的核心配置类概述
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 共 27 个自动配置类
 **如果是 web 开发，最终会留下 27 个自动配置类：**
 
@@ -4571,8 +4537,6 @@ boolean[] match = filter.match(candidates, this.autoConfigurationMetadata);
 + **配置**：`server.ssl.*`
 
 # Web自动配置都默认配置了什么
-![](/images/95f67f0f8154959b.jpeg)
-
 **查看官方文档：**
 
 ![](/images/b6faaec9a67b08ad.png)
@@ -4623,8 +4587,6 @@ boolean[] match = filter.match(candidates, this.autoConfigurationMetadata);
     - **如果 springboot 中没有提供对应的配置，你想扩展怎么办？编写类实现**`**WebMvcConfigurer**`**接口+**`**@Configuration**`** 类，重写对应的方法。**
 
 # WebMvcAutoConfiguration 源码解释
-![](/images/95f67f0f8154959b.jpeg)
-
 ## WebMvc自动配置是否生效的条件
 ```java
 // 先加载这几个类，然后再加载WebMvcAutoConfiguration
@@ -4773,8 +4735,6 @@ public interface WebMvcConfigurer {
 **总结：**`**Adapter**`** 提供基础配置，并通过 **`**@Import**`** 把 **`**EnableWebMvcConfiguration**`** 拉进来提供高级配置，两者共同组成 SpringBoot 的默认 MVC 配置。**
 
 # 自动配置中的静态资源处理
-![](/images/95f67f0f8154959b.jpeg)
-
 web站点中的静态资源指的是：js、css、图片、webjars 等。
 
 webjars 是：**将前端资源（如jQuery、Bootstrap）打包成Java的JAR包，通过Maven依赖管理，像引入Java库一样引入前端库，****现代开发中很少这样用，了解即可****。**
@@ -5074,8 +5034,6 @@ web站点没有提供`favicon.ico`时：
 
 
 # Web 的手动配置(静态资源处理)
-![](/images/95f67f0f8154959b.jpeg)
-
 **手动配置 web 包括两种方式：**
 
 + 第一种：配置文件方式（**实际开发中，经常通过这种方式改变默认配置**）
@@ -5290,8 +5248,6 @@ public class WebConfig2 {
 这说明拦截器生效。
 
 # web请求的路径匹配
-![](/images/95f67f0f8154959b.jpeg)
-
 在 SpringBoot 的 web 应用中，web 的请求路径仍然支持模糊匹配，默认支持两种主要的路径匹配策略：
 
 + Ant风格路径匹配 (AntPathMatcher)【传统方式，现代开发几乎不用】
@@ -5325,8 +5281,6 @@ public String path(HttpServletRequest request, @PathVariable String path){
 ![](/images/b535003ae579877f.png)
 
 # 内容协商
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 对内容协商的理解
 内容协商机制是指服务器根据客户端的请求来决定返回资源的最佳表示形式。
 
@@ -5633,8 +5587,6 @@ public class WebConfig implements WebMvcConfigurer {
 
 
 # SpringBoot整合Thymeleaf
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 传统web应用和前后端分离
 如果你是做前后端分离的项目，这一章节的内容将用不上。
 
@@ -5759,8 +5711,6 @@ public class WebMvcConfig implements WebMvcConfigurer {
 **前提：**你需要将 `a.html`放到 `classpath:/templates/`目录下。
 
 # 异常处理
-![](/images/95f67f0f8154959b.jpeg)
-
 在controller层如果程序出现了异常，并且这个异常未被捕获，springboot提供的异常处理机制将生效。
 
 SpringMVC + Spring Boot 提供异常处理机制主要是为了提高应用的健壮性和用户体验。它的好处包括：
@@ -5925,8 +5875,6 @@ server.error.include-message=always
 3. 建议提供`classpath:/templates/error.html`来处理通用错误。
 
 # 国际化（了解）
-![](/images/95f67f0f8154959b.jpeg)
-
 在Spring Boot中实现国际化（i18n）是一个常见的需求，它允许应用程序根据用户的语言和地区偏好显示不同的文本。
 
 ## 实现国际化
@@ -6031,8 +5979,6 @@ public class MyController {
 ```
 
 # 定制web容器
-![](/images/95f67f0f8154959b.jpeg)
-
 ## web服务器切换为jetty
 springboot默认嵌入的web服务器是Tomcat，如何切换到jetty服务器？
 
@@ -6136,8 +6082,6 @@ server.tomcat.basedir=.
 ```
 
 # logo设置（了解）
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 关闭logo图标
 ### 配置方式
 ```properties
@@ -6181,8 +6125,6 @@ new SpringApplicationBuilder()
 获取图标粘贴到`banner.txt`文件中运行程序即可。
 
 # PageHelper整合
-![](/images/95f67f0f8154959b.jpeg)
-
 官网地址：[https://pagehelper.github.io/](https://pagehelper.github.io/)
 
 ## 引入依赖
@@ -6215,8 +6157,6 @@ public class VipController {
 ```
 
 # web层响应结果封装
-![](/images/95f67f0f8154959b.jpeg)
-
 对于前后端分离的系统来说，为了降低沟通成本，我们有必要给前端系统开发人员返回统一格式的JSON数据。多数开发团队一般都会封装一个`R`对象来解决统一响应格式的问题。
 
 ## 封装R对象
@@ -6365,8 +6305,6 @@ public class R<T> {
 ```
 
 # 事务管理
-![](/images/95f67f0f8154959b.jpeg)
-
 SpringBoot中的事务管理仍然使用的Spring框架中的事务管理机制，在代码实现上更为简单了。不需要手动配置事务管理器，SpringBoot自动配置完成了。我们只需要使用`@Transactional`注解标注需要控制事务的方法即可。以下代码是在SpringBoot框架中进行的事务控制：
 
 ```java
@@ -6401,8 +6339,6 @@ public class AccountServiceImpl implements AccountService {
 我们只需要在需要控制事务的方法上，或者类上，使用`@Transactional`注解进行标注即可。然后事务的特性和之前Spring中是完全相同的。最重要的是其他的配置我们一律是不需要的。
 
 # SpringBoot打war包
-![](/images/95f67f0f8154959b.jpeg)
-
 第一步：将打包方式设置为war
 
 ```xml
@@ -6467,8 +6403,6 @@ public class SpringBoot24TransactionApplication extends SpringBootServletInitial
 第六步：配置tomcat环境，将war包放入到webapps目录下，启动tomcat服务器，并访问。
 
 # SpringBoot的日志处理
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 日志概述
 日志记录是关键的软件实践，用于捕捉运行时信息、警告和错误等数据，帮助开发、测试和运维人员理解应用行为、定位问题及优化性能。
 
@@ -6667,8 +6601,6 @@ logging.logback.rollingpolicy.file-name-pattern=${LOG_FILE}.%d{yyyy-MM-dd}.%i.gz
 ```
 
 # Spring Task 定时任务
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 定时任务技术概述
 Spring Task 是 Spring 框架内置的轻量级定时任务工具，配置简单，适合中小型项目或对定时任务需求不复杂的场景，Spring Boot 的自动配置进一步简化了使用。
 
@@ -7020,8 +6952,6 @@ cron 表达式由**六个**或**七个**字段组成，每个字段之间用**�
 ```
 
 # SpringBoot 异步方法
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 异步方法的作用
 **异步方法的作用是将耗时操作放到后台线程执行，避免阻塞主线程，提高系统吞吐量和响应速度。**
 
@@ -7236,8 +7166,6 @@ public class MyTask {
 4. **生产环境一定要配置合理的线程池参数和拒绝策略**
 
 # Bean Validation
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 什么是 Bean Validation
 **Bean Validation** 是一个 Java 规范，使用注解的方式对 Java Bean 进行声明式验证，**是 Jakarta EE 的一部分**。
 

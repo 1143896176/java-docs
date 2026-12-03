@@ -3,8 +3,6 @@ title: "XML和JSON"
 ---
 
 # XML 概述
-![](/images/95f67f0f8154959b.jpeg)
-
 XML（eXtensible Markup Language，可扩展标记语言）是一种用于存储和传输数据的标记语言，由万维网联盟（W3C）于1998年推出。
 
 ## 基本概念
@@ -66,8 +64,6 @@ XML（eXtensible Markup Language，可扩展标记语言）是一种用于存储
 + 用作协议（如 SOAP 协议）
 
 # XML 约束
-![](/images/95f67f0f8154959b.jpeg)
-
 ## DTD
 DTD（Document Type Definition）是XML文档的一种模式定义方式，它定义了XML文档的结构和合法元素。DTD可以确保XML文档遵循预定义的结构和规则。
 
@@ -246,8 +242,6 @@ XSD（XML Schema Definition）是比DTD更强大、更灵活的XML模式定义�
 XSD比DTD功能强大得多，是现代XML应用开发中首选的模式定义方式。
 
 # XSLT
-![](/images/95f67f0f8154959b.jpeg)
-
 XSLT（Extensible Stylesheet Language Transformations）是一种用于将 XML 文档转换为其他格式（如 HTML、XML 或纯文本）的语言。
 
 ## XSLT 主要用途
@@ -344,8 +338,6 @@ XSLT（Extensible Stylesheet Language Transformations）是一种用于将 XML �
 ```
 
 # XML 解析
-![](/images/95f67f0f8154959b.jpeg)
-
 XML解析主要有以下三种方式：DOM 解析、SAX 解析、StAX 解析
 
 ## DOM解析（Document Object Model）
@@ -425,8 +417,6 @@ XML解析主要有以下三种方式：DOM 解析、SAX 解析、StAX 解析
 
 
 # Java 解析 XML
-![](/images/95f67f0f8154959b.jpeg)
-
 **Java 解析 XML 指的是：Java 读取 XML。**
 
 ## Java 解析 XML 的抽象规范
@@ -849,8 +839,6 @@ public class StAXParserExample {
 + 两者的本质差异就是 **“回调” vs “迭代器”**
 
 # Java 对象和 XML 互转
-![](/images/95f67f0f8154959b.jpeg)
-
 JAXB(Java Architecture for XML Binding)是最常用的XML绑定技术。
 
 使用 JAXB 需要引入以下 jar 包：
@@ -964,8 +952,6 @@ public class XMLToJavaObject {
 当然，Java 对象和 XML 互转，不仅仅有 JAXB 技术，还有其它的，例如：XStream、Jackson XML 等，感兴趣的可以自行研究。
 
 # JSON 概述
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 什么是JSON
 JSON（JavaScript Object Notation）是一种轻量级的数据交换格式，它基于ECMAScript的一个子集，采用完全独立于编程语言的文本格式来存储和表示数据。
 
@@ -1023,8 +1009,6 @@ JSON支持的数据类型：
 JSON由于其简洁性和易用性，已成为现代Web开发中最流行的数据交换格式之一。
 
 # XML 与 JSON 优缺点
-![](/images/95f67f0f8154959b.jpeg)
-
 ## XML的优点
 1. **格式统一，标准完善**：XML格式统一，符合W3C标准，被广泛接受和采用。
 2. **强大的数据描述能力**：XML具有极强的数据描述能力，易于理解和验证，特别适合描述复杂的数据结构。
@@ -1076,8 +1060,6 @@ JSON由于其简洁性和易用性，已成为现代Web开发中最流行的数�
 然而，XML在文档处理、企业级应用和某些特定行业（如金融、医疗）中仍占据重要地位。两者的关系更多是互补而非替代，开发者应根据具体需求选择合适的工具。
 
 # JavaScript 解析 JSON
-![](/images/95f67f0f8154959b.jpeg)
-
 ## JavaScript 对象转换为 JSON
 ```javascript
 const myObject = {
@@ -1105,8 +1087,6 @@ console.log(jsObject.age);  // 输出: 30
 ```
 
 # Java 解析 JSON
-![](/images/95f67f0f8154959b.jpeg)
-
 ## Java 解析 JSON 的常用库
 在Java语言中，常用的JSON解析库有以下几种，每种都有其特点和适用场景：
 

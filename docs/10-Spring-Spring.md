@@ -3,8 +3,6 @@ title: "Spring"
 ---
 
 # 软件开发原则
-![](/images/95f67f0f8154959b.jpeg)
-
 阅读以下代码：
 
 ```java
@@ -202,8 +200,6 @@ void makeBirdFly(Bird bird) {
 ```
 
 # Spring概述
-![](/images/95f67f0f8154959b.jpeg)
-
 ## Spring简介
 ![](/images/c9306ef7f55ea6f5.png)
 
@@ -328,8 +324,6 @@ downloadFileFromNetwork("http://example.com/file", new Callback() {
 
 
 # Spring的入门程序
-![](/images/95f67f0f8154959b.jpeg)
-
 ## Spring 的官方地址
 官网地址：[https://spring.io/](https://spring.io/)，从这里你可以找到官方指南。
 
@@ -729,8 +723,6 @@ logger.info("我是一条日志消息");
 ```
 
 # Spring对IoC的实现
-![](/images/95f67f0f8154959b.jpeg)
-
 ## IoC 控制反转
 + 控制反转是一种思想。
 + 控制反转是为了降低程序耦合度，提高程序扩展力，达到OCP原则，达到DIP原则。
@@ -2504,8 +2496,6 @@ jdbc.password=root123
 ```
 
 # Bean的作用域
-![](/images/95f67f0f8154959b.jpeg)
-
 ## singleton
 默认情况下，Spring的IoC容器创建的Bean对象是单例的。来测试一下：
 
@@ -2665,8 +2655,6 @@ public void testScope(){
 + 自定义scope：几乎用不上，感兴趣的可以研究。
 
 # GoF之工厂模式
-![](/images/95f67f0f8154959b.jpeg)
-
 + 设计模式：一种可以被重复利用的解决方案。
 + GoF（Gang of Four），中文名——四人组。
 + 《Design Patterns: Elements of Reusable Object-Oriented Software》（即《设计模式》一书），1995年由 Erich Gamma、Richard Helm、Ralph Johnson 和 John Vlissides 合著。这几位作者常被称为"四人组（Gang of Four）"。
@@ -3232,8 +3220,6 @@ public class Client {
 
 
 # Bean的实例化方式
-![](/images/95f67f0f8154959b.jpeg)
-
 Spring为Bean提供了多种实例化方式，通常包括4种方式。（也就是说在Spring中为Bean对象的创建准备了多种方案，目的是：更加灵活）
 
 + 第一种：通过构造方法实例化
@@ -3563,8 +3549,6 @@ public class DateFactoryBean implements FactoryBean<Date> {
 ![](/images/4a59b10573870432.png)
 
 # Bean的生命周期
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 什么是Bean的生命周期
 Spring其实就是一个管理Bean对象的工厂。它负责对象的创建，对象的销毁等。
 
@@ -3987,8 +3971,6 @@ public class RegisterBeanTest {
 ![](/images/6ea580b2ef4401c2.png)
 
 # Spring IoC注解式开发
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 声明Bean的注解
 负责声明Bean的注解，常见的包括四个：
 
@@ -4987,8 +4969,6 @@ public void testNoXml(){
 3. `@Bean`
 
 # GoF之代理模式
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 对代理模式的理解
 **生活场景1**：牛村的牛二看上了隔壁村小花，牛二不好意思直接找小花，于是牛二找来了媒婆王妈妈。这里面就有一个非常典型的代理模式。牛二不能和小花直接对接，只能找一个中间人。其中王妈妈是代理类，牛二是目标类。王妈妈代替牛二和小花先见个面。（现实生活中的婚介所）【在程序中，对象A和对象B无法直接交互时。】
 
@@ -5732,8 +5712,6 @@ public class Client {
 ![](/images/09444d6acf5ca7ab.png)
 
 # 面向切面编程AOP
-![](/images/95f67f0f8154959b.jpeg)
-
 IoC使软件组件松耦合。AOP让你能够捕捉系统中经常使用的功能，把它转化成组件。
 
 AOP（Aspect Oriented Programming）：面向切面编程，面向方面编程。（AOP是一种编程技术）
@@ -6818,8 +6796,6 @@ public void testSecurity(){
 ![](/images/65e50e92ab41ae6d.png)
 
 # Spring集成MyBatis
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 实现步骤
 + 第一步：准备数据库表
     - 使用t_act表（账户表）
@@ -7289,8 +7265,6 @@ spring配置文件有多个，并且可以在spring的核心配置文件中使�
 **注意：在实际开发中，service单独配置到一个文件中，dao单独配置到一个文件中，然后在核心配置文件中引入，养成好习惯。**
 
 # Spring对事务的支持
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 事务概述
 + 什么是事务
     - 在一个业务流程当中，通常需要多条DML（insert delete update）语句共同联合才能完成，这多条DML语句必须同时成功，或者同时失败，这样才能保证数据的安全。
@@ -7726,8 +7700,6 @@ public class IsolationService2 {
 + `noRollbackFor` 用于 **缩小** 回滚的异常范围。
 
 # **Bean的循环依赖问题**
-![](/images/95f67f0f8154959b.jpeg)
-
 ## **什么是Bean的循环依赖**
 A对象中有B属性。B对象中有A属性。这就是循环依赖。我依赖你，你也依赖我。
 
@@ -8162,8 +8134,6 @@ public class B {
 假设 A 中有 B，B 中有 A， 如果只有两级缓存，又正好 A 需要创建代理对象时，底层会导致 B 对象持有的 A 是原始对象而非代理对象。最终导致代理失效。引入三级缓存，三级缓存中存储的是 ObjectFactory 工厂对象，工厂对象创建 A 时，会判断 A 是否需要创建代理，不需要等到初始化之后，这样最终 B 对象持有是 A 对象的代理对象，代理不会失效。
 
 # Spring中的八大模式
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 简单工厂模式
 获取 bean 的时候可以通过简单工厂模式（静态工厂模式）来获取；
 

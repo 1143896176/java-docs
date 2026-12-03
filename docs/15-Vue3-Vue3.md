@@ -3,8 +3,6 @@ title: "Vue3"
 ---
 
 # Vue3 简介
-![](/images/95f67f0f8154959b.jpeg)
-
 1. Vue 3 是当前最新的主要版本，是一个用于构建用户界面的**渐进式 JavaScript 框架（****你可以从简单的页面交互开始，按需逐步引入更复杂的特性和工具，最终构建完整的现代化应用****）**，由**尤雨溪（Evan You）**和团队开发。
 2. 2020 年 9 月 18 日 Vue.js 正式发布 3.0 版本，代号 One Piece 海贼王。
 3. 经历了 4800+次提交、40+个 RFC（"提案请求"，用于讨论 Vue 3 新特性或重大变更的设计文档）、600+次 PR（"代码合并请求"）、300+贡献者。
@@ -59,8 +57,6 @@ title: "Vue3"
 Vue 3 在性能、开发体验和扩展性上大幅提升，尤其适合复杂应用和 TypeScript 项目，同时保持低学习曲线的传统优势。对于新项目，建议直接使用 Vue 3；旧项目可评估迁移成本逐步升级。
 
 # 创建 Vue3 工程
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 基于 vue-cli 创建
 vue-cli 是脚手架，底层基于 webpack 实现。这种方式已经不再推荐，如果你硬要按照这种方式创建工程，可以按照以下步骤操作：
 
@@ -117,8 +113,6 @@ npm run serve
 终止服务的话：ctrl + c。
 
 ## 基于 vite 创建【官方推荐】
-![](/images/95f67f0f8154959b.jpeg)
-
 ### 了解 vite
 + **vite** 是新一代前端构建工具（尤雨溪写的），官网地址：[https://vitejs.cn](https://vitejs.cn)
 + **webpack 和 vite 都是构建工具**，什么是构建工具？将开发者编写的源代码和资源，经过转换、打包、优化等处理，最终生成生产环境可部署的高效、兼容的静态文件。
@@ -214,8 +208,6 @@ npm run build
 **最常用的**：`src/App.vue`（写页面）、`src/main.ts`（入口逻辑）、`vite.config.ts`（配置构建）
 
 ## VS Code 安装 Vue 插件
-![](/images/95f67f0f8154959b.jpeg)
-
 ### 安装 Vue.volar 插件
 使用 VS Code 打开 Vue3 项目后，右下角会自动有提示，请安装该扩展：
 
@@ -241,8 +233,6 @@ npm run build
 ![](/images/0a38d2bc3839cc8b.png)
 
 # 第一个 vue 程序
-![](/images/95f67f0f8154959b.jpeg)
-
 将以上自动生成的 Vue3 工程中的 src 目录下的全部内容删除。开始写代码。
 
 ## 第一步：分析入口
@@ -354,8 +344,6 @@ npm run dev
 ![](/images/de9b0c8e4c909680.png)
 
 # 安装 Vue.js devtools
-![](/images/95f67f0f8154959b.jpeg)
-
 Vue.js Devtools 是 Vue.js 官方提供的浏览器开发者工具插件，用于调试和优化 Vue.js 应用程序。它帮助开发者更直观地查看、分析和修改 Vue 组件的状态、事件、路由和性能。
 
 **注意哦：最新版的 Vite+create-vue 脚手架创建的 Vue 项目自带 **`**DevTools**`**，无需额外安装了。**
@@ -392,8 +380,6 @@ Vue.js Devtools 是 Vue.js 官方提供的浏览器开发者工具插件，用�
 ![](/images/00a161078a798a1e.png)
 
 # setup 函数
-![](/images/95f67f0f8154959b.jpeg)
-
 setup 是 Vue3 **组合式 API** 的**核心入口函数（几乎所有组合式的 API 都是要写在这个 setup 函数中的）**，它在组件初始化时最先执行，集中**管理当前组件中的逻辑（状态、方法、生命周期等）**，并返回**视图模板**可访问的内容。（这里的模板是指 `<template>`标签）
 
 ## 基本用法
@@ -724,8 +710,6 @@ export default defineConfig({
 这样，你只要在 `**Xxx.vue**`文件中输入`**vue3**`回车，然后就会自动生成代码片段了。
 
 # 响应式数据
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 什么是响应式数据
 `setup`中的数据只要一有修改，模板中使用到数据的位置自动修改，这就是响应式。
 
@@ -1665,8 +1649,6 @@ console.log(username, age);
 ```
 
 # 其它需要掌握的指令
-![](/images/95f67f0f8154959b.jpeg)
-
 ## `v-else`
 **作用**：必须紧跟在 `v-if` 或 `v-else-if` 之后，表示“否则”情况。  
 **示例**：  
@@ -1842,8 +1824,6 @@ console.log(username, age);
 这些指令在 Vue 3 开发中非常实用，合理使用可以提升代码性能和可读性。
 
 # 计算属性
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 基础示例
 我们要完成这样一个效果，大家思考一下，根据目前所学应该如何完成？
 
@@ -2063,8 +2043,6 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
 + **可读可写的计算属性：**`**computed({对象中写 get 和 set 方法})**`
 
 # watch 监视
-![](/images/95f67f0f8154959b.jpeg)
-
 **作用：监视数据的变化。**
 
 
@@ -2564,8 +2542,6 @@ vue3 官方说过，watch 只能监视以下四种数据：
 ```
 
 # watchEffect 模糊监视
-![](/images/95f67f0f8154959b.jpeg)
-
 `watch`可以看做是精确监视，`watchEffect`可以做到模糊监视。
 
 
@@ -2701,8 +2677,6 @@ vue3 官方说过，watch 只能监视以下四种数据：
 ```
 
 # 标签的 ref 属性
-![](/images/95f67f0f8154959b.jpeg)
-
 现代的开发方式都是 SPA 单网页应用。我们之前虽然编写了 `App.vue`和 `Person.vue`两个文件，但最终渲染的时候都会渲染到同一个 html 文件中，因此在 Vue 组件中标记一个元素的时候尽量不要使用 `id`属性，因为不同的 Vue 组件中可能会出现相同的 `id`，会因此产生覆盖和干扰。此时：标签的 `ref`属性就用上了。
 
 **另外 **`**ref**`**属性还可以完成一个重要的任务：子组件向父组件传递数据。并且当子组件向父组件暴露响应式数据时，在父组件中是可以修改这个响应式数据的。**
@@ -2913,8 +2887,6 @@ vue3 官方说过，watch 只能监视以下四种数据：
 **总结：通过以上方式，我们就可以完成一个效果：子组件向父组件传递数据。**
 
 # props
-![](/images/95f67f0f8154959b.jpeg)
-
 `**props**`** 的核心作用：父组件 → 子组件单向传递数据**
 
 + **父组件**通过组件标签的属性（props）向子组件传递数据（静态或动态）。
@@ -3202,8 +3174,6 @@ vue3 官方说过，watch 只能监视以下四种数据：
 此时，如果父组件并没有传递过来 list 数据，子组件将采用默认值。
 
 # Vue3 的组件的生命周期
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 生命周期的理解
 Vue3 的生命周期：指的是组件从出生到死亡的整个过程。
 
@@ -3664,8 +3634,6 @@ const 可显示商品 = computed(() => {
 + **组合式**：上班包（书+电脑+钥匙），运动包（运动服+水杯+毛巾）
 
 # Hooks（组合式函数）
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 理解 Hooks
 Hooks 是 Vue 3 组合式 API (Composition API) 的核心概念之一，它借鉴了 React Hooks 的思想，但在实现和使用上有一些不同。
 
@@ -3923,8 +3891,6 @@ export default function () {
 4. **生命周期**：可以在 Hook 中使用生命周期钩子（也可以使用计算属性，以及监视 watch....）
 
 # 路由
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 路由概述
 路由：route，路由器：router。它俩的关系是**路由器管理路由**。
 
@@ -5046,8 +5012,6 @@ nav a.active {
 
 **Pinia 是"全局单例"（同一份数据），Hooks 是"每次新建"（各自独立）。**
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## Pinia 概述
 Pinia 的官网地址：[https://pinia.vuejs.org/](https://pinia.vuejs.org/)
 
@@ -6128,8 +6092,6 @@ app.mount('#app')
 这个示例虽然简单，但展示了 Pinia 的核心优势：集中式、类型安全的状态管理，使代码更易于维护和扩展。
 
 # 跨组件通信
-![](/images/95f67f0f8154959b.jpeg)
-
 一个项目中，组件会有很多，组件通信指的是组件之间数据的传递。
 
 ## props
@@ -7172,8 +7134,6 @@ h2 {
 ![](/images/8be5443c82816773.png)
 
 # 其它 API
-![](/images/95f67f0f8154959b.jpeg)
-
 ## shallowRef 与 shallowReactive
 :::success
 官方描述：
@@ -7636,8 +7596,6 @@ export default function(initValue: string, delay: number){
 ```
 
 # Vue3 的新组件
-![](/images/95f67f0f8154959b.jpeg)
-
 ## Teleport
 Vue3 中内置了一个组件 `<Teleport>`，它可以将**包裹的元素**传送到其它位置，可以解决定位相关的一些问题。（没有它之前，开发者们大部分通过手动操作 DOM 来完成。）
 
@@ -7824,8 +7782,6 @@ img {
 ![](/images/0926dbe4ff1d7ca1.png)
 
 # 全局 API
-![](/images/95f67f0f8154959b.jpeg)
-
 ## app.component()
 `app.component`可以注册全局组件。全局组件在使用时可以直接使用，不需要手动引入。
 
@@ -8103,8 +8059,6 @@ setTimeout(()=>{
 
 # 非兼容性的改变(感兴趣的了解下)
 Vue 3 的非兼容性改变是指那些**可能破坏现有 Vue 2 代码**的变更。如果你直接将 Vue 2 项目升级到 Vue 3，这些改变会导致代码无法正常工作，必须进行相应的修改。
-
-![](/images/95f67f0f8154959b.jpeg)
 
 1. 过渡类名 v-enter 修改为 v-enter-from，过渡类名 v-leave 修改为 v-leave-from
 2. keyCode 作为 v-on 修饰符的支持。

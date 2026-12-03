@@ -2,8 +2,6 @@
 title: "JavaScript(ES6)"
 ---
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # JavaScript概述
 ## 什么是JavaScript？
 JavaScript是一种高级的、解释型的编程语言，主要用于网页开发，使网页具有交互性。
@@ -164,8 +162,6 @@ JavaScript = ECMAScript(核心) + DOM(文档操作) + BOM(浏览器交互)
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # HTML中引入JavaScript
 在HTML中引入JavaScript代码主要有以下几种方式：
 
@@ -306,8 +302,6 @@ add(10, 20);
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # JavaScript标识符
 `JavaScript`的学习可以参考官方文档：[**MDN Web Docs**](https://developer.mozilla.org/zh-CN/)
 
@@ -372,8 +366,6 @@ let canEdit = true;
 ```
 
 # JavaScript关键字
-![](/images/95f67f0f8154959b.jpeg)
-
 **关键字** 是 JavaScript 语言中具有特殊含义的保留字，它们用于控制程序结构（如 `if`, `for`）、定义变量（如 `let`, `const`）、声明函数（如 `function`）等。
 
 **关键字不能用作变量名、函数名或标识符**，否则会导致语法错误。
@@ -458,8 +450,6 @@ let canEdit = true;
 `enum``implements``interface``package``private``protected``public``static`
 
 # JavaScript字面量
-![](/images/95f67f0f8154959b.jpeg)
-
 **字面量（Literals）** 是直接在代码中表示固定值的语法形式，它们不需要计算或解析，直接代表其字面意义。**JS中都有哪些类型的字面量呢？**
 
 ## 数字字面量
@@ -601,8 +591,6 @@ const sym = Symbol("description");
 后面课程详细讲。
 
 # JavaScript变量
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 什么是变量
 **变量**是编程中用于存储数据的命名容器。可以将变量想象成一个贴有标签的盒子：
 
@@ -890,8 +878,6 @@ console.log(value); // 输出"全局"
 JavaScript 在非严格模式下允许隐式创建全局变量，这是语言早期设计的一个缺陷。严格模式和现代声明关键字（`let`/`const`）的引入，正是为了纠正这种行为，使代码更可预测和可维护。
 
 # JavaScript 程序调试
-![](/images/95f67f0f8154959b.jpeg)
-
 以下所讲内容是基于 Chrome 浏览器的。
 
 ## 控制台上执行临时代码
@@ -952,8 +938,6 @@ F12 打开调试面板，点击 `Console`控制台面板，直接在控制台上
 ![](/images/7f892f96a12336f8.png)
 
 # JavaScript中的函数
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 什么是函数
 函数是 JavaScript 中的基本构建块之一，它是一段可重复使用的代码块，可以接受输入（参数），执行特定任务，并返回结果。
 
@@ -1351,8 +1335,6 @@ obj.sayName(); // 输出: "Alice"
 ```
 
 # JavaScript数据类型
-![](/images/95f67f0f8154959b.jpeg)
-
 在 JavaScript 中，数据类型可以分为 **基本数据类型（Primitive Types）** 和 **引用数据类型（Reference Types）** 两大类：
 
 ## 基本数据类型
@@ -1533,8 +1515,6 @@ console.log(Object.prototype.toString.call({})); // '[object Object]'
 ```
 
 # ES6的模块化
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 模块化是什么
 **模块化** 就是把代码拆分成多个独立的文件（模块），每个模块负责一个特定的功能，然后通过导入（`import`）和导出（`export`）来组合使用。这样可以：
 
@@ -1676,8 +1656,6 @@ import './some-module.js';
 3. `type="module"`：告诉浏览器这是一个模块化脚本，支持 `import/export`。
 
 # JavaScript运算符
-![](/images/95f67f0f8154959b.jpeg)
-
 JavaScript 运算符可以分为以下几大类：
 
 ## 算术运算符
@@ -1978,8 +1956,6 @@ console.log(name);
 + `async/await` 等待Promise
 
 # JavaScript控制语句
-![](/images/95f67f0f8154959b.jpeg)
-
 JavaScript 中的控制语句可以分为以下几类：
 
 ## 条件语句
@@ -2291,8 +2267,6 @@ for (let value of user) {
 + `return` 语句 (在函数中)
 
 # JavaScript 异常处理
-![](/images/95f67f0f8154959b.jpeg)
-
 异常处理是 JavaScript 编程中的重要概念，它能帮助我们优雅地处理程序运行中可能出现的错误情况。本文将从基础语法角度，详细介绍 JavaScript 中的异常处理机制。
 
 ## 异常处理的基本概念
@@ -2431,8 +2405,6 @@ try {
 ```
 
 # JavaScript常用全局函数
-![](/images/95f67f0f8154959b.jpeg)
-
 以下是 JavaScript 中可以直接调用的**全局函数**（不依赖任何对象，属于全局作用域），包括 **ECMAScript 标准函数** 和 **浏览器环境提供的函数**，并附带简单示例：
 
 ## ECMAScript 标准全局函数
@@ -2497,8 +2469,6 @@ JavaScript中所有URI编码/解码函数都固定采用UTF-8字符集
 
 
 # JavaScript常用内置对象
-![](/images/95f67f0f8154959b.jpeg)
-
 ## Object 的常用方法
 + `Object.keys(obj)` - 返回对象可枚举属性
 + `Object.values(obj)` - 返回对象可枚举属性值
@@ -2862,8 +2832,6 @@ console.log("场景3:", double(7)); // 14
 ```
 
 # JavaScript事件
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 事件列表
 以下是 JavaScript 中常用的各类事件分类列表：
 
@@ -3407,8 +3375,6 @@ document.getElementById('parent').addEventListener('click', function(event) {
 ```
 
 # JavaScript使用正则表达式
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 正则表达式概述
 正则表达式（Regular Expression，简称 regex 或 regexp）是一种用于描述字符串模式的特殊语法。它由一系列字符和特殊符号构成，用于定义搜索模式，主要用于字符串的匹配、查找、替换和分割等操作。正则表达式提供了一种灵活、高效的方式来处理文本数据。
 
@@ -3760,8 +3726,6 @@ str.match(/^a\d/gm);  // ["a1", "a2", "a3"]
 # DOM 编程
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 DOM编程是指使用JavaScript来操作**文档对象模型(Document Object Model)**，从而动态地改变网页内容、结构和样式的编程方式。
 
 ## 基本DOM查询与修改
@@ -4054,8 +4018,6 @@ textInput.addEventListener('input', function() {
 ```
 
 # DOM 编程综合小项目
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 网页实时时间显示
 主要掌握：setInterval 周期性的执行某个任务。
 
@@ -4355,8 +4317,6 @@ textInput.addEventListener('input', function() {
 ```
 
 # BOM编程
-![](/images/95f67f0f8154959b.jpeg)
-
 BOM 是 JavaScript 与浏览器交互的核心模型，它提供了一组对象和方法，用于操作浏览器窗口、导航、历史记录、屏幕等与网页内容无关的浏览器功能。
 
 （注意：BOM 不是 W3C 标准，不同浏览器实现可能有差异，但核心功能基本一致。）
@@ -4422,8 +4382,6 @@ function isMobile() {
 + `**screen.availWidth**` / `**screen.availHeight**`：可用屏幕区域（排除任务栏等）。例如：1920 1040
 
 # JSON字符串
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 什么是JSON
 JSON（JavaScript Object Notation）是一种轻量级的数据交换格式，它基于ECMAScript的一个子集，采用完全独立于编程语言的文本格式来存储和表示数据。
 
@@ -4527,8 +4485,6 @@ JSON的特点：
 ![](/images/fa0de37c0a38fb27.png)
 
 # Cookie 和 WebStorage
-![](/images/95f67f0f8154959b.jpeg)
-
 ## Cookie
 ### 什么是 Cookie？
 + Cookie 是存储在用户浏览器中的小型文本数据（键值对），前端可以生成，后端服务器也可以生成，后端生成后通过**响应**的方式发送给浏览器，最终 Cookie 被保存在浏览器客户端上。
@@ -4894,8 +4850,6 @@ Set-Cookie: sessionId=abc123; SameSite=Strict
 + **SameSite=Strict**：完全禁止跨站发送
 
 # 函数式编程
-![](/images/95f67f0f8154959b.jpeg)
-
 **函数式编程（Functional Programming, FP）是一种以函数为核心**的编程范式，函数可以作为参数，返回值，变量等。
 
 ## 体验函数式编程
@@ -5248,8 +5202,6 @@ const users = [
 ```
 
 # 原型对象(Prototype)
-![](/images/95f67f0f8154959b.jpeg)
-
 在 JavaScript 中，对象的 `prototype` 属性是理解原型继承（Prototypal Inheritance）的核心概念。以下是详细解释：
 
 ## `prototype` 是什么
@@ -5394,8 +5346,6 @@ console.log(Object.hasOwn(myCar,'brand'));  // false（原型）
 ```
 
 # 面向对象
-![](/images/95f67f0f8154959b.jpeg)
-
 JS 的面向对象是基于原型的(prototype-based)，而不是基于类的(class-based)。
 
 JS 中几乎所有东西都是对象，或是基于对象的。没有传统面向对象语言中的"类"。
@@ -5729,8 +5679,6 @@ const createDuck = () => ({ ...eater, ...walker, ...swimmer });
 
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 # Symbol类型详解
 `Symbol` 是 JavaScript 中的一种基本数据类型，它在 **ES6（ECMAScript 2015）** 中被引入，主要用于创建唯一的、不可变的值，通常用作对象属性的键，以避免属性名冲突。

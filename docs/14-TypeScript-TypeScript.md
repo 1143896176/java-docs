@@ -3,15 +3,11 @@ title: "TypeScript"
 ---
 
 # TypeScript 简介
-![](/images/95f67f0f8154959b.jpeg)
-
 TypeScript 是**微软开发**的一种开源编程语言，它是 JavaScript 的一个超集（不是新语言，而是超集），添加了可选的静态类型系统。"**超集（Superset）**" 意味着 TypeScript **包含 JavaScript 的所有功能**，并在其基础上进行了扩展。TypeScript **没有引入与 JavaScript 冲突的语法**，而是通过 **渐进增强** 的方式扩展功能。开发者可以 **逐步迁移**，从纯 JavaScript 慢慢添加 TypeScript 特性（比如先加**类型注解**，再引入接口和泛型）。
 
 ![](/images/0d698101138e94b7.png)
 
 # JavaScript 的困扰
-![](/images/95f67f0f8154959b.jpeg)
-
 JavaScript 的困扰不仅限于以下提到的 4 个。
 
 ## 不清不楚的数据类型
@@ -70,8 +66,6 @@ TypeScript 文件扩展名通常以 `.ts`结尾。在 ts 文件中编写以上�
 提示：如果提示信息不是中文的，可以在 VS Code 中安装简体中文插件：`**Chinese (Simplified) Language Pack for Visual Studio Code**`
 
 # TypeScript 存在的核心原因
-![](/images/95f67f0f8154959b.jpeg)
-
 TypeScript 的核心价值在于 **解决 JavaScript 在大型项目中的致命缺陷**，以下是其不可替代的 **核心原因**：
 
 ## 静态类型系统
@@ -216,8 +210,6 @@ let password: string = 'admin123';
 **一句话总结：**TypeScript 的核心价值是 **通过类型系统在开发阶段提前拦截错误，同时显著提升代码的可读性、可维护性和协作效率**，尤其适合长期迭代的中大型项目。
 
 # TypeScript 的编译和运行
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 安装 Node.js
 安装了 Node.js 环境后，就可以直接**使用 npm 包管理器**来安装和管理软件包了！
 
@@ -439,8 +431,6 @@ Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 ![](/images/2c84834016784635.png)
 
 # 类型声明
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 类型声明语法
 ```typescript
 // 类型声明
@@ -549,8 +539,6 @@ isTrue = false;  // 错误
 ```
 
 # 类型自动推断
-![](/images/95f67f0f8154959b.jpeg)
-
 **TypeScript 根据你写的值、上下文和内置的类型定义，自动推导出变量和参数最精确的类型，让你不用每次都手动写****类型注解****。**
 
 ## 基础类型推断
@@ -646,8 +634,6 @@ let colors = ["red", "green"] as const;
 TypeScript 团队在[官方风格指南](https://github.com/microsoft/TypeScript/wiki/Coding-guidelines)中明确指出：**"对于公共API，总是显式编写类型注解；对于私有实现，可以酌情依赖类型推断。"**
 
 # TypeScript 中的数据类型
-![](/images/95f67f0f8154959b.jpeg)
-
 ## ts 中有哪些数据类型
 TypeScript 支持 JavaScript 中所有数据类型，额外还扩展一些类型：
 
@@ -2032,8 +2018,6 @@ ff.swim();
 ```
 
 # 泛型
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 泛型函数
 当一个函数在定义的时候无法确定参数的类型，需要调用者来决定参数类型的时候，可以使用泛型机制。例如以下代码：
 
@@ -2154,8 +2138,6 @@ student.detail();
 ```
 
 # 类型定义文件
-![](/images/95f67f0f8154959b.jpeg)
-
 **类型定义文件**是 ts 中的一种特殊文件，通常以 `.d.ts`作为扩展名，作用是为现有的 javascript 代码提供类型信息，让 ts 能够在使用这些 javascript 库或模块时进行类型检查和提示。
 
 **注意：以下所有文件放到同一个目录中，另外将 **`**tsconfig.json**`**配置文件中的 **`**"noEmitOnError": false,**`**设置为 false：有语法错误也编译。**
@@ -2234,8 +2216,6 @@ export {add, mul}
 ![](/images/8f52ba51d4fc7737.png)
 
 # 装饰器
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 什么是装饰器
 1. 装饰器本身是一种**特殊的函数**，它可以对：类、属性、方法、参数进行扩展，同时让代码更加简洁。
 2. 装饰器从 2015 年 ES6 中被提出。

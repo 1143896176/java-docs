@@ -2,8 +2,6 @@
 title: "07-常用类"
 ---
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # 基本数据类型包装类
 ## 包装类的概述
 java是面向对象的语言，但不是“纯面向对象”，基本数据类型就不是对象。但是我们在实际使用中经常需要将基本数据转化成对象，便于操作。比如：Object[]数组操作中，我们就需要将基本类型数据转化成对象！
@@ -34,8 +32,6 @@ java是面向对象的语言，但不是“纯面向对象”，基本数据类�
 
 1. 包装类用于实现“基本数据类型”和“引用数据类型”之间的转换，这样就方便涉及到对象的操作，如Object[]、集合等的操作。
 2. 通过包装类的属性，可以获得整数型表示的最大值和最小值，通过包装类提供的方法，用于实现基本数据类型、包装类和字符串之间的相互转换。
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 基本类型&包装类
 ### 基本类型转包装类
@@ -80,8 +76,6 @@ Integer i2 = Integer.valueOf("123");
 
 在数值型的包装类中（排除Character和Boolean），“字符串内容的格式”必须和“包装类对象基本数据类型的格式”保持一致，否则抛出NumberFormatException异常。
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ### 包装类转基本类型
 数值型包装类是java.lang.Number的子类，Number类提供了抽象方法：byteValue()、shortValue()、intValue()、longValue()、floatValue()、doubleValue()，意味着所有的数值型包装类都可以互相转型。
 
@@ -114,8 +108,6 @@ Character c = new Character('A');
 char cc = c.charValue();
 System.out.println("char:" + cc); // 输出：char:A
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 基本类型&字符串
 ### 字符串转基本类型
@@ -152,8 +144,6 @@ System.out.println(Integer.parseInt("123") + 77); // 输出：200
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ### 基本类型转字符串
 通过包装类中的静态方法，也就是toString()方法，就能把基本数据类型转化成字符串。
 
@@ -182,8 +172,6 @@ System.out.println(Character.toString('A') + "A"); // 输出："AA"
 ```
 
 思考：还有那些方式能把基本数据类型转化为字符串呢？
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 自动装箱拆箱（重点）
 自动装箱和拆箱就是将基本类型和包装类进行自动的互相转换。JDK1.5后，将自动装箱(autoboxing)和拆箱(unboxing)引入java中。
@@ -218,8 +206,6 @@ int num = integer; // 自动拆箱，等效于：int num = integer.intValue();
 ```
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 自动装箱缓存问题
 针对整数型的包装类，如果整数值在[-128, 127]之间时，那么触发自动装箱机制的时候，默认会从“缓冲池”中取出一个包装类对象并返回，而不会创建一个新的包装类对象并返回；如果整数值在[-128, 127]之外时，那么触发自动装箱机制的时候，则就会创建一个新的包装类对象并返回，而不会从“缓冲池”中取出一个包装类对象并返回。
@@ -277,8 +263,6 @@ int num = integer .intValue();
 
 null表示integer没有指向任何对象的实体，但作为对象名称是合法的(不管这个对象名称存是否指向了某个对象的实体)。由于实际上integer并没有指向任何对象的实体，所以也就不可能操作intValue()方法，否则就会抛出NullPointerException异常。
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 整数进制转换（了解）
 ### 十进制转别的进制
 我们可以通过Integer类提供的静态方法实现进制之间的转换。
@@ -314,8 +298,6 @@ System.out.println(Integer.parseInt("017", 8)); // 输出：15
 // 需求：十六进制转化为十进制
 System.out.println(Integer.parseInt("2B", 16)); // 输出：43
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## Java大数字运算（了解）
 ### BigInteger类
@@ -391,8 +373,6 @@ BigInteger subtractNum = d1.subtract(d2);
 double d = subtractNum.doubleValue();
 System.out.println(d); // 输出：3.0
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ### BigDecimal类
 float和double类型的主要设计目标是为了科学计算和工程计算，双精度浮点型变量double可以处理16位有效数，然而，它们没有提供完全精确的结果，所以不应该被用于要求精确结果的场合。
@@ -480,8 +460,6 @@ BigDecimal divideNum = d1.divide(d2);
 double d = addNum.intValue();
 System.out.println(d); // 输出：5.0
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 # String类
 ## String类概述
@@ -601,8 +579,6 @@ str1 和 str2 的创建方式有什么不同呢？
 1. str1创建，在内存中只有一个对象，这个对象在字符串常量池中。
 2. str2创建，在内存中有两个对象。一个new的对象在堆中，一个字符串本身对象，在字符串常量池中。
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## String类查找方法
 ### 获取字符串长度
 通过String类提供的length()方法，可以获取到字符串中有多少个字符。注意区分获取数组长度和字符串长度的方式，数组是通过length属性来获取数组的长度 。
@@ -661,8 +637,6 @@ System.out.println("index:" + index3); // 输出：2
 int index4 = str.indexOf("llo", 9);
 System.out.println("index:" + index4); // 输出：14
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ### lastIndexOf方法
 通过lastIndexOf方法，获取字符&子字符串在指定字符串中最后一次出现的位置（从后往前查找）。lastIndexOf方法返回一个整数值，该整数值就是字符或子字符串在指定字符串中所在的位置，如果没有找到则返回-1。如果fromIndex是负数，则fromIndex被当作零，如果它比最大的字符位置索引还大，则它被当作最大的可能索引。
@@ -733,8 +707,6 @@ boolean flag = url.contains("jkweilai");
 System.out.println("flag:" + flag); // 输出：true
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## String类转换方法
 ### 字符串转数组
 | **String类中字符串转数组方法摘要** | |
@@ -781,8 +753,6 @@ System.out.println(upperStr); // 输出："HELLO WORLD"
 String lowerStr = upperStr.toLowerCase();
 System.out.println(lowerStr); // 输出："hello world"
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 忽略字符串前后空格
 使用trim()方法去掉字符串中首尾的空格。
@@ -861,8 +831,6 @@ System.out.println(str);
 1. + 既可以进行求和，也可以进行字符串的拼接，底层拼接时会创建StringBuilder对象进行拼接。+ 拼接null时不会出现空指针异常。
 2. concat方法参数只能是字符串类型，拼接时不会创建StringBuilder对象，拼接完成后返回一个新的String对象。拼接null会出现空指针异常。
 3. + 使用较多。如果进行大量字符串拼接，这两个都不合适。
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## String类其他方法
 ### isEmpty方法
@@ -1173,8 +1141,6 @@ public static String getB(){
 String s = "a" + "b";
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## String类方法练习
 ### 获取指定字符串中大写字母、小写字母、数字的个数
 ```java
@@ -1262,8 +1228,6 @@ public static String method(String str) {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # StringBuffer类
 ## StringBuffer类概述
 String和StringBuffer都可以用来存储和操作字符串，即包含多个字符的字符串数据。String类代表不可变的Unicode字符序列，是字符串常量。String字符串一旦被初始化后，就不能再被改变其内容了(其原理在String类概述中已经讲述)。对String字符串的操作实际上对其副本（原始拷贝）的操作，原来的字符串一点都没有改变。比如：
@@ -1304,8 +1268,6 @@ StringBuffer sb2 = new StringBuffer(20);
 StringBuffer sb3 = new StringBuffer("hello world");
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## StringBuffer类常见方法
 ### 添加方法
 append(Type data)方法，把指定内容追加到可变字符串末尾，类似于字符串的连接。调用该方法以后，可变字符串的内容也发生改变。
@@ -1341,8 +1303,6 @@ System.out.println(sb); // 输出："heAAAll123o world"
 sb.insert(12, true);
 System.out.println(sb); // 输出："heAAAll123o trueworld"
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 删除方法
 delete(int start, int end)方法，删除从start开始到end-1为止的一段字符序列。注意start的取值范围是0到length()之间，并且end应该大于等于start，否则抛出StringIndexOutOfBoundsException异常。调用该方法以后，可变字符串的内容也发生改变。
@@ -1383,8 +1343,6 @@ StringBuffer类的查找方法和String类中的方法和功能完全一致，�
 | lastIndexOf(String str) | 返回指定子字符串最右边出现的字符串内的索引 |
 | lastIndexOf(String str, int fromIndex) | 返回指定子字符串最后一次出现的字符串中的索引，从指定的索引开始 |
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 修改方法
 replace(int start, int end, String str)方法，用字符串str替换从start开始到end-1截止的字符。注意start的取值范围是0到length()之间，并且end应该大于等于start，否则抛出StringIndexOutOfBoundsException异常。调用该方法以后，可变字符串的内容也发生改变。
@@ -1442,8 +1400,6 @@ sb.setLength(3);
 System.out.println("内容：" + sb + " length:" + sb.length());
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ### 其它常见方法
 StringBuffer类的其他常见方法，这些方法和String类中的方法和功能完全一致。
 
@@ -1466,8 +1422,6 @@ StringBuffer类和StringBuilder类非常类似，都是继承自抽象类Abstrac
 因为JDK1.5版本之前只有一个StringBuffer类（线程安全），由于发现利用多线程对同一字符串数据操作的情况是很少的，为了提高效率JDK1.5以后就有了StringBuilder类，StringBuilder类提供一个与StringBuffer兼容的API，所以StringBuilder类和StringBuffer类的方法和功能完全一致。
 
 目前，我们还没有涉及到线程与同步，知道结论 StringBuilder 比 StringBuffer 快即可。
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 字符串的效率比较
 分别使用String、StringBuffer、StringBuilder进行10000次的字符串拼接操作，通过计算运行时间来分析执行的效率。
@@ -1527,8 +1481,6 @@ StringBuffer和StringBuilder的运行效率几乎一致，这是因为二者都�
 
 String是不可变的对象，每次对String进行操作的时候，都会生成一个新的对象（StringBuilder），占用大量内存空间，这会对系统的性能造成影响，执行效率最低。所以在平时编程的过程中，如果字符串需要经常改变，应该尽量避免使用String。
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 对象方法链式调用
 在我们日常开发中，会遇到调用一个方法后，返回一个对象的情况，这种设计允许用户连续的链式调用方法，从而实现按人的惯性思维进行快速开发，我们称之为链式语法。在我们学过的常用工具类中，StringBuffer类和StringBuilder类中的方法都是使用链式语法的典范，通过在方法添加return this的形式来实现方法的链式调用，我们打开StringBuilder的源码：
 
@@ -1562,8 +1514,6 @@ long now = System.currentTimeMillis();
 这个“时刻数值”是所有时间类的核心值，年月日都是根据这个“数值”计算出来的。我们工作学习涉及的时间相关类有如下这些：
 
 ![](/images/23f725e4210b440b.png)
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## Date时间类
 在标准Java类库中包含一个java.util.Date类，它的对象表示一个特定的瞬间，精确到毫秒。Date类从 JDK1.0开始就存在了，但因为它历史悠久，所以它的大部分构造器、方法都已经过时了，不再推荐使用了。
@@ -1611,8 +1561,6 @@ public int method(Date date1, Date date2) {
 	return day;
 }
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## SimpleDateFormat类
 SimpleDateFormat类是抽象类DateFormat的子类，用于以区域设置敏感的方式格式化和解析日期。
@@ -1666,8 +1614,6 @@ String day = df.format(new Date());
 System.out.println("今天是今年的第" + day + "天");
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## Calendar日历类  
 Calendar我们称之为“日历类”，通过Calendar类的实例不但能保存某个指定时间，并且还提供了日期相关的计算功能。正是因为Calendar类的出现，因此就替代了Date类中的很多方法。
 
@@ -1703,8 +1649,6 @@ Calendar类中的常见字段，本质上都是Calendar类中int类型的全局�
 + Calendar.DAY_OF_WEEK 获取星期几，1表示星期日，...，7表示星期六
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 获取的方法
 | **方法名** | **描述** |
@@ -1758,8 +1702,6 @@ Calendar calendar = Calendar.getInstance();
 // 设置保存的时间为2022年5月20日（其余数据不变）
 calendar.set(2022, 4, 50);
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 计算的方法
 | **方法名** | **描述** |
@@ -1821,8 +1763,6 @@ String format = sdf.format(date);
 System.out.println(format);
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # 工具类
 ## System类
 System类我们称之为“系统工具类”，在System类中只存在“静态属性”和“静态方法”，因此System类就无需被实例化，那么System类的构造方法使用了private关键字修饰。 
@@ -1866,8 +1806,6 @@ public class TestSystem {
       }
 }
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## Math类 
 java.lang.Math类我们称之为“数学相关的工具类”，在Math类中只存在“静态属性”和“静态方法”，因此Math类就无需被实例化，那么Math类的构造方法使用了private关键字修饰。
@@ -1976,8 +1914,6 @@ int num2 = (int)(Math.random() * 10 + 1);
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## UUID类
 UUID是通用唯一识别码(Universally Unique Identifier)的缩写，是一种软件构建的标准，其目的是让分布式系统中的所有元素，都能有唯一的辨识信息，不需要通过中央控制端来做辨识信息的指定。它由一组32位数的16进制数字所构成。
 
@@ -2020,8 +1956,6 @@ public enum Season {
     SPRING, SUMMER, AUTUMN, WINTER; 
 }
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 枚举的底层
 enum的语法结构尽管和class的语法不一样，但是我们将枚举反编译后，发现所有的
@@ -2129,8 +2063,6 @@ public class EnumDemo {
 	}
 }
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 枚举的高级
 在JDK1.5之前，我们想要实现季节的枚举，并且要求对每个季节进行说明（名字+描述），那么可以通过定义一个类来实现，只是实现的过程稍微有点复杂。

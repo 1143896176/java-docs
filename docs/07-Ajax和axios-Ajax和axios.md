@@ -3,8 +3,6 @@ title: "Ajax和axios"
 ---
 
 # 传统请求及缺点
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 如何发送传统请求
 1. 直接在浏览器地址栏上输入URL。
 2. 点击超链接
@@ -26,8 +24,6 @@ title: "Ajax和axios"
 ![](/images/001f87556713b64e.png)
 
 # 初识 AJAX
-![](/images/95f67f0f8154959b.jpeg)
-
 ## AJAX 概述
 1. AJAX：Asynchronous Javascript And XML（异步的 JavaScript 和 XML）
 2. AJAX不能称为一种技术，它是多种技术的综合产物。
@@ -49,8 +45,6 @@ title: "Ajax和axios"
 + **第三方库方式**：Axios 等
 
 # XHR 实现 AJAX
-![](/images/95f67f0f8154959b.jpeg)
-
 ## XMLHttpRequest 概述
 1. 浏览器原生 API，1999 年 IE5 引入。
 2. XMLHttpRequest对象是传统 AJAX 的核心对象，通过它可以发送请求以及接收服务器数据的返回。
@@ -462,8 +456,6 @@ xhr.send(`username=${encodeURIComponent(username)}`);
 ```
 
 # Promise 编程风格
-![](/images/95f67f0f8154959b.jpeg)
-
 `Promise`的学习可以参考官方文档：[**MDN Web Docs**](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
 
 ## 什么是 Promise
@@ -844,8 +836,6 @@ checkAndSaveUser(username);
 到此为止，Promise 编程风格就说完了。
 
 # Fetch API 实现 AJAX
-![](/images/95f67f0f8154959b.jpeg)
-
 在之前的课程中，`fetch`函数是我们自己定义的，实际上在 2015 年的时候，浏览器提供了一套原生的 API，称为 Fetch API，基于 Promise 实现的，也就是说 2015 年之后，浏览器内置了 `fetch`函数，可以直接使用。
 
 Fetch API 返回的对象就是一个 Promise 对象。Fetch API 的学习可以参考官方文档：[**MDN Web Docs**](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)
@@ -1015,8 +1005,6 @@ try{
 ```
 
 # Axios 实现 AJAX
-![](/images/95f67f0f8154959b.jpeg)
-
 第三方库，底层基于 Promise+XHR 封装，并不是对 Fetch API 的封装，比 Fetch API 好用。使用它需要引入 `axios.js`库文件。使用国内 CDN 加速引入：
 
 ```html
@@ -1207,8 +1195,6 @@ checkUsername(username);
 ```
 
 # pushState()+AJAX 实现无刷新路由
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 什么是路由
 路由（Routing） 的本质是 根据 URL 的变化，匹配对应的内容或逻辑。
 
@@ -1398,8 +1384,6 @@ public class PageServlet extends HttpServlet {
 注意：后面的 Vue 框架中已经将无刷新路由实现了，以上所讲是它的实现原理。
 
 # AJAX跨域问题
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 跨域
 + 跨域是指从一个域名的网页去请求另一个域名的资源。比如从百度(https://baidu.com)页面去请求京东(https://www.jd.com)的资源。
 + 通过超链接或者form表单提交或者window.location.href的方式进行跨域是不存在问题的（**大家可以编写程序测试一下**）。但在一个域名的网页中的一段js代码发送ajax请求去访问另一个域名中的资源，由于同源策略的存在导致无法跨域访问，那么ajax就存在这种跨域问题。
@@ -1778,8 +1762,6 @@ Vite把数据返回给浏览器
 
 
 # 作业
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 实现省市联动效果
 页面给大家：
 

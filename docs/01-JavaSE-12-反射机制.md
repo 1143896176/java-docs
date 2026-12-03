@@ -2,8 +2,6 @@
 title: "12-反射机制"
 ---
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # 反射（reflection）
 ## 反射的定义
 Java的反射（reflection）机制是指在程序的运行状态中，可以构造任意一个类的对象，可以了解任意一个对象所属的类，可以了解任意一个类的成员变量和方法，可以调用任意一个对象的属性和方法。这种动态获取程序信息以及动态调用对象的功能称为Java语言的反射机制。
@@ -31,8 +29,6 @@ java.lang.reflect.Field：代表类的属性
 java.lang.reflect.Method：代表类的方法
 
 java.lang.reflect.Constructor：代表类的构造方法
-
-![](/images/95f67f0f8154959b.jpeg)
 
 # 获得Class对象
 ## 获得Class对象的方式
@@ -133,8 +129,6 @@ Class<?> clazz04 = classLoader.loadClass("com.jkweilai.reflection.Tiger");
 System.out.println(clazz04.hashCode()); // 输出：1163157884
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # 类的加载过程分析
 ## 加载类的分析
 字节码文件需要加载到虚拟机中之后才能运行和使用，那么虚拟机是如何加载这些字节码文件呢？？？
@@ -170,8 +164,6 @@ System.out.println(clazz04.hashCode()); // 输出：1163157884
 在类加载的**初始化阶段**，**JVM 会执行**编译期生成的 `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);"><clinit>()</font>` 方法（**类构造器，负责初始化类本身**）。（静态变量显示初始化赋值+静态代码块执行）
 
 该方法由编译器自动合成，包含了**所有静态变量的显式初始化赋值**和**静态代码块中的语句**，按源码出现顺序合并而成。如果类中没有需要执行的静态初始化逻辑，编译器不会生成该方法。
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 类的加载器分析
 ### 类加载器的作用
@@ -259,8 +251,6 @@ classLoader.loaderClass()：是一个实例化方法，需要一个ClassLoader�
 
 双亲委派机制的好处，避免类的俯冲加载，确保类的全局唯一性，同时保护程序安全，防止核心API被随意篡改。例如：如果自己写了一个java.lang.String类就会因为双亲委派机制不能被加载，不会破坏原生的String类的加载。
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # 通过反射创建对象
 ## newInstance()方法
 在前面的学习中，学习了四种方式来获得Class对象，那么获得的Class对象可以用来做什么呢？我们通过获得的Class对象来调用newInstance()方法，就可以实例化一个对象。
@@ -347,8 +337,6 @@ classinfo.properties配置文件中的内容如下：
 ```properties
 className=com.jkweilai.p2.reflection.instance.Tiger
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 # 获取类的所有结构
 ## 获得类的相关信息
@@ -463,8 +451,6 @@ public static void main(String[] args) {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 获得类的所有方法
 想要获得Class对象对应的所有方法（成员方法和静态方法），则需要使用Class类提供的方法来实现，常见方法如下：
 
@@ -549,8 +535,6 @@ public static void main(String[] args) {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 获得类的构造方法
 想要获得Class对象对应的所有构造方法，则需要使用Class类提供的方法来实现，常见方法如下：
 
@@ -631,8 +615,6 @@ public static void main(String[] args) {
     }
 }
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 # 操作类的所有结构
 ## 操作类中的属性
@@ -746,8 +728,6 @@ public static void main(String[] args) {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 操作类中的方法
 想要操作Class对象对应的某个方法（成员方法和静态方法），则首先应该获得该方法的Method对象，然后再调用Method类提供的方法来操作。
 
@@ -860,8 +840,6 @@ public static void main(String[] args) {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 操作类中的构造方法
 想要获得Class对象中的某个构造方法，然后再通过构造方法来创建对象，则首先应获得该构造方法的Constructor对象，然后再调用Constructor类提供的方法来实例化对象。
 
@@ -942,8 +920,6 @@ public static void main(String[] args) {
 通过以上的方法，我们就能通过任意权限和任意参数的构造方法来创建对象，这中方式比通过Class来调用newInstance()方法灵活很多，因此开发中我们常用Constructor类创建对象。
 
 【思考】在JDK17版本中，我们是否能够操作JDK中私有的属性、方法和构造方法呢？？？
-
-![](/images/95f67f0f8154959b.jpeg)
 
 # 反射中获取泛型参数
 ## 反射中泛型的概述
@@ -1026,8 +1002,6 @@ public class Test01 {
     }
 }
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 获得类中组成的泛型
 ### 获得属性中的泛型
@@ -1199,8 +1173,6 @@ public class Test01 {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # 反射的实战案例
 ## 榨果汁的案例
 需求：在不改变程序代码的前提下，来创建出继承于Fruit抽象类的任意水果对象（Apple、Banana、Orange等），然后调用榨汁机（Juicer）的方法开启榨汁（squeeze）操作。
@@ -1303,8 +1275,6 @@ public class Test01 {
 接下来，我们修改classinfo.properties配置文件中的数据，将className设置为“com.jkweilai.p8.reflection.Apple”，则继续执行程序输出的结果如下：
 
 ![](/images/161b67a1fd2a92d1.png)
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 模拟简单框架
 需求：在不改变程序代码的前提下，来创建出任意类的对象，并通过该对象来调用指定方法。

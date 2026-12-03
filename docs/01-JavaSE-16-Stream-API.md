@@ -2,8 +2,6 @@
 title: "16-Stream API"
 ---
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # Stream API的概述
 ## 什么是StreamAPI呢？
 从JDK1.8开始，Java语言引入了一个全新的流式Stream API，StreamAPI把真正的函数式编程风格运用到Java语言中，使用StreamAPI可以帮我们更方便地操作集合，允许开发人员在**不改变原始数据源的情况下**对集合进行操作，这使得代码更加简洁、易读和可维护。
@@ -30,8 +28,6 @@ Stream API：是跟集合相关的计算操作，强调的是计算。
 2. Stream不会改变数据对象，反而可能会返回一个持有结果的新Stream。
 3. Stream上的操作属于延迟执行，只有等到用户真正需要结果的时候才会执行。
 4. Stream一旦执行了终止操作，则就不能再调用其它中间操作或终止操作了。
-
-![](/images/95f67f0f8154959b.jpeg)
 
 # 创建 Stream的方式
 ## 通过Collection接口提供的方法
@@ -106,8 +102,6 @@ Stream<String> stream = list.parallelStream();
 // 验证：stream是否为并行流
 System.out.println(stream.isParallel()); // 输出：true
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 # Stream API的中间操作
 中间操作属于惰式执行，直到执行终止操作才会真正的进行数据的计算，此处调用中间操作只会返回一个标记了该操作的新Stream对象，因此可以进行链式操作。
@@ -206,8 +200,6 @@ stream4.flatMap(list -> list.stream()).forEach(System.out :: println);
 //stream4.flatMap(List::stream).forEach(System.out::println);
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 除重（distinct）
 除重（distinct），也就是除去重复的元素，底层使用了hashCode()和equals(Object obj)方法来判断元素是否相等。该操作使用了Stream接口提供的“Stream&lt;T&gt; distinct();”方法来实现。
 
@@ -282,8 +274,6 @@ Stream.concat(stream1, stream2).forEach(System.out :: println);
 // 需求：从索引为2的位置开始截取3个元素
 Stream.of(11, 22, 33, 44, 55, 66).skip(2).limit(3).forEach(System.out :: println);
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 # Stream API的终止操作
 触发终止操作时才会真正执行中间操作，终止操作执行完毕会返回计算的结果，并且终止操作执行完毕那么操作的Stream就失效，也就是不能再执行中间操作或终止操作啦。
@@ -404,8 +394,6 @@ Integer minAge = list.stream().map(Student::getAge).min(Integer::compare).get();
 System.out.println(minAge);
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 收集（collect）
 收集（collect），可以说是内容最繁多、功能最丰富的部分了。从字面上去理解，就是把一个流收集起来，最终可以是收集成**一个值**也可以收集成**一个新的集合**。
 
@@ -478,8 +466,6 @@ System.out.println(Arrays.toString(array));
 String[] stringArray = list.stream().toArray(String[]::new);
 System.out.println(Arrays.toString(stringArray));
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 统计（count/averaging）
 Collectors提供了一系列用于数据统计的静态方法：

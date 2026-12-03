@@ -2,8 +2,6 @@
 title: "09-数据结构和集合"
 ---
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # 集合概述
 ## 集合的介绍
 在软件开发和编程学习中，我们无时无刻不在与数据打交道，如何高效地组织与管理这些数据至关重要。通常，我们会使用“容器”来容纳和管理它们。实际上，**数组就是最基础的一种容器**，它可以存放对象或基本类型数据。
@@ -53,8 +51,6 @@ for(int i = 0; i < list.size(); i++) {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # Collection接口
 既然Collection接口是集合中的顶层接口，也就意味着Collection接口中定义的方法则实现类都可以使用。查询API，发现Collection接口中有很多操作集合的方法，那么这些方法都具体能做什么呢？
 
@@ -98,8 +94,6 @@ Object[] arr = coll.toArray(); // 数组中结果为：[222, 333]
 // 7.清除集合元素
 coll.clear(); // 清空后，集合元素为[]，代表没有元素
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 # 集合的通用迭代
 从 Collection 的继承结构上可以看到，Collection 继承了 Iterable，表示所有的 Collection 都是可迭代的/可遍历的，那它如何遍历呢？首先你需要获取这个集合对象依赖的迭代器对象，怎么获取呢？
@@ -253,8 +247,6 @@ public class Test {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # SequencedCollection 接口
 JDK21 新增，所有的有序集合都实现了这个接口。有序包括两种情况：
 
@@ -321,8 +313,6 @@ public class Test01 {
 ```
 
 List接口常用的实现类有3个：ArrayList、LinkedList、Vector。
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## ArrayList类详解
 我们对 ArrayList 集合源码进行分析。
@@ -409,8 +399,6 @@ public class ArrayList<E>{
 }
 
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 添加元素方法
 添加元素的重载方法很多，我们这里重点分析： add(E e)方法
@@ -501,8 +489,6 @@ public class ArraysSupport {
     2. 如果**最小增长值**  超过了 ** 原容量的一半**，则按照最小增长值进行扩容。
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 获取元素方法
 ```java
@@ -607,8 +593,6 @@ public class ArrayList<E> {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 链式存储结构
 ### 单链表概述
 **【单链表的定义】**
@@ -658,8 +642,6 @@ public class ArrayList<E> {
 通过序号来插入节点，时间主要浪费在找正确的插入位置上，故时间复杂度为O(n)。但是，单论插入的操作，也就是无需考虑定位到插入节点的位置，那么插入操作的时间复杂度就是O(1)。
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 双链表概述
 **【双链表的定义】**
@@ -713,8 +695,6 @@ public class ArrayList<E> {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## LinkedList类详解
 ### LinkedList 是双向链表
 LinkedList集合底层采用双向链表实现的存储，也就意味着LinkedList集合采用的是链式存储结构。在双链表中，每个节点中都有两个指针，分别指向前一个节点（保存前一个节点的地址值）和后一个节点（保存后一个节点的地址值）。
@@ -736,8 +716,6 @@ LinkedList集合的特点为：查询效率低，增删效率高，线程不安�
 因此，对LinkedList集合的操作，其实就是对双链表做的操作。
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 增加的相关方法
 因为LinkedList类属于Deque接口的实现类，也就意味着LinkedList集合对比List接口新增了一些方法，这些新增的方法都是实现于Deque接口的方法，**用于模拟双向队列**，新增的部分方法如下。
@@ -824,8 +802,6 @@ public class LinkedList<E>{
     }
 }
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 获取元素方法
 ```java
@@ -917,8 +893,6 @@ public class LinkedList<E> {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ### 删除元素方法
 ```java
 public class LinkedList<E> {
@@ -970,8 +944,6 @@ public class LinkedList<E> {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## Vector类详解
 ### Vector类概述
 Vector集合和ArrayList集合的用法几乎一模一样，底层都是采用了数组来存储集合中的元素。
@@ -1002,8 +974,6 @@ Vector集合和ArrayList集合的用法几乎一模一样，底层都是采用�
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ### Vector类演示
 ```java
 public class Test {
@@ -1031,8 +1001,6 @@ public class Test {
 ![](/images/992c3b95e8c826b6.png)
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 # 迭代器
 ## 演示并发修改异常
@@ -1122,8 +1090,6 @@ public static void main(String[] args) {
 迭代集合时，删除元素要使用“迭代器对象.remove()”方法来删除，避免使用“集合对象.remove(元素)”。主要是为了避免 `ConcurrentModificationException` 异常的发生。
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## Iterator和for-each的区别
 1. 使用for-each不但能遍历集合，还能遍历数组，但是使用Iterator只能遍历集合。
@@ -1243,8 +1209,6 @@ public class Test01 {
 3. Iterator只有remove()方法，而ListIterator有remove()、add()和set()方法。
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 # 队列（Queue）
 ## 队列的简介
@@ -1367,8 +1331,6 @@ public static void main(String[] args) {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ### 链表实现队列
 队列的核心操作是：
 
@@ -1472,8 +1434,6 @@ public class Test01 {
 
 ****
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # Map接口
 ## Map接口介绍
 生活中，我们经常需要“成对”的存储某些信息。比如，每个公民都有“身份证号”和“姓名”的成对信息，想要存储“身份证号-姓名”的成对信息，则就需要使用Map来存储。
@@ -1528,8 +1488,6 @@ public class Test02 {
 ```
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ### entrySet()方法
 在Map接口中，提供了“Set&lt;Map.Entry&lt;K, V&gt;> entrySet();”方法来遍历Map中的键值对。调用entrySet()方法，获得存储Map.Entry对象的Set集合，而Map.Entry对象存储就是Map集合中的键值对。
@@ -1651,8 +1609,6 @@ key:Student{name='赵六', age=28} value:上海
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ### 情况二：key为Java提供的类
 对于Java提供的类，因为默认已经重写了equals()方法和hashCode()方法，从而保证了key的唯一性。那么执行put()方法时，底层就会判断添加键值对的key是否重复（通过equals()方法判断），如果key发生了重复，那么默认就会执行覆盖操作。
 
@@ -1736,8 +1692,6 @@ key:cc value:333
 目前比较通用的解决哈希碰撞的方法，可以使用“数组+链表”组合的方式。当出现哈希碰撞时，在该位置的数据就通过单链表的方式链接起来，这样一来数组中的每个元素维护的就是一个单链表啦。
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ### HashMap 重点方法分析
 #### 属性分析
@@ -1929,8 +1883,6 @@ final Node<K,V> getNode(Object key) {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ### HashMap集合的总结
 #### JDK1.7 和JDK1.8的区别
 1. 在 JDK1.7 中，底层table数组在构造方法中初始化，在JDK1.8中，底层table数组在第一次调用put()方法时初始化。
@@ -2069,8 +2021,6 @@ public class Test {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## LinkedHashMap类详解
 ### LinkedHashMap类概述
 LinkedHashMap类继承于HashMap类，在LinkedHashMap类中没有新增任何方法，它的底层采用“哈希表+链表”结构，能够保证元素存与取的顺序完全一致。
@@ -2194,8 +2144,6 @@ public class Test {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## Properties类的详解
 ### Properties类概述
 Java中有个比较重要的类Properties（Java.util.Properties），主要用于读取Java的配置文件，各种语言都有自己所支持的配置文件，配置文件中很多变量是经常改变的，这样做也是为了方便用户，让用户能够脱离程序本身去修改相关的变量设置。
@@ -2296,8 +2244,6 @@ public class Test02 {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ### 红黑二叉树
 红黑二叉树(简称：红黑树)，它首先是一棵二叉树，同时也是一棵自平衡的排序二叉树。
 
@@ -2350,8 +2296,6 @@ TreeMap中支持两种排序方式：
 2. HashMap效率略高于TreeMap，在需要排序的Map时才选用TreeMap。
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 自然排序：Comparable接口
 要想实现TreeMap的自然排序，我们就采用无参构造方法来实例化TreeMap对象，TreeMap的无参构造方法如下：
@@ -2480,8 +2424,6 @@ key:Student{name='王五', age=27}, value:上海
 key:Student{name='张三', age=38}, value:天津
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ###  定制排序：Comparator接口
 当我们采用自然排序的Comparable接口来实现排序时，那么每个类只能定义一种排序规则，如果某个类想实现多种排序规则，那么就必须采用定制排序的java.util.Comparator接口来实现。
@@ -2695,8 +2637,6 @@ key:Student{name='王五', age=27, score=100.0}, value:北京
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # Set接口
 ## Set接口介绍
 Set接口继承自Collection接口，在Set接口中没有新增任何方法，Set接口的方法和Collection接口的方法完全一致，因此学习Set集合的使用将没有任何难度。
@@ -2828,8 +2768,6 @@ Student{name='李四', age=28}
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ### HashSet的面试题
 分析以下代码，然后思考输出的结果是什么，并且分析为什么会有这样的结果。
 
@@ -2885,8 +2823,6 @@ public class Test01 {
 
 
 总结：使用HashSet存储元素时，切记不要修改元素的实例变量值，使用HashMap存储键值对时，也切记不要修改key的实例变量值，否则就会产生一些额外问题。
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## LinkedHashSet类详解
 HashSet集合存储的元素不能重复，但是HashSet集合存储的元素却属于“无序”的，想要实现存储元素的“有序”，并且还要求存储的元素不能重复，那么该如何实现呢？
@@ -2962,8 +2898,6 @@ Student{name='李四', age=28}
 Student{name='王五', age=33}
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## TreeSet类详解
 ### TreeSet源码分析
@@ -3102,8 +3036,6 @@ Student{name='王五', age=27}
 
 Student{name='张三', age=38}
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ### 定制排序：Comparator接口
 要想实现TreeSet集合的定制排序，我们就采用有参构造方法来实例化TreeSet集合，TreeSet类的有参构造方法如下：
 
@@ -3239,8 +3171,6 @@ Student{name='张三', age=23}
 2. TreeSet中不能放入null元素，否则抛出java.lang.NullPointerException异常。
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 # Collections工具类
 java.util.Collections 类提供了对Set、List进行排序、填充、查找元素的辅助方法。
@@ -3379,8 +3309,6 @@ public class Test01 {
 ```
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 混排（shuffle）
 混排算法所做的正好与sort相反，它打乱在一个List中可能有的任何排列的踪迹，也是就是对元素进行随机排列。这个算法在实现一个碰运气的游戏中是非常有用的。例如，它可被用来混排代表一副牌的Card对象的一个List。

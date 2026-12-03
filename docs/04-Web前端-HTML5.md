@@ -2,8 +2,6 @@
 title: "HTML5"
 ---
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # Web前端简介
 ## 为什么要学习Web前端
 
@@ -58,8 +56,6 @@ title: "HTML5"
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 互联网三大基石
 
 
@@ -107,8 +103,6 @@ title: "HTML5"
 ![](/images/9608dc6fc95e1098.png)
 
  
-
-![](/images/95f67f0f8154959b.jpeg)
 
 # HTML发展史
 ## HTML的简介
@@ -169,8 +163,6 @@ HTML 语言的开发和标准化主要由以下三个核心组织负责，它们
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # HTML的开发工具
 ## HTML文件扩展名
 HTML文件的扩展名`html`或`htm`。但通常是`html`。
@@ -222,8 +214,6 @@ HTML文件的扩展名`html`或`htm`。但通常是`html`。
 
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## VS Code开发HTML
 ### 开发步骤
@@ -323,8 +313,6 @@ code --install-extension streetsidesoftware.code-spell-checker
   a. 在 VSCode 中按下 Ctrl+Shift+P 打开命令面板。  
   b. 输入并执行命令：Configure Display Language  
   c. 选择简体中文
-
-![](/images/95f67f0f8154959b.jpeg)
 
 # 第一个HTML程序
 HTML 的学习可以参考官方文档：[**MDN Web Docs**](https://developer.mozilla.org/zh-CN/)
@@ -465,8 +453,6 @@ body 元素定义文档的主体，所有用户可直接看到的元素都在这
 ```
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 # HTML基础标签
 ## 标题标签
@@ -638,8 +624,6 @@ body 元素定义文档的主体，所有用户可直接看到的元素都在这
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## &lt;a&gt;标签
 `<a>`标签可以定义超链接，超链接非常重要，用户通过点击超链接可以向服务器发送`GET`请求。最终达到页面跳转的效果。
 
@@ -690,8 +674,6 @@ URL的组成部分通常包括：协议 + IP地址 + PORT端口号 + 资源路�
 
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ### iframe（内联框架）
 `iframe`：内联框架（Inline Frame）。主要用途是在当前网页中创建一个内嵌的浏览器窗口，用于加载并显示另一个独立的网页。
@@ -789,8 +771,6 @@ iframe标签的属性：
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 列表
 ### 无序列表
 ```html
@@ -885,8 +865,6 @@ HTML5 中的  标签用于在网页中显示任务的进度条，例如文件上
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # 播放音频视频标签
 在 HTML5 中，用于播放音频和视频的标签主要有以下两个：
 
@@ -946,8 +924,6 @@ HTML5 中的  标签用于在网页中显示任务的进度条，例如文件上
 ```
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 # HTML 实体字符
 HTML 实体字符（HTML Entities）是用于在 HTML 文档中表示特殊字符的代码。
@@ -1014,8 +990,6 @@ HTML 实体字符（HTML Entities）是用于在 HTML 文档中表示特殊字�
 
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 # HTML表格
 ## 怎么实现一个表格
@@ -1113,8 +1087,6 @@ HTML 实体字符（HTML Entities）是用于在 HTML 文档中表示特殊字�
 ```
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 单元格合并
 + `rowspan`：行合并
@@ -1287,8 +1259,6 @@ HTML 实体字符（HTML Entities）是用于在 HTML 文档中表示特殊字�
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # HTML表单
 表单是用来收集用户信息的，如下图就是一个表单：
 
@@ -1330,8 +1300,6 @@ HTML 表单用于收集用户输入，表单使用&lt;form&gt; 标签创建。�
 3. 第三种方式：用户提交表单。
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 表单域
 要提交数据的表单域必须加name属性。不然，该表单域的数据不会提交到服务器上。
@@ -1408,8 +1376,6 @@ rows：规定文本区内的可见行数。
 
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 表单按钮
 ### type="button"

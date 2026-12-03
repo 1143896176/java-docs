@@ -3,8 +3,6 @@ title: "MyBatis"
 ---
 
 # MyBatis概述
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 框架的理解
 + 在文献中看到的framework被翻译为框架
 + Java常用框架：
@@ -133,8 +131,6 @@ M（Mapping）：将 JVM 中的Java对象映射到数据库表中一行记录，
 ![](/images/ff09e61d4b4e2f47.png)
 
 # MyBatis入门程序
-![](/images/95f67f0f8154959b.jpeg)
-
 MyBatis 英文文档地址：[https://mybatis.org/mybatis-3/](https://mybatis.org/mybatis-3/)
 
 MyBatis 中文文档地址：[https://mybatis.org/mybatis-3/zh_CN/index.html](https://mybatis.org/mybatis-3/zh_CN/index.html)
@@ -486,8 +482,6 @@ mybatis-config.xml和SqlMapper.xml文件可以在IDEA中提前创建好模板，
 ![](/images/6213e0f296a1de2b.png)
 
 # 使用MyBatis完成CRUD
-![](/images/95f67f0f8154959b.jpeg)
-
 创建module（Maven的普通Java模块）：mybatis-002-crud
 
 ## insert
@@ -972,8 +966,6 @@ public void testNamespace(){
 ![](/images/58a46c864059dccd.png)
 
 # MyBatis核心配置文件详解
-![](/images/95f67f0f8154959b.jpeg)
-
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE configuration
@@ -1364,8 +1356,6 @@ mapper标签用来指定SQL映射文件的路径，包含多种指定方式，�
 **mapper还有其他的指定方式，后面再看！！！**
 
 # 在WEB中应用MyBatis（使用三层架构）
-![](/images/95f67f0f8154959b.jpeg)
-
 我们在学习Servlet的时候，编写了一个银行账户转账的功能。并且当时开发的这个功能使用了三层架构，并且也解决了事务的问题。只不过底层使用了JDBC。我们现在把持久层换成MyBatis。当然，大家也可以按照下面的手册重新从零写一个全新的账户转账功能。
 
 
@@ -2065,8 +2055,6 @@ public class AccountServiceImpl implements AccountService {
 ![](/images/5acfee5effbdf844.png)
 
 # MyBatis中接口代理机制及使用
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 分析当前程序存在的问题
 我们来看一下DaoImpl的代码
 
@@ -2122,8 +2110,6 @@ AccountDao accountDao = (AccountDao)sqlSession.getMapper(AccountDao.class);
 ![](/images/fd7248dc225a46e5.png)
 
 # MyBatis小技巧
-![](/images/95f67f0f8154959b.jpeg)
-
 ## `#{}`和`${}`
 + `**#{}**`：是**参数占位符**，MyBatis 会将其替换为 `?`，并通过 PreparedStatement 安全地设置参数。能有效**防止 SQL 注入**。
 + `**${}**`：是**字符串替换**，MyBatis 会将其内容直接**拼接**到 SQL 语句中。**存在 SQL 注入风险**。
@@ -2569,8 +2555,6 @@ public void testInsertUseGeneratedKeys(){
 ```
 
 # MyBatis参数处理
-![](/images/95f67f0f8154959b.jpeg)
-
 **MyBatis参数处理指的是，在MyBatis当中都有哪些方式可以给SQL语句的占位符**`**#{}**`**传值？通常有以下几种方式：**
 
 1. **单个简单类型参数**
@@ -2991,8 +2975,6 @@ public void testSelectByNameAndAge(){
 核心：@Param("**这里填写的其实就是map集合的key**")
 
 # MyBatis查询语句专题
-![](/images/95f67f0f8154959b.jpeg)
-
 模块名：mybatis-007-select
 
 ## 返回Car
@@ -3407,8 +3389,6 @@ public void testSelectTotal(){
 ```
 
 # 动态SQL
-![](/images/95f67f0f8154959b.jpeg)
-
 有的业务场景，也需要SQL语句进行动态拼接，例如：
 
 + 批量删除
@@ -3990,8 +3970,6 @@ include标签用来将声明的sql片段包含到某个sql语句当中
 ```
 
 # MyBatis的高级映射及延迟加载
-![](/images/95f67f0f8154959b.jpeg)
-
 模块名：mybatis-009-advanced-mapping
 
 
@@ -4504,8 +4482,6 @@ List<Student> selectByCid(Integer cid);
 + 第二种：修改全局的配置setting，**lazyLoadingEnabled=true，**如果开启全局延迟加载，想让某个sql不使用延迟加载：fetchType="eager"
 
 # MyBatis的缓存
-![](/images/95f67f0f8154959b.jpeg)
-
 缓存：cache
 
 缓存的作用：通过减少IO的方式，来提高程序的执行效率。
@@ -4712,8 +4688,6 @@ public void testSelectById2() throws Exception{
     1. 设置二级缓存中最多可存储的java对象数量。默认值1024。
 
 # MyBatis的逆向工程
-![](/images/95f67f0f8154959b.jpeg)
-
 所谓的逆向工程是：根据数据库表逆向生成Java的pojo类，SqlMapper.xml文件，以及Mapper接口类等。
 
 要完成这个工作，需要借助别人写好的逆向工程插件。
@@ -4912,8 +4886,6 @@ public class GeneratorTest {
 ```
 
 # MyBatis使用PageHelper
-![](/images/95f67f0f8154959b.jpeg)
-
 ## limit分页
 mysql的limit后面两个数字：
 
@@ -5093,8 +5065,6 @@ PageInfo{
 ```
 
 # MyBatis的注解式开发
-![](/images/95f67f0f8154959b.jpeg)
-
 mybatis中也提供了注解式开发方式，采用注解可以减少Sql映射文件的配置。
 
 当然，使用注解式开发的话，sql语句是写在java程序中的，这种方式也会给sql语句的维护带来成本。

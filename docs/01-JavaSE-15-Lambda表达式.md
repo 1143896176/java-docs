@@ -2,8 +2,6 @@
 title: "15-Lambda表达式"
 ---
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # Lambda表达式的概述
 ## Lambda表达式的引入
 Lambda表达式是JDK1.8的一个新特性，可以取代大部分的匿名内部类，以便写出更优雅的Java代码，尤其在集合的遍历和其他集合操作中，可以极大地优化代码结构。
@@ -46,8 +44,6 @@ Java自诞生以来一直以“一切皆对象”为核心理念，面向对象�
 在函数式编程语言中，**函数被视为“一等公民”——可以像普通变量一样被传递、赋值和操作。**在 Java 中，Lambda 表达式本质上是函数式接口的一个具体实例，而不是一个独立的函数。因此，Lambda 表达式必须依附于函数式接口（即只有一个抽象方法的接口）存在。
 
 **简单来说：在 JDK 1.8 及以后版本中，Lambda 表达式就是****函数式接口****的****实例****。只要一个接口是函数式接口，就可以使用 Lambda 表达式来实现它。**
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 如何去理解函数式接口
 能够使用Lambda表达式的一个重要依据是必须有相应的函数式接口，所谓的函数式接口，指的就是“一个接口中有且只能有一个抽象方法”。也就是说，如果一个接口只有一个抽象方法，那么该接口就是一个函数式接口。
@@ -108,8 +104,6 @@ public class Test01 {
     2. Lambda表达式：编译后不会生成单独的.class文件，而是在运行时动态生成。
 
 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 # Lambda表达式的使用
 ## Lambda表达式的语法
@@ -347,8 +341,6 @@ public class Test01 {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ### Lambda表达式的语法精简
 在以上代码中，虽然Lambda表达式的语法已经很简洁了，但是Lambda表达式的语法格式还可以更加的精简，从而写出更加优雅的代码，但是相应的代码可读性也会变差。
 
@@ -410,8 +402,6 @@ public class Test01 {
     }
 }
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 四个基本的函数式接口
 | **名字** | **接口名** | **对应的抽象方法** |
@@ -480,8 +470,6 @@ Function<Double, Long> function = Math::round;
 另外，还有一种特殊的语法用于数组，常被单独列出：
 
 5. **数组引用** (`Type[]::new`) 
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 实例方法引用
 语法：对象 :: 实例方法
@@ -586,8 +574,6 @@ Function<Double, Long> function3 = Math :: round;
 System.out.println(function3.apply(3.14));
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 特殊方法引用
 语法：类名 :: 实例方法
 
@@ -639,8 +625,6 @@ System.out.println(function2.apply(teacher));
 Function<Teacher, String > function3 = Teacher :: getName;
 System.out.println(function3.apply(teacher));
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 构造方法引用
 语法：类名 :: new
@@ -725,8 +709,6 @@ Function<Integer, int[]> function3 = int[] :: new;
 System.out.println(Arrays.toString(function3.apply(30)));
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
-
 # Lambda在集合当中的使用
 为了能够让Lambda和Java的集合类集更好的一起使用，集合当中也新增了部分方法，以便与Lambda表达式对接，要用Lambda操作集合就一定要看懂源码。
 
@@ -810,8 +792,6 @@ map.forEach(new BiConsumer<String, String>() {
 // 方式二：使用Lambda表达式来实现
 map.forEach((k, v) -> System.out.println("key：" + k + "，value：" + v));
 ```
-
-![](/images/95f67f0f8154959b.jpeg)
 
 ## removeIf()方法
 在Collection集合中，提供的removeIf()方法的形参为Predicate接口（判断型接口），通过该方法再配合Lambda表达式就可以遍历List和Set集合中的元素。

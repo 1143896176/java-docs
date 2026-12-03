@@ -3,8 +3,6 @@ title: "ElementPlus"
 ---
 
 # 初识 Element Plus
-![](/images/95f67f0f8154959b.jpeg)
-
 **Element Plus** 是基于 Vue 3 的流行前端 UI 组件库，是 Element UI（Vue 2 版本）的升级版。它由饿了么前端团队开发并开源，专为开发者提供高效、灵活的组件化解决方案，适用于构建现代化的 Web 应用。
 
 ## 核心特点
@@ -96,8 +94,6 @@ app.mount('#app')
 Element Plus 凭借其成熟的组件体系、Vue 3 的深度优化，以及友好的中文文档，成为国内开发者常用的 UI 库之一。适合追求开发效率、需要稳定组件支持的团队。对于个性化需求较强的项目，可通过自定义主题或组合其他库（如 TailwindCSS【CSS 框架】）实现。
 
 # 按钮
-![](/images/95f67f0f8154959b.jpeg)
-
 ```vue
 <template>
     <h3>按钮的配色风格</h3>
@@ -170,8 +166,6 @@ Element Plus 凭借其成熟的组件体系、Vue 3 的深度优化，以及友�
 ![](/images/df7ee4ecd443d974.png)
 
 # 图标
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 环境准备
 1. 导入 Element Plus 组件库中所有图标
 
@@ -269,8 +263,6 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 ![](/images/d32879906c0ec949.png)
 
 # 提示框
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 三个常用的提示框组件
 1. 消息：`**ElMessage**`
 2. 确认框：`**ElMessageBox**`
@@ -347,8 +339,6 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 ```
 
 # 导航
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 水平导航
 ```vue
 <template>
@@ -669,8 +659,6 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 ![](/images/6a40fe3cfcc4f972.png)
 
 # 标签页
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 标签页
 ```vue
 <template>
@@ -759,8 +747,6 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 ![](/images/a16a3a6ab0fdca56.png)
 
 # 输入框
-![](/images/95f67f0f8154959b.jpeg)
-
 ```vue
 <template>
     
@@ -849,8 +835,6 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 ```
 
 # 单选框和复选框
-![](/images/95f67f0f8154959b.jpeg)
-
 ```vue
 <template>
     <h3>单选框</h3>
@@ -918,8 +902,6 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 ![](/images/0986baa61182e11b.png)
 
 # 下拉框
-![](/images/95f67f0f8154959b.jpeg)
-
 ```vue
 <template>
     <h3>下拉框</h3>
@@ -983,8 +965,6 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 ![](/images/32afe420ae955278.png)
 
 # 日期选择器
-![](/images/95f67f0f8154959b.jpeg)
-
 ## 默认的日期选择器
 ```vue
 <template>
@@ -1038,8 +1018,6 @@ app.use(ElementPlus, {
 ![](/images/3e00dc48b1eb369a.png)
 
 # 表单
-![](/images/95f67f0f8154959b.jpeg)
-
 ```vue
 <template>
     <el-form label-width="80" style="width: 400px;">
@@ -1133,8 +1111,6 @@ app.use(ElementPlus, {
 ![](/images/46bbe32899a265d1.png)
 
 # 对话框
-![](/images/95f67f0f8154959b.jpeg)
-
 ```vue
 <template>
     <el-button @click="dialog = true">填写用户信息</el-button>
@@ -1238,8 +1214,6 @@ app.use(ElementPlus, {
 ![](/images/3b982f307c776c69.png)
 
 # 分页
-![](/images/95f67f0f8154959b.jpeg)
-
 ```vue
 <template>
     <h3>page-size: 每页显示记录条数</h3>
@@ -1344,8 +1318,6 @@ const fetchData = () => {
 ```
 
 # 表格
-![](/images/95f67f0f8154959b.jpeg)
-
 ```vue
 <template>
     <h3>表格</h3>
@@ -1436,8 +1408,6 @@ const fetchData = () => {
 **按需导入是指****只导入****项目中实际用到的组件，而不是导入整个 Element Plus 库，这样可以显著减小打包体积。**
 
 **另外，以下我们也设置了自动导入，这样在开发中也不需要手动编写 import 语句了。**
-
-![](/images/95f67f0f8154959b.jpeg)
 
 1. 如果按需导入，则需要安装以下插件：
 
