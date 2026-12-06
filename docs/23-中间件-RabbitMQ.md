@@ -363,11 +363,11 @@ docker run -d --name mq \
 ## 编写第一个 HelloWorld 程序
 ### 引入 RabbitMQ 客户端程序的依赖
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;com.rabbitmq&lt;/groupId&gt;
-    &lt;artifactId&gt;amqp-client&lt;/artifactId&gt;
-    &lt;version&gt;5.20.0&lt;/version&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>com.rabbitmq</groupId>
+    <artifactId>amqp-client</artifactId>
+    <version>5.20.0</version>
+</dependency>
 ```
 
 ### 编写生产者端 Producer
@@ -1149,24 +1149,24 @@ public class Consumer2 {
 我们使用的 SpringBoot 的版本 `3.5.0`，引入以下依赖：
 
 ```xml
-&lt;dependencies&gt;
-    &lt;!--RabbitMQ的客户端程序--&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-amqp&lt;/artifactId&gt;
-    &lt;/dependency&gt;
-    &lt;!--引入它的目的是让消费端启动之后不关闭。这样可以对RabbitMQ的队列进行不停的监听。--&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
-    &lt;/dependency&gt;
-    &lt;!--方便开发--&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
-        &lt;artifactId&gt;lombok&lt;/artifactId&gt;
-        &lt;optional&gt;true&lt;/optional&gt;
-    &lt;/dependency&gt;
-&lt;/dependencies&gt;
+<dependencies>
+    <!--RabbitMQ的客户端程序-->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-amqp</artifactId>
+    </dependency>
+    <!--引入它的目的是让消费端启动之后不关闭。这样可以对RabbitMQ的队列进行不停的监听。-->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <!--方便开发-->
+    <dependency>
+        <groupId>org.projectlombok</groupId>
+        <artifactId>lombok</artifactId>
+        <optional>true</optional>
+    </dependency>
+</dependencies>
 ```
 
 ## 编写消费端 yml 配置文件
@@ -1277,19 +1277,19 @@ public class MyMessageListener {
 
 ## 创建生产端 SpringBoot 项目引入依赖
 ```xml
-&lt;dependencies&gt;
-    &lt;!--RabbitMQ客户端程序--&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-amqp&lt;/artifactId&gt;
-    &lt;/dependency&gt;
-    &lt;!--测试程序--&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
-        &lt;scope&gt;test&lt;/scope&gt;
-    &lt;/dependency&gt;
-&lt;/dependencies&gt;
+<dependencies>
+    <!--RabbitMQ客户端程序-->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-amqp</artifactId>
+    </dependency>
+    <!--测试程序-->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-test</artifactId>
+        <scope>test</scope>
+    </dependency>
+</dependencies>
 ```
 
 ## 编写生产端 yml 配置文件
@@ -1366,22 +1366,22 @@ class SpringbootRabbitmqProducerApplicationTests {
 **第一步：**创建生产端的 SpringBoot 项目 `**producer-confirm**`，引入依赖。操作和之前相同。
 
 ```xml
-&lt;dependencies&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-amqp&lt;/artifactId&gt;
-    &lt;/dependency&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
-        &lt;artifactId&gt;lombok&lt;/artifactId&gt;
-        &lt;optional&gt;true&lt;/optional&gt;
-    &lt;/dependency&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
-        &lt;scope&gt;test&lt;/scope&gt;
-    &lt;/dependency&gt;
-&lt;/dependencies&gt;
+<dependencies>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-amqp</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>org.projectlombok</groupId>
+        <artifactId>lombok</artifactId>
+        <optional>true</optional>
+    </dependency>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-test</artifactId>
+        <scope>test</scope>
+    </dependency>
+</dependencies>
 ```
 
 **第二步：**在 `application.yml`中启用生产端确认机制。重点关注以下**两个配置**。
@@ -1635,16 +1635,16 @@ class SpringbootRabbitmqProducerApplicationTests {
 **第一步：**创建 SpringBoot 项目 `consumer-confirm`，引入依赖：
 
 ```xml
-&lt;dependencies&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-amqp&lt;/artifactId&gt;
-    &lt;/dependency&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
-    &lt;/dependency&gt;
-&lt;/dependencies&gt;
+<dependencies>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-amqp</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+</dependencies>
 ```
 
 **第二步：**编写 yml 配置文件（**添加一项重要的配置**）
@@ -1858,7 +1858,7 @@ public static final String EXCHANGE_TIMEOUT = "exchange.timeout";
 public static final String ROUTING_KEY_TIMEOUT = "routing.key.timeout";
 @Test
 void test02() {
-    for (int i = 0; i &lt; 100; i++) {
+    for (int i = 0; i < 100; i++) {
         rabbitTemplate.convertAndSend(EXCHANGE_TIMEOUT, ROUTING_KEY_TIMEOUT, "hello rabbit " + i);
     }
 }
@@ -2389,7 +2389,7 @@ mkdir -p /home/rabbitmq/{node1,node2,node3}/conf
 **节点1配置** (`/home/rabbitmq/node1/conf/rabbitmq.conf`)：
 
 ```bash
-cat > /home/rabbitmq/node1/conf/rabbitmq.conf <&lt; EOF
+cat > /home/rabbitmq/node1/conf/rabbitmq.conf << EOF
 loopback_users.guest = false
 listeners.tcp.default = 5672
 management.tcp.port = 15672
@@ -2415,7 +2415,7 @@ cluster_formation.peer_discovery_backend = rabbit_peer_discovery_classic_config
 **节点2配置** (`/home/rabbitmq/node2/conf/rabbitmq.conf`)：
 
 ```bash
-cat > /home/rabbitmq/node2/conf/rabbitmq.conf <&lt; EOF
+cat > /home/rabbitmq/node2/conf/rabbitmq.conf << EOF
 loopback_users.guest = false
 listeners.tcp.default = 5672
 management.tcp.port = 15672
@@ -2429,7 +2429,7 @@ EOF
 **节点3配置** (`/home/rabbitmq/node3/conf/rabbitmq.conf`)：
 
 ```bash
-cat > /home/rabbitmq/node3/conf/rabbitmq.conf <&lt; EOF
+cat > /home/rabbitmq/node3/conf/rabbitmq.conf << EOF
 loopback_users.guest = false
 listeners.tcp.default = 5672
 management.tcp.port = 15672
@@ -2446,7 +2446,7 @@ EOF
 创建包含所有节点主机名映射的文件：
 
 ```bash
-cat > /home/rabbitmq/hosts <&lt; EOF
+cat > /home/rabbitmq/hosts << EOF
 172.16.0.13 rabbitmq-node1
 172.16.0.15 rabbitmq-node2
 172.16.0.16 rabbitmq-node3

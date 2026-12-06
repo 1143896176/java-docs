@@ -2,7 +2,6 @@
 title: "Git和GitHub"
 ---
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # Git 是什么
 ![](/images/3a9d04d39b3878a2.png)
@@ -46,7 +45,6 @@ Git 是一个**分布式版本控制系统**，用于**高效管理项目代码�
 **总结**：没有Git，协作像在“一张所有人在同一时间涂改的纸上写字”，必然覆盖混乱；有了Git，协作像“每个人在各自的透明胶片上书写，最后可以精准叠加成完整画面”。**Git通过分支隔离和自动合并，从根本上解决了文件覆盖问题，让多人协作变得可控、可追溯。**
 
 # Git 安装
-![](/images/95f67f0f8154959b.jpeg)
 
 ## Git 下载与安装
 **下载地址：**[**https://git-scm.com/**](https://git-scm.com/)
@@ -82,7 +80,6 @@ GUI Clients 就是 Git 的图形界面客户端。（**我们这里选择使用 
 **安装的话没啥可说的，双击直接就打开了。**
 
 # GitHub Desktop 操作
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 进入 GitHub Desktop
 打开后，你会看到：
@@ -114,7 +111,7 @@ GUI Clients 就是 Git 的图形界面客户端。（**我们这里选择使用 
 ```text
 # 你提交代码后，别人查看历史时会看到：
 Commit: 修复了登录bug
-Author: zhangsan &lt;zhangsan@email.com&gt;
+Author: zhangsan <zhangsan@email.com>
 Date:   2023-10-01
 ```
 
@@ -954,7 +951,6 @@ application-dev.properties
 
 
 # IDEA 使用 Git
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 流程
 IDEA 和 GitHub Desktop 一样，**默认操作的都是本地仓库**。点提交（Commit）时，代码只是存到了你电脑上的本地 Git 仓库里，**不会自动上传到 GitHub/Gitee**。
@@ -1139,7 +1135,6 @@ IDEA 和 GitHub Desktop 一样，**默认操作的都是本地仓库**。点提�
 ![](/images/b11b6464f8fcfd6b.png)
 
 # IDEA 使用 Git 将代码推送到 Gitee
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 创建一个新的工程
 空的工程即可，然后创建一个文件，随便写点东西。
@@ -1164,7 +1159,6 @@ IDEA 默认不支持 gitee，需要额外安装 gitee 插件。
 接下来的操作就和之前的一样了。
 
 # Git 命令
-![](/images/95f67f0f8154959b.jpeg)
 
 我们上面一直都是用图形化界面完成的操作。其实这些图形化界面上的操作底层都对应了 Git 相关的命令。
 
@@ -1544,7 +1538,7 @@ git branch -d user
 
 ### 基于某个历史记录创建分支
 ```shell
-git checkout -b &lt;新分支名&gt; &lt;历史提交id&gt;
+git checkout -b <新分支名> <历史提交id>
 
 # 基于某个历史提交id（61393eb）创建一个分支（hehe）
 git checkout -b hehe 61393eb
@@ -1856,7 +1850,6 @@ ssh -T git@github.com
 ```
 
 # 程序员的一天
-![](/images/95f67f0f8154959b.jpeg)
 
 **核心理念**：**“永远在正确的分支上做正确的事，先拉后推。”**
 

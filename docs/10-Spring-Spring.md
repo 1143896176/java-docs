@@ -3,7 +3,6 @@ title: "Spring"
 ---
 
 # 软件开发原则
-![](/images/95f67f0f8154959b.jpeg)
 
 阅读以下代码：
 
@@ -202,7 +201,6 @@ void makeBirdFly(Bird bird) {
 ```
 
 # Spring概述
-![](/images/95f67f0f8154959b.jpeg)
 
 ## Spring简介
 ![](/images/c9306ef7f55ea6f5.png)
@@ -259,13 +257,13 @@ void makeBirdFly(Bird bird) {
 
 ```java
 // 传统 JDBC 方式（没有背压）一次性查出 100 万条数据
-List&lt;User&gt; users = userMapper.selectAll();
+List<User> users = userMapper.selectAll();
 // 内存直接爆了！这就是“上游猛发，下游硬接”
 ```
 
 ```java
 // WebFlux（支持背压）数据一条一条流过来
-Flux&lt;User&gt; users = userRepository.findAll(); 
+Flux<User> users = userRepository.findAll(); 
 users.subscribe(user -> {
     // 处理一条，再要下一条
     // 下游说“慢慢来，我能处理多少你给我多少”
@@ -328,7 +326,6 @@ downloadFileFromNetwork("http://example.com/file", new Callback() {
 
 
 # Spring的入门程序
-![](/images/95f67f0f8154959b.jpeg)
 
 ## Spring 的官方地址
 官网地址：[https://spring.io/](https://spring.io/)，从这里你可以找到官方指南。
@@ -371,11 +368,11 @@ downloadFileFromNetwork("http://example.com/file", new Callback() {
 
 ### 添加spring context依赖
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;org.springframework&lt;/groupId&gt;
-    &lt;artifactId&gt;spring-context&lt;/artifactId&gt;
-    &lt;version&gt;6.2.13&lt;/version&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>org.springframework</groupId>
+    <artifactId>spring-context</artifactId>
+    <version>6.2.13</version>
+</dependency>
 ```
 
 **注意：打包方式jar。**
@@ -386,12 +383,12 @@ downloadFileFromNetwork("http://example.com/file", new Callback() {
 
 ### 添加junit5依赖
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
-    &lt;artifactId&gt;junit-jupiter-api&lt;/artifactId&gt;
-    &lt;version&gt;5.11.0&lt;/version&gt;
-    &lt;scope&gt;test&lt;/scope&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>org.junit.jupiter</groupId>
+    <artifactId>junit-jupiter-api</artifactId>
+    <version>5.11.0</version>
+    <scope>test</scope>
+</dependency>
 ```
 
 ### 定义bean
@@ -411,13 +408,13 @@ beans.xml。该文件放在类的根路径下。
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
     
-  &lt;bean id="userBean" class="com.jkweilai.spring.bean.User"&gt;&lt;/bean&gt;
+  <bean id="userBean" class="com.jkweilai.spring.bean.User"></bean>
   
-&lt;/beans&gt;
+</beans>
 ```
 
 bean的id和class属性：
@@ -463,13 +460,13 @@ public class Vip {
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    &lt;bean id="userBean" class="com.jkweilai.spring.bean.User"/&gt;
-    &lt;bean id="userBean" class="com.jkweilai.spring.bean.Vip"/&gt;
-&lt;/beans&gt;
+    <bean id="userBean" class="com.jkweilai.spring.bean.User"/>
+    <bean id="userBean" class="com.jkweilai.spring.bean.Vip"/>
+</beans>
 ```
 
 **通过测试得出：在spring的配置文件中id是不能重名。**
@@ -541,11 +538,11 @@ ApplicationContext applicationContext = new ClassPathXmlApplicationContext("bean
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
-    &lt;bean id="vipBean" class="com.jkweilai.spring.bean.Vip"/&gt;
-&lt;/beans&gt;
+    <bean id="vipBean" class="com.jkweilai.spring.bean.Vip"/>
+</beans>
 ```
 
 ```java
@@ -582,15 +579,15 @@ public class SpringTest {
 ### 在配置文件中配置的类必须是自定义的吗，可以使用JDK中的类吗，例如：java.util.Date？
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    &lt;bean id="userBean" class="com.jkweilai.spring.bean.User"/&gt;
-    &lt;!--&lt;bean id="userBean" class="com.jkweilai.spring.bean.Vip"/&gt;--&gt;
+    <bean id="userBean" class="com.jkweilai.spring.bean.User"/>
+    <!--<bean id="userBean" class="com.jkweilai.spring.bean.Vip"/>-->
 
-    &lt;bean id="dateBean" class="java.util.Date"/&gt;
-&lt;/beans&gt;
+    <bean id="dateBean" class="java.util.Date"/>
+</beans>
 ```
 
 通过测试得知，在spring配置文件中配置的bean可以任意类，只要这个类不是抽象的，并且提供了无参数构造方法。
@@ -612,11 +609,11 @@ User user = applicationContext.getBean("userBean", User.class);
 ### ClassPathXmlApplicationContext是从类路径中加载配置文件，如果没有在类路径当中，又应该如何加载配置文件呢？
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
-    &lt;bean id="vipBean2" class="com.jkweilai.spring.bean.Vip"/&gt;
-&lt;/beans&gt;
+    <bean id="vipBean2" class="com.jkweilai.spring.bean.Vip"/>
+</beans>
 ```
 
 ```java
@@ -648,11 +645,11 @@ SpringBoot 框架默认集成的是 logback 日志框架。但单纯只用 Sprin
 第一步：引入 logback 依赖
 
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;ch.qos.logback&lt;/groupId&gt;
-    &lt;artifactId&gt;logback-classic&lt;/artifactId&gt;
-    &lt;version&gt;1.4.14&lt;/version&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>ch.qos.logback</groupId>
+    <artifactId>logback-classic</artifactId>
+    <version>1.4.14</version>
+</dependency>
 ```
 
 
@@ -661,52 +658,52 @@ SpringBoot 框架默认集成的是 logback 日志框架。但单纯只用 Sprin
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;configuration&gt;
-    &lt;!-- 定义日志输出格式 --&gt;
+<configuration>
+    <!-- 定义日志输出格式 -->
     
     
 
-    &lt;!-- 控制台输出 Appender --&gt;
-    &lt;appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender"&gt;
-        &lt;encoder&gt;
+    <!-- 控制台输出 Appender -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
             ${CONSOLE_LOG_PATTERN}
-            &lt;charset&gt;UTF-8&lt;/charset&gt;
-        &lt;/encoder&gt;
-    &lt;/appender&gt;
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
 
-    &lt;!-- 文件输出 Appender --&gt;
-    &lt;appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender"&gt;
-        &lt;!-- 日志文件路径 --&gt;
-        &lt;file&gt;logs/application.log&lt;/file&gt;
-        &lt;encoder&gt;
+    <!-- 文件输出 Appender -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <!-- 日志文件路径 -->
+        <file>logs/application.log</file>
+        <encoder>
             ${FILE_LOG_PATTERN}
-            &lt;charset&gt;UTF-8&lt;/charset&gt;
-        &lt;/encoder&gt;
-        &lt;!-- 滚动策略 --&gt;
-        &lt;rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy"&gt;
-            &lt;!-- 按天归档 --&gt;
-            &lt;fileNamePattern&gt;logs/application.%d{yyyy-MM-dd}.%i.log&lt;/fileNamePattern&gt;
-            &lt;timeBasedFileNamingAndTriggeringPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP"&gt;
-                &lt;!-- 单个文件最大 100MB --&gt;
-                &lt;maxFileSize&gt;100MB&lt;/maxFileSize&gt;
-            &lt;/timeBasedFileNamingAndTriggeringPolicy&gt;
-            &lt;!-- 保留 30 天的历史 --&gt;
-            &lt;maxHistory&gt;30&lt;/maxHistory&gt;
-        &lt;/rollingPolicy&gt;
-    &lt;/appender&gt;
+            <charset>UTF-8</charset>
+        </encoder>
+        <!-- 滚动策略 -->
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <!-- 按天归档 -->
+            <fileNamePattern>logs/application.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <timeBasedFileNamingAndTriggeringPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
+                <!-- 单个文件最大 100MB -->
+                <maxFileSize>100MB</maxFileSize>
+            </timeBasedFileNamingAndTriggeringPolicy>
+            <!-- 保留 30 天的历史 -->
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+    </appender>
 
-    &lt;!-- 设置日志级别 --&gt;
-    &lt;!-- Spring Framework 的日志级别 --&gt;
-    &lt;logger name="org.springframework" level="INFO"/&gt;
-    &lt;!-- 项目的包路径，设置为 DEBUG 以便调试 --&gt;
-    &lt;logger name="com.jkweilai" level="DEBUG"/&gt;
+    <!-- 设置日志级别 -->
+    <!-- Spring Framework 的日志级别 -->
+    <logger name="org.springframework" level="INFO"/>
+    <!-- 项目的包路径，设置为 DEBUG 以便调试 -->
+    <logger name="com.jkweilai" level="DEBUG"/>
 
-    &lt;!-- 根日志配置 --&gt;
-    &lt;root level="INFO"&gt;
-        &lt;appender-ref ref="CONSOLE"/&gt;
-        &lt;appender-ref ref="FILE"/&gt;
-    &lt;/root&gt;
-&lt;/configuration&gt;
+    <!-- 根日志配置 -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+</configuration>
 ```
 
 日志级别
@@ -729,7 +726,6 @@ logger.info("我是一条日志消息");
 ```
 
 # Spring对IoC的实现
-![](/images/95f67f0f8154959b.jpeg)
 
 ## IoC 控制反转
 + 控制反转是一种思想。
@@ -805,11 +801,11 @@ public class UserService {
 像这样去配置他们的关系：
 
 ```xml
-&lt;bean id="userDaoBean" class="com.jkweilai.spring.dao.UserDao"/&gt;
+<bean id="userDaoBean" class="com.jkweilai.spring.dao.UserDao"/>
 
-&lt;bean id="userServiceBean" class="com.jkweilai.spring.service.UserService"&gt;
+<bean id="userServiceBean" class="com.jkweilai.spring.service.UserService">
     
-&lt;/bean&gt;
+</bean>
 ```
 
 ```java
@@ -833,11 +829,11 @@ public class DITest {
 重点内容是，什么原理：
 
 ```xml
-&lt;bean id="userDaoBean" class="com.jkweilai.spring.dao.UserDao"/&gt;
+<bean id="userDaoBean" class="com.jkweilai.spring.dao.UserDao"/>
 
-&lt;bean id="userServiceBean" class="com.jkweilai.spring.service.UserService"&gt;
+<bean id="userServiceBean" class="com.jkweilai.spring.service.UserService">
   
-&lt;/bean&gt;
+</bean>
 ```
 
 实现原理：
@@ -890,11 +886,11 @@ public class UserService {
 另外，对于property标签来说，ref属性也可以采用标签的方式，但使用ref属性是多数的：
 
 ```xml
-&lt;bean id="userServiceBean" class="com.jkweilai.spring.service.UserService"&gt;
+<bean id="userServiceBean" class="com.jkweilai.spring.service.UserService">
   
-    &lt;ref bean="userDaoBean"/&gt;
+    <ref bean="userDaoBean"/>
   
-&lt;/bean&gt;
+</bean>
 ```
 
 **总结：set注入的核心实现原理：通过反射机制调用set方法来给属性赋值，让两个对象之间产生关系。**
@@ -928,11 +924,11 @@ public class OrderService {
 ```
 
 ```xml
-&lt;bean id="orderDaoBean" class="com.jkweilai.spring.dao.OrderDao"/&gt;
-&lt;bean id="orderServiceBean" class="com.jkweilai.spring.service.OrderService"&gt;
-  &lt;!--index="0"表示构造方法的第一个参数，将orderDaoBean对象传递给构造方法的第一个参数。--&gt;
-  &lt;constructor-arg index="0" ref="orderDaoBean"/&gt;
-&lt;/bean&gt;
+<bean id="orderDaoBean" class="com.jkweilai.spring.dao.OrderDao"/>
+<bean id="orderServiceBean" class="com.jkweilai.spring.service.OrderService">
+  <!--index="0"表示构造方法的第一个参数，将orderDaoBean对象传递给构造方法的第一个参数。-->
+  <constructor-arg index="0" ref="orderDaoBean"/>
+</bean>
 ```
 
 ```java
@@ -974,16 +970,16 @@ public class OrderService {
 spring配置文件：
 
 ```xml
-&lt;bean id="orderDaoBean" class="com.jkweilai.spring.dao.OrderDao"/&gt;
+<bean id="orderDaoBean" class="com.jkweilai.spring.dao.OrderDao"/>
 
-&lt;bean id="orderServiceBean" class="com.jkweilai.spring.service.OrderService"&gt;
-  &lt;!--第一个参数下标是0--&gt;
-  &lt;constructor-arg index="0" ref="orderDaoBean"/&gt;
-  &lt;!--第二个参数下标是1--&gt;
-  &lt;constructor-arg index="1" ref="userDaoBean"/&gt;
-&lt;/bean&gt;
+<bean id="orderServiceBean" class="com.jkweilai.spring.service.OrderService">
+  <!--第一个参数下标是0-->
+  <constructor-arg index="0" ref="orderDaoBean"/>
+  <!--第二个参数下标是1-->
+  <constructor-arg index="1" ref="userDaoBean"/>
+</bean>
 
-&lt;bean id="userDaoBean" class="com.jkweilai.spring.dao.UserDao"/&gt;
+<bean id="userDaoBean" class="com.jkweilai.spring.dao.UserDao"/>
 ```
 
 执行测试程序：
@@ -995,15 +991,15 @@ spring配置文件：
 **不使用参数下标，使用参数的名字可以吗？**
 
 ```xml
-&lt;bean id="orderDaoBean" class="com.jkweilai.spring.dao.OrderDao"/&gt;
+<bean id="orderDaoBean" class="com.jkweilai.spring.dao.OrderDao"/>
 
-&lt;bean id="orderServiceBean" class="com.jkweilai.spring.service.OrderService"&gt;
-  &lt;!--这里使用了构造方法上参数的名字--&gt;
-  &lt;constructor-arg name="orderDao" ref="orderDaoBean"/&gt;
-  &lt;constructor-arg name="userDao" ref="userDaoBean"/&gt;
-&lt;/bean&gt;
+<bean id="orderServiceBean" class="com.jkweilai.spring.service.OrderService">
+  <!--这里使用了构造方法上参数的名字-->
+  <constructor-arg name="orderDao" ref="orderDaoBean"/>
+  <constructor-arg name="userDao" ref="userDaoBean"/>
+</bean>
 
-&lt;bean id="userDaoBean" class="com.jkweilai.spring.dao.UserDao"/&gt;
+<bean id="userDaoBean" class="com.jkweilai.spring.dao.UserDao"/>
 ```
 
 执行测试程序：
@@ -1015,14 +1011,14 @@ spring配置文件：
 **不指定参数下标，不指定参数名字，可以吗？**
 
 ```xml
-&lt;bean id="orderDaoBean" class="com.jkweilai.spring.dao.OrderDao"/&gt;
-&lt;bean id="orderServiceBean" class="com.jkweilai.spring.service.OrderService"&gt;
-  &lt;!--没有指定下标，也没有指定参数名字--&gt;
-  &lt;constructor-arg ref="orderDaoBean"/&gt;
-  &lt;constructor-arg ref="userDaoBean"/&gt;
-&lt;/bean&gt;
+<bean id="orderDaoBean" class="com.jkweilai.spring.dao.OrderDao"/>
+<bean id="orderServiceBean" class="com.jkweilai.spring.service.OrderService">
+  <!--没有指定下标，也没有指定参数名字-->
+  <constructor-arg ref="orderDaoBean"/>
+  <constructor-arg ref="userDaoBean"/>
+</bean>
 
-&lt;bean id="userDaoBean" class="com.jkweilai.spring.dao.UserDao"/&gt;
+<bean id="userDaoBean" class="com.jkweilai.spring.dao.UserDao"/>
 ```
 
 执行测试程序：
@@ -1034,15 +1030,15 @@ spring配置文件：
 **配置文件中构造方法参数的类型顺序和构造方法参数的类型顺序不一致呢？**
 
 ```xml
-&lt;bean id="orderDaoBean" class="com.jkweilai.spring.dao.OrderDao"/&gt;
+<bean id="orderDaoBean" class="com.jkweilai.spring.dao.OrderDao"/>
 
-&lt;bean id="orderServiceBean" class="com.jkweilai.spring.service.OrderService"&gt;
-  &lt;!--顺序已经和构造方法的参数顺序不同了--&gt;
-  &lt;constructor-arg ref="userDaoBean"/&gt;
-  &lt;constructor-arg ref="orderDaoBean"/&gt;
-&lt;/bean&gt;
+<bean id="orderServiceBean" class="com.jkweilai.spring.service.OrderService">
+  <!--顺序已经和构造方法的参数顺序不同了-->
+  <constructor-arg ref="userDaoBean"/>
+  <constructor-arg ref="orderDaoBean"/>
+</bean>
 
-&lt;bean id="userDaoBean" class="com.jkweilai.spring.dao.UserDao"/&gt;
+<bean id="userDaoBean" class="com.jkweilai.spring.dao.UserDao"/>
 ```
 
 执行测试程序：
@@ -1064,11 +1060,11 @@ Spring在装配方面做的还是比较健壮的。
 在之前4.2.1中使用的案例就是注入外部Bean的方式。
 
 ```xml
-&lt;bean id="userDaoBean" class="com.jkweilai.spring.dao.UserDao"/&gt;
+<bean id="userDaoBean" class="com.jkweilai.spring.dao.UserDao"/>
 
-&lt;bean id="userServiceBean" class="com.jkweilai.spring.service.UserService"&gt;
+<bean id="userServiceBean" class="com.jkweilai.spring.service.UserService">
     
-&lt;/bean&gt;
+</bean>
 ```
 
 外部Bean的特点：bean定义到外面，在property标签中使用ref属性进行注入。通常这种方式是常用的。
@@ -1077,11 +1073,11 @@ Spring在装配方面做的还是比较健壮的。
 内部Bean的方式：在bean标签中嵌套bean标签。
 
 ```xml
-&lt;bean id="userServiceBean" class="com.jkweilai.spring.service.UserService"&gt;
+<bean id="userServiceBean" class="com.jkweilai.spring.service.UserService">
     
-        &lt;bean class="com.jkweilai.spring.dao.UserDao"/&gt;
+        <bean class="com.jkweilai.spring.dao.UserDao"/>
     
-&lt;/bean&gt;
+</bean>
 ```
 
 ```java
@@ -1159,13 +1155,13 @@ public class User {
 第二步：编写spring配置文件：spring-simple-type.xml
 
 ```xml
-&lt;bean id="userBean" class="com.jkweilai.spring.beans.User"&gt;
-    &lt;!--如果像这种int类型的属性，我们称为简单类型，这种简单类型在注入的时候要使用value属性，不能使用ref--&gt;
-    &lt;!----&gt;
+<bean id="userBean" class="com.jkweilai.spring.beans.User">
+    <!--如果像这种int类型的属性，我们称为简单类型，这种简单类型在注入的时候要使用value属性，不能使用ref-->
+    <!---->
     
-        &lt;value&gt;20&lt;/value&gt;
+        <value>20</value>
     
-&lt;/bean&gt;
+</bean>
 ```
 
 第三步：编写测试程序
@@ -1272,7 +1268,7 @@ public class MyDataSource implements DataSource {
     }
 
     @Override
-    public &lt;T&gt; T unwrap(Class&lt;T&gt; iface) throws SQLException {
+    public <T> T unwrap(Class<T> iface) throws SQLException {
         return null;
     }
 
@@ -1288,18 +1284,18 @@ public class MyDataSource implements DataSource {
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
   
-    &lt;bean id="dataSource" class="com.jkweilai.spring.beans.MyDataSource"&gt;
+    <bean id="dataSource" class="com.jkweilai.spring.beans.MyDataSource">
         
         
         
         
-    &lt;/bean&gt;
+    </bean>
   
-&lt;/beans&gt;
+</beans>
 ```
 
 测试程序：
@@ -1388,16 +1384,16 @@ public class Student {
 ```
 
 ```xml
-&lt;bean id="clazzBean" class="com.jkweilai.spring.beans.Clazz"/&gt;
+<bean id="clazzBean" class="com.jkweilai.spring.beans.Clazz"/>
 
-&lt;bean id="student" class="com.jkweilai.spring.beans.Student"&gt;
+<bean id="student" class="com.jkweilai.spring.beans.Student">
     
 
-    &lt;!--要点1：以下两行配置的顺序不能颠倒--&gt;
+    <!--要点1：以下两行配置的顺序不能颠倒-->
     
-    &lt;!--要点2：clazz属性必须有getter方法--&gt;
+    <!--要点2：clazz属性必须有getter方法-->
     
-&lt;/bean&gt;
+</bean>
 ```
 
 ```java
@@ -1447,15 +1443,15 @@ public class Person {
 ```
 
 ```xml
-&lt;bean id="person" class="com.jkweilai.spring.beans.Person"&gt;
+<bean id="person" class="com.jkweilai.spring.beans.Person">
     
-        &lt;array&gt;
-            &lt;value&gt;鸡排&lt;/value&gt;
-            &lt;value&gt;汉堡&lt;/value&gt;
-            &lt;value&gt;鹅肝&lt;/value&gt;
-        &lt;/array&gt;
+        <array>
+            <value>鸡排</value>
+            <value>汉堡</value>
+            <value>鹅肝</value>
+        </array>
     
-&lt;/bean&gt;
+</bean>
 ```
 
 ```java
@@ -1525,23 +1521,23 @@ public class Order {
 ```
 
 ```xml
-&lt;bean id="goods1" class="com.jkweilai.spring.beans.Goods"&gt;
+<bean id="goods1" class="com.jkweilai.spring.beans.Goods">
     
-&lt;/bean&gt;
+</bean>
 
-&lt;bean id="goods2" class="com.jkweilai.spring.beans.Goods"&gt;
+<bean id="goods2" class="com.jkweilai.spring.beans.Goods">
     
-&lt;/bean&gt;
+</bean>
 
-&lt;bean id="order" class="com.jkweilai.spring.beans.Order"&gt;
+<bean id="order" class="com.jkweilai.spring.beans.Order">
     
-        &lt;array&gt;
-            &lt;!--这里使用ref标签即可--&gt;
-            &lt;ref bean="goods1"/&gt;
-            &lt;ref bean="goods2"/&gt;
-        &lt;/array&gt;
+        <array>
+            <!--这里使用ref标签即可-->
+            <ref bean="goods1"/>
+            <ref bean="goods2"/>
+        </array>
     
-&lt;/bean&gt;
+</bean>
 ```
 
 测试程序：
@@ -1572,9 +1568,9 @@ List集合：有序可重复
 ```java
 public class People {
     // 一个人有多个名字
-    private List&lt;String&gt; names;
+    private List<String> names;
 
-    public void setNames(List&lt;String&gt; names) {
+    public void setNames(List<String> names) {
         this.names = names;
     }
 
@@ -1589,17 +1585,17 @@ public class People {
 ```
 
 ```xml
-&lt;bean id="peopleBean" class="com.jkweilai.spring.beans.People"&gt;
+<bean id="peopleBean" class="com.jkweilai.spring.beans.People">
     
-        &lt;list&gt;
-            &lt;value&gt;铁锤&lt;/value&gt;
-            &lt;value&gt;张三&lt;/value&gt;
-            &lt;value&gt;张三&lt;/value&gt;
-            &lt;value&gt;张三&lt;/value&gt;
-            &lt;value&gt;狼&lt;/value&gt;
-        &lt;/list&gt;
+        <list>
+            <value>铁锤</value>
+            <value>张三</value>
+            <value>张三</value>
+            <value>张三</value>
+            <value>狼</value>
+        </list>
     
-&lt;/bean&gt;
+</bean>
 ```
 
 ```java
@@ -1625,9 +1621,9 @@ Set集合：无序不可重复
 ```java
 public class People {
     // 一个人有多个电话
-    private Set&lt;String&gt; phones;
+    private Set<String> phones;
 
-    public void setPhones(Set&lt;String&gt; phones) {
+    public void setPhones(Set<String> phones) {
         this.phones = phones;
     }
     
@@ -1645,19 +1641,19 @@ public class People {
 ```
 
 ```xml
-&lt;bean id="peopleBean" class="com.jkweilai.spring.beans.People"&gt;
+<bean id="peopleBean" class="com.jkweilai.spring.beans.People">
     
-        &lt;set&gt;
-            &lt;!--非简单类型可以使用ref，简单类型使用value--&gt;
-            &lt;value&gt;110&lt;/value&gt;
-            &lt;value&gt;110&lt;/value&gt;
-            &lt;value&gt;120&lt;/value&gt;
-            &lt;value&gt;120&lt;/value&gt;
-            &lt;value&gt;119&lt;/value&gt;
-            &lt;value&gt;119&lt;/value&gt;
-        &lt;/set&gt;
+        <set>
+            <!--非简单类型可以使用ref，简单类型使用value-->
+            <value>110</value>
+            <value>110</value>
+            <value>120</value>
+            <value>120</value>
+            <value>119</value>
+            <value>119</value>
+        </set>
     
-&lt;/bean&gt;
+</bean>
 ```
 
 执行结果：
@@ -1675,9 +1671,9 @@ public class People {
 ```java
 public class People {
     // 一个人有多个住址
-    private Map&lt;Integer, String&gt; addrs;
+    private Map<Integer, String> addrs;
 
-    public void setAddrs(Map&lt;Integer, String&gt; addrs) {
+    public void setAddrs(Map<Integer, String> addrs) {
         this.addrs = addrs;
     }
     
@@ -1697,17 +1693,17 @@ public class People {
 ```
 
 ```xml
-&lt;bean id="peopleBean" class="com.jkweilai.spring.beans.People"&gt;
+<bean id="peopleBean" class="com.jkweilai.spring.beans.People">
     
-        &lt;map&gt;
-            &lt;!--如果key不是简单类型，使用 key-ref 属性--&gt;
-            &lt;!--如果value不是简单类型，使用 value-ref 属性--&gt;
-            &lt;entry key="1" value="北京海淀"/&gt;
-            &lt;entry key="2" value="上海浦东"/&gt;
-            &lt;entry key="3" value="天津南开"/&gt;
-        &lt;/map&gt;
+        <map>
+            <!--如果key不是简单类型，使用 key-ref 属性-->
+            <!--如果value不是简单类型，使用 value-ref 属性-->
+            <entry key="1" value="北京海淀"/>
+            <entry key="2" value="上海浦东"/>
+            <entry key="3" value="天津南开"/>
+        </map>
     
-&lt;/bean&gt;
+</bean>
 ```
 
 
@@ -1748,7 +1744,7 @@ public class People {
 ```
 
 ```xml
-&lt;bean id="peopleBean" class="com.jkweilai.spring.beans.People"&gt;
+<bean id="peopleBean" class="com.jkweilai.spring.beans.People">
     
         
             com.mysql.cj.jdbc.Driver
@@ -1757,7 +1753,7 @@ public class People {
             123456
         
     
-&lt;/bean&gt;
+</bean>
 ```
 
 执行测试程序：
@@ -1797,20 +1793,20 @@ public class Vip {
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    &lt;bean id="vipBean" class="com.jkweilai.spring.beans.Vip"&gt;
-        &lt;!--空串的第一种方式--&gt;
-        &lt;!----&gt;
-        &lt;!--空串的第二种方式--&gt;
+    <bean id="vipBean" class="com.jkweilai.spring.beans.Vip">
+        <!--空串的第一种方式-->
+        <!---->
+        <!--空串的第二种方式-->
         
-            &lt;value/&gt;
+            <value/>
         
-    &lt;/bean&gt;
+    </bean>
 
-&lt;/beans&gt;
+</beans>
 ```
 
 ```java
@@ -1832,13 +1828,13 @@ public void testNull(){
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    &lt;bean id="vipBean" class="com.jkweilai.spring.beans.Vip" /&gt;
+    <bean id="vipBean" class="com.jkweilai.spring.beans.Vip" />
 
-&lt;/beans&gt;
+</beans>
 ```
 
 执行结果：
@@ -1849,17 +1845,17 @@ public void testNull(){
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    &lt;bean id="vipBean" class="com.jkweilai.spring.beans.Vip"&gt;
+    <bean id="vipBean" class="com.jkweilai.spring.beans.Vip">
         
-            &lt;null/&gt;
+            <null/>
         
-    &lt;/bean&gt;
+    </bean>
 
-&lt;/beans&gt;
+</beans>
 ```
 
 执行结果：
@@ -1910,9 +1906,9 @@ public class Math {
 ```
 
 ```xml
-&lt;bean id="mathBean" class="com.jkweilai.spring.beans.Math"&gt;
+<bean id="mathBean" class="com.jkweilai.spring.beans.Math">
     
-&lt;/bean&gt;
+</bean>
 ```
 
 ```java
@@ -1931,12 +1927,12 @@ public void testSpecial(){
 我们再来使用CDATA方式：
 
 ```xml
-&lt;bean id="mathBean" class="com.jkweilai.spring.beans.Math"&gt;
+<bean id="mathBean" class="com.jkweilai.spring.beans.Math">
     
-        &lt;!--只能使用value标签--&gt;
-        &lt;value&gt;&lt;![CDATA[2 &lt; 3]]&gt;&lt;/value&gt;
+        <!--只能使用value标签-->
+        <value><![CDATA[2 < 3]]></value>
     
-&lt;/bean&gt;
+</bean>
 ```
 
 **注意：使用CDATA时，不能使用value属性，只能使用value标签。**
@@ -1981,14 +1977,14 @@ public class Customer {
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:p="http://www.springframework.org/schema/p"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    &lt;bean id="customerBean" class="com.jkweilai.spring.beans.Customer" p:name="zhangsan" p:age="20"/&gt;
+    <bean id="customerBean" class="com.jkweilai.spring.beans.Customer" p:name="zhangsan" p:age="20"/>
 
-&lt;/beans&gt;
+</beans>
 ```
 
 ```java
@@ -2045,14 +2041,14 @@ public class MyTime {
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:c="http://www.springframework.org/schema/c"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
   
-    &lt;bean id="myTimeBean" class="com.jkweilai.spring.beans.MyTime" c:_0="2008" c:_1="8" c:_2="8"/&gt;
+    <bean id="myTimeBean" class="com.jkweilai.spring.beans.MyTime" c:_0="2008" c:_1="8" c:_2="8"/>
 
-&lt;/beans&gt;
+</beans>
 ```
 
 ```java
@@ -2123,27 +2119,27 @@ public class MyDataSource2 {
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:util="http://www.springframework.org/schema/util"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
                            http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util.xsd">
 
-    &lt;util:properties id="prop"&gt;
+    <util:properties id="prop">
         com.mysql.cj.jdbc.Driver
         jdbc:mysql://localhost:3306/spring
         root
         123456
-    &lt;/util:properties&gt;
+    </util:properties>
 
-    &lt;bean id="dataSource1" class="com.jkweilai.spring.beans.MyDataSource1"&gt;
+    <bean id="dataSource1" class="com.jkweilai.spring.beans.MyDataSource1">
         
-    &lt;/bean&gt;
+    </bean>
 
-    &lt;bean id="dataSource2" class="com.jkweilai.spring.beans.MyDataSource2"&gt;
+    <bean id="dataSource2" class="com.jkweilai.spring.beans.MyDataSource2">
         
-    &lt;/bean&gt;
-&lt;/beans&gt;
+    </bean>
+</beans>
 ```
 
 ```java
@@ -2201,9 +2197,9 @@ public class UserService {
 Spring的配置文件这样配置：
 
 ```xml
-&lt;bean id="userService" class="com.jkweilai.spring.service.UserService" autowire="byName"/&gt;
+<bean id="userService" class="com.jkweilai.spring.service.UserService" autowire="byName"/>
 
-&lt;bean id="aaa" class="com.jkweilai.spring.dao.UserDao"/&gt;
+<bean id="aaa" class="com.jkweilai.spring.dao.UserDao"/>
 ```
 
 这个配置起到关键作用：
@@ -2257,15 +2253,15 @@ public class UserService {
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
   
-  &lt;bean id="userService" class="com.jkweilai.spring.service.UserService" autowire="byName"/&gt;
-  &lt;!--这个id修改了--&gt;
-  &lt;bean id="dao" class="com.jkweilai.spring.dao.UserDao"/&gt;
+  <bean id="userService" class="com.jkweilai.spring.service.UserService" autowire="byName"/>
+  <!--这个id修改了-->
+  <bean id="dao" class="com.jkweilai.spring.dao.UserDao"/>
   
-&lt;/beans&gt;
+</beans>
 ```
 
 执行测试程序：
@@ -2305,16 +2301,16 @@ public class AccountService {
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    &lt;!--byType表示根据类型自动装配--&gt;
-    &lt;bean id="accountService" class="com.jkweilai.spring.service.AccountService" autowire="byType"/&gt;
+    <!--byType表示根据类型自动装配-->
+    <bean id="accountService" class="com.jkweilai.spring.service.AccountService" autowire="byType"/>
 
-    &lt;bean class="com.jkweilai.spring.dao.AccountDao"/&gt;
+    <bean class="com.jkweilai.spring.dao.AccountDao"/>
 
-&lt;/beans&gt;
+</beans>
 ```
 
 ```java
@@ -2340,16 +2336,16 @@ public void testAutowireByType(){
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    &lt;bean id="accountService" class="com.jkweilai.spring.service.AccountService" autowire="byType"/&gt;
+    <bean id="accountService" class="com.jkweilai.spring.service.AccountService" autowire="byType"/>
 
-    &lt;bean id="x" class="com.jkweilai.spring.dao.AccountDao"/&gt;
-    &lt;bean id="y" class="com.jkweilai.spring.dao.AccountDao"/&gt;
+    <bean id="x" class="com.jkweilai.spring.dao.AccountDao"/>
+    <bean id="y" class="com.jkweilai.spring.dao.AccountDao"/>
 
-&lt;/beans&gt;
+</beans>
 ```
 
 执行测试程序：
@@ -2416,34 +2412,34 @@ password=root123
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
                            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
 
-&lt;/beans&gt;
+</beans>
 ```
 
 第四步：在spring中配置使用jdbc.properties文件。
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
                            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
 
-    &lt;context:property-placeholder location="jdbc.properties"/&gt;
+    <context:property-placeholder location="jdbc.properties"/>
     
-    &lt;bean id="dataSource" class="com.jkweilai.spring.beans.MyDataSource"&gt;
+    <bean id="dataSource" class="com.jkweilai.spring.beans.MyDataSource">
         
         
         
         
-    &lt;/bean&gt;
-&lt;/beans&gt;
+    </bean>
+</beans>
 ```
 
 测试程序：
@@ -2486,25 +2482,24 @@ jdbc.password=root123
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
                            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
 
-    &lt;context:property-placeholder location="jdbc.properties"/&gt;
+    <context:property-placeholder location="jdbc.properties"/>
     
-    &lt;bean id="dataSource" class="com.jkweilai.spring.beans.MyDataSource"&gt;
+    <bean id="dataSource" class="com.jkweilai.spring.beans.MyDataSource">
         
         
         
         
-    &lt;/bean&gt;
-&lt;/beans&gt;
+    </bean>
+</beans>
 ```
 
 # Bean的作用域
-![](/images/95f67f0f8154959b.jpeg)
 
 ## singleton
 默认情况下，Spring的IoC容器创建的Bean对象是单例的。来测试一下：
@@ -2517,13 +2512,13 @@ public class SpringBean {
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    &lt;bean id="sb" class="com.jkweilai.spring.beans.SpringBean" /&gt;
+    <bean id="sb" class="com.jkweilai.spring.beans.SpringBean" />
     
-&lt;/beans&gt;
+</beans>
 ```
 
 ```java
@@ -2578,13 +2573,13 @@ public void testScope(){
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    &lt;bean id="sb" class="com.jkweilai.spring.beans.SpringBean" scope="prototype" /&gt;
+    <bean id="sb" class="com.jkweilai.spring.beans.SpringBean" scope="prototype" />
 
-&lt;/beans&gt;
+</beans>
 ```
 
 ```java
@@ -2623,13 +2618,13 @@ public void testScope(){
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    &lt;bean id="sb" class="com.jkweilai.spring.beans.SpringBean" /&gt;
+    <bean id="sb" class="com.jkweilai.spring.beans.SpringBean" />
 
-&lt;/beans&gt;
+</beans>
 ```
 
 ```java
@@ -2665,7 +2660,6 @@ public void testScope(){
 + 自定义scope：几乎用不上，感兴趣的可以研究。
 
 # GoF之工厂模式
-![](/images/95f67f0f8154959b.jpeg)
 
 + 设计模式：一种可以被重复利用的解决方案。
 + GoF（Gang of Four），中文名——四人组。
@@ -3232,7 +3226,6 @@ public class Client {
 
 
 # Bean的实例化方式
-![](/images/95f67f0f8154959b.jpeg)
 
 Spring为Bean提供了多种实例化方式，通常包括4种方式。（也就是说在Spring中为Bean对象的创建准备了多种方案，目的是：更加灵活）
 
@@ -3257,13 +3250,13 @@ public class User {
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    &lt;bean id="userBean" class="com.jkweilai.spring.bean.User"/&gt;
+    <bean id="userBean" class="com.jkweilai.spring.bean.User"/>
 
-&lt;/beans&gt;
+</beans>
 ```
 
 ```java
@@ -3315,7 +3308,7 @@ public class VipFactory {
 第三步：在Spring配置文件中指定创建该Bean的方法（使用factory-method属性指定）
 
 ```xml
-&lt;bean id="vipBean" class="com.jkweilai.spring.bean.VipFactory" factory-method="get"/&gt;
+<bean id="vipBean" class="com.jkweilai.spring.bean.VipFactory" factory-method="get"/>
 ```
 
 第四步：编写测试程序
@@ -3362,8 +3355,8 @@ public class OrderFactory {
 第三步：在Spring配置文件中指定factory-bean以及factory-method
 
 ```xml
-&lt;bean id="orderFactory" class="com.jkweilai.spring.bean.OrderFactory"/&gt;
-&lt;bean id="orderBean" factory-bean="orderFactory" factory-method="get"/&gt;
+<bean id="orderFactory" class="com.jkweilai.spring.bean.OrderFactory"/>
+<bean id="orderBean" factory-bean="orderFactory" factory-method="get"/>
 ```
 
 第四步：编写测试程序
@@ -3426,7 +3419,7 @@ public class PersonFactoryBean implements FactoryBean {
 第三步：在Spring配置文件中配置FactoryBean
 
 ```xml
-&lt;bean id="personBean" class="com.jkweilai.spring.bean.PersonFactoryBean"/&gt;
+<bean id="personBean" class="com.jkweilai.spring.bean.PersonFactoryBean"/>
 ```
 
 测试程序：
@@ -3487,9 +3480,9 @@ public class Student {
 ```
 
 ```xml
-&lt;bean id="studentBean" class="com.jkweilai.spring.bean.Student"&gt;
+<bean id="studentBean" class="com.jkweilai.spring.bean.Student">
   
-&lt;/bean&gt;
+</bean>
 ```
 
 ```java
@@ -3508,9 +3501,9 @@ public void testDate(){
 如果把日期格式修改一下：
 
 ```xml
-&lt;bean id="studentBean" class="com.jkweilai.spring.bean.Student"&gt;
+<bean id="studentBean" class="com.jkweilai.spring.bean.Student">
   
-&lt;/bean&gt;
+</bean>
 ```
 
 执行结果：
@@ -3522,7 +3515,7 @@ public void testDate(){
 编写DateFactoryBean实现FactoryBean接口：
 
 ```java
-public class DateFactoryBean implements FactoryBean&lt;Date&gt; {
+public class DateFactoryBean implements FactoryBean<Date> {
 
     // 定义属性接收日期字符串
     private String date;
@@ -3549,13 +3542,13 @@ public class DateFactoryBean implements FactoryBean&lt;Date&gt; {
 编写spring配置文件：
 
 ```xml
-&lt;bean id="dateBean" class="com.jkweilai.spring.bean.DateFactoryBean"&gt;
-  &lt;constructor-arg name="date" value="1999-10-11"/&gt;
-&lt;/bean&gt;
+<bean id="dateBean" class="com.jkweilai.spring.bean.DateFactoryBean">
+  <constructor-arg name="date" value="1999-10-11"/>
+</bean>
 
-&lt;bean id="studentBean" class="com.jkweilai.spring.bean.Student"&gt;
+<bean id="studentBean" class="com.jkweilai.spring.bean.Student">
   
-&lt;/bean&gt;
+</bean>
 ```
 
 执行测试程序：
@@ -3563,7 +3556,6 @@ public class DateFactoryBean implements FactoryBean&lt;Date&gt; {
 ![](/images/4a59b10573870432.png)
 
 # Bean的生命周期
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 什么是Bean的生命周期
 Spring其实就是一个管理Bean对象的工厂。它负责对象的创建，对象的销毁等。
@@ -3634,13 +3626,13 @@ public class User {
 ```
 
 ```xml
-&lt;!--
+<!--
   init-method属性指定初始化方法。
   destroy-method属性指定销毁方法。
---&gt;
-&lt;bean id="userBean" class="com.jkweilai.spring.bean.User" init-method="initBean" destroy-method="destroyBean"&gt;
+-->
+<bean id="userBean" class="com.jkweilai.spring.bean.User" init-method="initBean" destroy-method="destroyBean">
     
-&lt;/bean&gt;
+</bean>
 ```
 
 ```java
@@ -3695,8 +3687,8 @@ public class LogBeanPostProcessor implements BeanPostProcessor {
 在spring.xml文件中配置“Bean后处理器”：
 
 ```xml
-&lt;!--配置Bean后处理器。这个后处理器将作用于当前配置文件中所有的bean。--&gt;
-&lt;bean class="com.jkweilai.spring.bean.LogBeanPostProcessor"/&gt;
+<!--配置Bean后处理器。这个后处理器将作用于当前配置文件中所有的bean。-->
+<bean class="com.jkweilai.spring.bean.LogBeanPostProcessor"/>
 ```
 
 **一定要注意：在spring.xml文件中配置的Bean后处理器将作用于当前配置文件中所有的Bean。**
@@ -3887,7 +3879,7 @@ protected Object doCreateBean(String beanName, RootBeanDefinition mbd, @Nullable
             }
             else if (!this.allowRawInjectionDespiteWrapping && hasDependentBean(beanName)) {
                 String[] dependentBeans = getDependentBeans(beanName);
-                Set&lt;String&gt; actualDependentBeans = CollectionUtils.newLinkedHashSet(dependentBeans.length);
+                Set<String> actualDependentBeans = CollectionUtils.newLinkedHashSet(dependentBeans.length);
                 for (String dependentBean : dependentBeans) {
                     if (!removeSingletonIfCreatedForTypeCheckOnly(dependentBean)) {
                         actualDependentBeans.add(dependentBean);
@@ -3932,16 +3924,16 @@ Spring 根据Bean的作用域来选择管理方式。
 我们把之前User类的spring.xml文件中的配置scope设置为prototype：
 
 ```xml
-&lt;!--
+<!--
   init-method属性指定初始化方法。
   destroy-method属性指定销毁方法。
---&gt;
-&lt;bean id="userBean" class="com.jkweilai.spring.bean.User" init-method="initBean" destroy-method="destroyBean" scope="prototype"&gt;
+-->
+<bean id="userBean" class="com.jkweilai.spring.bean.User" init-method="initBean" destroy-method="destroyBean" scope="prototype">
     
-&lt;/bean&gt;
+</bean>
 
-&lt;!--配置Bean后处理器。这个后处理器将作用于当前配置文件中所有的bean。--&gt;
-&lt;bean class="com.jkweilai.spring.bean.LogBeanPostProcessor"/&gt;
+<!--配置Bean后处理器。这个后处理器将作用于当前配置文件中所有的bean。-->
+<bean class="com.jkweilai.spring.bean.LogBeanPostProcessor"/>
 ```
 
 执行测试程序：
@@ -3987,7 +3979,6 @@ public class RegisterBeanTest {
 ![](/images/6ea580b2ef4401c2.png)
 
 # Spring IoC注解式开发
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 声明Bean的注解
 负责声明Bean的注解，常见的包括四个：
@@ -4080,26 +4071,26 @@ public @interface Repository {
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
                            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
 
-&lt;/beans&gt;
+</beans>
 ```
 
 **第三步：在配置文件中指定要扫描的包**
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
                            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
-    &lt;context:component-scan base-package="com.jkweilai.spring.bean"/&gt;
-&lt;/beans&gt;
+    <context:component-scan base-package="com.jkweilai.spring.bean"/>
+</beans>
 ```
 
 **第四步：在Bean类上使用注解**
@@ -4221,13 +4212,13 @@ public class Order {
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
                            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
-    &lt;context:component-scan base-package="com.jkweilai.spring.bean,com.jkweilai.spring.bean2"/&gt;
-&lt;/beans&gt;
+    <context:component-scan base-package="com.jkweilai.spring.bean,com.jkweilai.spring.bean2"/>
+</beans>
 ```
 
 测试程序：
@@ -4254,13 +4245,13 @@ public class AnnotationTest {
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
                            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
-    &lt;context:component-scan base-package="com.jkweilai.spring"/&gt;
-&lt;/beans&gt;
+    <context:component-scan base-package="com.jkweilai.spring"/>
+</beans>
 ```
 
 执行测试程序：
@@ -4321,17 +4312,17 @@ class F {
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
                            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
 
-    &lt;context:component-scan base-package="com.jkweilai.spring.bean3" use-default-filters="false"&gt;
-        &lt;context:include-filter type="annotation" expression="org.springframework.stereotype.Controller"/&gt;
-    &lt;/context:component-scan&gt;
+    <context:component-scan base-package="com.jkweilai.spring.bean3" use-default-filters="false">
+        <context:include-filter type="annotation" expression="org.springframework.stereotype.Controller"/>
+    </context:component-scan>
     
-&lt;/beans&gt;
+</beans>
 ```
 
 use-default-filters="true" 表示：使用spring默认的规则，只要有Component、Controller、Service、Repository中的任意一个注解标注，则进行实例化。
@@ -4354,11 +4345,11 @@ public void testChoose(){
 也可以将use-default-filters设置为true（不写就是true），并且采用exclude-filter方式排除哪些注解标注的Bean不参与实例化：
 
 ```xml
-&lt;context:component-scan base-package="com.jkweilai.spring.bean3"&gt;
-  &lt;context:exclude-filter type="annotation" expression="org.springframework.stereotype.Repository"/&gt;
-  &lt;context:exclude-filter type="annotation" expression="org.springframework.stereotype.Service"/&gt;
-  &lt;context:exclude-filter type="annotation" expression="org.springframework.stereotype.Controller"/&gt;
-&lt;/context:component-scan&gt;
+<context:component-scan base-package="com.jkweilai.spring.bean3">
+  <context:exclude-filter type="annotation" expression="org.springframework.stereotype.Repository"/>
+  <context:exclude-filter type="annotation" expression="org.springframework.stereotype.Service"/>
+  <context:exclude-filter type="annotation" expression="org.springframework.stereotype.Controller"/>
+</context:component-scan>
 ```
 
 执行测试程序：
@@ -4401,13 +4392,13 @@ public class User {
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
                            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
-    &lt;context:component-scan base-package="com.jkweilai.spring.bean4"/&gt;
-&lt;/beans&gt;
+    <context:component-scan base-package="com.jkweilai.spring.bean4"/>
+</beans>
 ```
 
 ```java
@@ -4567,13 +4558,13 @@ public class UserService {
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
                            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
-    &lt;context:component-scan base-package="com.jkweilai.spring.dao,com.jkweilai.spring.service"/&gt;
-&lt;/beans&gt;
+    <context:component-scan base-package="com.jkweilai.spring.dao,com.jkweilai.spring.service"/>
+</beans>
 ```
 
 ```java
@@ -4791,11 +4782,11 @@ public class UserService {
 @Resource注解属于JDK扩展包，所以不在JDK当中，需要额外引入以下依赖：【**如果是JDK8的话不需要额外引入依赖。高于JDK11或低于JDK8需要引入以下依赖。**】
 
 ```xml
-&lt;dependency&gt;
-  &lt;groupId&gt;jakarta.annotation&lt;/groupId&gt;
-  &lt;artifactId&gt;jakarta.annotation-api&lt;/artifactId&gt;
-  &lt;version&gt;2.1.1&lt;/version&gt;
-&lt;/dependency&gt;
+<dependency>
+  <groupId>jakarta.annotation</groupId>
+  <artifactId>jakarta.annotation-api</artifactId>
+  <version>2.1.1</version>
+</dependency>
 ```
 
 一定要注意：**如果你用Spring6+，要知道它不再支持JavaEE，它支持的是JakartaEE9。**
@@ -4987,7 +4978,6 @@ public void testNoXml(){
 3. `@Bean`
 
 # GoF之代理模式
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 对代理模式的理解
 **生活场景1**：牛村的牛二看上了隔壁村小花，牛二不好意思直接找小花，于是牛二找来了媒婆王妈妈。这里面就有一个非常典型的代理模式。牛二不能和小花直接对接，只能找一个中间人。其中王妈妈是代理类，牛二是目标类。王妈妈代替牛二和小花先见个面。（现实生活中的婚介所）【在程序中，对象A和对象B无法直接交互时。】
@@ -5575,11 +5565,11 @@ CGLIB既可以代理接口，又可以代理类。底层采用继承的方式实
 使用CGLIB，需要引入它的依赖：
 
 ```xml
-&lt;dependency&gt;
-  &lt;groupId&gt;cglib&lt;/groupId&gt;
-  &lt;artifactId&gt;cglib&lt;/artifactId&gt;
-  &lt;version&gt;3.3.0&lt;/version&gt;
-&lt;/dependency&gt;
+<dependency>
+  <groupId>cglib</groupId>
+  <artifactId>cglib</artifactId>
+  <version>3.3.0</version>
+</dependency>
 ```
 
 我们准备一个没有实现接口的类，如下：
@@ -5732,7 +5722,6 @@ public class Client {
 ![](/images/09444d6acf5ca7ab.png)
 
 # 面向切面编程AOP
-![](/images/95f67f0f8154959b.jpeg)
 
 IoC使软件组件松耦合。AOP让你能够捕捉系统中经常使用的功能，把它转化成组件。
 
@@ -5910,24 +5899,24 @@ AspectJ项目起源于帕洛阿尔托（Palo Alto）研究中心（缩写为PARC
 使用Spring+AspectJ的AOP需要引入的依赖如下：
 
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;org.springframework&lt;/groupId&gt;
-    &lt;artifactId&gt;spring-context&lt;/artifactId&gt;
-    &lt;version&gt;6.2.13&lt;/version&gt;
-&lt;/dependency&gt;
-&lt;!--spring aspects--&gt;
-&lt;dependency&gt;
-    &lt;groupId&gt;org.springframework&lt;/groupId&gt;
-    &lt;artifactId&gt;spring-aspects&lt;/artifactId&gt;
-    &lt;version&gt;6.2.13&lt;/version&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>org.springframework</groupId>
+    <artifactId>spring-context</artifactId>
+    <version>6.2.13</version>
+</dependency>
+<!--spring aspects-->
+<dependency>
+    <groupId>org.springframework</groupId>
+    <artifactId>spring-aspects</artifactId>
+    <version>6.2.13</version>
+</dependency>
 ```
 
 Spring配置文件中添加context命名空间和aop命名空间
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
        xmlns:aop="http://www.springframework.org/schema/aop"
@@ -5935,7 +5924,7 @@ Spring配置文件中添加context命名空间和aop命名空间
                            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
                            http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd">
 
-&lt;/beans&gt;
+</beans>
 ```
 
 
@@ -5978,16 +5967,16 @@ public class MyAspect {
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
        xmlns:aop="http://www.springframework.org/schema/aop"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
                            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
                            http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd">
-    &lt;!--开启组件扫描--&gt;
-    &lt;context:component-scan base-package="com.jkweilai.spring.service"/&gt;
-&lt;/beans&gt;
+    <!--开启组件扫描-->
+    <context:component-scan base-package="com.jkweilai.spring.service"/>
+</beans>
 ```
 
 **第五步：**在切面类中添加通知
@@ -6039,18 +6028,18 @@ public class MyAspect {
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
        xmlns:aop="http://www.springframework.org/schema/aop"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
                            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
                            http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd">
-    &lt;!--开启组件扫描--&gt;
-    &lt;context:component-scan base-package="com.jkweilai.spring.service"/&gt;
-    &lt;!--开启自动代理--&gt;
-    &lt;aop:aspectj-autoproxy proxy-target-class="true"/&gt;
-&lt;/beans&gt;
+    <!--开启组件扫描-->
+    <context:component-scan base-package="com.jkweilai.spring.service"/>
+    <!--开启自动代理-->
+    <aop:aspectj-autoproxy proxy-target-class="true"/>
+</beans>
 ```
 
 `**<font style="color:#E8323C;"><aop:aspectj-autoproxy proxy-target-class="true"/></font>**`** 开启自动代理之后，凡是带有@Aspect注解的bean都会生成代理对象。**
@@ -6818,7 +6807,6 @@ public void testSecurity(){
 ![](/images/65e50e92ab41ae6d.png)
 
 # Spring集成MyBatis
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 实现步骤
 + 第一步：准备数据库表
@@ -6883,51 +6871,51 @@ INSERT INTO `t_act` VALUES (2, 'act-002', 0.00);
 
 ### 第二步：IDEA中创建一个模块，并引入依赖
 ```xml
-&lt;dependencies&gt;
-    &lt;!--spring context--&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.springframework&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-context&lt;/artifactId&gt;
-        &lt;version&gt;6.2.13&lt;/version&gt;
-    &lt;/dependency&gt;
-    &lt;!--spring jdbc--&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.springframework&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-jdbc&lt;/artifactId&gt;
-        &lt;version&gt;6.2.13&lt;/version&gt;
-    &lt;/dependency&gt;
-    &lt;!--mysql驱动--&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;com.mysql&lt;/groupId&gt;
-        &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
-        &lt;version&gt;8.4.0&lt;/version&gt;
-    &lt;/dependency&gt;
-    &lt;!--mybatis依赖--&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.mybatis&lt;/groupId&gt;
-        &lt;artifactId&gt;mybatis&lt;/artifactId&gt;
-        &lt;version&gt;3.5.16&lt;/version&gt;
-    &lt;/dependency&gt;
-    &lt;!--mybatis和spring集成的依赖--&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.mybatis&lt;/groupId&gt;
-        &lt;artifactId&gt;mybatis-spring&lt;/artifactId&gt;
-        &lt;version&gt;3.0.4&lt;/version&gt;
-    &lt;/dependency&gt;
-    &lt;!--HikariCP连接池的依赖--&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;com.zaxxer&lt;/groupId&gt;
-        &lt;artifactId&gt;HikariCP&lt;/artifactId&gt;
-        &lt;version&gt;7.0.2&lt;/version&gt;
-    &lt;/dependency&gt;
-    &lt;!--junit的依赖--&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
-        &lt;artifactId&gt;junit-jupiter-api&lt;/artifactId&gt;
-        &lt;version&gt;5.11.0&lt;/version&gt;
-        &lt;scope&gt;test&lt;/scope&gt;
-    &lt;/dependency&gt;
-&lt;/dependencies&gt;
+<dependencies>
+    <!--spring context-->
+    <dependency>
+        <groupId>org.springframework</groupId>
+        <artifactId>spring-context</artifactId>
+        <version>6.2.13</version>
+    </dependency>
+    <!--spring jdbc-->
+    <dependency>
+        <groupId>org.springframework</groupId>
+        <artifactId>spring-jdbc</artifactId>
+        <version>6.2.13</version>
+    </dependency>
+    <!--mysql驱动-->
+    <dependency>
+        <groupId>com.mysql</groupId>
+        <artifactId>mysql-connector-j</artifactId>
+        <version>8.4.0</version>
+    </dependency>
+    <!--mybatis依赖-->
+    <dependency>
+        <groupId>org.mybatis</groupId>
+        <artifactId>mybatis</artifactId>
+        <version>3.5.16</version>
+    </dependency>
+    <!--mybatis和spring集成的依赖-->
+    <dependency>
+        <groupId>org.mybatis</groupId>
+        <artifactId>mybatis-spring</artifactId>
+        <version>3.0.4</version>
+    </dependency>
+    <!--HikariCP连接池的依赖-->
+    <dependency>
+        <groupId>com.zaxxer</groupId>
+        <artifactId>HikariCP</artifactId>
+        <version>7.0.2</version>
+    </dependency>
+    <!--junit的依赖-->
+    <dependency>
+        <groupId>org.junit.jupiter</groupId>
+        <artifactId>junit-jupiter-api</artifactId>
+        <version>5.11.0</version>
+        <scope>test</scope>
+    </dependency>
+</dependencies>
 ```
 
 ### 第三步：基于三层架构实现，所以提前创建好所有的包
@@ -6991,14 +6979,14 @@ public interface AccountMapper {
 &lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-&lt;mapper namespace="com.jkweilai.bank.mapper.AccountMapper"&gt;
-    &lt;update id="update"&gt;
+<mapper namespace="com.jkweilai.bank.mapper.AccountMapper">
+    <update id="update">
         update t_act set balance = #{balance} where actno = #{actno}
-    &lt;/update&gt;
-    &lt;select id="selectByActno" resultType="Account"&gt;
+    </update>
+    <select id="selectByActno" resultType="Account">
         select * from t_act where actno = #{actno}
-    &lt;/select&gt;
-&lt;/mapper&gt;
+    </select>
+</mapper>
 ```
 
 ### 第七步：编写service接口和service接口实现类
@@ -7040,7 +7028,7 @@ public class AccountServiceImpl implements AccountService {
     @Transactional
     public void transfer(String fromActno, String toActno, double money) {
         Account fromAct = accountMapper.selectByActno(fromActno);
-        if (fromAct.getBalance() &lt; money) {
+        if (fromAct.getBalance() < money) {
             throw new RuntimeException("余额不足");
         }
         Account toAct = accountMapper.selectByActno(toActno);
@@ -7071,56 +7059,56 @@ jdbc.password=123456
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context" xmlns:tx="http://www.springframework.org/schema/tx"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd">
   
-    &lt;!--组件扫描--&gt;
-    &lt;context:component-scan base-package="com.jkweilai.bank"/&gt;
+    <!--组件扫描-->
+    <context:component-scan base-package="com.jkweilai.bank"/>
   
-    &lt;!--外部属性配置文件--&gt;
-    &lt;context:property-placeholder location="jdbc.properties"/&gt;
+    <!--外部属性配置文件-->
+    <context:property-placeholder location="jdbc.properties"/>
 
-    &lt;!--数据源--&gt;
-    &lt;bean id="dataSource" class="com.zaxxer.hikari.HikariDataSource"&gt;
+    <!--数据源-->
+    <bean id="dataSource" class="com.zaxxer.hikari.HikariDataSource">
         
         
         
         
-    &lt;/bean&gt;
+    </bean>
 
-    &lt;!--SqlSessionFactoryBean：spring启动时它负责解析配置，创建全局唯一的SqlSessionFactory对象。--&gt;
-    &lt;bean class="org.mybatis.spring.SqlSessionFactoryBean"&gt;
-        &lt;!--注入数据源--&gt;
+    <!--SqlSessionFactoryBean：spring启动时它负责解析配置，创建全局唯一的SqlSessionFactory对象。-->
+    <bean class="org.mybatis.spring.SqlSessionFactoryBean">
+        <!--注入数据源-->
         
-        &lt;!--起别名--&gt;
+        <!--起别名-->
         
-        &lt;!--mybatis的settings配置--&gt;
+        <!--mybatis的settings配置-->
         
-            &lt;bean class="org.apache.ibatis.session.Configuration"&gt;
-                &lt;!--下划线转驼峰--&gt;
+            <bean class="org.apache.ibatis.session.Configuration">
+                <!--下划线转驼峰-->
                 
-                &lt;!--开始日志打印器--&gt;
+                <!--开始日志打印器-->
                 
-            &lt;/bean&gt;
+            </bean>
         
-    &lt;/bean&gt;
+    </bean>
 
-    &lt;!--Mapper扫描器：注意SqlMapper.xml文件的位置和名字必须与Mapper接口相同--&gt;
-    &lt;bean class="org.mybatis.spring.mapper.MapperScannerConfigurer"&gt;
+    <!--Mapper扫描器：注意SqlMapper.xml文件的位置和名字必须与Mapper接口相同-->
+    <bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
         
-    &lt;/bean&gt;
+    </bean>
 
-    &lt;!--事务管理器--&gt;
-    &lt;bean id="txManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager"&gt;
+    <!--事务管理器-->
+    <bean id="txManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
         
-    &lt;/bean&gt;
+    </bean>
 
-    &lt;!--开启事务注解--&gt;
-    &lt;tx:annotation-driven transaction-manager="txManager"/&gt;
+    <!--开启事务注解-->
+    <tx:annotation-driven transaction-manager="txManager"/>
 
-&lt;/beans&gt;
+</beans>
 ```
 
 ### 第十步：编写测试程序，并添加事务，进行测试
@@ -7260,36 +7248,35 @@ spring配置文件有多个，并且可以在spring的核心配置文件中使�
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd">
 
-    &lt;!--组件扫描--&gt;
-    &lt;context:component-scan base-package="com.jkweilai.bank"/&gt;
+    <!--组件扫描-->
+    <context:component-scan base-package="com.jkweilai.bank"/>
 
-&lt;/beans&gt;
+</beans>
 ```
 
 然后在核心配置文件中引入：
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context" xmlns:tx="http://www.springframework.org/schema/tx"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd">
 
-    &lt;!--引入其他的spring配置文件--&gt;
-    &lt;import resource="common.xml"/&gt;
+    <!--引入其他的spring配置文件-->
+    <import resource="common.xml"/>
 
-&lt;/beans&gt;
+</beans>
 ```
 
 **注意：在实际开发中，service单独配置到一个文件中，dao单独配置到一个文件中，然后在核心配置文件中引入，养成好习惯。**
 
 # Spring对事务的支持
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 事务概述
 + 什么是事务
@@ -7368,16 +7355,16 @@ PlatformTransactionManager接口：spring事务管理器的核心接口。在**S
 + 第一步：在spring配置文件中配置事务管理器。
 
 ```xml
-&lt;bean id="transactionManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager"&gt;
+<bean id="transactionManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
   
-&lt;/bean&gt;
+</bean>
 ```
 
 + 第二步：在spring配置文件中引入tx命名空间。
 
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;beans xmlns="http://www.springframework.org/schema/beans"
+<beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
        xmlns:tx="http://www.springframework.org/schema/tx"
@@ -7389,7 +7376,7 @@ PlatformTransactionManager接口：spring事务管理器的核心接口。在**S
 + 第三步：在spring配置文件中配置“事务注解驱动器”，开启注解的方式控制事务。
 
 ```xml
-&lt;tx:annotation-driven transaction-manager="transactionManager"/&gt;
+<tx:annotation-driven transaction-manager="transactionManager"/>
 ```
 
 + 第四步：在service类上或方法上添加@Transactional注解
@@ -7416,7 +7403,7 @@ public class AccountServiceImpl implements AccountService {
     public void transfer(String fromActno, String toActno, double money) {
         // 查询账户余额是否充足
         Account fromAct = accountMapper.selectByActno(fromActno);
-        if (fromAct.getBalance() &lt; money) {
+        if (fromAct.getBalance() < money) {
             throw new RuntimeException("账户余额不足");
         }
         // 余额充足，开始转账
@@ -7726,7 +7713,6 @@ public class IsolationService2 {
 + `noRollbackFor` 用于 **缩小** 回滚的异常范围。
 
 # **Bean的循环依赖问题**
-![](/images/95f67f0f8154959b.jpeg)
 
 ## **什么是Bean的循环依赖**
 A对象中有B属性。B对象中有A属性。这就是循环依赖。我依赖你，你也依赖我。
@@ -7817,14 +7803,14 @@ public class Wife {
 ```
 
 ```xml
-&lt;bean id="husbandBean" class="com.jkweilai.spring.bean.Husband" scope="singleton"&gt;
+<bean id="husbandBean" class="com.jkweilai.spring.bean.Husband" scope="singleton">
     
     
-&lt;/bean&gt;
-&lt;bean id="wifeBean" class="com.jkweilai.spring.bean.Wife" scope="singleton"&gt;
+</bean>
+<bean id="wifeBean" class="com.jkweilai.spring.bean.Wife" scope="singleton">
     
     
-&lt;/bean&gt;
+</bean>
 ```
 
 ```java
@@ -7854,14 +7840,14 @@ public class CircularDependencyTest {
 我们再来测试一下：prototype+set注入的方式下，循环依赖会不会出现问题？
 
 ```xml
-&lt;bean id="husbandBean" class="com.jkweilai.spring.bean.Husband" scope="prototype"&gt;
+<bean id="husbandBean" class="com.jkweilai.spring.bean.Husband" scope="prototype">
     
     
-&lt;/bean&gt;
-&lt;bean id="wifeBean" class="com.jkweilai.spring.bean.Wife" scope="prototype"&gt;
+</bean>
+<bean id="wifeBean" class="com.jkweilai.spring.bean.Wife" scope="prototype">
     
     
-&lt;/bean&gt;
+</bean>
 ```
 
 执行测试程序：发生了异常，异常信息如下：
@@ -7949,15 +7935,15 @@ public class Wife {
 ```
 
 ```xml
-&lt;bean id="hBean" class="com.jkweilai.spring.bean2.Husband" scope="singleton"&gt;
-    &lt;constructor-arg name="name" value="张三"/&gt;
-    &lt;constructor-arg name="wife" ref="wBean"/&gt;
-&lt;/bean&gt;
+<bean id="hBean" class="com.jkweilai.spring.bean2.Husband" scope="singleton">
+    <constructor-arg name="name" value="张三"/>
+    <constructor-arg name="wife" ref="wBean"/>
+</bean>
 
-&lt;bean id="wBean" class="com.jkweilai.spring.bean2.Wife" scope="singleton"&gt;
-    &lt;constructor-arg name="name" value="小花"/&gt;
-    &lt;constructor-arg name="husband" ref="hBean"/&gt;
-&lt;/bean&gt;
+<bean id="wBean" class="com.jkweilai.spring.bean2.Wife" scope="singleton">
+    <constructor-arg name="name" value="小花"/>
+    <constructor-arg name="husband" ref="hBean"/>
+</bean>
 ```
 
 ```java
@@ -8162,7 +8148,6 @@ public class B {
 假设 A 中有 B，B 中有 A， 如果只有两级缓存，又正好 A 需要创建代理对象时，底层会导致 B 对象持有的 A 是原始对象而非代理对象。最终导致代理失效。引入三级缓存，三级缓存中存储的是 ObjectFactory 工厂对象，工厂对象创建 A 时，会判断 A 是否需要创建代理，不需要等到初始化之后，这样最终 B 对象持有是 A 对象的代理对象，代理不会失效。
 
 # Spring中的八大模式
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 简单工厂模式
 获取 bean 的时候可以通过简单工厂模式（静态工厂模式）来获取；
@@ -8216,7 +8201,7 @@ import java.util.List;
 
 // 被观察者：状态变化时会通知所有观察者
 class Subject {
-    private List&lt;Runnable&gt; observers = new ArrayList<>();  // 观察者列表
+    private List<Runnable> observers = new ArrayList<>();  // 观察者列表
     
     public void addObserver(Runnable observer) {  // 注册观察者
         observers.add(observer); 
@@ -8252,7 +8237,7 @@ public class Main {
 public abstract class AbstractApplicationContext {
     
     private ApplicationEventMulticaster applicationEventMulticaster;  // 事件广播器（被观察者）
-    private Set&lt;ApplicationListener<?&gt;> applicationListeners;        // 所有监听器（观察者）
+    private Set<ApplicationListener<?&gt;> applicationListeners;        // 所有监听器（观察者）
     
     // Spring 容器启动的核心方法
     public void refresh() {

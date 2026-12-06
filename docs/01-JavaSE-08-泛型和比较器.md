@@ -2,7 +2,6 @@
 title: "08-泛型和比较器"
 ---
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 泛型的概述
 泛型（Generics）是JDK1.5 新增的特性，他可以帮助我们建立类型安全的集合。在使用了泛型的集合中，不必进行强制类型转换。JDK提供了支持泛型的编译器，将运行时的类型检查提前到了编译时，增强了代码的可读性和安全性。
@@ -60,7 +59,7 @@ public class ArrayList {
      */
     public Object get(int index) {
         // 如果index取值不合法，则就抛出数组索引越界异常
-        if (index &lt; 0 || index >= elementData.length) 
+        if (index < 0 || index >= elementData.length) 
             throw new ArrayIndexOutOfBoundsException("数组索引越界异常");
         // 返回index对应的元素值
         return elementData[index];
@@ -84,7 +83,7 @@ public class Test01 {
         list.add("dd");      
         list.add(1234);
         // 遍历集合
-        for (int i = 0; i &lt; list.size; i++) {
+        for (int i = 0; i < list.size; i++) {
             // 获得索引为i的元素（向下转型）
             String element = (String) list.get(i);
             System.out.println(element);
@@ -95,7 +94,6 @@ public class Test01 {
 
 以上程序就会抛出类型转换异常（ClassCastException），为了解决这个问题，泛型就应运而生。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 泛型的好处
 泛型的本质是参数化类型。这意味着在定义类、接口或方法时，我们可以将类型作为一个参数（称为类型形参，如 `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);"><E></font>`）来声明。在使用时，再传入具体的类型（称为类型实参，如 `String`）。这样，编译器就知道要操作的具体类型，从而提供编译时的类型安全。
@@ -105,9 +103,9 @@ public class Test01 {
 ```java
 /**
  * 对Object类型的数组进行封装
- * @param &lt;E&gt; 设置添加元素的类型
+ * @param <E> 设置添加元素的类型
  */
-public class ArrayList&lt;E&gt; {
+public class ArrayList<E> {
     /**
      * 用于存储数据的数组
      */
@@ -151,7 +149,7 @@ public class ArrayList&lt;E&gt; {
      */
     public E get(int index) {
         // 如果index取值不合法，则就抛出数组索引越界异常
-        if (index &lt; 0 || index >= elementData.length)
+        if (index < 0 || index >= elementData.length)
             throw new ArrayIndexOutOfBoundsException("数组索引越界异常");
         // 返回index对应的元素值
         return elementData[index];
@@ -167,7 +165,7 @@ public class ArrayList&lt;E&gt; {
 public class Test01 {
     public static void main(String[] args) {
         // 创建ArrayList集合（设置泛型为String类型）
-        ArrayList&lt;String&gt; list = new ArrayList<>();
+        ArrayList<String> list = new ArrayList<>();
         // 添加元素（添加元素必须为String类型）
         list.add("aa");
         list.add("bb");
@@ -175,7 +173,7 @@ public class Test01 {
         list.add("dd");
         // list.add(1234); // 添加非String类型元素就编译错误
         // 遍历集合
-        for (int i = 0; i &lt; list.size; i++) {
+        for (int i = 0; i < list.size; i++) {
             // 获得索引为i的元素（获得的元素默认为String类型）
             String element = list.get(i);
             System.out.println(element);
@@ -190,7 +188,6 @@ public class Test01 {
 
 **与基于 Object 的集合相比，泛型通过施加类型约束，牺牲了存储任意类型的灵活性，但换来了编译时类型安全与简化的代码。它既避免了运行时的类型转换异常，也省去了繁琐的强制转换。在实际开发中，由于集合元素类型通常是统一的，这一权衡非常值得。**
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 泛型的工作原理
 泛型的核心价值在于将类型检查前置到编译阶段，从而提升代码的安全性。其工作原理可分为编译时和运行时两个阶段。
@@ -214,7 +211,7 @@ public class Test01 {
 定义语法：
 
 ```java
-[修饰符] class 类名&lt;泛型1, 泛型2, 泛型3, ...&gt; {	}
+[修饰符] class 类名<泛型1, 泛型2, 泛型3, ...> {	}
 ```
 
 【示例】泛型类的定义
@@ -223,7 +220,7 @@ public class Test01 {
 /**
  * 在类上定义泛型
  */
-public class Tiger&lt;E&gt; {
+public class Tiger<E> {
     private E element;
 
     public Tiger() {}
@@ -255,7 +252,7 @@ public class Tiger&lt;E&gt; {
 public class Test01 {
     public static void main(String[] args) {
         // 创建Tiger对象，明确泛型为String类型
-        Tiger&lt;String&gt; tiger = new Tiger<>();
+        Tiger<String> tiger = new Tiger<>();
         // 给成员变量赋值
         tiger.setElement("母老虎");
         // 获得成员变量值
@@ -268,7 +265,6 @@ public class Test01 {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 在方法上定义泛型
 因为在类中定义的泛型，该泛型就不能在静态方法中使用，如果想要在静态方法中使用泛型，则就需要使用含有泛型的方法，也就是在方法中定义泛型。
@@ -278,7 +274,7 @@ public class Test01 {
 定义语法：
 
 ```java
-[修饰符] &lt;泛型1, 泛型2, 泛型3, ...&gt; 返回值类型 方法名(形参列表) {}
+[修饰符] <泛型1, 泛型2, 泛型3, ...> 返回值类型 方法名(形参列表) {}
 ```
 
 【示例】泛型方法的定义和使用
@@ -286,11 +282,11 @@ public class Test01 {
 ```java
 class MyClass {
     // 在实例方法上定义泛型
-    public &lt;U&gt; U m2(U obj){
+    public <U> U m2(U obj){
         return obj;
     }
     // 在静态方法上定义泛型
-    public static &lt;K&gt; K m3(K obj){
+    public static <K> K m3(K obj){
         return obj;
     }
 
@@ -301,11 +297,11 @@ class MyClass {
         // 使用静态方法上定义的泛型
         Date date = MyClass.m3(new Date());
         
-        // 重点需要引起注意的是：这样是正确的。通常&lt;String&gt;可以省略，会做类型自动推断。
+        // 重点需要引起注意的是：这样是正确的。通常<String>可以省略，会做类型自动推断。
         // 以下这种语法就是在静态方法调用时传递 泛型类型实参 传递给 方法声明时的  泛型类型形参
-        MyClass.&lt;String&gt;m3("hello");
+        MyClass.<String>m3("hello");
         // 但是这么写就错了
-        //MyClass.&lt;String&gt;m3(100);
+        //MyClass.<String>m3(100);
     }
 }
 ```
@@ -322,19 +318,18 @@ class MyClass {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 在接口上定义泛型
 定义格式：
 
 ```java
-[修饰符] interface 接口名&lt;泛型1, 泛型2, 泛型3, ...&gt; {	}
+[修饰符] interface 接口名<泛型1, 泛型2, 泛型3, ...> {	}
 ```
 
 【示例】泛型接口的定义
 
 ```java
-public interface Impl&lt;E&gt; {
+public interface Impl<E> {
     void method(E element);
 }
 ```
@@ -347,7 +342,7 @@ public interface Impl&lt;E&gt; {
 /**
  * 定义实现类的时候，我们能够明确接口中泛型的类型
  */
-public class StringImpl implements Impl&lt;String&gt; {
+public class StringImpl implements Impl<String> {
     @Override
     public void method(String element) {
         System.out.println(element);
@@ -363,7 +358,7 @@ public class StringImpl implements Impl&lt;String&gt; {
 /**
  * 定义实现类的时候，我们无法确定接口中泛型的类型。
  */
-public class IntegerImpl&lt;E&gt; implements Impl&lt;E&gt; {
+public class IntegerImpl<E> implements Impl<E> {
     @Override
     public void method(E element) {
         System.out.println(element);
@@ -375,7 +370,6 @@ public class IntegerImpl&lt;E&gt; implements Impl&lt;E&gt; {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 泛型通配符
 泛型是在限定数据类型，当在集合或者其他地方使用到泛型后，那么这时一旦明确泛型的数据类型，那么在使用的时候只能给其传递和数据类型匹配的类型，否则就会报错。
@@ -394,11 +388,11 @@ public class IntegerImpl&lt;E&gt; implements Impl&lt;E&gt; {
 public class Test02 {
     public static void main(String[] args) {
         // ArrayList的泛型为String类型，则“?”表示的就是String类型
-        test01(new ArrayList&lt;String&gt;());
+        test01(new ArrayList<String>());
         // ArrayList的泛型为Integer类型，则“?”表示的就是Integer类型
-        test01(new ArrayList&lt;Integer&gt;()); 
+        test01(new ArrayList<Integer>()); 
         // ArrayList的泛型为Object类型，则“?”表示的就是Object类型
-        test01(new ArrayList&lt;Object&gt;()); 
+        test01(new ArrayList<Object>()); 
     }
 
     /**
@@ -431,15 +425,15 @@ class Panda extends Animal {}
 public class Test02 {
     public static void main(String[] args) {
         // ArrayList的泛型为Animal类型，则“?”表示的就是Animal类型
-        test02(new ArrayList&lt;Animal&gt;()); // 没问题
+        test02(new ArrayList<Animal>()); // 没问题
         // ArrayList的泛型为Dog类型，则“?”表示的就是Dog类型
-        test02(new ArrayList&lt;Dog&gt;());    // 没问题
+        test02(new ArrayList<Dog>());    // 没问题
         // ArrayList的泛型为Panda类型，则“?”表示的就是Panda类型
         test02(new ArrayList());   // 没问题
         // 设置泛型为Object类型，但Object类型并不是Animal及其子类
-        // test02(new ArrayList&lt;Object&gt;());  // 编译错误
+        // test02(new ArrayList<Object>());  // 编译错误
         // 设置泛型为String类型，但String类型并不是Animal及其子类
-        // test02(new ArrayList&lt;String&gt;());  // 编译错误
+        // test02(new ArrayList<String>());  // 编译错误
     }
 
     /**
@@ -472,15 +466,15 @@ class Panda extends Animal {}
 public class Test02 {
     public static void main(String[] args) {
         // ArrayList的泛型为Animal类型，则“?”表示的就是Animal类型
-        test03(new ArrayList&lt;Animal&gt;());    // 没问题
+        test03(new ArrayList<Animal>());    // 没问题
         // ArrayList的泛型为Object类型，则“?”表示的就是Object类型
-        test03(new ArrayList&lt;Object&gt;());    // 没问题
+        test03(new ArrayList<Object>());    // 没问题
         // 设置泛型为Panda类型，但Panda类型并不是Animal及其父类
         // test03(new ArrayList());  // 编译错误
         // 设置泛型为Object类型，但Object类型并不是Animal及其父类
-        // test03(new ArrayList&lt;Object&gt;());  // 编译错误
+        // test03(new ArrayList<Object>());  // 编译错误
         // 设置泛型为String类型，但String类型并不是Animal及其父类
-        // test03(new ArrayList&lt;String&gt;());  // 编译错误
+        // test03(new ArrayList<String>());  // 编译错误
     }
 
     /**
@@ -493,7 +487,6 @@ public class Test02 {
 
 在以上代码中，test03(ArrayList<? super Animal> list)方法使用了“下限通配符”，则“?”就必须为Animal类及其父类，并且“?”的实际类型由调用方法的实参来决定。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 自然排序（Comparable）
 ## 比较对象的大小
@@ -553,7 +546,6 @@ public class Test01 {
 
 我们知道，使用“冒泡排序”的核心就是“相邻两个元素的比较大小”，对象数组中存储的元素都是引用数据类型，则我们就可以使用compareTo()方法来实现相邻两个元素的比较。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 对象数组的升序排序
 例如，根据学生的年龄来实现数组的“升序”排序，那么想要完成“升序”排序的核心就是要控制compareTo()方法返回的结果，在“升序”排序中int compareTo(Student stu)方法的返回值规则必须如下所示：
@@ -612,9 +604,9 @@ public class ArrayUtil {
      */
     public static void sort(Student[] arr) {
         // 外侧循环：用于控制比较趟数。
-        for(int i = 0; i &lt; arr.length - 1; i++) {
+        for(int i = 0; i < arr.length - 1; i++) {
             // 内侧循环：用于每趟循环相邻两个元素比较的次数
-            for(int j = 0; j &lt; arr.length - i - 1; j++) {
+            for(int j = 0; j < arr.length - i - 1; j++) {
                 // b)如果前一个元素大于后一个元素，则交换位置
                 // 如果“arr[j].compareTo(arr[j+1])”的结果大于0，则意味着arr[j]大于arr[j+1]
                 if(arr[j].compareTo(arr[j + 1]) > 0) {
@@ -659,7 +651,6 @@ public class Test01 {
 
 ![](/images/66300d65451f001f.png)
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 对象数组的降序排序
 在以上的操作中，我们完成了根据学生年龄来执行“升序”排序，如何想要根据学生年龄来执行“降序”排序，那么又该如何实现呢？想要实现“降序”排序，核心就是要控制Student类中compareTo()方法返回的结果，在“降序”排序中int compareTo(Student stu)方法的返回值规则必须如下所示：
@@ -739,7 +730,6 @@ public class Test02 {
 
 ![](/images/3ab661fab142f39e.png)
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 对象数组排序优化
 ### 优化1：使用Comparable接口
@@ -752,9 +742,9 @@ public class Test02 {
 ```java
 /**
  * 定义Comparable接口
- * @param &lt;T&gt; 比较对象对应的类型
+ * @param <T> 比较对象对应的类型
  */
-public interface Comparable&lt;T&gt; {
+public interface Comparable<T> {
     /**
      * 按照“升序”来进行排序，则返回值规则如下：
      *   如果this大于obj，则返回正数；
@@ -780,7 +770,7 @@ public interface Comparable&lt;T&gt; {
  * 学生类
  * 定义实现类时，明确要比较的是Student对象，则泛型类型就为Student类型。
  */
-public class Student implements Comparable&lt;Student&gt; {
+public class Student implements Comparable<Student> {
     private String name;
     private int age;
 
@@ -826,9 +816,9 @@ public class ArrayUtil {
      */
     public static void sort(Object[] arr) {
         // 外侧循环：用于控制比较趟数。
-        for(int i = 0; i &lt; arr.length - 1; i++) {
+        for(int i = 0; i < arr.length - 1; i++) {
             // 内侧循环：用于每趟循环相邻两个元素比较的次数
-            for(int j = 0; j &lt; arr.length - i - 1; j++) {
+            for(int j = 0; j < arr.length - i - 1; j++) {
                 // 获得arr数组中的元素并强转为Comparable类型
                 Comparable com = (Comparable) arr[j];
                 // b)如果前一个元素大于后一个元素，则交换位置
@@ -845,7 +835,6 @@ public class ArrayUtil {
 
 因为ArrayUtil类中提供了sort(Object[] arr)方法，因此调用ArrayUtil类中的sort()方法就能实现对任意对象数组的排序操作，并且排序的规则依旧封装在对象所对应类的compareTo()方法中，并且根据compareTo()方法返回的结果来控制升序或降序排序。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 自然排序的总结
 ### 实现自然排序
@@ -870,7 +859,7 @@ public class ArrayUtil {
 /**
  * 学生类
  */
-public class Student implements Comparable&lt;Student&gt; {
+public class Student implements Comparable<Student> {
     private String name;
     private int age;
 
@@ -943,7 +932,6 @@ public class Test01 {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 定制排序（Comparator）
 ## 比较对象的大小
@@ -956,9 +944,9 @@ public class Test01 {
 ```java
 /**
  * 定义Comparator接口
- * @param &lt;T&gt; 比较对象对应的类型
+ * @param <T> 比较对象对应的类型
  */
-public interface Comparator&lt;T&gt; {
+public interface Comparator<T> {
     /**
      * 比较obj1和obj2两个对象的大小
      *   如果obj1大于obj2，则返回正数
@@ -1030,7 +1018,7 @@ public class Test01 {
 
         // 需求：按照“年龄”来比较大小
         // 1.创建Comparator接口的实现类对象，并设置按照“年龄”来比较大小
-        Comparator&lt;Student&gt; comparator1 = new Comparator<>() {
+        Comparator<Student> comparator1 = new Comparator<>() {
             /**
              * 按照“年龄”来比较学生对象的大小
              *   如果stu1.getAge()大于stu2.getAge()，则返回正数
@@ -1048,7 +1036,7 @@ public class Test01 {
 
         // 需求：按照“成绩”来比较大小
         // 1.创建Comparator接口的实现类对象，并设置按照“成绩”来比较大小
-        Comparator&lt;Student&gt; comparator2 = new Comparator<>() {
+        Comparator<Student> comparator2 = new Comparator<>() {
             /**
              * 按照“成绩”来比较学生对象的大小
              *   如果stu1.getScore()大于stu2.getScore()，则返回正数
@@ -1070,7 +1058,6 @@ public class Test01 {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 对象数组的排序
 通过自然排序，每次只能设置一种排序规则，如果想要设置多种排序规则，则就需要使用Comparator接口来实现。在Comparator接口中，我们需要明确int compare(T obj1, T obj2)方法的返回值规则，通过该方法的返回值就能确定升序或降序的排序，返回值规则如下：
@@ -1097,9 +1084,9 @@ public class ArrayUtil {
      */
     public static void sort(Object[] arr, Comparator comparator) {
         // 外侧循环：用于控制比较趟数。
-        for(int i = 0; i &lt; arr.length - 1; i++) {
+        for(int i = 0; i < arr.length - 1; i++) {
             // 内侧循环：用于每趟循环相邻两个元素比较的次数
-            for(int j = 0; j &lt; arr.length - i - 1; j++) {
+            for(int j = 0; j < arr.length - i - 1; j++) {
                 // b)如果前一个元素大于后一个元素，则交换位置
                 if(comparator.compare(arr[j], arr[j + 1]) > 0) {
                     Object temp = arr[j];
@@ -1180,7 +1167,7 @@ public class Test02 {
         arr[3] = new Student("赵六", 18, 88.0);
         arr[4] = new Student("王麻子", 22, 100.0);
         // 需求：根据学生年龄执行“升序”排序
-        ArrayUtil.sort(arr, new Comparator&lt;Student&gt;() {
+        ArrayUtil.sort(arr, new Comparator<Student>() {
             @Override
             public int compare(Student stu1, Student stu2) {
                 return stu1.getAge() - stu2.getAge();
@@ -1193,7 +1180,7 @@ public class Test02 {
 
         System.out.println("------------------------------------");
         // 需求：根据学生成绩执行“降序”排序
-        ArrayUtil.sort(arr, new Comparator&lt;Student&gt;() {
+        ArrayUtil.sort(arr, new Comparator<Student>() {
             @Override
             public int compare(Student stu1, Student stu2) {
                 return -Double.compare(stu1.getScore(), stu2.getScore());
@@ -1211,7 +1198,6 @@ public class Test02 {
 
 ![](/images/bee94b04a3ffc738.png)
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 对象数组排序优化
 在ArrayUtil类中，我们提供了sort(Object[] arr, Comparator comparator)方法，该sort()方法中要排序数组的类型不确定，并且Comparator还需设置泛型的类型，在这样的情况下就不建议使用Object类型的数组来作为形参。
@@ -1226,13 +1212,13 @@ public class ArrayUtil {
      * 冒泡排序
      * @param arr 要排序的数组
      * @param comparator 保存比较规则
-     * @param &lt;E&gt; 设置数组元素的类型
+     * @param <E> 设置数组元素的类型
      */
-    public static &lt;E&gt; void sort(E[] arr, Comparator<? super E> comparator) {
+    public static <E> void sort(E[] arr, Comparator<? super E> comparator) {
         // 外侧循环：用于控制比较趟数。
-        for(int i = 0; i &lt; arr.length - 1; i++) {
+        for(int i = 0; i < arr.length - 1; i++) {
             // 内侧循环：用于每趟循环相邻两个元素比较的次数
-            for(int j = 0; j &lt; arr.length - i - 1; j++) {
+            for(int j = 0; j < arr.length - i - 1; j++) {
                 // b)如果前一个元素大于后一个元素，则交换位置
                 if(comparator.compare(arr[j], arr[j + 1]) > 0) {
                     E temp = arr[j];
@@ -1330,7 +1316,7 @@ public class Test01 {
         arr[3] = new Student("赵六", 18, 88.0);
         arr[4] = new Student("王麻子", 22, 100.0);
         // 需求：根据学生年龄执行“升序”排序
-        Arrays.sort(arr, new Comparator&lt;Student&gt;() {
+        Arrays.sort(arr, new Comparator<Student>() {
             @Override
             public int compare(Student stu1, Student stu2) {
                 return stu1.getAge() - stu2.getAge();
@@ -1343,7 +1329,7 @@ public class Test01 {
 
         System.out.println("------------------------------------");
         // 需求：根据学生成绩执行“降序”排序
-        Arrays.sort(arr, new Comparator&lt;Student&gt;() {
+        Arrays.sort(arr, new Comparator<Student>() {
             @Override
             public int compare(Student stu1, Student stu2) {
                 return -Double.compare(stu1.getScore(), stu2.getScore());
@@ -1361,7 +1347,6 @@ public class Test01 {
 
 ![](/images/58b24ed12a9accd7.png)
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 定制排序的优点
 1. 通过实现Comparator接口，则每个类都可以定义多种排序规则，避免了Comparable接口的弊端。
@@ -1375,7 +1360,7 @@ public class Test02 {
         // 创建Integer类型的数组
         Integer[] arr = {3, 1, 5, 4, 2};
         // 对arr数组执行“降序”排序
-        Arrays.sort(arr, new Comparator&lt;Integer&gt;() {
+        Arrays.sort(arr, new Comparator<Integer>() {
             @Override
             public int compare(Integer o1, Integer o2) {
                 return -o1.compareTo(o2);

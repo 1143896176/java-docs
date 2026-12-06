@@ -117,10 +117,10 @@ java -jar sentinel-dashboard-1.8.9.jar --server.port=8888
 之前已经引入过了，在 jike-services 模块中引入的：
 
 ```xml
-&lt;dependency&gt;
-  &lt;groupId&gt;com.alibaba.cloud&lt;/groupId&gt;
-  &lt;artifactId&gt;spring-cloud-starter-alibaba-sentinel&lt;/artifactId&gt;
-&lt;/dependency&gt;
+<dependency>
+  <groupId>com.alibaba.cloud</groupId>
+  <artifactId>spring-cloud-starter-alibaba-sentinel</artifactId>
+</dependency>
 ```
 
 
@@ -1570,10 +1570,10 @@ mvn clean package -DskipTests
 **1. 在 **`**jike-services/pom.xml**`** 加依赖**：
 
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;com.alibaba.csp&lt;/groupId&gt;
-    &lt;artifactId&gt;sentinel-datasource-nacos&lt;/artifactId&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>com.alibaba.csp</groupId>
+    <artifactId>sentinel-datasource-nacos</artifactId>
+</dependency>
 ```
 
 **2. 在 **`**service-order**`** 的 **`**application.yml**`** 中，**`**spring.cloud.sentinel**`** 下添加如下配置**：

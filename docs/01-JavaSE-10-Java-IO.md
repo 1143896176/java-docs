@@ -2,7 +2,6 @@
 title: "10-Java IO"
 ---
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # File类
 ## File类的概述
@@ -73,7 +72,6 @@ System.out.println(file.lastModified());
 System.out.println(file.length());
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### File类判断功能
 | **方法名** | **描述** |
@@ -153,7 +151,6 @@ public static void main(String[] args) throws IOException {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## File类的过滤器
 通过listFiles()方法，我们可以获取到一个目录下的所有文件和文件夹，但能不能对其进行过滤呢？比如我们只想要一个目录下的指定扩展名的文件，或者包含某些关键字的文件夹呢？
@@ -236,7 +233,6 @@ public class FileDemo {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 遍历目录和文件案例
 【示例】File类的综合应用，遍历盘符下所有的目录和文件
@@ -254,7 +250,7 @@ public class FileDemo {
 	 */
 	public static void printFile(File file, int level) {
 		// 1.输出层次结构
-		for(int i = 0; i &lt; level; i++) {
+		for(int i = 0; i < level; i++) {
 			System.out.print("-");
 		}
 		// 2.输出文件或文件夹名称
@@ -307,7 +303,6 @@ public class FileDemo {
     1. 例如：我们注册一个网站会员，实际就是后台程序向数据库中写入一条记录。
 3. 将数据写到某些硬件系统中。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 数据源和流的理解
 + **数据源**：就是**水的来源或目的地**（比如水塔、水库、你家水龙头）。
@@ -351,7 +346,6 @@ public class FileDemo {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## IO流的分类和体系
 ### 按流的方向分类
@@ -395,7 +389,6 @@ OutputStream类中常见的方法：
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## FileOutputStream类
 FileOutputStream类属于OutputStream抽象类的实现类，在FileOutputStream类中没有新增别的方法，因此该类使用的都是OutputStream抽象类的方法。 
@@ -486,7 +479,6 @@ int read(): 读取一个字节的数据。读取成功，则返回读取的字�
 
 int read(byte[]): 读取一定量的字节数，并存储到字节数组中。读取成功，则返回读取的字节的个数；读取失败，则返回-1。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## FileInputStream类
 FileInputStream类属于InputStream抽象类的实现类，并且在FileInputStream类中没有新增任何方法，因此该类使用的都是InputStream抽象类的方法。 
@@ -532,7 +524,6 @@ public class FileInputStreamDemo {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 读取数据 read(byte[])方法
 在读取文件中的数据时，调用read()方法，每次只能读取一个字节太麻烦，于是我们可以定义数组作为临时的存储容器，这时可以调用重载的read(char[] ch)方法，每次就可以读取多个字节。
@@ -616,7 +607,6 @@ public class FileInputStreamDemo {
 2. GBK：英文字符占用一个字节，中文字符占用两个字节。
 3. Unicode：每个字符都是占用两个字节！
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 字节流文件拷贝案例
 思路：读取一个已有的数据，并将这些读到的数据写入到另一个文件中。
@@ -663,7 +653,6 @@ public class FileCopyDemo {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 字符流
 字节流可以操作任意格式的文件（例如：视频文件、音乐文件、文本文件和*.doc文件等），但是字符流只能操作文本文件（例如：以.txt和.java后缀的文件）。
@@ -711,7 +700,6 @@ public class FileWriteDemo {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 给文件中续写
 发现在FileWriter的构造方法中，可以接受一个boolean类型的参数值，如果参数值为true，就会在文件末位继续添加内容。
@@ -756,7 +744,6 @@ read(): 读取单个字符并返回。读取成功，则返回字符对应的正
 
 read(char[]): 将数据读取到字符数组中。读取成功，则返回读取字符的个数，读取失败，则返回-1。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## FileReader类
 FileReader类属于Reader抽象类的实现类，在FileReader类中没有新增任何方法。
@@ -802,7 +789,6 @@ public class FileReaderDemo01 {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 读取数据 read(char[])方法
 在读取文件中的数据时，调用read()方法，每次只能读取一个字符，太麻烦了，于是我们可以定义数组作为临时的存储容器，这时可以调用重载的read(char[])方法，一次可以读取多个字符。
@@ -889,7 +875,6 @@ public class FileWriterReaderDemo {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 缓冲流
 ## 缓冲流概述
@@ -975,7 +960,6 @@ public class BufferedByteDemo {
 
 关闭缓冲流的时候，我们查看API底层源码，可知关闭缓冲流的方法时，方法内部已经实现对字节流的关闭，所以此处我们只需要关闭缓冲流即可。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### BufferedInputStream类
 BufferedInputStream类属于InputStream抽象类的实现类，在BufferedInputStream类中没有新增任何方法。
@@ -1075,7 +1059,6 @@ public class BufferedByteDemo {
 
 思考：使用【节点流】和【缓冲流】分别实现文件的拷贝操作，感受两者的工作效率差别。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 字符缓冲流
 为了提高字符流读写的效率，引入了缓冲机制，进行字符批量的读写，提高了单个字符读写的效率。BufferedReader类用于加快读取字符的速度，BufferedWriter类用于加快写入的速度。
@@ -1123,7 +1106,7 @@ public class BufferedCharDemo {
             Writer w = new FileWriter("demo.txt");
             bw = new BufferedWriter(w);
             // 存储数据
-            for(int i = 0; i &lt; 5; i++) {
+            for(int i = 0; i < 5; i++) {
                 bw.write("你好啊");
                 // 添加换行符
                 bw.newLine();
@@ -1157,7 +1140,6 @@ flush(): 将流中的缓冲区缓冲的数据刷新到目的地中，刷新后�
 
 close(): 关闭资源，但在关闭前会将缓冲区中的数据先刷新到目的地，否则丢失数据，然后在关闭流。关闭流之后就不能再做write()或flush()操作，否则抛出异常。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### BufferedReader类
 BufferedReader类属于Reader抽象类的实现类，在BufferedReader类中新增了readLine()方法。
@@ -1260,7 +1242,6 @@ public class BufferedCharDemo {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 转换流
 **InputStreamReader（专门负责解码）：将字节输入流（InputStream）按指定字符集****解码****为字符输入流（Reader）。**
@@ -1339,7 +1320,6 @@ public class Test {
 | **2. 转换类型** | 把字节流（InputStream/OutputStream）“升级”成字符流（Reader/Writer） |
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## InputStreamReader类
 InputStreamReader属于Reader抽象类的实现类，将输入的字节流变为字符流，即：将一个字节流的输入对象变为字符流的输入对象。
@@ -1424,7 +1404,6 @@ public class OutputStreamWriterDemo {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## FileReader和FileWriter
 FileReader并不是Reader的直接子类，而是InputStreamReader的子类；FileWriter也并不直接是Writer的子类，而是OutputStreamWriter的子类。
@@ -1544,7 +1523,6 @@ bw.flush(); // 不能忘！
 
 ****
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## PrintStream
 ### 构造方法
@@ -1618,7 +1596,6 @@ public class DateFormatExample {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## PrintWriter
 **PrintStream** ：底层以字节方式输出。JDK1.0 出现的。
@@ -1646,7 +1623,7 @@ public class PrintWriterDemo {
 		// 创建字符打印流对象,并设置为自定刷新
 		PrintWriter pw = new PrintWriter(writer, true);
 		// 存储数据
-		for(int i = 0; i &lt; 10; i++) {
+		for(int i = 0; i < 10; i++) {
 			pw.println("hello world");
 		}
 		pw.close();
@@ -1671,7 +1648,6 @@ public class PrintWriterDemo {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 标准输入&输出流
 Java通过系统类System实现标准输入&输出的功能，定义了3个流变量：in、out和err。这三个流在Java中都定义为静态变量，可以直接通过System类进行调用。System.in表示标准输入，通常指从键盘输入数据；System.out表示标准输出，通常指把数据输出到控制台或者屏幕；System.err表示标准错误输出，通常指把数据输出到控制台或者屏幕。
@@ -1694,8 +1670,8 @@ public class InputStreamDemo {
 		byte[] by = new byte[1024];
 		int count = in.read(by);
 		// 遍历输出读取到的内容
-		for(int i = 0; i &lt; count; i++) {
-			System.out.println("--&gt;" + by[i]);
+		for(int i = 0; i < count; i++) {
+			System.out.println("-->" + by[i]);
 		}
 		// 注意：通过System.in获取到的标准输入流不用关闭！
 	}
@@ -1740,7 +1716,7 @@ public class InputStreamReaderTest {
 	public static void main(String[] args) throws IOException {		
 		// 创建一个字符输出流，明确目标文件
 		BufferedWriter bw = new BufferedWriter(new FileWriter("E://a.txt"));
-		// 字节流--&gt;字符流
+		// 字节流-->字符流
 		InputStreamReader isr = new InputStreamReader(System.in);
 		// 创建一个字符输入缓冲流，方便读取键盘输入的一行数据
 		BufferedReader br = new BufferedReader(isr);
@@ -1812,7 +1788,6 @@ public class PrintStreamTest {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 数据流
 ## 数据流概述
@@ -1910,7 +1885,6 @@ public class DataStreamTest {
 
 要用DataInputStream读取文件，这个文件必须是由DataOutputStream 写出的，否则会抛出EOFException异常，因为DataOutputStream 在写出的时候会做一些特殊标记，只有DataInputStream 才能成功的读取。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 对象流
 ## 对象流概述
@@ -1995,7 +1969,6 @@ public class ObjectStreanTest {
 
 对象流不仅可以读写对象，还可以读写基本数据类型。使用对象流读写对象时，该对象必须实现序列化与反序列化，系统提供的类（如Date和String等）已经实现了序列化接口，但是自定义类必须手动实现序列化接口。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 序列化和反序列化
 ### 序列化和反序列化概述
@@ -2087,8 +2060,8 @@ public class ObjectOutputStreamTest {
 			// 给操作文件对象加入写入对象功能
 			oos = new ObjectOutputStream(fos);
 			// 把需要持久化的Student对象添加进入List中
-			ArrayList&lt;Student&gt; list = new ArrayList&lt;Student&gt;();
-			for (int i = 0; i &lt; 5; i++) {
+			ArrayList<Student> list = new ArrayList<Student>();
+			for (int i = 0; i < 5; i++) {
 				list.add(new Student("小明" + i, 18 + i));
 			}
 			// 调用了写入对象的方法，进行持久化操作
@@ -2162,8 +2135,8 @@ public class ObjectInputStreamTest {
 			// 建立用于读取对象的功能对象。
 			ois = new ObjectInputStream(fis);
 			// 读取list集合
-			ArrayList&lt;Student&gt; list = (ArrayList&lt;Student&gt;)ois.readObject();
-			for (int i = 0; i &lt; list.size(); i++) {
+			ArrayList<Student> list = (ArrayList<Student>)ois.readObject();
+			for (int i = 0; i < list.size(); i++) {
 				Student p = list.get(i);
 				System.out.println(p.getName() + " " + p.getAge());
 			}
@@ -2186,7 +2159,6 @@ public class ObjectInputStreamTest {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 序列化接口（Serializable ）
 当一个对象要能被序列化，这个对象所属的类必须实现java.io.Serializable 接口，否则会抛出java.io.NotSerializableException 异常。
@@ -2240,7 +2212,6 @@ class Student implements Serializable {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 瞬态关键字 （transient）
 当一个类的对象需要被序列化时，某些成员变量无需被序列化，这时不需要序列化的成员变量可以使用关键字transient修饰。只要被transient修饰的成员变量，序列化时这个成员变量就不会被序列化。
@@ -2373,7 +2344,6 @@ public class ArrayStreamTest {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 操作配置文件
 ## 配置文件的概述 
@@ -2483,7 +2453,6 @@ public static void main(String[] args) {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 复制文件夹案例
 复制文件夹中的所有文件和文件夹到另一个文件夹中，因为这个需求相对比较简单，这里就直接上代码了。
@@ -2590,7 +2559,6 @@ public static void main(String[] args) {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 装饰器模式
 ## 问题场景：给动物添加能力
@@ -2694,7 +2662,6 @@ public abstract class AbilityDecorator implements Animal {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 第四步：实现具体能力装饰器
 **装饰器1：飞行能力**
@@ -2798,7 +2765,6 @@ public class AnimalDemo {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 装饰器模式核心要点
 ### 四大角色
@@ -2865,7 +2831,6 @@ dragonCat.breatheFire();
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 一个疑惑
 功能扩展直接实现接口不就行了吗？比如有 3 个功能扩展，那定义 3 个接口就可以了吧？想有 2 个功能实现 2 个接口，想有 3 个功能实现 3 个接口不就行了吗？为什么还弄一个装饰器模式？

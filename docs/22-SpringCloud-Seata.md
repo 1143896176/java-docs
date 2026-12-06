@@ -130,60 +130,60 @@ public class AccountServiceImpl implements AccountService{
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+    <modelVersion>4.0.0</modelVersion>
     
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
       
-        &lt;!--注意spring boot的版本，更高版本可能不兼容。--&gt;
-        &lt;version&gt;3.5.0&lt;/version&gt;
+        <!--注意spring boot的版本，更高版本可能不兼容。-->
+        <version>3.5.0</version>
       
-        &lt;relativePath/&gt;
+        <relativePath/>
     
-    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
-    &lt;artifactId&gt;procure-chain&lt;/artifactId&gt;
-    &lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
-    &lt;name&gt;procure-chain&lt;/name&gt;
-    &lt;!--打包方式--&gt;
+    <groupId>com.jkweilai</groupId>
+    <artifactId>procure-chain</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>procure-chain</name>
+    <!--打包方式-->
     pom
-    &lt;description&gt;procure-chain&lt;/description&gt;
+    <description>procure-chain</description>
 
-    &lt;!--版本统一管理--&gt;
+    <!--版本统一管理-->
     
-        &lt;java.version&gt;21&lt;/java.version&gt;
+        <java.version>21</java.version>
         UTF-8
-        &lt;spring-cloud.version&gt;2025.0.0&lt;/spring-cloud.version&gt;
-        &lt;spring-cloud-alibaba.version&gt;2025.0.0.0&lt;/spring-cloud-alibaba.version&gt;
+        <spring-cloud.version>2025.0.0</spring-cloud.version>
+        <spring-cloud-alibaba.version>2025.0.0.0</spring-cloud-alibaba.version>
     
 
-    &lt;!--依赖统一管理--&gt;
-    &lt;dependencyManagement&gt;
-        &lt;dependencies&gt;
-            &lt;dependency&gt;
-                &lt;groupId&gt;org.springframework.cloud&lt;/groupId&gt;
-                &lt;artifactId&gt;spring-cloud-dependencies&lt;/artifactId&gt;
-                &lt;version&gt;${spring-cloud.version}&lt;/version&gt;
-                &lt;type&gt;pom&lt;/type&gt;
-                &lt;scope&gt;import&lt;/scope&gt;
-            &lt;/dependency&gt;
-            &lt;dependency&gt;
-                &lt;groupId&gt;com.alibaba.cloud&lt;/groupId&gt;
-                &lt;artifactId&gt;spring-cloud-alibaba-dependencies&lt;/artifactId&gt;
-                &lt;version&gt;${spring-cloud-alibaba.version}&lt;/version&gt;
-                &lt;type&gt;pom&lt;/type&gt;
-                &lt;scope&gt;import&lt;/scope&gt;
-            &lt;/dependency&gt;
-        &lt;/dependencies&gt;
-    &lt;/dependencyManagement&gt;
+    <!--依赖统一管理-->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-alibaba-dependencies</artifactId>
+                <version>${spring-cloud-alibaba.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
-    &lt;build&gt;
+    <build>
         
             
-                &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-                &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
             
         
-    &lt;/build&gt;
+    </build>
 
 
 
@@ -207,21 +207,21 @@ public class AccountServiceImpl implements AccountService{
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+    <modelVersion>4.0.0</modelVersion>
     
-        &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
-        &lt;artifactId&gt;procure-chain&lt;/artifactId&gt;
-        &lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
+        <groupId>com.jkweilai</groupId>
+        <artifactId>procure-chain</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
     
 
-    &lt;!--打包方式--&gt;
+    <!--打包方式-->
     pom
 
-    &lt;artifactId&gt;services&lt;/artifactId&gt;
+    <artifactId>services</artifactId>
 
     
-        &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
-        &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
         UTF-8
     
 
@@ -247,24 +247,24 @@ public class AccountServiceImpl implements AccountService{
 可以在 services 模块中引入公共依赖，在 pom.xml 中添加以下配置：
 
 ```xml
-&lt;dependencies&gt;
-    &lt;!--注册中心：服务注册与服务发现 Spring Cloud Alibaba Nacos--&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;com.alibaba.cloud&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-cloud-starter-alibaba-nacos-discovery&lt;/artifactId&gt;
-    &lt;/dependency&gt;
-    &lt;!--远程调用 Spring Cloud OpenFeign--&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.springframework.cloud&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-cloud-starter-openfeign&lt;/artifactId&gt;
-    &lt;/dependency&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
-        &lt;artifactId&gt;lombok&lt;/artifactId&gt;
-        &lt;!-- 仅用于编译时的注解处理 --&gt;
-        &lt;scope&gt;annotationProcessor&lt;/scope&gt;
-    &lt;/dependency&gt;
-&lt;/dependencies&gt;
+<dependencies>
+    <!--注册中心：服务注册与服务发现 Spring Cloud Alibaba Nacos-->
+    <dependency>
+        <groupId>com.alibaba.cloud</groupId>
+        <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+    </dependency>
+    <!--远程调用 Spring Cloud OpenFeign-->
+    <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-openfeign</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>org.projectlombok</groupId>
+        <artifactId>lombok</artifactId>
+        <!-- 仅用于编译时的注解处理 -->
+        <scope>annotationProcessor</scope>
+    </dependency>
+</dependencies>
 ```
 
 这样所有子服务自动引入 services 中的依赖。
@@ -273,12 +273,12 @@ public class AccountServiceImpl implements AccountService{
 1. **每个服务均为 web 项目，添加 web 启动器。**
 
 ```xml
-&lt;dependencies&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
-    &lt;/dependency&gt;
-&lt;/dependencies&gt;
+<dependencies>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+</dependencies>
 ```
 
 
@@ -429,10 +429,10 @@ public class PayableMainApplication {
 **第二步：在 services 模块引入单元测试**
 
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-    &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-test</artifactId>
+</dependency>
 ```
 
 
@@ -459,11 +459,11 @@ public class DiscoveryClientTest {
     @Test
     public void testDiscoveryClient() {
         // 获取所有的服务名
-        List&lt;String&gt; services = discoveryClient.getServices();
+        List<String> services = discoveryClient.getServices();
         // 遍历服务名
         for (String service : services) {
             // 根据服务名获取所有的服务实例
-            List&lt;ServiceInstance&gt; instances = discoveryClient.getInstances(service);
+            List<ServiceInstance> instances = discoveryClient.getInstances(service);
             // 遍历服务实例
             instances.forEach(serviceInstance -> {
                 String host = serviceInstance.getHost();
@@ -606,12 +606,12 @@ VALUES
 **model 中引入 lombok 依赖：**
 
 ```xml
-&lt;dependencies&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
-        &lt;artifactId&gt;lombok&lt;/artifactId&gt;
-    &lt;/dependency&gt;
-&lt;/dependencies&gt;
+<dependencies>
+    <dependency>
+        <groupId>org.projectlombok</groupId>
+        <artifactId>lombok</artifactId>
+    </dependency>
+</dependencies>
 ```
 
 
@@ -700,11 +700,11 @@ public class AccountPayable {
 在 services 模块引入 model 依赖。这样在所有的微服务中都可以使用这些实体类了
 
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
-    &lt;artifactId&gt;model&lt;/artifactId&gt;
-    &lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>com.jkweilai</groupId>
+    <artifactId>model</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+</dependency>
 ```
 
 
@@ -712,18 +712,18 @@ public class AccountPayable {
 另外，在 services 模块中继续引入 mybatis 和 mysql 依赖，为后续功能做准备：
 
 ```xml
-&lt;!--mybatis的启动器--&gt;
-&lt;dependency&gt;
-    &lt;groupId&gt;org.mybatis.spring.boot&lt;/groupId&gt;
-    &lt;artifactId&gt;mybatis-spring-boot-starter&lt;/artifactId&gt;
-    &lt;version&gt;3.0.3&lt;/version&gt;
-&lt;/dependency&gt;
-&lt;!--mysql的驱动依赖--&gt;
-&lt;dependency&gt;
-    &lt;groupId&gt;com.mysql&lt;/groupId&gt;
-    &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
-    &lt;scope&gt;runtime&lt;/scope&gt;
-&lt;/dependency&gt;
+<!--mybatis的启动器-->
+<dependency>
+    <groupId>org.mybatis.spring.boot</groupId>
+    <artifactId>mybatis-spring-boot-starter</artifactId>
+    <version>3.0.3</version>
+</dependency>
+<!--mysql的驱动依赖-->
+<dependency>
+    <groupId>com.mysql</groupId>
+    <artifactId>mysql-connector-j</artifactId>
+    <scope>runtime</scope>
+</dependency>
 ```
 
 # 采购入库服务实现
@@ -760,16 +760,16 @@ public class OrderMainApplication {
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-&lt;mapper namespace="com.jkweilai.order.mapper.PurchaseOrderMapper"&gt;
+<mapper namespace="com.jkweilai.order.mapper.PurchaseOrderMapper">
 
-    &lt;insert id="insert" useGeneratedKeys="true" keyProperty="id"&gt;
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO `purchase_orders`
         (`supplier_id`, `product_id`, `quantity`, `total_amount`, `status`, `create_time`)
         VALUES
         (#{supplierId}, #{productId}, #{quantity}, #{totalAmount}, #{status}, #{createTime})
-    &lt;/insert&gt;
+    </insert>
 
-&lt;/mapper&gt;
+</mapper>
 ```
 
 ## 编写 application.yml 配置
@@ -960,21 +960,21 @@ public interface InventoryStockMapper {
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-&lt;mapper namespace="com.jkweilai.stock.mapper.InventoryStockMapper"&gt;
+<mapper namespace="com.jkweilai.stock.mapper.InventoryStockMapper">
 
-    &lt;select id="selectByProductId" resultType="InventoryStock"&gt;
+    <select id="selectByProductId" resultType="InventoryStock">
         select * from inventory_stock where product_id = #{productId}
-    &lt;/select&gt;
+    </select>
 
-    &lt;insert id="insert"&gt;
+    <insert id="insert">
         insert into inventory_stock(product_id, stock) values(#{productId}, #{stock})
-    &lt;/insert&gt;
+    </insert>
 
-    &lt;update id="update"&gt;
+    <update id="update">
         update inventory_stock set stock = #{stock} where product_id = #{productId}
-    &lt;/update&gt;
+    </update>
 
-&lt;/mapper&gt;
+</mapper>
 ```
 
 
@@ -1177,15 +1177,15 @@ public interface AccountPayableMapper {
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-&lt;mapper namespace="com.jkweilai.payable.mapper.AccountPayableMapper"&gt;
+<mapper namespace="com.jkweilai.payable.mapper.AccountPayableMapper">
 
-    &lt;insert id="insert" useGeneratedKeys="true" keyProperty="id"&gt;
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
         insert into accounts_payable(order_id,amount,status,create_time)
         values
         (#{orderId},#{amount},#{status},#{createTime})
-    &lt;/insert&gt;
+    </insert>
 
-&lt;/mapper&gt;
+</mapper>
 ```
 
 
@@ -1373,10 +1373,10 @@ public class OrchestratorMainApplication {
 另外，对于协调服务来说需要引入负载均衡的依赖：
 
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;org.springframework.cloud&lt;/groupId&gt;
-    &lt;artifactId&gt;spring-cloud-starter-loadbalancer&lt;/artifactId&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-loadbalancer</artifactId>
+</dependency>
 ```
 
 ## 定义 FeignClient
@@ -1688,7 +1688,7 @@ Seata 官方文档地址：[https://seata.apache.org/zh-cn/](https://seata.apach
 
 ```java
 public class GlobalLockManager {
-    private ConcurrentHashMap&lt;String, String&gt; lockMap = new ConcurrentHashMap<>();
+    private ConcurrentHashMap<String, String> lockMap = new ConcurrentHashMap<>();
     
     // 申请锁的关键方法
     public boolean tryLock(String xid, String lockKey) {
@@ -1839,10 +1839,10 @@ service.vgroupMapping.procure_chain_tx_group=default
 **所有需要参与分布式事务的服务**都需要添加：在 `services`中引入
 
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;com.alibaba.cloud&lt;/groupId&gt;
-    &lt;artifactId&gt;spring-cloud-starter-alibaba-seata&lt;/artifactId&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>com.alibaba.cloud</groupId>
+    <artifactId>spring-cloud-starter-alibaba-seata</artifactId>
+</dependency>
 ```
 
 引入 Seata 客户端（Seata 客户端包括 RM 和 TM）。

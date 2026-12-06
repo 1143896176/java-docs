@@ -227,7 +227,7 @@ _(注：如果 _`nmcli connection modify`_ 报错找不到 ens33，请把命令�
 为了后续集群通信顺畅，在 `master`、`node1`、`node2` 上都执行以下命令：
 
 ```bash
-cat >> /etc/hosts <&lt;EOF
+cat >> /etc/hosts <<EOF
 192.168.48.200 master
 192.168.48.201 node1
 192.168.48.202 node2
@@ -286,14 +286,14 @@ mkdir -p /etc/containerd/certs.d/docker.io
 mkdir -p /etc/containerd/certs.d/registry.k8s.io
 
 # 2. 配置 Docker Hub 加速
-cat > /etc/containerd/certs.d/docker.io/hosts.toml <&lt;EOF
+cat > /etc/containerd/certs.d/docker.io/hosts.toml <<EOF
 server = "https://registry-1.docker.io"
 [host."https://docker.m.daocloud.io"]
   capabilities = ["pull", "resolve"]
 EOF
 
 # 3. 配置 K8s 官方镜像仓库加速
-cat > /etc/containerd/certs.d/registry.k8s.io/hosts.toml <&lt;EOF
+cat > /etc/containerd/certs.d/registry.k8s.io/hosts.toml <<EOF
 server = "https://registry.k8s.io"
 [host."https://k8s.m.daocloud.io"]
   capabilities = ["pull", "resolve"]
@@ -327,7 +327,7 @@ tar -zxvf crictl.tar.gz -C /usr/local/bin/
 rm -f crictl.tar.gz
 
 # 创建 crictl 配置文件，指定 containerd 的 socket 路径
-cat > /etc/crictl.yaml <&lt;EOF
+cat > /etc/crictl.yaml <<EOF
 runtime-endpoint: unix:///run/containerd/containerd.sock
 image-endpoint: unix:///run/containerd/containerd.sock
 timeout: 10
@@ -408,7 +408,7 @@ Kubernetes 的网络通信（特别是 CNI 网络插件）依赖底层的网桥�
 
 ```shell
 # 1. 加载必需的内核模块（br_netfilter 用于网桥过滤，overlay 用于容器网络）
-cat <&lt;EOF | sudo tee /etc/modules-load.d/k8s.conf
+cat <<EOF | sudo tee /etc/modules-load.d/k8s.conf
 overlay
 br_netfilter
 EOF
@@ -418,7 +418,7 @@ sudo modprobe overlay
 sudo modprobe br_netfilter
 
 # 2. 配置网络参数（开启网桥的 iptables 过滤和 IPv4 转发）
-cat <&lt;EOF | sudo tee /etc/sysctl.d/k8s.conf
+cat <<EOF | sudo tee /etc/sysctl.d/k8s.conf
 net.bridge.bridge-nf-call-iptables  = 1
 net.bridge.bridge-nf-call-ip6tables = 1
 net.ipv4.ip_forward                 = 1
@@ -483,7 +483,7 @@ _所有机器（master、node1、node2）执行以下操作_
 由于 CentOS Stream 10 系统较新，旧版 K8s 源已停止维护。我们使用阿里云的新版镜像源，这里安装当前稳定且兼容性好的 **v1.30** 版本。
 
 ```bash
-cat <&lt;EOF | sudo tee /etc/yum.repos.d/kubernetes.repo
+cat <<EOF | sudo tee /etc/yum.repos.d/kubernetes.repo
 [kubernetes]
 name=Kubernetes
 baseurl=https://mirrors.aliyun.com/kubernetes-new/core/stable/v1.30/rpm/
@@ -599,8 +599,8 @@ kubeadm token create --print-join-command
 _把刚才在 master 上复制的那行命令，直接粘贴运行_
 
 ```shell
-kubeadm join 192.168.48.200:6443 --token &lt;你的token&gt; \
-        --discovery-token-ca-cert-hash sha256:&lt;你的hash&gt;
+kubeadm join 192.168.48.200:6443 --token <你的token> \
+        --discovery-token-ca-cert-hash sha256:<你的hash>
 ```
 
 **第 2 步：回 master 验货**
@@ -706,7 +706,7 @@ Headlamp 的镜像位于 `ghcr.io`，国内无法直接拉取。需要在 contai
 mkdir -p /etc/containerd/certs.d/ghcr.io
 
 # 2. 配置 ghcr.io 加速（使用 1ms.run 加速源）
-cat > /etc/containerd/certs.d/ghcr.io/hosts.toml <&lt;EOF
+cat > /etc/containerd/certs.d/ghcr.io/hosts.toml <<EOF
 server = "https://ghcr.io"
 
 [host."https://ghcr.1ms.run"]
@@ -1100,7 +1100,7 @@ kubectl describe pod myapp
 kubectl get pod -o wide myapp
 # 输出示例：
 # NAME    READY   STATUS    RESTARTS   AGE   IP            NODE    NOMINATED NODE   READINESS GATES
-# myapp   2/2     Running   0          21s   10.244.2.11   node2   &lt;none&gt;           &lt;none&gt;
+# myapp   2/2     Running   0          21s   10.244.2.11   node2   <none>           <none>
 
 
 # 访问 Pod IP 即可看到 Nginx 页面（说明 Pod 内 Nginx 容器正常工作）
@@ -2807,36 +2807,36 @@ kubectl exec -it redis-volume-pod -- cat /etc/redis-secret/redis-password
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+    <modelVersion>4.0.0</modelVersion>
     
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
-        &lt;version&gt;3.3.2&lt;/version&gt;
-        &lt;relativePath/&gt;
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.2</version>
+        <relativePath/>
     
-    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
-    &lt;artifactId&gt;micro-k8s-demo&lt;/artifactId&gt;
-    &lt;version&gt;1.0.0&lt;/version&gt;
+    <groupId>com.jkweilai</groupId>
+    <artifactId>micro-k8s-demo</artifactId>
+    <version>1.0.0</version>
     pom
-    &lt;modules&gt;
-        &lt;module&gt;item-service&lt;/module&gt;
-        &lt;module&gt;order-service&lt;/module&gt;
-    &lt;/modules&gt;
+    <modules>
+        <module>item-service</module>
+        <module>order-service</module>
+    </modules>
     
-        &lt;java.version&gt;21&lt;/java.version&gt;
-        &lt;spring-cloud.version&gt;2023.0.3&lt;/spring-cloud.version&gt;
+        <java.version>21</java.version>
+        <spring-cloud.version>2023.0.3</spring-cloud.version>
     
-    &lt;dependencyManagement&gt;
-        &lt;dependencies&gt;
-            &lt;dependency&gt;
-                &lt;groupId&gt;org.springframework.cloud&lt;/groupId&gt;
-                &lt;artifactId&gt;spring-cloud-dependencies&lt;/artifactId&gt;
-                &lt;version&gt;${spring-cloud.version}&lt;/version&gt;
-                &lt;type&gt;pom&lt;/type&gt;
-                &lt;scope&gt;import&lt;/scope&gt;
-            &lt;/dependency&gt;
-        &lt;/dependencies&gt;
-    &lt;/dependencyManagement&gt;
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
 
 ```
@@ -2850,30 +2850,30 @@ kubectl exec -it redis-volume-pod -- cat /etc/redis-secret/redis-password
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
     
-        &lt;artifactId&gt;micro-k8s-demo&lt;/artifactId&gt;
-        &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
-        &lt;version&gt;1.0.0&lt;/version&gt;
+        <artifactId>micro-k8s-demo</artifactId>
+        <groupId>com.jkweilai</groupId>
+        <version>1.0.0</version>
     
-    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
-    &lt;artifactId&gt;item-service&lt;/artifactId&gt;
-    &lt;dependencies&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
-        &lt;/dependency&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
-        &lt;/dependency&gt;
-    &lt;/dependencies&gt;
-    &lt;build&gt;
+    <modelVersion>4.0.0</modelVersion>
+    <artifactId>item-service</artifactId>
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+        </dependency>
+    </dependencies>
+    <build>
         
             
-                &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-                &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
             
         
-    &lt;/build&gt;
+    </build>
 
 
 ```
@@ -2920,35 +2920,35 @@ server:
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
     
-        &lt;artifactId&gt;micro-k8s-demo&lt;/artifactId&gt;
-        &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
-        &lt;version&gt;1.0.0&lt;/version&gt;
+        <artifactId>micro-k8s-demo</artifactId>
+        <groupId>com.jkweilai</groupId>
+        <version>1.0.0</version>
     
-    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
-    &lt;artifactId&gt;order-service&lt;/artifactId&gt;
-    &lt;dependencies&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
-        &lt;/dependency&gt;
-        &lt;!-- 引入 OpenFeign 用于调用商品服务 --&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.cloud&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-cloud-starter-openfeign&lt;/artifactId&gt;
-        &lt;/dependency&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
-        &lt;/dependency&gt;
-    &lt;/dependencies&gt;
-    &lt;build&gt;
+    <modelVersion>4.0.0</modelVersion>
+    <artifactId>order-service</artifactId>
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <!-- 引入 OpenFeign 用于调用商品服务 -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-openfeign</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+        </dependency>
+    </dependencies>
+    <build>
         
             
-                &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-                &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
             
         
-    &lt;/build&gt;
+    </build>
 
 
 ```
@@ -3061,30 +3061,30 @@ ENTRYPOINT ["java", "-jar", "/app.jar"]
 
 ```xml
 
-    &lt;groupId&gt;com.spotify&lt;/groupId&gt;
-    &lt;artifactId&gt;docker-maven-plugin&lt;/artifactId&gt;
-    &lt;version&gt;1.2.2&lt;/version&gt;
-    &lt;executions&gt;
-        &lt;execution&gt;
-            &lt;id&gt;build-image&lt;/id&gt;
-            &lt;!-- Maven 打包后，自动执行 docker build 构建镜像 --&gt;
+    <groupId>com.spotify</groupId>
+    <artifactId>docker-maven-plugin</artifactId>
+    <version>1.2.2</version>
+    <executions>
+        <execution>
+            <id>build-image</id>
+            <!-- Maven 打包后，自动执行 docker build 构建镜像 -->
             package
-            &lt;goals&gt;
-                &lt;goal&gt;build&lt;/goal&gt;
-            &lt;/goals&gt;
-        &lt;/execution&gt;
-    &lt;/executions&gt;
-    &lt;configuration&gt;
-        &lt;!-- 指定远程 Docker API 地址（你的 master 节点 IP） --&gt;
-        &lt;dockerHost&gt;http://192.168.48.200:2375&lt;/dockerHost&gt;
-        &lt;!-- 指定生成的镜像名称和版本 --&gt;
-        &lt;imageName&gt;item-service&lt;/imageName&gt;
-        &lt;imageTags&gt;
-            &lt;imageTag&gt;v1.0&lt;/imageTag&gt;
-        &lt;/imageTags&gt;
-        &lt;!-- 指定 Dockerfile 的位置为当前项目根目录 --&gt;
-        &lt;dockerDirectory&gt;${project.basedir}&lt;/dockerDirectory&gt;
-    &lt;/configuration&gt;
+            <goals>
+                <goal>build</goal>
+            </goals>
+        </execution>
+    </executions>
+    <configuration>
+        <!-- 指定远程 Docker API 地址（你的 master 节点 IP） -->
+        <dockerHost>http://192.168.48.200:2375</dockerHost>
+        <!-- 指定生成的镜像名称和版本 -->
+        <imageName>item-service</imageName>
+        <imageTags>
+            <imageTag>v1.0</imageTag>
+        </imageTags>
+        <!-- 指定 Dockerfile 的位置为当前项目根目录 -->
+        <dockerDirectory>${project.basedir}</dockerDirectory>
+    </configuration>
 
 
 ```
@@ -3093,30 +3093,30 @@ ENTRYPOINT ["java", "-jar", "/app.jar"]
 
 ```xml
 
-    &lt;groupId&gt;com.spotify&lt;/groupId&gt;
-    &lt;artifactId&gt;docker-maven-plugin&lt;/artifactId&gt;
-    &lt;version&gt;1.2.2&lt;/version&gt;
-    &lt;executions&gt;
-        &lt;execution&gt;
-            &lt;id&gt;build-image&lt;/id&gt;
-            &lt;!-- Maven 打包后，自动执行 docker build 构建镜像 --&gt;
+    <groupId>com.spotify</groupId>
+    <artifactId>docker-maven-plugin</artifactId>
+    <version>1.2.2</version>
+    <executions>
+        <execution>
+            <id>build-image</id>
+            <!-- Maven 打包后，自动执行 docker build 构建镜像 -->
             package
-            &lt;goals&gt;
-                &lt;goal&gt;build&lt;/goal&gt;
-            &lt;/goals&gt;
-        &lt;/execution&gt;
-    &lt;/executions&gt;
-    &lt;configuration&gt;
-        &lt;!-- 指定远程 Docker API 地址（你的 master 节点 IP） --&gt;
-        &lt;dockerHost&gt;http://192.168.48.200:2375&lt;/dockerHost&gt;
-        &lt;!-- 指定生成的镜像名称和版本 --&gt;
-        &lt;imageName&gt;order-service&lt;/imageName&gt;
-        &lt;imageTags&gt;
-            &lt;imageTag&gt;v1.0&lt;/imageTag&gt;
-        &lt;/imageTags&gt;
-        &lt;!-- 指定 Dockerfile 的位置为当前项目根目录 --&gt;
-        &lt;dockerDirectory&gt;${project.basedir}&lt;/dockerDirectory&gt;
-    &lt;/configuration&gt;
+            <goals>
+                <goal>build</goal>
+            </goals>
+        </execution>
+    </executions>
+    <configuration>
+        <!-- 指定远程 Docker API 地址（你的 master 节点 IP） -->
+        <dockerHost>http://192.168.48.200:2375</dockerHost>
+        <!-- 指定生成的镜像名称和版本 -->
+        <imageName>order-service</imageName>
+        <imageTags>
+            <imageTag>v1.0</imageTag>
+        </imageTags>
+        <!-- 指定 Dockerfile 的位置为当前项目根目录 -->
+        <dockerDirectory>${project.basedir}</dockerDirectory>
+    </configuration>
 
 
 ```
@@ -3503,18 +3503,18 @@ mvn -v
 # 直接覆盖 Maven 的 settings.xml，配置阿里云镜像加速依赖下载
 cat <<'EOF' > /usr/local/maven/conf/settings.xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
           xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0 https://maven.apache.org/xsd/settings-1.2.0.xsd">
-  &lt;mirrors&gt;
-    &lt;mirror&gt;
-      &lt;id&gt;aliyunmaven&lt;/id&gt;
-      &lt;mirrorOf&gt;*&lt;/mirrorOf&gt;
-      &lt;name&gt;阿里云公共仓库&lt;/name&gt;
-      &lt;url&gt;https://maven.aliyun.com/repository/public&lt;/url&gt;
-    &lt;/mirror&gt;
-  &lt;/mirrors&gt;
-&lt;/settings&gt;
+  <mirrors>
+    <mirror>
+      <id>aliyunmaven</id>
+      <mirrorOf>*</mirrorOf>
+      <name>阿里云公共仓库</name>
+      <url>https://maven.aliyun.com/repository/public</url>
+    </mirror>
+  </mirrors>
+</settings>
 EOF
 ```
 

@@ -145,28 +145,28 @@ console.log(transformUsers(users));
 
 ```html
 &lt;!DOCTYPE html>
-&lt;html&gt;
-&lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;title&gt;待办事项&lt;/title&gt;
-    &lt;style&gt;
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>待办事项</title>
+    <style>
         .done { text-decoration: line-through; color: gray; }
-    &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
+    </style>
+</head>
+<body>
     
-        &lt;h1&gt;待办事项&lt;/h1&gt;
-        &lt;input type="text" id="taskInput" placeholder="输入新任务"&gt;
-        &lt;button id="addBtn"&gt;添加&lt;/button&gt;
+        <h1>待办事项</h1>
+        <input type="text" id="taskInput" placeholder="输入新任务">
+        <button id="addBtn">添加</button>
         
-        &lt;h3&gt;进行中&lt;/h3&gt;
-        &lt;ul id="pendingList"&gt;&lt;/ul&gt;
+        <h3>进行中</h3>
+        <ul id="pendingList"></ul>
         
-        &lt;h3&gt;已完成&lt;/h3&gt;
-        &lt;ul id="completedList"&gt;&lt;/ul&gt;
+        <h3>已完成</h3>
+        <ul id="completedList"></ul>
     
-&lt;/body&gt;
-&lt;/html&gt;
+</body>
+</html>
 
 ```
 

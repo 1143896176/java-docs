@@ -3,7 +3,6 @@ title: "ElementPlus"
 ---
 
 # 初识 Element Plus
-![](/images/95f67f0f8154959b.jpeg)
 
 **Element Plus** 是基于 Vue 3 的流行前端 UI 组件库，是 Element UI（Vue 2 版本）的升级版。它由饿了么前端团队开发并开源，专为开发者提供高效、灵活的组件化解决方案，适用于构建现代化的 Web 应用。
 
@@ -96,71 +95,70 @@ app.mount('#app')
 Element Plus 凭借其成熟的组件体系、Vue 3 的深度优化，以及友好的中文文档，成为国内开发者常用的 UI 库之一。适合追求开发效率、需要稳定组件支持的团队。对于个性化需求较强的项目，可通过自定义主题或组合其他库（如 TailwindCSS【CSS 框架】）实现。
 
 # 按钮
-![](/images/95f67f0f8154959b.jpeg)
 
 ```vue
-&lt;template&gt;
-    &lt;h3&gt;按钮的配色风格&lt;/h3&gt;
-    &lt;!-- 按钮配色风格是通过 type 属性来定义的 --&gt;
-    &lt;el-button&gt;默认按钮&lt;/el-button&gt;
+<template>
+    <h3>按钮的配色风格</h3>
+    <!-- 按钮配色风格是通过 type 属性来定义的 -->
+    <el-button>默认按钮</el-button>
 
 
-    &lt;el-button type="primary"&gt;主要按钮&lt;/el-button&gt;【type='primary'】
+    <el-button type="primary">主要按钮</el-button>【type='primary'】
 
 
-    &lt;el-button type="success"&gt;成功按钮&lt;/el-button&gt;【type='success'】
+    <el-button type="success">成功按钮</el-button>【type='success'】
 
 
-    &lt;el-button type="info"&gt;信息按钮&lt;/el-button&gt;【type='info'】
+    <el-button type="info">信息按钮</el-button>【type='info'】
 
 
-    &lt;el-button type="warning"&gt;警告按钮&lt;/el-button&gt;【type='warning'】
+    <el-button type="warning">警告按钮</el-button>【type='warning'】
 
 
-    &lt;el-button type="danger"&gt;危险按钮&lt;/el-button&gt;【type='danger'】
-
-
-
-    &lt;h3&gt;按钮形状控制属性&lt;/h3&gt;
-    &lt;el-button round&gt;圆角按钮&lt;/el-button&gt;【round】
-
-
-    &lt;el-button circle&gt;圆&lt;/el-button&gt;【circle】
+    <el-button type="danger">危险按钮</el-button>【type='danger'】
 
 
 
-    &lt;h3&gt;按钮样式控制属性&lt;/h3&gt;
-    &lt;!-- 朴素按钮 与 默认按钮 鼠标悬停时的背景色不同 --&gt;
-    &lt;!-- 朴素按钮的适用场景：次要操作（如取消、返回） --&gt;
-    &lt;el-button plain&gt;朴素按钮&lt;/el-button&gt;【plain】
+    <h3>按钮形状控制属性</h3>
+    <el-button round>圆角按钮</el-button>【round】
+
+
+    <el-button circle>圆</el-button>【circle】
 
 
 
-    &lt;h3&gt;按钮状态控制属性&lt;/h3&gt;
-    &lt;el-button disabled&gt;禁用按钮&lt;/el-button&gt;【disabled】
-
-
-    &lt;el-button loading&gt;加载按钮&lt;/el-button&gt;【loading】
-
-
-
-    &lt;h3&gt;按钮的大小&lt;/h3&gt;
-    &lt;el-button size="small"&gt;小按钮&lt;/el-button&gt;【size='small'】
-
-
-    &lt;el-button&gt;默认按钮&lt;/el-button&gt;
-
-
-    &lt;el-button size="large"&gt;大按钮&lt;/el-button&gt;【size='large'】
+    <h3>按钮样式控制属性</h3>
+    <!-- 朴素按钮 与 默认按钮 鼠标悬停时的背景色不同 -->
+    <!-- 朴素按钮的适用场景：次要操作（如取消、返回） -->
+    <el-button plain>朴素按钮</el-button>【plain】
 
 
 
-    &lt;h3&gt;组合&lt;/h3&gt;
-    &lt;el-button type="danger" size="large" round&gt;删除&lt;/el-button&gt;
+    <h3>按钮状态控制属性</h3>
+    <el-button disabled>禁用按钮</el-button>【disabled】
 
-&lt;/template&gt;
 
-&lt;script lang='ts' setup name="App"&gt;&lt;/script&gt;
+    <el-button loading>加载按钮</el-button>【loading】
+
+
+
+    <h3>按钮的大小</h3>
+    <el-button size="small">小按钮</el-button>【size='small'】
+
+
+    <el-button>默认按钮</el-button>
+
+
+    <el-button size="large">大按钮</el-button>【size='large'】
+
+
+
+    <h3>组合</h3>
+    <el-button type="danger" size="large" round>删除</el-button>
+
+</template>
+
+<script lang='ts' setup name="App"></script>
 ```
 
 
@@ -170,7 +168,6 @@ Element Plus 凭借其成熟的组件体系、Vue 3 的深度优化，以及友�
 ![](/images/df7ee4ecd443d974.png)
 
 # 图标
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 环境准备
 1. 导入 Element Plus 组件库中所有图标
@@ -200,66 +197,66 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 **Element Plus 官方提供的图标组件本质上都是 SVG 图标。SVG 图标是矢量图形，无论放大多少倍都清晰不模糊，且文件体积小、加载快，还能用 CSS 灵活控制颜色和大小。**
 
 ```vue
-&lt;template&gt;
+<template>
 
-    &lt;h3&gt;图标&lt;/h3&gt;
-    &lt;!-- 加号图标 --&gt;
+    <h3>图标</h3>
+    <!-- 加号图标 -->
     
-    &lt;!-- 如果你需要设置图标的颜色和大小，可以在外面套一个 el-icon 标签，使用color和size方便的设置属性，size单位px --&gt;
-    &lt;el-icon size="50" color="red"&gt;&lt;/el-icon&gt;
+    <!-- 如果你需要设置图标的颜色和大小，可以在外面套一个 el-icon 标签，使用color和size方便的设置属性，size单位px -->
+    <el-icon size="50" color="red"></el-icon>
 
 
-    &lt;el-icon&gt;&lt;Delete/&gt;&lt;/el-icon&gt;
+    <el-icon><Delete/></el-icon>
 
 
-    &lt;el-icon&gt;&lt;Edit/&gt;&lt;/el-icon&gt;
+    <el-icon><Edit/></el-icon>
 
 
-    &lt;el-icon&gt;&lt;Search/&gt;&lt;/el-icon&gt;
+    <el-icon><Search/></el-icon>
 
 
-    &lt;el-icon&gt;&lt;Loading/&gt;&lt;/el-icon&gt;
+    <el-icon><Loading/></el-icon>
 
 
-    &lt;el-icon class="is-loading"&gt;&lt;Loading/&gt;&lt;/el-icon&gt;
-
-
-
-    &lt;h3&gt;图标的尺寸和颜色属性&lt;/h3&gt;
-    &lt;!-- size属性的单位是px --&gt;
-    &lt;el-icon size="20" color="red"&gt;&lt;Search/&gt;&lt;/el-icon&gt;
+    <el-icon class="is-loading"><Loading/></el-icon>
 
 
 
-    &lt;h3&gt;按钮与图标组合&lt;/h3&gt;
-    &lt;el-button type="primary"&gt;
-        &lt;el-icon&gt;&lt;Search/&gt;&lt;/el-icon&gt;
+    <h3>图标的尺寸和颜色属性</h3>
+    <!-- size属性的单位是px -->
+    <el-icon size="20" color="red"><Search/></el-icon>
+
+
+
+    <h3>按钮与图标组合</h3>
+    <el-button type="primary">
+        <el-icon><Search/></el-icon>
         搜索
-    &lt;/el-button&gt;
-    &lt;el-button type="primary"&gt;
-        &lt;el-icon&gt;&lt;Search/&gt;&lt;/el-icon&gt;
-    &lt;/el-button&gt;
-    &lt;el-button type="primary" circle&gt;
-        &lt;el-icon&gt;&lt;Search/&gt;&lt;/el-icon&gt;
-    &lt;/el-button&gt;
+    </el-button>
+    <el-button type="primary">
+        <el-icon><Search/></el-icon>
+    </el-button>
+    <el-button type="primary" circle>
+        <el-icon><Search/></el-icon>
+    </el-button>
 
-    &lt;h3&gt;按钮组&lt;/h3&gt;
-    &lt;!-- 按钮组使用它包裹 --&gt;
-    &lt;el-button-group&gt;
-        &lt;el-button type="primary"&gt;
-            &lt;el-icon&gt;&lt;/el-icon&gt;
-        &lt;/el-button&gt;
-        &lt;el-button type="primary"&gt;
-            &lt;el-icon&gt;&lt;Edit/&gt;&lt;/el-icon&gt;
-        &lt;/el-button&gt;
-        &lt;el-button type="primary"&gt;
-            &lt;el-icon&gt;&lt;Delete/&gt;&lt;/el-icon&gt;
-        &lt;/el-button&gt;
-    &lt;/el-button-group&gt;
+    <h3>按钮组</h3>
+    <!-- 按钮组使用它包裹 -->
+    <el-button-group>
+        <el-button type="primary">
+            <el-icon></el-icon>
+        </el-button>
+        <el-button type="primary">
+            <el-icon><Edit/></el-icon>
+        </el-button>
+        <el-button type="primary">
+            <el-icon><Delete/></el-icon>
+        </el-button>
+    </el-button-group>
 
-&lt;/template&gt;
+</template>
 
-&lt;script lang='ts' setup name="App"&gt;&lt;/script&gt;
+<script lang='ts' setup name="App"></script>
 ```
 
 
@@ -269,7 +266,6 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 ![](/images/d32879906c0ec949.png)
 
 # 提示框
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 三个常用的提示框组件
 1. 消息：`**ElMessage**`
@@ -278,14 +274,14 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 
 ## 使用提示框
 ```vue
-&lt;template&gt;
-    &lt;el-button @click="openMsg"&gt;消息&lt;/el-button&gt;
-    &lt;el-button @click="openConfirm"&gt;确认框&lt;/el-button&gt;
-    &lt;el-button @click="openNotify"&gt;通知&lt;/el-button&gt;
-    &lt;el-button @click="openNotify2"&gt;通知2&lt;/el-button&gt;
-&lt;/template&gt;
+<template>
+    <el-button @click="openMsg">消息</el-button>
+    <el-button @click="openConfirm">确认框</el-button>
+    <el-button @click="openNotify">通知</el-button>
+    <el-button @click="openNotify2">通知2</el-button>
+</template>
 
-&lt;script lang='ts' setup name="App"&gt;
+<script lang='ts' setup name="App">
     import { ElMessage, ElMessageBox, ElNotification } from 'element-plus';
 
     // 消息框
@@ -343,36 +339,35 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
             position: 'bottom-right'
         });
     }
-&lt;/script&gt;
+</script>
 ```
 
 # 导航
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 水平导航
 ```vue
-&lt;template&gt;
-    &lt;h3&gt;水平导航&lt;/h3&gt;
-    &lt;!-- 导航菜单 --&gt;
-    &lt;!--mode="horizontal"，如果是垂直导航则不需要这个属性--&gt;
-    &lt;!-- :default-active 默认选中的菜单索引 --&gt;
-    &lt;!-- @select 选中菜单项时触发回调 --&gt;
-    &lt;el-menu mode="horizontal" :default-active="selectedIndex" @select="selected"&gt; 
-        &lt;!-- 菜单项 --&gt;
-        &lt;el-menu-item index="1"&gt;极课未来&lt;/el-menu-item&gt;
-        &lt;el-menu-item index="2"&gt;免费课&lt;/el-menu-item&gt;
-        &lt;el-menu-item index="3"&gt;体系课&lt;/el-menu-item&gt;
-        &lt;!-- 子菜单项 --&gt;
-        &lt;el-sub-menu index="4"&gt;
-            &lt;!-- 子菜单项的标题 --&gt;
-            &lt;template #title&gt;商业合作&lt;/template&gt;
-            &lt;el-menu-item index="4-1"&gt;企业服务&lt;/el-menu-item&gt;
-            &lt;el-menu-item index="4-2"&gt;讲师入驻&lt;/el-menu-item&gt;
-        &lt;/el-sub-menu&gt;
-    &lt;/el-menu&gt;
-&lt;/template&gt;
+<template>
+    <h3>水平导航</h3>
+    <!-- 导航菜单 -->
+    <!--mode="horizontal"，如果是垂直导航则不需要这个属性-->
+    <!-- :default-active 默认选中的菜单索引 -->
+    <!-- @select 选中菜单项时触发回调 -->
+    <el-menu mode="horizontal" :default-active="selectedIndex" @select="selected"> 
+        <!-- 菜单项 -->
+        <el-menu-item index="1">极课未来</el-menu-item>
+        <el-menu-item index="2">免费课</el-menu-item>
+        <el-menu-item index="3">体系课</el-menu-item>
+        <!-- 子菜单项 -->
+        <el-sub-menu index="4">
+            <!-- 子菜单项的标题 -->
+            <template #title>商业合作</template>
+            <el-menu-item index="4-1">企业服务</el-menu-item>
+            <el-menu-item index="4-2">讲师入驻</el-menu-item>
+        </el-sub-menu>
+    </el-menu>
+</template>
 
-&lt;script lang='ts' setup name="App"&gt;
+<script lang='ts' setup name="App">
     import { ref } from 'vue';
 
     // 默认选中的导航索引
@@ -382,7 +377,7 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
     const selected = (index: string, indexPath: string[])=>{
         console.log(index, indexPath);
     }
-&lt;/script&gt;
+</script>
 ```
 
 效果如下：
@@ -391,30 +386,30 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 
 ## 水平导航自定义样式
 ```vue
-&lt;template&gt;
-    &lt;h3&gt;水平导航&lt;/h3&gt;
-    &lt;!-- 
+<template>
+    <h3>水平导航</h3>
+    <!-- 
         背景色：background-color
         文字颜色：text-color
         菜单项被选中时的文字颜色：active-text-color
-    --&gt;
-    &lt;el-menu mode="horizontal" :default-active="selectedIndex" @select="selected"
+    -->
+    <el-menu mode="horizontal" :default-active="selectedIndex" @select="selected"
             background-color="#545c64"
             text-color="#fff"
             active-text-color="#ffd04b"
         > 
-        &lt;el-menu-item index="1"&gt;极课未来&lt;/el-menu-item&gt;
-        &lt;el-menu-item index="2"&gt;免费课&lt;/el-menu-item&gt;
-        &lt;el-menu-item index="3"&gt;体系课&lt;/el-menu-item&gt;
-        &lt;el-sub-menu index="4"&gt;
-            &lt;template #title&gt;商业合作&lt;/template&gt;
-            &lt;el-menu-item index="4-1"&gt;企业服务&lt;/el-menu-item&gt;
-            &lt;el-menu-item index="4-2"&gt;讲师入驻&lt;/el-menu-item&gt;
-        &lt;/el-sub-menu&gt;
-    &lt;/el-menu&gt;
-&lt;/template&gt;
+        <el-menu-item index="1">极课未来</el-menu-item>
+        <el-menu-item index="2">免费课</el-menu-item>
+        <el-menu-item index="3">体系课</el-menu-item>
+        <el-sub-menu index="4">
+            <template #title>商业合作</template>
+            <el-menu-item index="4-1">企业服务</el-menu-item>
+            <el-menu-item index="4-2">讲师入驻</el-menu-item>
+        </el-sub-menu>
+    </el-menu>
+</template>
 
-&lt;script lang='ts' setup name="App"&gt;
+<script lang='ts' setup name="App">
     import { ref } from 'vue';
 
     const selectedIndex = ref('4-2');
@@ -422,7 +417,7 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
     const selected = (index: string, indexPath: string[])=>{
         console.log(index, indexPath);
     }
-&lt;/script&gt;
+</script>
 ```
 
 效果：
@@ -436,17 +431,17 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 **第一种：**最常用的方式（使用 EP 组件库内置的 CSS 变量）
 
 ```vue
-&lt;template&gt;
-  &lt;!-- 第一步：给组件套个父容器，加个自定义类名 --&gt;
+<template>
+  <!-- 第一步：给组件套个父容器，加个自定义类名 -->
   
-    &lt;el-button&gt;按钮&lt;/el-button&gt;
+    <el-button>按钮</el-button>
   
-&lt;/template&gt;
+</template>
 
-&lt;script lang='ts' setup&gt;
-&lt;/script&gt;
+<script lang='ts' setup>
+</script>
 
-&lt;style scoped&gt;
+<style scoped>
   /* 第二步：在 scoped 样式里覆盖 CSS 变量 */
   .epb {
     /* 改按钮主色 */
@@ -455,7 +450,7 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
     /* 改按钮圆角 */
     --el-border-radius-base: 8px;
   }
-&lt;/style&gt;
+</style>
 ```
 
 去哪里找这些变量，多种方式，最常见的方式包括：在浏览器 F12 打开面板之后，查看元素。
@@ -465,48 +460,48 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 **第二种：**使用组件自带的样式属性：官方文档中的每一个组件都提供了属性的使用说明。
 
 ```vue
-&lt;template&gt;
-  &lt;!--:style 是 Vue 的通用属性（不是EP的），所有组件都有，但它只能把样式应用到组件渲染后的最外层根元素上，无法穿透到组件内部的子元素。--&gt;
-  &lt;el-button :style="{ borderRadius: '20px' }"&gt;
+<template>
+  <!--:style 是 Vue 的通用属性（不是EP的），所有组件都有，但它只能把样式应用到组件渲染后的最外层根元素上，无法穿透到组件内部的子元素。-->
+  <el-button :style="{ borderRadius: '20px' }">
     按钮
-  &lt;/el-button&gt;
+  </el-button>
 
-  &lt;!-- 特定组件提供的专用属性 --&gt;
-  &lt;el-input
+  <!-- 特定组件提供的专用属性 -->
+  <el-input
     :input-style="{ borderColor: '#409eff' }"
     :style="{ width: '100%' }"
     />
 
-  &lt;el-table
+  <el-table
     :header-cell-style="{ background: '#f0f9ff' }"
     :cell-style="{ padding: '10px' }"
     />
-&lt;/template&gt;
+</template>
 ```
 
 ## 垂直导航
 ```vue
-&lt;template&gt;
-    &lt;h3&gt;垂直导航&lt;/h3&gt;
-    &lt;!-- 去掉mode属性就是垂直导航，style可以设置宽度和高度 --&gt;
-    &lt;el-menu :default-active="selectedIndex" @select="selected"
+<template>
+    <h3>垂直导航</h3>
+    <!-- 去掉mode属性就是垂直导航，style可以设置宽度和高度 -->
+    <el-menu :default-active="selectedIndex" @select="selected"
             background-color="#545c64"
             text-color="#fff"
             active-text-color="#ffd04b"
             style="width: 200px;"
         > 
-        &lt;el-menu-item index="1"&gt;极课未来&lt;/el-menu-item&gt;
-        &lt;el-menu-item index="2"&gt;免费课&lt;/el-menu-item&gt;
-        &lt;el-menu-item index="3"&gt;体系课&lt;/el-menu-item&gt;
-        &lt;el-sub-menu index="4"&gt;
-            &lt;template #title&gt;商业合作&lt;/template&gt;
-            &lt;el-menu-item index="4-1"&gt;企业服务&lt;/el-menu-item&gt;
-            &lt;el-menu-item index="4-2"&gt;讲师入驻&lt;/el-menu-item&gt;
-        &lt;/el-sub-menu&gt;
-    &lt;/el-menu&gt;
-&lt;/template&gt;
+        <el-menu-item index="1">极课未来</el-menu-item>
+        <el-menu-item index="2">免费课</el-menu-item>
+        <el-menu-item index="3">体系课</el-menu-item>
+        <el-sub-menu index="4">
+            <template #title>商业合作</template>
+            <el-menu-item index="4-1">企业服务</el-menu-item>
+            <el-menu-item index="4-2">讲师入驻</el-menu-item>
+        </el-sub-menu>
+    </el-menu>
+</template>
 
-&lt;script lang='ts' setup name="App"&gt;
+<script lang='ts' setup name="App">
     import { ref } from 'vue';
 
     const selectedIndex = ref('4-2');
@@ -514,7 +509,7 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
     const selected = (index: string, indexPath: string[])=>{
         console.log(index, indexPath);
     }
-&lt;/script&gt;
+</script>
 ```
 
 效果：
@@ -523,34 +518,34 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 
 ## 菜单项也可以用图标
 ```vue
-&lt;template&gt;
-    &lt;h3&gt;垂直导航&lt;/h3&gt;
-    &lt;el-menu :default-active="selectedIndex" @select="selected"
+<template>
+    <h3>垂直导航</h3>
+    <el-menu :default-active="selectedIndex" @select="selected"
             background-color="#545c64"
             text-color="#fff"
             active-text-color="#ffd04b"
             style="width: 200px;"
         > 
-        &lt;el-menu-item index="1"&gt;
-            &lt;!-- 菜单项也可以使用图标 --&gt;
-            &lt;el-icon&gt;&lt;Search/&gt;&lt;/el-icon&gt;
+        <el-menu-item index="1">
+            <!-- 菜单项也可以使用图标 -->
+            <el-icon><Search/></el-icon>
             极课未来
-        &lt;/el-menu-item&gt;
-        &lt;el-menu-item index="2"&gt;免费课&lt;/el-menu-item&gt;
-        &lt;el-menu-item index="3"&gt;体系课&lt;/el-menu-item&gt;
-        &lt;el-sub-menu index="4"&gt;
-            &lt;template #title&gt;
-                &lt;!-- 菜单项也可以使用图标 --&gt;
-                &lt;el-icon&gt;&lt;/el-icon&gt;
+        </el-menu-item>
+        <el-menu-item index="2">免费课</el-menu-item>
+        <el-menu-item index="3">体系课</el-menu-item>
+        <el-sub-menu index="4">
+            <template #title>
+                <!-- 菜单项也可以使用图标 -->
+                <el-icon></el-icon>
                 商业合作
-            &lt;/template&gt;
-            &lt;el-menu-item index="4-1"&gt;企业服务&lt;/el-menu-item&gt;
-            &lt;el-menu-item index="4-2"&gt;讲师入驻&lt;/el-menu-item&gt;
-        &lt;/el-sub-menu&gt;
-    &lt;/el-menu&gt;
-&lt;/template&gt;
+            </template>
+            <el-menu-item index="4-1">企业服务</el-menu-item>
+            <el-menu-item index="4-2">讲师入驻</el-menu-item>
+        </el-sub-menu>
+    </el-menu>
+</template>
 
-&lt;script lang='ts' setup name="App"&gt;
+<script lang='ts' setup name="App">
     import { ref } from 'vue';
 
     const selectedIndex = ref('4-2');
@@ -558,7 +553,7 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
     const selected = (index: string, indexPath: string[])=>{
         console.log(index, indexPath);
     }
-&lt;/script&gt;
+</script>
 ```
 
 效果：
@@ -567,34 +562,34 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 
 ## 默认展开
 ```vue
-&lt;template&gt;
-    &lt;h3&gt;垂直导航&lt;/h3&gt;
-    &lt;!-- :defaultOpeneds 使用它绑定默认展开 --&gt;
-    &lt;el-menu :default-active="selectedIndex" @select="selected"
+<template>
+    <h3>垂直导航</h3>
+    <!-- :defaultOpeneds 使用它绑定默认展开 -->
+    <el-menu :default-active="selectedIndex" @select="selected"
             background-color="#545c64"
             text-color="#fff"
             active-text-color="#ffd04b"
             style="width: 200px;"
             :defaultOpeneds="defaultOpeneds"
         > 
-        &lt;el-menu-item index="1"&gt;
-            &lt;el-icon&gt;&lt;Search/&gt;&lt;/el-icon&gt;
+        <el-menu-item index="1">
+            <el-icon><Search/></el-icon>
             极课未来
-        &lt;/el-menu-item&gt;
-        &lt;el-menu-item index="2"&gt;免费课&lt;/el-menu-item&gt;
-        &lt;el-menu-item index="3"&gt;体系课&lt;/el-menu-item&gt;
-        &lt;el-sub-menu index="4"&gt;
-            &lt;template #title&gt;
-                &lt;el-icon&gt;&lt;/el-icon&gt;
+        </el-menu-item>
+        <el-menu-item index="2">免费课</el-menu-item>
+        <el-menu-item index="3">体系课</el-menu-item>
+        <el-sub-menu index="4">
+            <template #title>
+                <el-icon></el-icon>
                 商业合作
-            &lt;/template&gt;
-            &lt;el-menu-item index="4-1"&gt;企业服务&lt;/el-menu-item&gt;
-            &lt;el-menu-item index="4-2"&gt;讲师入驻&lt;/el-menu-item&gt;
-        &lt;/el-sub-menu&gt;
-    &lt;/el-menu&gt;
-&lt;/template&gt;
+            </template>
+            <el-menu-item index="4-1">企业服务</el-menu-item>
+            <el-menu-item index="4-2">讲师入驻</el-menu-item>
+        </el-sub-menu>
+    </el-menu>
+</template>
 
-&lt;script lang='ts' setup name="App"&gt;
+<script lang='ts' setup name="App">
     import { ref } from 'vue';
 
     const selectedIndex = ref('1');
@@ -605,22 +600,22 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
     const selected = (index: string, indexPath: string[])=>{
         console.log(index, indexPath);
     }
-&lt;/script&gt;
+</script>
 ```
 
 ## 面包屑
 ```vue
-&lt;template&gt;
-    &lt;h3&gt;面包屑&lt;/h3&gt;
-    &lt;el-breadcrumb separator="/"&gt;
-        &lt;el-breadcrumb-item&gt;[首页](#)&lt;/el-breadcrumb-item&gt;
-        &lt;el-breadcrumb-item&gt;课程&lt;/el-breadcrumb-item&gt;
-        &lt;el-breadcrumb-item&gt;免费课&lt;/el-breadcrumb-item&gt;
-    &lt;/el-breadcrumb&gt;
-&lt;/template&gt;
+<template>
+    <h3>面包屑</h3>
+    <el-breadcrumb separator="/">
+        <el-breadcrumb-item>[首页](#)</el-breadcrumb-item>
+        <el-breadcrumb-item>课程</el-breadcrumb-item>
+        <el-breadcrumb-item>免费课</el-breadcrumb-item>
+    </el-breadcrumb>
+</template>
 
-&lt;script lang='ts' setup name="App"&gt;
-&lt;/script&gt;
+<script lang='ts' setup name="App">
+</script>
 ```
 
 效果：
@@ -629,30 +624,30 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 
 ## 下拉菜单
 ```vue
-&lt;template&gt;
-    &lt;h3&gt;下拉菜单&lt;/h3&gt;
-    &lt;!-- 用户点击菜单时触发该事件 --&gt;
-    &lt;el-dropdown @command="userCommand"&gt;
+<template>
+    <h3>下拉菜单</h3>
+    <!-- 用户点击菜单时触发该事件 -->
+    <el-dropdown @command="userCommand">
 
-        &lt;!-- &lt;el-button type="primary" :icon="User"&gt;
+        <!-- <el-button type="primary" :icon="User">
             个人中心
-        &lt;/el-button&gt; --&gt;
+        </el-button> -->
 
-        &lt;span&gt;
-            个人中心&lt;el-icon&gt;&lt;User/&gt;&lt;/el-icon&gt;
-        &lt;/span&gt;
-        &lt;template #dropdown&gt;
-            &lt;el-dropdown-menu&gt;
-                &lt;!-- :icon 可以直接指定图标 --&gt;
-                &lt;el-dropdown-item command="order" :icon="Document"&gt;订单&lt;/el-dropdown-item&gt;
-                &lt;!-- divided 属性可以添加分割线。:icon中的冒号可以省略，省略后不需要import，Vue会按照字符串形式全局查找已注册的图标 --&gt;
-                &lt;el-dropdown-item divided command="logout" icon="SwitchButton"&gt;退出&lt;/el-dropdown-item&gt;
-            &lt;/el-dropdown-menu&gt;
-        &lt;/template&gt;
-    &lt;/el-dropdown&gt;
-&lt;/template&gt;
+        <span>
+            个人中心<el-icon><User/></el-icon>
+        </span>
+        <template #dropdown>
+            <el-dropdown-menu>
+                <!-- :icon 可以直接指定图标 -->
+                <el-dropdown-item command="order" :icon="Document">订单</el-dropdown-item>
+                <!-- divided 属性可以添加分割线。:icon中的冒号可以省略，省略后不需要import，Vue会按照字符串形式全局查找已注册的图标 -->
+                <el-dropdown-item divided command="logout" icon="SwitchButton">退出</el-dropdown-item>
+            </el-dropdown-menu>
+        </template>
+    </el-dropdown>
+</template>
 
-&lt;script lang='ts' setup name="App"&gt;
+<script lang='ts' setup name="App">
 
     // 如果要使用 :icon 语法，需要手动导入图标
     import { User, Document } from '@element-plus/icons-vue';
@@ -661,7 +656,7 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
     const userCommand = (command: string)=>{
         console.log('用户点击了：', command);
     }
-&lt;/script&gt;
+</script>
 ```
 
 效果：
@@ -669,22 +664,21 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 ![](/images/6a40fe3cfcc4f972.png)
 
 # 标签页
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 标签页
 ```vue
-&lt;template&gt;
-    &lt;h3&gt;标签页&lt;/h3&gt;
-    &lt;!-- type='card' 表示设置为卡片风格。不设置时它有默认风格。 --&gt;
-    &lt;!-- type='border-card' 设置为带有边框的卡片风格。 --&gt;
-    &lt;el-tabs v-model="selectedName" @tab-click="tabClick" type="border-card"&gt;
-        &lt;el-tab-pane label="Home" name="1"&gt;Home Content...&lt;/el-tab-pane&gt;
-        &lt;el-tab-pane label="News" name="2"&gt;News List...&lt;/el-tab-pane&gt;
-        &lt;el-tab-pane label="About" name="3"&gt;About Content...&lt;/el-tab-pane&gt;
-    &lt;/el-tabs&gt;
-&lt;/template&gt;
+<template>
+    <h3>标签页</h3>
+    <!-- type='card' 表示设置为卡片风格。不设置时它有默认风格。 -->
+    <!-- type='border-card' 设置为带有边框的卡片风格。 -->
+    <el-tabs v-model="selectedName" @tab-click="tabClick" type="border-card">
+        <el-tab-pane label="Home" name="1">Home Content...</el-tab-pane>
+        <el-tab-pane label="News" name="2">News List...</el-tab-pane>
+        <el-tab-pane label="About" name="3">About Content...</el-tab-pane>
+    </el-tabs>
+</template>
 
-&lt;script lang='ts' setup&gt;
+<script lang='ts' setup>
     import { ref } from 'vue';
 
     // 默认选中的标签名称
@@ -697,7 +691,7 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
         // 当前事件对象
         console.log(event);
     }
-&lt;/script&gt;
+</script>
 ```
 
 效果：
@@ -706,21 +700,21 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 
 ## 动态标签页
 ```vue
-&lt;template&gt;
-    &lt;h3&gt;动态标签页&lt;/h3&gt;
-    &lt;el-button @click="tabAdd" type="primary" round&gt;
-        &lt;el-icon&gt;&lt;/el-icon&gt;
+<template>
+    <h3>动态标签页</h3>
+    <el-button @click="tabAdd" type="primary" round>
+        <el-icon></el-icon>
         新增
-    &lt;/el-button&gt;
-    &lt;hr&gt;
-    &lt;!-- closable 标签页变为可关闭的 --&gt;
-    &lt;!-- @tab-remove 用来绑定标签页关闭时的回调 --&gt;
-    &lt;el-tabs v-model="selectedName" @tab-click="tabClick" type="border-card" @tab-remove="tabRemove" closable&gt;
-        &lt;el-tab-pane v-for="tab in tabList" :key="tab.id" :label="tab.label" :name="tab.name"&gt;{{ tab.content }}&lt;/el-tab-pane&gt;
-    &lt;/el-tabs&gt;
-&lt;/template&gt;
+    </el-button>
+    <hr>
+    <!-- closable 标签页变为可关闭的 -->
+    <!-- @tab-remove 用来绑定标签页关闭时的回调 -->
+    <el-tabs v-model="selectedName" @tab-click="tabClick" type="border-card" @tab-remove="tabRemove" closable>
+        <el-tab-pane v-for="tab in tabList" :key="tab.id" :label="tab.label" :name="tab.name">{{ tab.content }}</el-tab-pane>
+    </el-tabs>
+</template>
 
-&lt;script lang='ts' setup&gt;
+<script lang='ts' setup>
     import { reactive, ref } from 'vue';
     const selectedName = ref('2');
     const tabClick = (tab: any, event: any)=>{
@@ -749,7 +743,7 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
             content: `新选项卡${index}`
         });
     }
-&lt;/script&gt;
+</script>
 ```
 
 
@@ -759,75 +753,74 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 ![](/images/a16a3a6ab0fdca56.png)
 
 # 输入框
-![](/images/95f67f0f8154959b.jpeg)
 
 ```vue
-&lt;template&gt;
+<template>
     
     
-        &lt;!-- clearable 可一键清空 --&gt;
-        &lt;h3&gt;输入框&lt;/h3&gt;
-        &lt;el-input v-model="name" placeholder="请输入用户名" clearable&gt;&lt;/el-input&gt;
+        <!-- clearable 可一键清空 -->
+        <h3>输入框</h3>
+        <el-input v-model="name" placeholder="请输入用户名" clearable></el-input>
 
-        &lt;!-- maxlength 长度限制 --&gt;
-        &lt;!-- show-word-limit 显示还能输入的字符数量 --&gt;
-        &lt;h3&gt;输入框：长度限制&lt;/h3&gt;
-        &lt;el-input v-model="name" placeholder="请输入用户名" clearable maxlength="20" show-word-limit&gt;&lt;/el-input&gt;
+        <!-- maxlength 长度限制 -->
+        <!-- show-word-limit 显示还能输入的字符数量 -->
+        <h3>输入框：长度限制</h3>
+        <el-input v-model="name" placeholder="请输入用户名" clearable maxlength="20" show-word-limit></el-input>
 
-        &lt;!-- show-password 密码可查看 --&gt;
-        &lt;h3&gt;密码框&lt;/h3&gt;
-        &lt;el-input v-model="password" placeholder="请输入密码" show-password&gt;&lt;/el-input&gt;
+        <!-- show-password 密码可查看 -->
+        <h3>密码框</h3>
+        <el-input v-model="password" placeholder="请输入密码" show-password></el-input>
 
-        &lt;h3&gt;文本域&lt;/h3&gt;
-        &lt;!-- :rows 设置初始显示行数--&gt;
-        &lt;el-input type="textarea" v-model="content" :rows="2"&gt;&lt;/el-input&gt;
+        <h3>文本域</h3>
+        <!-- :rows 设置初始显示行数-->
+        <el-input type="textarea" v-model="content" :rows="2"></el-input>
 
-        &lt;h3&gt;文本域：长度限制&lt;/h3&gt;
-        &lt;!-- show-word-limit 显示字数的限制 --&gt;
-        &lt;el-input type="textarea" v-model="content2" :rows="2" maxlength="100" show-word-limit&gt;&lt;/el-input&gt;
+        <h3>文本域：长度限制</h3>
+        <!-- show-word-limit 显示字数的限制 -->
+        <el-input type="textarea" v-model="content2" :rows="2" maxlength="100" show-word-limit></el-input>
 
-        &lt;h3&gt;尺寸&lt;/h3&gt;
-        大&lt;el-input size="large"&gt;&lt;/el-input&gt;
-        默认&lt;el-input&gt;&lt;/el-input&gt;
-        小&lt;el-input size="small"&gt;&lt;/el-input&gt;
+        <h3>尺寸</h3>
+        大<el-input size="large"></el-input>
+        默认<el-input></el-input>
+        小<el-input size="small"></el-input>
 
-        &lt;h3&gt;前置&lt;/h3&gt;
-        &lt;el-input v-model="url"&gt;
-            &lt;!-- 前置 --&gt;
-            &lt;template #prepend&gt;https://&lt;/template&gt;
-        &lt;/el-input&gt;
+        <h3>前置</h3>
+        <el-input v-model="url">
+            <!-- 前置 -->
+            <template #prepend>https://</template>
+        </el-input>
         
-        &lt;h3&gt;后置&lt;/h3&gt;
-        &lt;el-input v-model="email"&gt;
-            &lt;!-- 后置 --&gt;
-            &lt;template #append&gt;@qq.com&lt;/template&gt;
-        &lt;/el-input&gt;
+        <h3>后置</h3>
+        <el-input v-model="email">
+            <!-- 后置 -->
+            <template #append>@qq.com</template>
+        </el-input>
 
-        &lt;h3&gt;前置后置&lt;/h3&gt;
-        &lt;el-input v-model="url2"&gt;
-            &lt;template #prepend&gt;http://www.&lt;/template&gt;
-            &lt;template #append&gt;.com&lt;/template&gt;
-        &lt;/el-input&gt;
+        <h3>前置后置</h3>
+        <el-input v-model="url2">
+            <template #prepend>http://www.</template>
+            <template #append>.com</template>
+        </el-input>
 
-        &lt;h3&gt;前置后置扩展：搜索&lt;/h3&gt;
-        &lt;el-input placeholder="请输入课程名称"&gt;
-            &lt;template #prepend&gt;
-                &lt;el-select v-model="selected" placeholder="请选择" style="width: 100px;"&gt;
-                    &lt;el-option label="java" value="1"&gt;&lt;/el-option&gt;
-                    &lt;el-option label="python" value="2"&gt;&lt;/el-option&gt;
-                    &lt;el-option label="go" value="3"&gt;&lt;/el-option&gt;
-                &lt;/el-select&gt;
-            &lt;/template&gt;
-            &lt;template #append&gt;
-                &lt;el-button&gt;
-                    &lt;el-icon&gt;&lt;Search/&gt;&lt;/el-icon&gt;
-                &lt;/el-button&gt;
-            &lt;/template&gt;
-        &lt;/el-input&gt;
+        <h3>前置后置扩展：搜索</h3>
+        <el-input placeholder="请输入课程名称">
+            <template #prepend>
+                <el-select v-model="selected" placeholder="请选择" style="width: 100px;">
+                    <el-option label="java" value="1"></el-option>
+                    <el-option label="python" value="2"></el-option>
+                    <el-option label="go" value="3"></el-option>
+                </el-select>
+            </template>
+            <template #append>
+                <el-button>
+                    <el-icon><Search/></el-icon>
+                </el-button>
+            </template>
+        </el-input>
     
-&lt;/template&gt;
+</template>
 
-&lt;script lang='ts' setup name="App"&gt;
+<script lang='ts' setup name="App">
     import { ref } from 'vue';
 
     let name = ref('');
@@ -839,56 +832,55 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
     let url2 = ref('jkweilai');
     let selected = ref('1');
 
-&lt;/script&gt;
+</script>
 
-&lt;style scoped&gt;
+<style scoped>
 .elinput {
     width: 300px;
 }
-&lt;/style&gt;
+</style>
 ```
 
 # 单选框和复选框
-![](/images/95f67f0f8154959b.jpeg)
 
 ```vue
-&lt;template&gt;
-    &lt;h3&gt;单选框&lt;/h3&gt;
-    &lt;!-- v-model 的值决定哪个单选框被选中 --&gt;
-    &lt;el-radio v-model="radio1" value="1"&gt;java&lt;/el-radio&gt;
-    &lt;el-radio v-model="radio1" value="2"&gt;python&lt;/el-radio&gt;
-    &lt;el-radio v-model="radio1" value="3"&gt;go&lt;/el-radio&gt;
+<template>
+    <h3>单选框</h3>
+    <!-- v-model 的值决定哪个单选框被选中 -->
+    <el-radio v-model="radio1" value="1">java</el-radio>
+    <el-radio v-model="radio1" value="2">python</el-radio>
+    <el-radio v-model="radio1" value="3">go</el-radio>
 
-    &lt;h3&gt;单选框-事件绑定&lt;/h3&gt;
-    &lt;el-radio v-model="radio2" value="a" @change="radioChange"&gt;java&lt;/el-radio&gt;
-    &lt;el-radio v-model="radio2" value="b" @change="radioChange"&gt;python&lt;/el-radio&gt;
-    &lt;el-radio v-model="radio2" value="c" @change="radioChange"&gt;go&lt;/el-radio&gt;
+    <h3>单选框-事件绑定</h3>
+    <el-radio v-model="radio2" value="a" @change="radioChange">java</el-radio>
+    <el-radio v-model="radio2" value="b" @change="radioChange">python</el-radio>
+    <el-radio v-model="radio2" value="c" @change="radioChange">go</el-radio>
 
-    &lt;h3&gt;单选框组&lt;/h3&gt;
-    &lt;!-- 优点：只需要在单选框组上绑定事件即可。 --&gt;
-    &lt;el-radio-group v-model="radio3" @change="radioGroupChange"&gt;
-        &lt;el-radio value="x"&gt;java&lt;/el-radio&gt;
-        &lt;el-radio value="y"&gt;python&lt;/el-radio&gt;
-        &lt;el-radio value="z"&gt;go&lt;/el-radio&gt;
-    &lt;/el-radio-group&gt;
+    <h3>单选框组</h3>
+    <!-- 优点：只需要在单选框组上绑定事件即可。 -->
+    <el-radio-group v-model="radio3" @change="radioGroupChange">
+        <el-radio value="x">java</el-radio>
+        <el-radio value="y">python</el-radio>
+        <el-radio value="z">go</el-radio>
+    </el-radio-group>
 
-    &lt;h3&gt;复选框&lt;/h3&gt;
-    &lt;!-- v-model指定的是一个字符串数组，来确定默认选中 --&gt;
-    &lt;el-checkbox-group v-model="checked1"&gt;
-        &lt;el-checkbox value="1"&gt;java&lt;/el-checkbox&gt;
-        &lt;el-checkbox value="2"&gt;python&lt;/el-checkbox&gt;
-        &lt;el-checkbox value="3"&gt;go&lt;/el-checkbox&gt;
-    &lt;/el-checkbox-group&gt;
+    <h3>复选框</h3>
+    <!-- v-model指定的是一个字符串数组，来确定默认选中 -->
+    <el-checkbox-group v-model="checked1">
+        <el-checkbox value="1">java</el-checkbox>
+        <el-checkbox value="2">python</el-checkbox>
+        <el-checkbox value="3">go</el-checkbox>
+    </el-checkbox-group>
 
-    &lt;h3&gt;复选框-事件绑定&lt;/h3&gt;
-    &lt;el-checkbox-group v-model="checked2" @change="checkChange"&gt;
-        &lt;el-checkbox value="x"&gt;java&lt;/el-checkbox&gt;
-        &lt;el-checkbox value="y"&gt;python&lt;/el-checkbox&gt;
-        &lt;el-checkbox value="z"&gt;go&lt;/el-checkbox&gt;
-    &lt;/el-checkbox-group&gt;
-&lt;/template&gt;
+    <h3>复选框-事件绑定</h3>
+    <el-checkbox-group v-model="checked2" @change="checkChange">
+        <el-checkbox value="x">java</el-checkbox>
+        <el-checkbox value="y">python</el-checkbox>
+        <el-checkbox value="z">go</el-checkbox>
+    </el-checkbox-group>
+</template>
 
-&lt;script setup name="App" lang="ts"&gt;
+<script setup name="App" lang="ts">
     import { ref } from 'vue';
 
     let radio1 = ref('3');
@@ -910,7 +902,7 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
     const checkChange = (val: string) => {
         console.log('checkChange:', val);
     }
-&lt;/script&gt;
+</script>
 ```
 
 效果：
@@ -918,46 +910,45 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 ![](/images/0986baa61182e11b.png)
 
 # 下拉框
-![](/images/95f67f0f8154959b.jpeg)
 
 ```vue
-&lt;template&gt;
-    &lt;h3&gt;下拉框&lt;/h3&gt;
-    &lt;!-- v-model 决定选中哪一项 --&gt;
-    &lt;el-select v-model="selected1"&gt;
-        &lt;!-- label 决定显示的内容 --&gt;
-        &lt;el-option value="1" label="java"&gt;&lt;/el-option&gt;
-        &lt;el-option value="2" label="python"&gt;&lt;/el-option&gt;
-        &lt;el-option value="3" label="go"&gt;&lt;/el-option&gt;
-    &lt;/el-select&gt;
+<template>
+    <h3>下拉框</h3>
+    <!-- v-model 决定选中哪一项 -->
+    <el-select v-model="selected1">
+        <!-- label 决定显示的内容 -->
+        <el-option value="1" label="java"></el-option>
+        <el-option value="2" label="python"></el-option>
+        <el-option value="3" label="go"></el-option>
+    </el-select>
 
-    &lt;h3&gt;下拉框-事件绑定&lt;/h3&gt;
-    &lt;!-- placeholder用来设置未选择任何选项时默认显示的内容 --&gt;
-    &lt;el-select v-model="selected2" placeholder="请选择" @change="changeSelected"&gt;
-        &lt;el-option value="1" label="java"&gt;&lt;/el-option&gt;
-        &lt;el-option value="2" label="python"&gt;&lt;/el-option&gt;
-        &lt;el-option value="3" label="go"&gt;&lt;/el-option&gt;
-    &lt;/el-select&gt;
+    <h3>下拉框-事件绑定</h3>
+    <!-- placeholder用来设置未选择任何选项时默认显示的内容 -->
+    <el-select v-model="selected2" placeholder="请选择" @change="changeSelected">
+        <el-option value="1" label="java"></el-option>
+        <el-option value="2" label="python"></el-option>
+        <el-option value="3" label="go"></el-option>
+    </el-select>
 
-    &lt;h3&gt;动态下拉框&lt;/h3&gt;
-    &lt;el-select v-model="selected3" placeholder="请选择编程语言"&gt;
-        &lt;el-option v-for="item in items" 
+    <h3>动态下拉框</h3>
+    <el-select v-model="selected3" placeholder="请选择编程语言">
+        <el-option v-for="item in items" 
                     :value="item.value" 
                     :label="item.label" 
-                    :key="item.id">&lt;/el-option&gt;
-    &lt;/el-select&gt;
+                    :key="item.id"></el-option>
+    </el-select>
 
-    &lt;h3&gt;下拉框-多选&lt;/h3&gt;
-    &lt;!-- multiple 多选 --&gt;
-    &lt;el-select v-model="selected4" placeholder="请选择" multiple&gt;
-        &lt;el-option value="1" label="java"&gt;&lt;/el-option&gt;
-        &lt;el-option value="2" label="python"&gt;&lt;/el-option&gt;
-        &lt;el-option value="3" label="go"&gt;&lt;/el-option&gt;
-    &lt;/el-select&gt;
+    <h3>下拉框-多选</h3>
+    <!-- multiple 多选 -->
+    <el-select v-model="selected4" placeholder="请选择" multiple>
+        <el-option value="1" label="java"></el-option>
+        <el-option value="2" label="python"></el-option>
+        <el-option value="3" label="go"></el-option>
+    </el-select>
 
-&lt;/template&gt;
+</template>
 
-&lt;script lang="ts" name="App" setup&gt;
+<script lang="ts" name="App" setup>
     import { reactive, ref } from 'vue';
 
     let selected1 = ref('2')
@@ -975,7 +966,7 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
         {id:'item003', label:'go', value: '3'},
         {id:'item004', label:'c++', value: '4'}
     ]);
-&lt;/script&gt;
+</script>
 ```
 
 效果：
@@ -983,25 +974,24 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 ![](/images/32afe420ae955278.png)
 
 # 日期选择器
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 默认的日期选择器
 ```vue
-&lt;template&gt;
-    &lt;h3&gt;日期选择器&lt;/h3&gt;
-    &lt;el-date-picker v-model="date" type="date" placeholder="请选择开始日期"&gt;&lt;/el-date-picker&gt;
+<template>
+    <h3>日期选择器</h3>
+    <el-date-picker v-model="date" type="date" placeholder="请选择开始日期"></el-date-picker>
 
-    &lt;h3&gt;日期时间选择器&lt;/h3&gt;
-    &lt;el-date-picker v-model="date2" type="datetime" placeholder="请选择结束日期"&gt;&lt;/el-date-picker&gt;
+    <h3>日期时间选择器</h3>
+    <el-date-picker v-model="date2" type="datetime" placeholder="请选择结束日期"></el-date-picker>
 
-    &lt;h3&gt;日期时间选择器-绑定事件&lt;/h3&gt;
-    &lt;!-- value-format 是决定value的格式哦，不是决定显示的格式哦。 --&gt;
-    &lt;el-date-picker v-model="date3" type="datetime" placeholder="请选择日期" 
+    <h3>日期时间选择器-绑定事件</h3>
+    <!-- value-format 是决定value的格式哦，不是决定显示的格式哦。 -->
+    <el-date-picker v-model="date3" type="datetime" placeholder="请选择日期" 
                     @change="dateChange"
-                    value-format="HH:mm:ss YYYY-MM-DD">&lt;/el-date-picker&gt;
-&lt;/template&gt;
+                    value-format="HH:mm:ss YYYY-MM-DD"></el-date-picker>
+</template>
 
-&lt;script lang="ts" name="App" setup&gt;
+<script lang="ts" name="App" setup>
     import { ref } from 'vue';
 
     let date = ref('');
@@ -1011,7 +1001,7 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
     const dateChange = (val:string) => {
         console.log('您选择的日期：', val);
     }
-&lt;/script&gt;
+</script>
 ```
 
 效果：
@@ -1038,64 +1028,63 @@ app.use(ElementPlus, {
 ![](/images/3e00dc48b1eb369a.png)
 
 # 表单
-![](/images/95f67f0f8154959b.jpeg)
 
 ```vue
-&lt;template&gt;
-    &lt;el-form label-width="80" style="width: 400px;"&gt;
-        &lt;el-form-item label="姓名"&gt;
-            &lt;el-input v-model="data.name" placeholder="请输入您的姓名"&gt;&lt;/el-input&gt;
-        &lt;/el-form-item&gt;
+<template>
+    <el-form label-width="80" style="width: 400px;">
+        <el-form-item label="姓名">
+            <el-input v-model="data.name" placeholder="请输入您的姓名"></el-input>
+        </el-form-item>
 
-        &lt;el-form-item label="性别"&gt;
-            &lt;el-radio-group v-model="data.radio"&gt;
-                &lt;el-radio value="1"&gt;男&lt;/el-radio&gt;
-                &lt;el-radio value="0"&gt;女&lt;/el-radio&gt;
-            &lt;/el-radio-group&gt;
-        &lt;/el-form-item&gt;
+        <el-form-item label="性别">
+            <el-radio-group v-model="data.radio">
+                <el-radio value="1">男</el-radio>
+                <el-radio value="0">女</el-radio>
+            </el-radio-group>
+        </el-form-item>
 
-        &lt;el-form-item label="爱好"&gt;
-            &lt;el-checkbox-group v-model="data.checkbox"&gt;
-                &lt;el-checkbox value="1"&gt;抽烟&lt;/el-checkbox&gt;
-                &lt;el-checkbox value="2"&gt;喝酒&lt;/el-checkbox&gt;
-                &lt;el-checkbox value="3"&gt;烫头&lt;/el-checkbox&gt;
-            &lt;/el-checkbox-group&gt;
-        &lt;/el-form-item&gt;
+        <el-form-item label="爱好">
+            <el-checkbox-group v-model="data.checkbox">
+                <el-checkbox value="1">抽烟</el-checkbox>
+                <el-checkbox value="2">喝酒</el-checkbox>
+                <el-checkbox value="3">烫头</el-checkbox>
+            </el-checkbox-group>
+        </el-form-item>
 
-        &lt;el-form-item label="生日"&gt;
-            &lt;el-date-picker v-model="data.date" type="date" 
-                            value-format="YYYY-MM-DD">&lt;/el-date-picker&gt;
-        &lt;/el-form-item&gt;
+        <el-form-item label="生日">
+            <el-date-picker v-model="data.date" type="date" 
+                            value-format="YYYY-MM-DD"></el-date-picker>
+        </el-form-item>
 
-        &lt;el-form-item label="学历"&gt;
-            &lt;el-select v-model="data.select" placeholder="请选择"&gt;
-                &lt;el-option value="1" label="学士"&gt;&lt;/el-option&gt;
-                &lt;el-option value="2" label="硕士"&gt;&lt;/el-option&gt;
-                &lt;el-option value="3" label="博士"&gt;&lt;/el-option&gt;
-            &lt;/el-select&gt;
-        &lt;/el-form-item&gt;
+        <el-form-item label="学历">
+            <el-select v-model="data.select" placeholder="请选择">
+                <el-option value="1" label="学士"></el-option>
+                <el-option value="2" label="硕士"></el-option>
+                <el-option value="3" label="博士"></el-option>
+            </el-select>
+        </el-form-item>
 
-        &lt;el-form-item label="选择语言"&gt;
-            &lt;el-select v-model="data.multipleSelect" placeholder="请选择" multiple&gt;
-                &lt;el-option value="1" label="java"&gt;&lt;/el-option&gt;
-                &lt;el-option value="2" label="python"&gt;&lt;/el-option&gt;
-                &lt;el-option value="3" label="go"&gt;&lt;/el-option&gt;
-            &lt;/el-select&gt;
-        &lt;/el-form-item&gt;
+        <el-form-item label="选择语言">
+            <el-select v-model="data.multipleSelect" placeholder="请选择" multiple>
+                <el-option value="1" label="java"></el-option>
+                <el-option value="2" label="python"></el-option>
+                <el-option value="3" label="go"></el-option>
+            </el-select>
+        </el-form-item>
 
-        &lt;el-form-item label="简介"&gt;
-            &lt;el-input type="textarea" v-model="data.textarea" :rows="10"&gt;&lt;/el-input&gt;
-        &lt;/el-form-item&gt;
+        <el-form-item label="简介">
+            <el-input type="textarea" v-model="data.textarea" :rows="10"></el-input>
+        </el-form-item>
 
-        &lt;el-form-item&gt;
-            &lt;el-button type="primary" @click="add"&gt;保存&lt;/el-button&gt;
-            &lt;el-button @click="reset"&gt;重置&lt;/el-button&gt;
-        &lt;/el-form-item&gt;
+        <el-form-item>
+            <el-button type="primary" @click="add">保存</el-button>
+            <el-button @click="reset">重置</el-button>
+        </el-form-item>
         
 
-    &lt;/el-form&gt;
-&lt;/template&gt;
-&lt;script setup lang="ts" name="App"&gt;
+    </el-form>
+</template>
+<script setup lang="ts" name="App">
     import { ref } from 'vue';
 
     const data = ref({
@@ -1123,7 +1112,7 @@ app.use(ElementPlus, {
             textarea: ''
         };
     }
-&lt;/script&gt;
+</script>
 ```
 
 
@@ -1133,68 +1122,67 @@ app.use(ElementPlus, {
 ![](/images/46bbe32899a265d1.png)
 
 # 对话框
-![](/images/95f67f0f8154959b.jpeg)
 
 ```vue
-&lt;template&gt;
-    &lt;el-button @click="dialog = true"&gt;填写用户信息&lt;/el-button&gt;
-    &lt;!-- v-model是true表示显示对话框，false隐藏对话框 --&gt;
-    &lt;!-- draggable 表示对话框可拖拽可移动 --&gt;
-    &lt;!-- @close 关闭对话框时触发事件 --&gt;
-    &lt;el-dialog v-model="dialog" width="500" title="保存用户信息" draggable @close="dialogClose"&gt;
-        &lt;el-form label-width="80" style="width: 400px;"&gt;
-            &lt;el-form-item label="姓名"&gt;
-                &lt;el-input v-model="data.name" placeholder="请输入您的姓名"&gt;&lt;/el-input&gt;
-            &lt;/el-form-item&gt;
+<template>
+    <el-button @click="dialog = true">填写用户信息</el-button>
+    <!-- v-model是true表示显示对话框，false隐藏对话框 -->
+    <!-- draggable 表示对话框可拖拽可移动 -->
+    <!-- @close 关闭对话框时触发事件 -->
+    <el-dialog v-model="dialog" width="500" title="保存用户信息" draggable @close="dialogClose">
+        <el-form label-width="80" style="width: 400px;">
+            <el-form-item label="姓名">
+                <el-input v-model="data.name" placeholder="请输入您的姓名"></el-input>
+            </el-form-item>
 
-            &lt;el-form-item label="性别"&gt;
-                &lt;el-radio-group v-model="data.radio"&gt;
-                    &lt;el-radio value="1"&gt;男&lt;/el-radio&gt;
-                    &lt;el-radio value="0"&gt;女&lt;/el-radio&gt;
-                &lt;/el-radio-group&gt;
-            &lt;/el-form-item&gt;
+            <el-form-item label="性别">
+                <el-radio-group v-model="data.radio">
+                    <el-radio value="1">男</el-radio>
+                    <el-radio value="0">女</el-radio>
+                </el-radio-group>
+            </el-form-item>
 
-            &lt;el-form-item label="爱好"&gt;
-                &lt;el-checkbox-group v-model="data.checkbox"&gt;
-                    &lt;el-checkbox value="1"&gt;抽烟&lt;/el-checkbox&gt;
-                    &lt;el-checkbox value="2"&gt;喝酒&lt;/el-checkbox&gt;
-                    &lt;el-checkbox value="3"&gt;烫头&lt;/el-checkbox&gt;
-                &lt;/el-checkbox-group&gt;
-            &lt;/el-form-item&gt;
+            <el-form-item label="爱好">
+                <el-checkbox-group v-model="data.checkbox">
+                    <el-checkbox value="1">抽烟</el-checkbox>
+                    <el-checkbox value="2">喝酒</el-checkbox>
+                    <el-checkbox value="3">烫头</el-checkbox>
+                </el-checkbox-group>
+            </el-form-item>
 
-            &lt;el-form-item label="生日"&gt;
-                &lt;el-date-picker v-model="data.date" type="date" 
-                                value-format="YYYY-MM-DD">&lt;/el-date-picker&gt;
-            &lt;/el-form-item&gt;
+            <el-form-item label="生日">
+                <el-date-picker v-model="data.date" type="date" 
+                                value-format="YYYY-MM-DD"></el-date-picker>
+            </el-form-item>
 
-            &lt;el-form-item label="学历"&gt;
-                &lt;el-select v-model="data.select" placeholder="请选择"&gt;
-                    &lt;el-option value="1" label="学士"&gt;&lt;/el-option&gt;
-                    &lt;el-option value="2" label="硕士"&gt;&lt;/el-option&gt;
-                    &lt;el-option value="3" label="博士"&gt;&lt;/el-option&gt;
-                &lt;/el-select&gt;
-            &lt;/el-form-item&gt;
+            <el-form-item label="学历">
+                <el-select v-model="data.select" placeholder="请选择">
+                    <el-option value="1" label="学士"></el-option>
+                    <el-option value="2" label="硕士"></el-option>
+                    <el-option value="3" label="博士"></el-option>
+                </el-select>
+            </el-form-item>
 
-            &lt;el-form-item label="选择语言"&gt;
-                &lt;el-select v-model="data.multipleSelect" placeholder="请选择" multiple&gt;
-                    &lt;el-option value="1" label="java"&gt;&lt;/el-option&gt;
-                    &lt;el-option value="2" label="python"&gt;&lt;/el-option&gt;
-                    &lt;el-option value="3" label="go"&gt;&lt;/el-option&gt;
-                &lt;/el-select&gt;
-            &lt;/el-form-item&gt;
+            <el-form-item label="选择语言">
+                <el-select v-model="data.multipleSelect" placeholder="请选择" multiple>
+                    <el-option value="1" label="java"></el-option>
+                    <el-option value="2" label="python"></el-option>
+                    <el-option value="3" label="go"></el-option>
+                </el-select>
+            </el-form-item>
 
-            &lt;el-form-item label="简介"&gt;
-                &lt;el-input type="textarea" v-model="data.textarea" :rows="10"&gt;&lt;/el-input&gt;
-            &lt;/el-form-item&gt;
+            <el-form-item label="简介">
+                <el-input type="textarea" v-model="data.textarea" :rows="10"></el-input>
+            </el-form-item>
 
-            &lt;el-form-item&gt;
-                &lt;el-button type="primary" @click="add"&gt;保存&lt;/el-button&gt;
-                &lt;el-button @click="reset"&gt;重置&lt;/el-button&gt;
-            &lt;/el-form-item&gt;
-        &lt;/el-form&gt;
-    &lt;/el-dialog&gt;
-&lt;/template&gt;
-&lt;script setup lang="ts" name="App"&gt;
+            <el-form-item>
+                <el-button type="primary" @click="add">保存</el-button>
+                <el-button @click="reset">重置</el-button>
+            </el-form-item>
+        </el-form>
+    </el-dialog>
+</template>
+<script setup lang="ts" name="App">
     import { ref } from 'vue';
 
     const data = ref({
@@ -1228,7 +1216,7 @@ app.use(ElementPlus, {
     const dialogClose = () => {
         console.log('关闭');
     }
-&lt;/script&gt;
+</script>
 ```
 
 
@@ -1238,32 +1226,31 @@ app.use(ElementPlus, {
 ![](/images/3b982f307c776c69.png)
 
 # 分页
-![](/images/95f67f0f8154959b.jpeg)
 
 ```vue
-&lt;template&gt;
-    &lt;h3&gt;page-size: 每页显示记录条数&lt;/h3&gt;
-    &lt;h3&gt;total:总记录数&lt;/h3&gt;
-    &lt;h3&gt;layout布局方式：prev 上一页 pager 分页 next 下一页&lt;/h3&gt;
-    &lt;el-pagination layout="prev, pager, next" :page-size="10" :total="50"&gt;&lt;/el-pagination&gt;
+<template>
+    <h3>page-size: 每页显示记录条数</h3>
+    <h3>total:总记录数</h3>
+    <h3>layout布局方式：prev 上一页 pager 分页 next 下一页</h3>
+    <el-pagination layout="prev, pager, next" :page-size="10" :total="50"></el-pagination>
 
-    &lt;h3&gt;backgroud：显示背景&lt;/h3&gt;
-    &lt;el-pagination layout="prev, pager, next" :page-size="10" :total="50" background&gt;&lt;/el-pagination&gt;
+    <h3>backgroud：显示背景</h3>
+    <el-pagination layout="prev, pager, next" :page-size="10" :total="50" background></el-pagination>
 
-    &lt;h3&gt;layout='total': 显示总数&lt;/h3&gt;
-    &lt;el-pagination layout="prev, pager, next, total" :page-size="10" :total="50" background&gt;&lt;/el-pagination&gt;
+    <h3>layout='total': 显示总数</h3>
+    <el-pagination layout="prev, pager, next, total" :page-size="10" :total="50" background></el-pagination>
 
-    &lt;h3&gt;layout='jumper': 显示跳转&lt;/h3&gt;
-    &lt;el-pagination layout="prev, pager, next, jumper, total" :page-size="10" :total="50" background&gt;&lt;/el-pagination&gt;
+    <h3>layout='jumper': 显示跳转</h3>
+    <el-pagination layout="prev, pager, next, jumper, total" :page-size="10" :total="50" background></el-pagination>
 
-    &lt;h3&gt;事件绑定&lt;/h3&gt;
-    &lt;el-pagination layout="prev, pager, next" :page-size="10" :total="50" @current-change='currentChange'&gt;&lt;/el-pagination&gt;
-&lt;/template&gt;
-&lt;script lang="ts" name="App" setup&gt;
+    <h3>事件绑定</h3>
+    <el-pagination layout="prev, pager, next" :page-size="10" :total="50" @current-change='currentChange'></el-pagination>
+</template>
+<script lang="ts" name="App" setup>
     const currentChange = (val: number)=>{
         console.log('pageNo:', val);
     }
-&lt;/script&gt;
+</script>
 ```
 
 
@@ -1277,10 +1264,10 @@ app.use(ElementPlus, {
 完整的分页组件：
 
 ```vue
-&lt;template&gt;
+<template>
   
-    &lt;h3&gt;完整功能分页&lt;/h3&gt;
-    &lt;el-pagination
+    <h3>完整功能分页</h3>
+    <el-pagination
       v-model:page-size="pageSize"
       v-model:current-page="currentPage"
       :page-sizes="pageSizeOptions"
@@ -1295,9 +1282,9 @@ app.use(ElementPlus, {
       当前页码：{{ currentPage }}，每页条数：{{ pageSize }}
     
   
-&lt;/template&gt;
+</template>
 
-&lt;script setup lang="ts"&gt;
+<script setup lang="ts">
 import { ref } from 'vue'
 
 // 数据
@@ -1325,9 +1312,9 @@ const fetchData = () => {
   console.log(`请求数据：页码=${currentPage.value}, 每页=${pageSize.value}`)
   // 实际项目中的 API 请求
 }
-&lt;/script&gt;
+</script>
 
-&lt;style scoped&gt;
+<style scoped>
 .pagination-demo {
   padding: 20px;
   border: 1px solid #e4e7ed;
@@ -1340,64 +1327,63 @@ const fetchData = () => {
   color: #606266;
   font-size: 14px;
 }
-&lt;/style&gt;
+</style>
 ```
 
 # 表格
-![](/images/95f67f0f8154959b.jpeg)
 
 ```vue
-&lt;template&gt;
-    &lt;h3&gt;表格&lt;/h3&gt;
-    &lt;!-- border 添加边框效果 --&gt;
-    &lt;!-- height 设置表格高度，如果数据无法全部展示，会显示滚动条展示 --&gt;
-    &lt;el-table :data="dataList" style="width: 800px;" border height="120"&gt;
+<template>
+    <h3>表格</h3>
+    <!-- border 添加边框效果 -->
+    <!-- height 设置表格高度，如果数据无法全部展示，会显示滚动条展示 -->
+    <el-table :data="dataList" style="width: 800px;" border height="120">
 
-        &lt;!-- 在表格最左侧添加多选框 --&gt;
-        &lt;el-table-column type="selection" width="55"&gt;&lt;/el-table-column&gt;
+        <!-- 在表格最左侧添加多选框 -->
+        <el-table-column type="selection" width="55"></el-table-column>
 
-        &lt;el-table-column prop="id" label="编号" width="80"&gt;&lt;/el-table-column&gt;
-        &lt;el-table-column prop="name" label="姓名"&gt;&lt;/el-table-column&gt;
-        &lt;el-table-column prop="age" label="年龄"&gt;&lt;/el-table-column&gt;
-        &lt;el-table-column prop="birth" label="生日" width="300"&gt;&lt;/el-table-column&gt;
-    &lt;/el-table&gt;
+        <el-table-column prop="id" label="编号" width="80"></el-table-column>
+        <el-table-column prop="name" label="姓名"></el-table-column>
+        <el-table-column prop="age" label="年龄"></el-table-column>
+        <el-table-column prop="birth" label="生日" width="300"></el-table-column>
+    </el-table>
 
-    &lt;h3&gt;按钮&lt;/h3&gt;
-    &lt;!-- 批量删除按钮 --&gt;
-    &lt;el-button type="danger" @click="del"&gt;删除&lt;/el-button&gt;
+    <h3>按钮</h3>
+    <!-- 批量删除按钮 -->
+    <el-button type="danger" @click="del">删除</el-button>
   
-    &lt;!-- 表格组件 --&gt;
-    &lt;!-- :data - 绑定的数据源 --&gt;
-    &lt;!-- @selection-change - 勾选框变化事件，用于获取选中行 --&gt;
-    &lt;el-table :data="dataList" style="width: 900px; margin: 3px 0;" border @selection-change="selected"&gt;
+    <!-- 表格组件 -->
+    <!-- :data - 绑定的数据源 -->
+    <!-- @selection-change - 勾选框变化事件，用于获取选中行 -->
+    <el-table :data="dataList" style="width: 900px; margin: 3px 0;" border @selection-change="selected">
       
-      &lt;!-- 选择列：type="selection" 添加勾选框 --&gt;
-      &lt;el-table-column type="selection" width="55"&gt;&lt;/el-table-column&gt;
+      <!-- 选择列：type="selection" 添加勾选框 -->
+      <el-table-column type="selection" width="55"></el-table-column>
       
-      &lt;!-- 数据列：prop 对应 dataList 中对象的属性名 --&gt;
-      &lt;el-table-column prop="id" label="编号" width="80"&gt;&lt;/el-table-column&gt;
-      &lt;el-table-column prop="name" label="姓名"&gt;&lt;/el-table-column&gt;
-      &lt;el-table-column prop="age" label="年龄"&gt;&lt;/el-table-column&gt;
-      &lt;el-table-column prop="birth" label="生日" width="300"&gt;&lt;/el-table-column&gt;
+      <!-- 数据列：prop 对应 dataList 中对象的属性名 -->
+      <el-table-column prop="id" label="编号" width="80"></el-table-column>
+      <el-table-column prop="name" label="姓名"></el-table-column>
+      <el-table-column prop="age" label="年龄"></el-table-column>
+      <el-table-column prop="birth" label="生日" width="300"></el-table-column>
       
-      &lt;!-- 操作列--&gt;
-      &lt;el-table-column label="操作" width="150"&gt;
-        &lt;!-- 使用 template 插槽自定义列内容 --&gt;
-        &lt;!-- #default="currentRow" 获取当前行的数据 --&gt;
-        &lt;!-- currentRow.$index: 当前行索引 --&gt;
-        &lt;!-- currentRow.row: 当前行的数据对象 --&gt;
-        &lt;template #default="currentRow"&gt;
-          &lt;!-- 编辑按钮：传入当前行索引和数据 --&gt;
-          &lt;el-button size="small" type="primary" @click="edit(currentRow.$index, currentRow.row)"&gt;编辑&lt;/el-button&gt;
-          &lt;!-- 删除按钮：可添加点击事件处理当前行删除 --&gt;
-          &lt;el-button type="danger" size="small"&gt;删除&lt;/el-button&gt;
-        &lt;/template&gt;
-      &lt;/el-table-column&gt;
+      <!-- 操作列-->
+      <el-table-column label="操作" width="150">
+        <!-- 使用 template 插槽自定义列内容 -->
+        <!-- #default="currentRow" 获取当前行的数据 -->
+        <!-- currentRow.$index: 当前行索引 -->
+        <!-- currentRow.row: 当前行的数据对象 -->
+        <template #default="currentRow">
+          <!-- 编辑按钮：传入当前行索引和数据 -->
+          <el-button size="small" type="primary" @click="edit(currentRow.$index, currentRow.row)">编辑</el-button>
+          <!-- 删除按钮：可添加点击事件处理当前行删除 -->
+          <el-button type="danger" size="small">删除</el-button>
+        </template>
+      </el-table-column>
       
-    &lt;/el-table&gt;
+    </el-table>
 
-&lt;/template&gt;
-&lt;script lang="ts" name="App" setup&gt;
+</template>
+<script lang="ts" name="App" setup>
     import { reactive } from 'vue';
 
     const dataList = reactive([
@@ -1425,7 +1411,7 @@ const fetchData = () => {
     const edit = (index: number, row: any) => {
         console.log(index, row);
     }
-&lt;/script&gt;
+</script>
 ```
 
 效果：
@@ -1437,7 +1423,6 @@ const fetchData = () => {
 
 **另外，以下我们也设置了自动导入，这样在开发中也不需要手动编写 import 语句了。**
 
-![](/images/95f67f0f8154959b.jpeg)
 
 1. 如果按需导入，则需要安装以下插件：
 
@@ -1500,48 +1485,48 @@ export default defineConfig({
 3. 使用图标时，前缀需要添加：`i-ep-`或 `IEp`或 `iEp`（`**i-ep-**`** 是 **`**unplugin-icons**`** 的约定前缀。**固定写法，不过可以修改以上的配置来设置前缀）
 
 ```vue
-&lt;template&gt;
-    &lt;el-button @click="openMsg"&gt;消息&lt;/el-button&gt;
-    &lt;el-button @click="openConfirm"&gt;确认框&lt;/el-button&gt;
-    &lt;el-button @click="openNotify"&gt;通知&lt;/el-button&gt;
-    &lt;el-button @click="openNotify2"&gt;通知2&lt;/el-button&gt;
+<template>
+    <el-button @click="openMsg">消息</el-button>
+    <el-button @click="openConfirm">确认框</el-button>
+    <el-button @click="openNotify">通知</el-button>
+    <el-button @click="openNotify2">通知2</el-button>
 
-    &lt;h3&gt;图标&lt;/h3&gt;
-    &lt;!-- 使用 `i-ep-` 前缀的图标名称 --&gt;
-    &lt;el-icon&gt;&lt;i-ep-plus /&gt;&lt;/el-icon&gt;
-
-
-    &lt;el-icon&gt;&lt;i-ep-delete /&gt;&lt;/el-icon&gt;
+    <h3>图标</h3>
+    <!-- 使用 `i-ep-` 前缀的图标名称 -->
+    <el-icon><i-ep-plus /></el-icon>
 
 
-    &lt;el-icon&gt;&lt;i-ep-edit /&gt;&lt;/el-icon&gt;
+    <el-icon><i-ep-delete /></el-icon>
 
 
-    &lt;el-icon&gt;&lt;i-ep-search /&gt;&lt;/el-icon&gt;
+    <el-icon><i-ep-edit /></el-icon>
 
 
-    &lt;el-icon&gt;&lt;i-ep-loading /&gt;&lt;/el-icon&gt;
+    <el-icon><i-ep-search /></el-icon>
 
 
-    &lt;el-icon class="is-loading"&gt;&lt;i-ep-loading /&gt;&lt;/el-icon&gt;
+    <el-icon><i-ep-loading /></el-icon>
 
 
-
-    &lt;h3&gt;图标的尺寸和颜色属性&lt;/h3&gt;
-    &lt;el-icon size="20" color="red"&gt;&lt;i-ep-search /&gt;&lt;/el-icon&gt;
+    <el-icon class="is-loading"><i-ep-loading /></el-icon>
 
 
 
-    &lt;h3&gt;按钮与图标组合&lt;/h3&gt;
-    &lt;el-button type="primary"&gt;
-        &lt;el-icon&gt;&lt;i-ep-search /&gt;&lt;/el-icon&gt;
+    <h3>图标的尺寸和颜色属性</h3>
+    <el-icon size="20" color="red"><i-ep-search /></el-icon>
+
+
+
+    <h3>按钮与图标组合</h3>
+    <el-button type="primary">
+        <el-icon><i-ep-search /></el-icon>
         搜索
-    &lt;/el-button&gt;
-    &lt;h3&gt;输入框&lt;/h3&gt;
-    &lt;el-input v-model="username" placeholder="请输入用户名"&gt;&lt;/el-input&gt;
-&lt;/template&gt;
+    </el-button>
+    <h3>输入框</h3>
+    <el-input v-model="username" placeholder="请输入用户名"></el-input>
+</template>
 
-&lt;script lang='ts' setup name="App"&gt;
+<script lang='ts' setup name="App">
   
 let username = ref('jackson');
 
@@ -1582,7 +1567,7 @@ function openNotify2() {
         position: 'bottom-right'
     });
 }
-&lt;/script&gt;
+</script>
 ```
 
 

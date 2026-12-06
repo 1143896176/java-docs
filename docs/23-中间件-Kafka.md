@@ -763,21 +763,21 @@ bin/kafka-consumer-groups.sh --bootstrap-server master:9092 --describe --group t
 # Kafka 客户端开发流程
 ## 引入 Kafka Java 客户端依赖
 ```xml
-&lt;dependencies&gt;
-    &lt;!-- Kafka客户端 --&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.apache.kafka&lt;/groupId&gt;
-        &lt;artifactId&gt;kafka-clients&lt;/artifactId&gt;
-        &lt;version&gt;3.8.0&lt;/version&gt;
-    &lt;/dependency&gt;
+<dependencies>
+    <!-- Kafka客户端 -->
+    <dependency>
+        <groupId>org.apache.kafka</groupId>
+        <artifactId>kafka-clients</artifactId>
+        <version>3.8.0</version>
+    </dependency>
     
-    &lt;!-- 日志依赖（可选，但推荐） --&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.slf4j&lt;/groupId&gt;
-        &lt;artifactId&gt;slf4j-simple&lt;/artifactId&gt;
-        &lt;version&gt;1.7.36&lt;/version&gt;
-    &lt;/dependency&gt;
-&lt;/dependencies&gt;
+    <!-- 日志依赖（可选，但推荐） -->
+    <dependency>
+        <groupId>org.slf4j</groupId>
+        <artifactId>slf4j-simple</artifactId>
+        <version>1.7.36</version>
+    </dependency>
+</dependencies>
 ```
 
 ## 编写生产端
@@ -817,15 +817,15 @@ public class Producer1 {
         props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
 
         // 创建生产者
-        try (Producer&lt;String, String&gt; producer = new KafkaProducer<>(props)) {
+        try (Producer<String, String> producer = new KafkaProducer<>(props)) {
 
             // 发送10条测试消息
-            for (int i = 0; i &lt; 10; i++) {
+            for (int i = 0; i < 10; i++) {
                 String key = "key-" + i;
                 String value = "Hello Kafka! Message #" + i + " at " + System.currentTimeMillis();
 
                 // 创建ProducerRecord（一条消息）
-                ProducerRecord&lt;String, String&gt; record = new ProducerRecord<>(TOPIC_NAME, key, value);
+                ProducerRecord<String, String> record = new ProducerRecord<>(TOPIC_NAME, key, value);
 
                 // 异步发送消息（回调方式）
                 // 异步发送一条消息，发送后立即返回不阻塞；当消息发送完成时，Kafka 自动回调 onCompletion
@@ -920,16 +920,16 @@ public class Consumer1 {
         props.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
         props.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
         // 创建消费者
-        try (Consumer&lt;String, String&gt; consumer = new KafkaConsumer<>(props)) {
+        try (Consumer<String, String> consumer = new KafkaConsumer<>(props)) {
             // 订阅主题
             consumer.subscribe(Collections.singletonList(TOPIC_NAME));
             System.out.println("消费者已启动，开始监听主题: " + TOPIC_NAME);
             // 持续消费消息
             while (true) {
                 // 消费者向 Kafka 拉取一批消息，最多等 100 毫秒；有消息就返回，没消息就返回空，然后继续循环。
-                ConsumerRecords&lt;String, String&gt; records = consumer.poll(Duration.ofMillis(100));
+                ConsumerRecords<String, String> records = consumer.poll(Duration.ofMillis(100));
                 // 处理拉取到的消息
-                for (ConsumerRecord&lt;String, String&gt; record : records) {
+                for (ConsumerRecord<String, String> record : records) {
                     System.out.printf("收到消息 -> topic: %s, partition: %d, offset: %d, key: %s, value: %s\n", 
                                       record.topic(), record.partition(), record.offset(), record.key(), record.value());
                     // 这里可以添加业务逻辑处理消息
@@ -1245,18 +1245,18 @@ import org.apache.kafka.clients.producer.RecordMetadata;
 import java.util.Map;
 
 // 生产者拦截器
-public class MyProducerInterceptor implements ProducerInterceptor&lt;String, String&gt; {
+public class MyProducerInterceptor implements ProducerInterceptor<String, String> {
 
     // 拦截器初始化时调用，只会调用一次
     @Override
-    public void configure(Map&lt;String, ?&gt; configs) {
+    public void configure(Map<String, ?&gt; configs) {
         // 可以在这里读取配置参数
         // configs 就是生产者配置的Properties
     }
 
     // 最重要的方法：消息发送前调用，每条消息都会调用
     @Override
-    public ProducerRecord&lt;String, String&gt; onSend(ProducerRecord&lt;String, String&gt; record) {
+    public ProducerRecord<String, String> onSend(ProducerRecord<String, String> record) {
         // 可以在这里修改消息
         // 比如：给每条消息值前面加上前缀
         String modifiedValue = "[前缀]" + record.value();
@@ -1319,15 +1319,15 @@ public class MyProducer {
                 "com.jkweilai.kafka.MyProducerInterceptor");
 
         // 创建生产者实例
-        try (Producer&lt;String, String&gt; producer = new KafkaProducer<>(props)) {
+        try (Producer<String, String> producer = new KafkaProducer<>(props)) {
 
             // 发送10条测试消息
-            for (int i = 0; i &lt; 10; i++) {
+            for (int i = 0; i < 10; i++) {
                 String key = "key-" + i;
                 String value = "Hello Kafka! Message #" + i + " at " + System.currentTimeMillis();
 
                 // 创建ProducerRecord
-                ProducerRecord&lt;String, String&gt; record = new ProducerRecord<>(TOPIC_NAME, key, value);
+                ProducerRecord<String, String> record = new ProducerRecord<>(TOPIC_NAME, key, value);
 
                 // 异步发送消息（带回调）
                 producer.send(record, new Callback() {
@@ -1501,10 +1501,10 @@ import java.io.ByteArrayOutputStream;
 import java.io.ObjectOutputStream;
 import java.util.Map;
 
-public class UserSerializer implements Serializer&lt;User&gt; {
+public class UserSerializer implements Serializer<User> {
 
     @Override
-    public void configure(Map&lt;String, ?&gt; configs, boolean isKey) {
+    public void configure(Map<String, ?&gt; configs, boolean isKey) {
         // 可以读取配置，这里简单实现
     }
 
@@ -1545,10 +1545,10 @@ import java.io.ByteArrayInputStream;
 import java.io.ObjectInputStream;
 import java.util.Map;
 
-public class UserDeserializer implements Deserializer&lt;User&gt; {
+public class UserDeserializer implements Deserializer<User> {
 
     @Override
-    public void configure(Map&lt;String, ?&gt; configs, boolean isKey) {
+    public void configure(Map<String, ?&gt; configs, boolean isKey) {
         // 可以读取配置
     }
 
@@ -1597,13 +1597,13 @@ public class UserProducer {
         // 指定序列化器
         props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, UserSerializer.class.getName());
 
-        try (Producer&lt;String, User&gt; producer = new KafkaProducer<>(props)) {
+        try (Producer<String, User> producer = new KafkaProducer<>(props)) {
 
             // 发送3个User对象
             for (int i = 1; i <= 3; i++) {
                 User user = new User(i, "用户" + i, 20 + i);
 
-                ProducerRecord&lt;String, User&gt; record = new ProducerRecord<>(TOPIC_NAME, "key-" + i, user);
+                ProducerRecord<String, User> record = new ProducerRecord<>(TOPIC_NAME, "key-" + i, user);
 
                 producer.send(record, new Callback() {
                     @Override
@@ -1659,7 +1659,7 @@ public class UserConsumer {
         props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
         props.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, "true");
 
-        try (Consumer&lt;String, User&gt; consumer = new KafkaConsumer<>(props)) {
+        try (Consumer<String, User> consumer = new KafkaConsumer<>(props)) {
 
             // 订阅主题
             consumer.subscribe(Collections.singletonList(TOPIC_NAME));
@@ -1667,9 +1667,9 @@ public class UserConsumer {
 
             // 持续消费
             while (true) {
-                ConsumerRecords&lt;String, User&gt; records = consumer.poll(Duration.ofMillis(1000));
+                ConsumerRecords<String, User> records = consumer.poll(Duration.ofMillis(1000));
 
-                for (ConsumerRecord&lt;String, User&gt; record : records) {
+                for (ConsumerRecord<String, User> record : records) {
                     User user = record.value();
                     System.out.printf("收到User -> key: %s, partition: %d, offset: %d, value: %s\n",
                             record.key(), record.partition(), record.offset(), user);
@@ -1776,7 +1776,7 @@ public class MyPartitioner implements Partitioner {
     }
 
     @Override
-    public void configure(Map&lt;String, ?&gt; configs) {
+    public void configure(Map<String, ?&gt; configs) {
 
     }
 }
@@ -1812,15 +1812,15 @@ public class Producer1 {
         props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
 
         // 创建生产者实例
-        try (Producer&lt;String, String&gt; producer = new KafkaProducer<>(props)) {
+        try (Producer<String, String> producer = new KafkaProducer<>(props)) {
 
             // 发送10条测试消息
-            for (int i = 0; i &lt; 10; i++) {
+            for (int i = 0; i < 10; i++) {
                 String key = "key-" + i;
                 String value = "Hello Kafka! Message #" + i + " at " + System.currentTimeMillis();
 
                 // 创建ProducerRecord
-                ProducerRecord&lt;String, String&gt; record = new ProducerRecord<>(TOPIC_NAME, key, value);
+                ProducerRecord<String, String> record = new ProducerRecord<>(TOPIC_NAME, key, value);
 
                 // 异步发送消息（带回调）
                 producer.send(record, new Callback() {
@@ -2385,7 +2385,7 @@ props.put("linger.ms", 20);        // 等待时间
 // 批次太小 → 压缩率低，浪费CPU
 
 // 经验值：
-- 小消息（&lt;100B）: batch.size=4096（4KB）
+- 小消息（<100B）: batch.size=4096（4KB）
 - 常规消息: batch.size=16384（16KB）
 - 大吞吐: batch.size=65536（64KB）+ linger.ms=50ms
 ```
@@ -2440,7 +2440,7 @@ public class TransactionalProducerDemo {
         props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
         props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
 
-        try (KafkaProducer&lt;String, String&gt; producer = new KafkaProducer<>(props)) {
+        try (KafkaProducer<String, String> producer = new KafkaProducer<>(props)) {
 
             // 初始化事务，向 broker 注册 transactional.id，只能调用一次
             producer.initTransactions();
@@ -2482,14 +2482,14 @@ public class TransactionalProducerDemo {
 # SpringBoot 集成 Kafka
 ## Maven依赖 (pom.xml)
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-    &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
-&lt;/dependency&gt;
-&lt;dependency&gt;
-    &lt;groupId&gt;org.springframework.kafka&lt;/groupId&gt;
-    &lt;artifactId&gt;spring-kafka&lt;/artifactId&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-web</artifactId>
+</dependency>
+<dependency>
+    <groupId>org.springframework.kafka</groupId>
+    <artifactId>spring-kafka</artifactId>
+</dependency>
 
 ```
 
@@ -2537,9 +2537,9 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class KafkaProducer {
-    private final KafkaTemplate&lt;String, String&gt; kafkaTemplate;
+    private final KafkaTemplate<String, String> kafkaTemplate;
 
-    public KafkaProducer(KafkaTemplate&lt;String, String&gt; kafkaTemplate) {
+    public KafkaProducer(KafkaTemplate<String, String> kafkaTemplate) {
         this.kafkaTemplate = kafkaTemplate;
     }
 

@@ -141,7 +141,7 @@ WHERE o.order_id IS NULL;
 ```sql
 SELECT p.product_id, p.product_name, p.stock
 FROM products p
-WHERE p.stock &lt; 10
+WHERE p.stock < 10
 AND NOT EXISTS (
     SELECT 1
     FROM order_details od
@@ -220,7 +220,7 @@ public void purchaseProduct(int userId, int productId, int quantity) throws SQLE
 
 ## 第三部分：JDBC编程题答案
 ```java
-public List&lt;Map&lt;String, Object&gt;> getUserOrders(int userId) {
+public List<Map<String, Object>> getUserOrders(int userId) {
     String sql = 
         "SELECT " +
         "   o.order_id, " +
@@ -235,7 +235,7 @@ public List&lt;Map&lt;String, Object&gt;> getUserOrders(int userId) {
         "JOIN products p ON od.product_id = p.product_id " +
         "WHERE o.user_id = ?";
     
-    List&lt;Map&lt;String, Object&gt;> result = new ArrayList<>();
+    List<Map<String, Object>> result = new ArrayList<>();
     
     // 假设 dataSource 是类成员变量，已配置
     try (Connection conn = dataSource.getConnection();
@@ -245,7 +245,7 @@ public List&lt;Map&lt;String, Object&gt;> getUserOrders(int userId) {
         
         try (ResultSet rs = pstmt.executeQuery()) {
             while (rs.next()) {
-                Map&lt;String, Object&gt; row = new HashMap<>();
+                Map<String, Object> row = new HashMap<>();
                 row.put("order_id", rs.getInt("order_id"));
                 row.put("order_amount", rs.getBigDecimal("order_amount"));
                 row.put("order_time", rs.getTimestamp("order_time"));

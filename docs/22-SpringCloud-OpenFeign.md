@@ -111,10 +111,10 @@ public interface UserClient {
 **第一步：添加 Spring Cloud OpenFeign 的依赖（****最开始已经引入了哦！****）**
 
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;org.springframework.cloud&lt;/groupId&gt;
-    &lt;artifactId&gt;spring-cloud-starter-openfeign&lt;/artifactId&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-openfeign</artifactId>
+</dependency>
 ```
 
 
@@ -898,10 +898,10 @@ public interface ProductFeignClient {
 引入 Sentinel 的依赖（**在 **`**jike-services**`**中引入**）
 
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;com.alibaba.cloud&lt;/groupId&gt;
-    &lt;artifactId&gt;spring-cloud-starter-alibaba-sentinel&lt;/artifactId&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>com.alibaba.cloud</groupId>
+    <artifactId>spring-cloud-starter-alibaba-sentinel</artifactId>
+</dependency>
 ```
 
 

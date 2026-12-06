@@ -2,7 +2,6 @@
 title: "MySQL"
 ---
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 什么是数据库
 ---
@@ -34,7 +33,6 @@ title: "MySQL"
 + 数据库管理系统是数据库系统的核心组成部分，主要完成对数据库的操作与管理功能，实现数据库对象的创建、数据库存储数据的查询、添加、修改与删除操作和数据库的用户管理、权限管理等。
 + 常见的数据库管理系统有：MySQL、Oracle、DB2、MS SQL Server、SQLite、PostgreSQL、Sybase等。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 什么是SQL
 ---
@@ -76,7 +74,6 @@ title: "MySQL"
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # MySQL的下载
 ---
@@ -112,7 +109,6 @@ title: "MySQL"
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # MySQL安装与配置
 ---
@@ -174,7 +170,6 @@ cd命令切换到mysql的bin目录下，执行 `mysqld --initialize --console` �
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # MySQL卸载
 ---
@@ -219,7 +214,6 @@ mysql是一个命令，在bin目录下，对应的命令文件是mysql.exe，如
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 远程登录
 + 假设mysql安装在A机器上，现在你要在B机器上连接mysql数据库，此时需要使用远程登录，远程登录时加上远程机器的ip地址即可
@@ -303,7 +297,6 @@ select version();
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 
 
@@ -398,7 +391,6 @@ commit;
     - 第五步：查看是否初始化成功，执行：show tables;
 + 使用其他的mysql客户端工具也可以执行sql脚本，比如navicat。使用source命令执行sql脚本的优点：**可支持大文件**。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 熟悉测试数据
 ---
@@ -449,7 +441,6 @@ emp dept salgrade三张表分别存储什么信息
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 
 
@@ -507,7 +498,6 @@ SELECT ENAME FROM EMP;
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 查多个字段
 ---
@@ -575,7 +565,6 @@ select * from dept;
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 查询时字段可参与数学运算
 ---
@@ -605,7 +594,6 @@ select ename, sal * 12 from emp;
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 查询时字段可起别名
 ---
@@ -677,7 +665,6 @@ select ename, sal * 12 年薪 from emp;
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 条件查询
 ---
@@ -725,7 +712,6 @@ where
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 等于、不等于
 ---
@@ -804,7 +790,6 @@ where
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 不等于 <> 或 !=
 判断非等量关系，支持字符串、数字、日期类型等。不等号有两种写法，第一种<>，第二种!=，第二种写法和Java程序中的不等号相同，第一种写法比较诡异，不过也很好理解，比如<>3，表示小于3、大于3，就是不等于3。你get到了吗？
@@ -839,7 +824,6 @@ where
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 大于、大于等于、小于、小于等于
 ---
@@ -881,7 +865,7 @@ select
 from
   emp
 where
-  sal &lt; 3000;
+  sal < 3000;
 ```
 
 ![](/images/9eb56de62e100230.png)
@@ -902,7 +886,6 @@ where
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## and
 ---
@@ -930,7 +913,6 @@ where
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## or
 ---
@@ -973,7 +955,6 @@ where
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## and和or的优先级问题
 ---
@@ -990,7 +971,7 @@ select
 from
   emp
 where
-  sal &lt; 1500 and deptno = 20 or deptno = 30;
+  sal < 1500 and deptno = 20 or deptno = 30;
 ```
 
 ![](/images/7c87c2e1222fbb0b.png)
@@ -1003,7 +984,7 @@ select
 from
   emp
 where
-  sal &lt; 1500 and (deptno = 20 or deptno = 30);
+  sal < 1500 and (deptno = 20 or deptno = 30);
 ```
 
 ![](/images/9bc3a6753b2bcb52.png)
@@ -1012,7 +993,6 @@ where
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## between...and...
 ---
@@ -1065,7 +1045,6 @@ where
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## is null、is not null
 ---
@@ -1121,7 +1100,6 @@ where
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## in、not in
 ---
@@ -1215,7 +1193,6 @@ where
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### in、not in 与 NULL
 先来看一下emp表中的数据
@@ -1291,7 +1268,7 @@ CREATE PROCEDURE pre_test()
 BEGIN 
 DECLARE i INT DEFAULT 0; 
 SET autocommit = 0; 
-WHILE i&lt;10000000 DO 
+WHILE i<10000000 DO 
 INSERT INTO test ( ID,`Name` ) VALUES( i, CONCAT( 'Carl', i ) ); 
 SET i = i+1; 
 IF i%2000 = 0 THEN 
@@ -1412,7 +1389,6 @@ SELECT * FROM t WHERE name = 'a' OR name = 'b' OR name = 'c';
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 模糊查询like
 ---
@@ -1497,7 +1473,6 @@ select * from student where name like '%\_%';
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 排序操作
 ---
@@ -1530,7 +1505,6 @@ select empno,ename,sal from emp order by sal desc;
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 默认采用升序
 查询员工的编号、姓名、薪资，按照薪资升序排列。
@@ -1551,7 +1525,6 @@ select empno,ename from emp order by ename;
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 多个字段排序
 查询员工的编号、姓名、薪资，按照薪资升序排列，如果薪资相同的，再按照姓名升序排列。
@@ -1575,7 +1548,6 @@ select ename,sal from emp where job = 'MANAGER' order by sal asc;
 
 ****
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # distinct去重
 查询工作岗位
@@ -1622,7 +1594,6 @@ select ename, distinct job from emp;
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 数据处理函数
 ---
@@ -1664,7 +1635,6 @@ select ename, job, sal from emp where upper(ename) = 'SMITH';
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 转小写lower和lcase
 **很简单，不再赘述，直接上代码：**
@@ -1712,7 +1682,6 @@ select ename from emp where substr(ename, 2, 1) = 'A';
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 字符串拼接
 语法：concat('字符串1', '字符串2', '字符串3'....)
@@ -1730,7 +1699,7 @@ select 'abc' || 'def' || 'xyz';
 mysql8之后，|| 只作为“或者”运算符，例如：找出工资高于3000或者低于900的员工姓名和薪资：
 
 ```sql
-select ename, sal from emp where sal > 3000 || sal &lt; 900;
+select ename, sal from emp where sal > 3000 || sal < 900;
 ```
 
 ![](/images/f744329695e6906d.png)
@@ -1774,7 +1743,6 @@ select trim(both '0' from '000111000');
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 数字相关
 ### rand()和rand(x)
@@ -1814,7 +1782,6 @@ round(x,y) 四舍五入，保留y位小数
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 空处理
 ifnull(x, y)，空处理函数，当x为NULL时，将x当做y处理。
@@ -1837,7 +1804,6 @@ ifnull(comm, 0)，表示如果员工的津贴是NULL时当做0处理。
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 日期和时间相关函数
 ### 获取当前日期和时间
@@ -1865,7 +1831,6 @@ now()和sysdate()的区别：
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 获取当前时间
 ![](/images/bd2e936a54e7b9a4.png)
@@ -1895,7 +1860,6 @@ now()和sysdate()的区别：
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### date_add函数
 date_add函数的作用：给指定的日期添加间隔的时间，从而得到一个新的日期。
@@ -1962,7 +1926,6 @@ date_add函数的语法格式：date_add(日期, interval expr 单位)，例如�
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### date_format日期格式化函数
 将日期转换成具有某种格式的日期字符串，通常用在查询操作当中。（date类型转换成char类型）
@@ -2023,7 +1986,6 @@ desc t_student;
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### dayofweek、dayofmonth、dayofyear函数
 ![](/images/19114026ee1e5b0d.png)
@@ -2057,13 +2019,12 @@ dayofyear：一年中的第几天（1~366）
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## if函数
 如果条件为TRUE则返回“YES”，如果条件为FALSE则返回“NO”：
 
 ```sql
-SELECT IF(500&lt;1000, "YES", "NO");
+SELECT IF(500<1000, "YES", "NO");
 ```
 
 例如：如果工资高于3000，则输出1，反之则输出0
@@ -2084,7 +2045,6 @@ SELECT IF(500&lt;1000, "YES", "NO");
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## cast函数
 cast函数用于将值从一种数据类型转换为表达式中指定的另一种数据类型
@@ -2120,7 +2080,6 @@ select md5('abc12345');
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 分组函数
 **分组函数的执行原则：先分组，然后对每一组数据执行分组函数。如果没有分组语句group by的话，整张表的数据自成一组。**
@@ -2212,7 +2171,6 @@ select ename,job from emp where sal > avg(sal); 这个会报错的
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 分组查询
 ## group by
@@ -2308,7 +2266,6 @@ order by ...6
 
 重点掌握一个完整的DQL语句执行顺序。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 连接查询
 ## 什么是连接查询
@@ -2331,7 +2288,6 @@ order by ...6
         2. 右外连接（右连接）
     3. 全连接
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 笛卡尔积现象
 1. 当两张表进行连接查询时，如果没有任何条件进行过滤，最终的查询结果条数是两张表条数的乘积。为了避免笛卡尔积现象的发生，需要添加条件进行筛选过滤。
@@ -2382,7 +2338,6 @@ on
 
 ![](/images/333c831c088c3947.png)
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 内连接之自连接
 连接时，一张表看做两张表，自己和自己进行连接。
@@ -2418,7 +2373,6 @@ on
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 外连接
 ### 什么叫外连接
@@ -2498,7 +2452,6 @@ on
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 全连接
 什么是全连接？
@@ -2554,7 +2507,6 @@ on
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 子查询
 ## 什么是子查询
@@ -2609,7 +2561,6 @@ select e.ename,(select d.dname from dept d where e.deptno = d.deptno) as dname f
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## exists、not exists
 在 MySQL 数据库中，EXISTS（存在）是一个用于检查子查询是否存在任何返回行的关键字。如果子查询至少返回一行，则 EXISTS 条件为真。
@@ -2701,7 +2652,6 @@ select * from t_customer c where not exists(select * from t_order o where o.cust
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # union&union all
 不管是union还是union all都可以将两个查询结果集进行合并。
@@ -2732,7 +2682,6 @@ select ename,sal from emp where job='SALESMAN';
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # limit
 1. limit作用：查询第几条到第几条的记录。通常是因为表中数据量太大，需要分页显示。
@@ -2845,7 +2794,7 @@ select sal from emp order by sal desc limit 1;
     2. 第二种方案：采用表的自连接方式。
 
 ```sql
-select ename,sal from emp where sal not in(select distinct a.sal from emp a join emp b on a.sal &lt; b.sal);
+select ename,sal from emp where sal not in(select distinct a.sal from emp a join emp b on a.sal < b.sal);
 ```
 
 ## 第6题
@@ -2872,7 +2821,6 @@ select d.dname,avg(e.sal) as avgsal from emp e join dept d on e.deptno=d.deptno 
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 第8题
 8. 求平均薪水的等级最低的部门的部门名称
@@ -2929,7 +2877,6 @@ select ename,sal from emp order by sal desc limit 5, 5;
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 第12题
 12. 取得最后入职的5名员工
@@ -2963,7 +2910,7 @@ select e.ename 员工名, l.ename 领导名 from emp e left join emp l on e.mgr 
 15. 列出受雇日期早于其直接上级的所有员工的编号,姓名,部门名称
 
 ```sql
-select e.ename 员工名,e.hiredate, l.ename 领导名,l.hiredate,d.dname from emp e join emp l on e.mgr = l.empno join dept d on e.deptno = d.deptno where e.hiredate &lt; l.hiredate;
+select e.ename 员工名,e.hiredate, l.ename 领导名,l.hiredate,d.dname from emp e join emp l on e.mgr = l.empno join dept d on e.deptno = d.deptno where e.hiredate < l.hiredate;
 ```
 
 ## 第16题
@@ -2989,7 +2936,6 @@ select ename,sal from emp where sal > (select sal from emp where ename = 'SMITH'
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 第19题
 19. 列出所有"CLERK"(办事员)的姓名及其部门名称,部门的人数
@@ -3039,7 +2985,6 @@ select ename,sal,deptno from emp where sal in(select distinct sal from emp where
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 第25题
 25. 列出薪金高于在部门30工作的所有员工的薪金的员工姓名和薪金.部门名称
@@ -3078,7 +3023,6 @@ select t.job,t.minsal,e.ename from emp e join (select job,min(sal) as minsal fro
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 第30题
 30. 列出各个部门的MANAGER(领导)的最低薪金
@@ -3115,7 +3059,6 @@ select d.dname,ifnull(sum(sal),0) as sumsal,count(e.ename) from emp e right join
 update emp set sal=sal*1.1 where datediff(now(),hiredate)/365 > 30;
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 第35题
 35. 某公司面试题
@@ -3188,7 +3131,7 @@ select sname from s where sno not in(select sno from sc where cno=(select cno fr
 2，列出2门以上（含2门）不及格学生姓名及平均成绩。
 
 ```sql
-select a.*,b.avgscore from (select s.sno,s.sname,count(sc.scgrade) as num from sc join s on sc.sno=s.sno where sc.scgrade &lt; 60 group by s.sname,s.sno having count(sc.scgrade) >= 2) a join (select sno,avg(scgrade) avgscore from sc group by sno) b on a.sno = b.sno;
+select a.*,b.avgscore from (select s.sno,s.sname,count(sc.scgrade) as num from sc join s on sc.sno=s.sno where sc.scgrade < 60 group by s.sname,s.sno having count(sc.scgrade) >= 2) a join (select sno,avg(scgrade) avgscore from sc group by sno) b on a.sno = b.sno;
 ```
 
 3，既学过1号课程又学过2号课所有学生的姓名。
@@ -3199,7 +3142,6 @@ select sc.sno,s.sname from sc join s on sc.sno=s.sno where sc.cno=1 and sc.sno i
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 创建表
 语法格式：
@@ -3251,7 +3193,6 @@ drop table if exists 表名;
 
 判断是否存在这个表，如果存在则删除。避免不存在时的报错。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # MySQL数据类型
 数据类型（data_type）是指系统中所允许的数据的类型。数据库中的每个列都应该有适当的数据类型，用于限制或允许该列中存储的数据。例如，列中存储的为数字，则相应的数据类型应该为数值类型。
@@ -3294,7 +3235,6 @@ year：1个字节，只存储年，格式 2025
 
 timestamp：4个字节，存储年月日+时分秒，格式：2025-10-11 14:20:15（从公元1970年~公元2038年）或者格式为 20251011142015（采用这种格式不需要使用单引号，当然你使用单引号也可以）
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 字符串类型
 ### char
@@ -3359,7 +3299,6 @@ BLOB类型：二进制大对象（Binary Large OBject），可以存储图片、
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## JSON 类型
 MySQL 从 **5.7.8 版本** 开始支持 JSON 数据类型。MySQL 8.0：进一步增强了 JSON 功能，性能大幅提升。
@@ -3472,7 +3411,6 @@ SELECT JSON_KEYS('{"a":1, "b":2}');  -- ["a", "b"]
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 增删改表结构DDL
 ## 创建一个学生表
@@ -3517,7 +3455,6 @@ alter table 表名 drop 字段名;
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # DML语句
 当我们对表中的数据进行增删改的时候，称它为DML语句。（数据操纵语言），主要包括：insert、delete、update
@@ -3575,7 +3512,6 @@ update 表名 set 字段名1=值1, 字段名2=值2, 字段名3=值3 where 条件
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 约束constraint
 创建表时，可以给表的字段添加约束，可以保证数据的完整性、有效性。比如大家上网注册用户时常见的：用户名不能为空。对不起，用户名已存在。等提示信息。
@@ -3659,7 +3595,6 @@ create table t_stu(
 
 所有的约束都存储在一个系统表当中：**table_constraints**。这个系统表在这个数据库当中：**information_schema**
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 主键约束
 1. 主键：primary key，简称PK
@@ -3705,7 +3640,6 @@ create table t_vip(
 );
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 外键约束
 1. 有这样一个需求：要求设计表，能够存储学生以及学校信息。
@@ -3801,7 +3735,6 @@ create table t_student(
 );
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 数据库设计三范式
 ## 什么是数据库设计三范式
@@ -3839,7 +3772,6 @@ create table t_student(
 
 ![](/images/eb83bdab975e3e0e.png)
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 一对多怎么设计
 口诀：一对多两张表，多的表加外键。
@@ -3890,7 +3822,6 @@ create table t_student(
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 视图
 ## 什么是视图
@@ -4030,7 +3961,6 @@ MySQL索引按不同维度可分为以下几类：
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 事务
 ## 事务概述
@@ -4073,7 +4003,6 @@ show variables like '%char%';
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 事务隔离级别
 ![](/images/67e699240d2abe79.png)
@@ -4140,7 +4069,6 @@ set global transaction isolation level read uncommitted;
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### 读提交（READ COMMITTED）
 A事务与B事务，A事务可以读取到B事务提交之后的数据。Oracle数据库默认的就是这种隔离级别。
@@ -4177,7 +4105,6 @@ set global transaction isolation level read committed;
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### 可重复读（REPEATABLE READ）
 这个隔离级别是MySQL数据库默认的。
@@ -4250,7 +4177,6 @@ set global transaction isolation level repeatable read;
 
 ****
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### 串行化（SERIALIZABLE）
 这种隔离级别最高，避免了所有的问题，缺点是效率低，因为这种隔离级别会导致事务排队处理，不支持并发。
@@ -4437,7 +4363,6 @@ A事务与B事务。在A事务中第一次查询使用快照读，B事务插入�
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 当前读是如何解决幻读的
 
@@ -4508,7 +4433,6 @@ mysql> insert into a values(0); // 可以 |
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 常用 DBA 命令
 ## 新建用户
@@ -4536,7 +4460,6 @@ select user,host from mysql.user;
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 给用户授权
 授权语法：grant [权限1，权限2...] on 库名.表名 to '用户名'@'主机名/IP地址';
@@ -4596,7 +4519,6 @@ revoke insert on test.* from 'java2'@'%'
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 修改用户的密码
 具有管理用户权限的用户才能修改密码，例如root账户可以修改其他账户的密码：
@@ -4634,7 +4556,6 @@ flush privileges;
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 数据备份
 + 导出数据（请在登录mysql数据库之前进行）
@@ -4653,7 +4574,7 @@ mysqldump test emp > d:/test.sql -uroot -p123456 --default-character-set=utf8
 # 登录mysql之后，先新建数据库
 create database test;
 # 在登录mysql之前，执行下面的命令
-mysql test &lt; d:/test.sql -uroot -p123456 --default-character-set=utf8
+mysql test < d:/test.sql -uroot -p123456 --default-character-set=utf8
 ```
 
 + 导入数据第二种方式（请在登录mysql之后操作）
@@ -4709,7 +4630,6 @@ select name from t_student group by name having min(fenshu) > 80;
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 第二题
 ![](/images/501474cf42497ea4.jpeg)
@@ -4765,7 +4685,6 @@ delete t1,t2 from g_cardapply t1 join g_cardapplydetail t2 on t1.g_applyno=t2.g_
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 第三题
 ![](/images/e225a41f9f2d9de2.jpeg)
@@ -4778,7 +4697,7 @@ delete t1,t2 from g_cardapply t1 join g_cardapplydetail t2 on t1.g_applyno=t2.g_
 
 ```sql
 select 
-  count(case when score &lt; 60 then 1 end) as '不及格',
+  count(case when score < 60 then 1 end) as '不及格',
   count(case when score between 60 and 80 then 1 end) as '良',
   count(case when score > 80 then 1 end) as '优'
 from stuscore;
@@ -4798,7 +4717,6 @@ select name, avg(score) from stuscore group by name having min(score) > 60;
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 第四题
 ![](/images/3ca6144a32f728e5.jpeg)
@@ -4821,7 +4739,6 @@ select dname,avg(sal) from wcmemploy where job='钳工' group by dname having av
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 第五题
 ![](/images/f631316da8213460.png)
@@ -4913,7 +4830,6 @@ select `company-name`, avg(salary) from works group by `company-name` having avg
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 第六题
 ![](/images/3bb8220c7be37894.jpeg)![](/images/cf1db73e928b9224.jpeg)
@@ -4940,7 +4856,6 @@ select `company-name`, avg(salary) from works group by `company-name` having avg
 + **Order表主键修改**：将`order_id`单独作为主键无法满足“一个订单包含多种图书”，应改为**复合主键**`**(order_id, book_id)**`。
 + **ClientOrder表约束**：为保证每个订单只被一个客户拥有，`order_id`字段设置**唯一约束**。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 第七题
 ![](/images/f2a8c564bd93b144.png)
@@ -4978,7 +4893,6 @@ select sc.`s#` from sc where sc.`c#` = 1 and sc.score > (select a.score from sc 
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 第八题
 ![](/images/f6da32708e4da2f6.png)
@@ -5001,7 +4915,6 @@ select sc.`s#` from sc where sc.`c#` = 1 and sc.score > (select a.score from sc 
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 第九题
 ![](/images/ff53543d6feaba3e.png)
@@ -5053,7 +4966,6 @@ MySQL行转列又叫做**数据透视**。什么叫做行转列？将原本横�
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 使用case when+group by完成
 ```sql
@@ -5115,7 +5027,6 @@ group by
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 第十题
 ![](/images/14ebc7d1357ff283.png)
@@ -5203,7 +5114,6 @@ select empno,ename,sal,(row_number() over(order by sal)) as rownum from emp;
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 
 

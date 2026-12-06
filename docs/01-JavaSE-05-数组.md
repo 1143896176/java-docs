@@ -2,7 +2,6 @@
 title: "05-数组"
 ---
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 数组概述和特点
 ## 数组的概念
@@ -80,7 +79,6 @@ public static void main(String[] args) {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 数组的基本操作
 数组中的元素，我们可以通过索引（下标）来访问，索引的合法取值范围在[0, 数组长度-1]之间。根据索引操作数组元素的时候，如果索引值越界就会抛出数组索引越界异常（ArrayIndexOutOfBoundsException）。
@@ -130,7 +128,6 @@ public static void main(String[] args) {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 通过for循环遍历数组
 【示例】通过for循环遍历数组
@@ -144,7 +141,7 @@ public static void main(String[] args) {
 	// 通过length属性，获取数组元素的个数
 	int length = arr.length;
 	// 通过for循环，遍历数组所有元素
-	for(int i = 0; i &lt; length; i++) {
+	for(int i = 0; i < length; i++) {
 		// 通过下标获取数组中的元素
 		System.out.println("第" + (i + 1) + "个元素的值:" + arr[i]);
 	}
@@ -166,7 +163,6 @@ public static void main(String[] args) {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 数组常见操作
 ## 获取数组的最值
@@ -186,7 +182,7 @@ public static int maxElement(int[] arr) {
 	// 假设第一个元素的值就是最大值
 	int max = arr[0];
 	// 遍历数组元素，依次和假设的最大值作比较
-	for(int i = 1; i &lt; arr.length; i++) {
+	for(int i = 1; i < arr.length; i++) {
 		// 取出每个元素的值和value作比较
 		if(arr[i] > max) {
 			// 推翻假设，更新最大值
@@ -220,7 +216,7 @@ public static int maxElement(int[] arr) {
 */
 public static int search(int[] arr, int value) {
 	// 遍历数组，把数组中的元素依次和value作比较
-	for(int i = 0; i &lt; arr.length; i++) {
+	for(int i = 0; i < arr.length; i++) {
 		// 取出元素值和value作比较
 		if(arr[i] == value) {
 			return i; // 找到相同的元素，返回索引位置
@@ -231,7 +227,6 @@ public static int search(int[] arr, int value) {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 数组元素的反转
 需求：将数组元素反转，原数组{5, 12, 90, 18, 77, 76, 45, 28, 59, 72}，反转后为{72, 59, 28, 45, 76, 77, 18, 90, 12, 5}。
@@ -248,7 +243,7 @@ public static int[] reverseOrderArray(int[] arr) {
 	// 定义一个反序后的数组
 	int[] desArr = new int[arr.length];
 	// 把原数组元素倒序遍历
-	for(int i = 0; i &lt; arr.length; i++) {
+	for(int i = 0; i < arr.length; i++) {
 		// 把arr的第i个元素赋值给desArr的最后第i个元素中
 		desArr[arr.length - 1 - i] = arr[i];
 	}
@@ -266,7 +261,7 @@ public static int[] reverseOrderArray(int[] arr) {
 */
 public static void reverseOrderArray(int[] arr) {
 	// 把原数组元素倒序遍历
-	for(int i = 0; i &lt; arr.length/2; i++) {
+	for(int i = 0; i < arr.length/2; i++) {
 		// 把数组中的元素收尾交换
 		int temp = arr[i];
 		arr[i] = arr[arr.length - i - 1];
@@ -277,7 +272,6 @@ public static void reverseOrderArray(int[] arr) {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 数组知识点补充
 ## for-each循环遍历
@@ -328,7 +322,6 @@ public static void main(String[] args) {
 
 ![](/images/4f7049d409dde45b.png)
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 在IDEA使用String[] args参数
 在工具栏，选中“Edit Configurations...”
@@ -356,7 +349,7 @@ public static void main(String[] args) {
 // 可变参数函数	
 public static int add(int a, int b, int ... arr) {
 	int sum = a + b;
-	for(int i = 0; i &lt; arr.length; i++) {
+	for(int i = 0; i < arr.length; i++) {
 		sum += arr[i];
 	}
 	return sum;
@@ -378,7 +371,7 @@ public class Test {
         m({1,2,3});
     }
     public static void m(int[] arr){
-        for (int i = 0; i &lt; arr.length; i++) {
+        for (int i = 0; i < arr.length; i++) {
             System.out.println(arr[i]);
         }
     }
@@ -393,7 +386,7 @@ public class Test {
         m(new int[]{1,2,3});
     }
     public static void m(int[] arr){
-        for (int i = 0; i &lt; arr.length; i++) {
+        for (int i = 0; i < arr.length; i++) {
             System.out.println(arr[i]);
         }
     }
@@ -402,7 +395,6 @@ public class Test {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # Arrays工具类 
 Arrays用于操作数组工具类，里面定义了常见操作数组的静态方法。
@@ -439,7 +431,6 @@ System.out.println(flag); // 输出：false
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## sort排序
 public static void sort(Type[] arr) ，对数组中的内容进行升序排序。
@@ -473,7 +464,6 @@ System.out.println(index);  // 输出：-11,证明没找到
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## fill填充数组
 public static void fill(Type[] a, Type val)，给数组填充指定内容。
@@ -529,7 +519,6 @@ System.out.println(Arrays.toString(newArr));   // 输出：[3, 4, 5]
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 二维数组
 ## 二维数组的定义
@@ -563,9 +552,9 @@ public class StringArrayExample {
         
         // 遍历输出
         System.out.println("学生名单:");
-        for (int i = 0; i &lt; students.length; i++) {
+        for (int i = 0; i < students.length; i++) {
             System.out.print("第 " + (i + 1) + " 组: ");
-            for (int j = 0; j &lt; students[i].length; j++) {
+            for (int j = 0; j < students[i].length; j++) {
                 System.out.print(students[i][j] + " ");
             }
             System.out.println();
@@ -574,7 +563,6 @@ public class StringArrayExample {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 创建格式二，创建不定长二维数组
 语法格式：数据类型[][] 数组名 = new 数据类型[m][];
@@ -650,7 +638,7 @@ public class StringArrayExample {
         
         System.out.println("\n课程表:");
         String[] days = {"周一", "周二", "周三"};
-        for (int i = 0; i &lt; schedule.length; i++) {
+        for (int i = 0; i < schedule.length; i++) {
             System.out.print(days[i] + ": ");
             for (String course : schedule[i]) {
                 System.out.print(course + " ");
@@ -669,7 +657,6 @@ public class StringArrayExample {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 酒店管理系统
 题目要求：
@@ -709,7 +696,6 @@ public class StringArrayExample {
 
 ![](/images/8d64618009ab5d67.png)
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 物理结构 - “实现的载体”
 物理结构（也叫存储结构）关注的是逻辑结构在计算机内存中的**具体存储方式**。它就像按照蓝图实际建造房子时，选择用什么材料（砖、混凝土）和施工方法。
@@ -737,7 +723,6 @@ public class StringArrayExample {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 什么是算法
 ## 算法的简介
@@ -771,7 +756,6 @@ public class StringArrayExample {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 算法的时间复杂度
 ## 时间复杂度的计算
@@ -815,7 +799,6 @@ public class StringArrayExample {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 时间复杂度计算公式
 **核心公式：**
@@ -892,7 +875,6 @@ public class StringArrayExample {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 常见的时间复杂度
 ### 常数阶 O(1)
@@ -913,7 +895,7 @@ O(log₂n)指的就是：在循环中，每趟循环执行完毕后，循环变�
 
 ```java
 int n = 1024;
-for(int i = 1; i &lt; n; i *= 2) {
+for(int i = 1; i < n; i *= 2) {
 	System.out.println("hello jkweilai");
 }
 ```
@@ -925,7 +907,7 @@ for(int i = 1; i &lt; n; i *= 2) {
 ### 线性阶 O(n)
 ```java
 int n = 100;
-for(int i = 0; i &lt; n; i++) {
+for(int i = 0; i < n; i++) {
 	System.out.println("hello jkweilai");
 }
 ```
@@ -976,7 +958,6 @@ for(int i = 1; i <= n; i++) {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 数组结构的特点
 ## 数组的核心特点
@@ -1035,7 +1016,6 @@ class Bird extends Animal {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 根据索引操作元素
 结论：根据索引查询和修改数组元素的效率非常高，属于所有数据结构效率最高的。
@@ -1054,7 +1034,6 @@ class Bird extends Animal {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 根据索引删除元素
 结论：根据索引删除元素的效率非常低，因为需要大量挪动数组元素。
@@ -1093,9 +1072,9 @@ public class Test01 {
 	 */
 	public static void sort(int[] arr) {
 		// 外侧循环：用于控制比较趟数。
-		for(int i = 0; i &lt; arr.length - 1; i++) {
+		for(int i = 0; i < arr.length - 1; i++) {
 			// 内侧循环：用于每趟循环相邻两个元素比较的次数
-			for(int j = 0; j &lt; arr.length - i - 1; j++) {
+			for(int j = 0; j < arr.length - i - 1; j++) {
 				// b)如果前一个元素大于后一个元素，则交换位置
 				if(arr[j] > arr[j + 1]) {
 					int temp = arr[j];
@@ -1110,7 +1089,6 @@ public class Test01 {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 冒泡排序优化
 因为冒泡排序存在提前排序成功的可能，因此我们需要对以上冒泡排序算法进行优化，此处的优化思路使用了“假设法”来实现。
@@ -1137,11 +1115,11 @@ public class Test01 {
 	 */
 	public static void sort(int[] arr) {
 		// 外侧循环：用于控制比较趟数。
-		for(int i = 0; i &lt; arr.length - 1; i++) {
+		for(int i = 0; i < arr.length - 1; i++) {
 			// a)假设第本趟比较已经排序成功
 			boolean flag = true;
 			// 内侧循环：用于每趟循环相邻两个元素比较的次数
-			for(int j = 0; j &lt; arr.length - i - 1; j++) {
+			for(int j = 0; j < arr.length - i - 1; j++) {
 				// b)如果前一个元素大于后一个元素，则交换位置
 				if(arr[j] > arr[j + 1]) {
 					int temp = arr[j];
@@ -1160,7 +1138,6 @@ public class Test01 {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 选择排序算法
 ### 升序排序思路
@@ -1181,12 +1158,12 @@ public class SelectTest {
 	 */
 	public static void sort(int[] arr) {
 		// 1.定义一个循环，用于控制执行的趟数
-		for(int i = 0; i &lt; arr.length - 1; i++) {
+		for(int i = 0; i < arr.length - 1; i++) {
 			// 2.遍历获得arr[i]到arr[arr.length-1]之间的最小值
 			// 2.1假设第i个元素就是最小值，并且使用min变量来保存最小值索引
 			int min = i;
 			// 2.2遍历arr[i+1]到arr[arr.length-1]之间的所有元素
-			for(int j = i + 1; j &lt; arr.length; j++) {
+			for(int j = i + 1; j < arr.length; j++) {
 				// 2.3如果arr[min]大于arr[j]，则更新最小值索引
 				if(arr[min] > arr[j]) {
 					min = j;
@@ -1203,7 +1180,6 @@ public class SelectTest {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 数组的查找算法
 ## 线性查找算法
@@ -1229,7 +1205,7 @@ public class Test04 {
 	 */
 	public static int seqSearch(int[] arr, int value) {
 		// 遍历数组所有元素
-		for(int i = 0; i &lt; arr.length; i++) {
+		for(int i = 0; i < arr.length; i++) {
 			// 如果arr[i]和value值相同，则证明找到了
 			if(arr[i] == value) {
 				// 返回value在数组中的索引值
@@ -1242,7 +1218,6 @@ public class Test04 {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 二分查找算法
 ### 二分查找介绍
@@ -1291,8 +1266,8 @@ public class Test04 {
 				// 更新max的值
 				max = mid - 1;
 			}
-			// 如果arr[mid]&lt;value,则证明在下半区
-			else if(arr[mid] &lt; value) {
+			// 如果arr[mid]<value,则证明在下半区
+			else if(arr[mid] < value) {
 				// 更新min的值
 				min = mid + 1;
 			}
@@ -1311,7 +1286,6 @@ public class Test04 {
 
 思考：如果查找的元素在数组中存在多个，如何获得查找元素在数组中的所有索引值？
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # IDEA的debug调试
 ## debug调试的作用
@@ -1342,7 +1316,6 @@ public class Test04 {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## debug按钮分析
 ### 第一组按钮
@@ -1369,7 +1342,6 @@ public class Test04 {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 断点的条件设置
 通常，当我们在遍历一个比较大的集合或数组时，在循环内设置了一个断点，难道我们要一个一个去看变量的值？那肯定很累，说不定你还错过这个值得重新来一次。
@@ -1385,7 +1357,6 @@ public class Test04 {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 多线程的调试
 一般情况下我们调试的时候是在一个线程中的，一步一步往下走。但有时候你会发现在debug调试的时候，想发起另外一个请求是不行的。那是因为IDEA在debug时默认阻塞级别是ALL，会阻塞其它线程，只有在当前调试线程走完时才会走其它线程。我们可以在View Breakpoints里选择Thread，然后点击Make Default设置为默认选项，来解决该问题，如下图所示：
@@ -1394,7 +1365,6 @@ public class Test04 {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 单元测试（JUnit5）
 ## 什么是单元测试

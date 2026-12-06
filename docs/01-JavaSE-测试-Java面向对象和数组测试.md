@@ -164,7 +164,7 @@ public class ArrayManager {
     
     public int getMax() {
         int max = data[0];
-        for(int i=1; i&lt;data.length; i++) {
+        for(int i=1; i<data.length; i++) {
             if(data[i] > max) max = data[i];
         }
         return max;
@@ -172,7 +172,7 @@ public class ArrayManager {
     
     public static void printAverage(ArrayManager am) {
         int sum = 0;
-        for(int i=0; i&lt;am.data.length; i++) {
+        for(int i=0; i<am.data.length; i++) {
             sum += am.data[i];
         }
         double avg = sum / am.data.length;

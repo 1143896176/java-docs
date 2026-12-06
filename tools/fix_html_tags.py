@@ -58,24 +58,13 @@ def process_md(text: str) -> str:
             out.append(line)
             continue
         if in_block:
-            # 代码块内：转义会触发 Vue SFC 编译器报错的特殊序列
-            # VitePress 在 markdown-it 渲染前就把整个 md 当 Vue SFC 解析，
-            # 所以代码块内的 <tag> 也会被当 HTML 标签，必须转义
-            # <?xml ... ?> 等 XML/PHP 处理指令
+            # 代码块内：VitePress 默认给 <pre> 加 v-pre，代码块内容不会被 Vue 编译
+            # 只转义会触发 markdown-it/Shiki 解析问题的特殊序列
+            # 不转义 <select> <mapper> 等 XML 标签（markdown-it 会正确 HTML escape 成 &lt; 显示）
+            # 只转义 <?xml ?> 和 <!DOCTYPE 这类处理指令（会触发 Vue SFC parser 报错）
             line = re.sub(r'<\?(\w+)', '&lt;?\\1', line)
             line = line.replace('?>', '?&gt;')
-            # <!DOCTYPE 声明
             line = re.sub(r'<!DOCTYPE', '&lt;!DOCTYPE', line, flags=re.IGNORECASE)
-            # <!-- 注释 -->
-            line = line.replace('<!--', '&lt;!--')
-            line = line.replace('-->', '--&gt;')
-            # <![CDATA[ ]]>
-            line = line.replace('<![CDATA[', '&lt;![CDATA[')
-            line = line.replace(']]>', ']]&gt;')
-            # <word...> 形式的尖括号（Java 泛型 <String>、XML 标签 <mapper>、比较 < n 等）
-            line = re.sub(r'<(/?)([\w\u4e00-\u9fff]+[^<>]*?)>', '&lt;\\1\\2&gt;', line)
-            # 裸 < 后跟字母（如 O(1) < O(n)）
-            line = re.sub(r'<(?=\s*[A-Za-z\d(])', '&lt;', line)
             out.append(line)
             continue
         # 代码块外：保护行内代码 `xxx`，其他部分转义

@@ -198,12 +198,12 @@ public class OrderMainApplication {
 **第二步：引入单元测试依赖**
 
 ```xml
-&lt;!--引入单元测试依赖--&gt;
-&lt;dependency&gt;
-    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-    &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
-    &lt;scope&gt;test&lt;/scope&gt;
-&lt;/dependency&gt;
+<!--引入单元测试依赖-->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-test</artifactId>
+    <scope>test</scope>
+</dependency>
 ```
 
 
@@ -268,12 +268,12 @@ public class DiscoveryTest {
     @Test
     public void testDiscoveryClient(){
         // 获取所有服务的名字
-        List&lt;String&gt; services = discoveryClient.getServices();
+        List<String> services = discoveryClient.getServices();
         // 遍历服务的名字
         for (String service : services) {
             System.out.println(service);
             // 通过服务的名字获取服务的实例
-            List&lt;ServiceInstance&gt; instances = discoveryClient.getInstances(service);
+            List<ServiceInstance> instances = discoveryClient.getInstances(service);
             // 获取实例的个数
             System.out.println(service + "实例的个数" + instances.size());
             // 遍历实例
@@ -323,10 +323,10 @@ public class DiscoveryTest {
 
     @Test
     public void testNacosServiceDiscovery() throws Exception{
-        List&lt;String&gt; services = nacosServiceDiscovery.getServices();
+        List<String> services = nacosServiceDiscovery.getServices();
         for (String service : services) {
             System.out.println(service);
-            List&lt;ServiceInstance&gt; instances = nacosServiceDiscovery.getInstances(service);
+            List<ServiceInstance> instances = nacosServiceDiscovery.getInstances(service);
             instances.forEach(serviceInstance -> {
                 String host = serviceInstance.getHost();
                 int port = serviceInstance.getPort();
@@ -379,11 +379,11 @@ public class ProductMainApplication {
 ### 功能实现
 #### jike-services 模块中引入 lombok
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
-    &lt;artifactId&gt;lombok&lt;/artifactId&gt;
-    &lt;scope&gt;annotationProcessor&lt;/scope&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>org.projectlombok</groupId>
+    <artifactId>lombok</artifactId>
+    <scope>annotationProcessor</scope>
+</dependency>
 ```
 
 #### 编写 Product
@@ -499,7 +499,7 @@ public class Order {
     private String nickName;
     private String address;
     // TODO 泛型类型待定
-    private List&lt;Object&gt; productList;
+    private List<Object> productList;
 }
 
 ```
@@ -596,10 +596,10 @@ public class OrderController {
 **第二步：model 模块引入 lombok**
 
 ```xml
-&lt;dependency&gt;
-  &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
-  &lt;artifactId&gt;lombok&lt;/artifactId&gt;
-&lt;/dependency&gt;
+<dependency>
+  <groupId>org.projectlombok</groupId>
+  <artifactId>lombok</artifactId>
+</dependency>
 ```
 
 **第三步：编写 Order 和 Product**
@@ -656,11 +656,11 @@ public class Order {
 ![](/images/43cf0951e39989b4.png)
 
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
-    &lt;artifactId&gt;model&lt;/artifactId&gt;
-    &lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>com.jkweilai</groupId>
+    <artifactId>model</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+</dependency>
 ```
 
 #### 拼接远程请求的 URL
@@ -709,7 +709,7 @@ public class OrderServiceImpl implements OrderService {
 
     private Product getProductFromRemote(String productId) {
         // 获取远程所有的商品服务实例
-        List&lt;ServiceInstance&gt; instances = discoveryClient.getInstances("service-product");
+        List<ServiceInstance> instances = discoveryClient.getInstances("service-product");
         // 从这些实例中获取一个实例
         ServiceInstance serviceInstance = instances.get(0);
         // 通过远程实例获取实例的IP地址和端口，动态拼接一个URL
@@ -824,7 +824,7 @@ public class OrderServiceImpl implements OrderService {
 
     private Product getProductFromRemote(String productId) {
         // 获取远程所有的商品服务实例
-        List&lt;ServiceInstance&gt; instances = discoveryClient.getInstances("service-product");
+        List<ServiceInstance> instances = discoveryClient.getInstances("service-product");
         // 从这些实例中获取一个实例
         ServiceInstance serviceInstance = instances.get(0);
         // 通过远程实例获取实例的IP地址和端口，动态拼接一个URL
@@ -848,11 +848,11 @@ public class OrderServiceImpl implements OrderService {
 **第一步：在 **`**service-order**`**中引入 **`**spring-cloud-starter-loadbalancer**`**依赖**
 
 ```xml
-&lt;!--引入负载均衡的依赖--&gt;
-&lt;dependency&gt;
-    &lt;groupId&gt;org.springframework.cloud&lt;/groupId&gt;
-    &lt;artifactId&gt;spring-cloud-starter-loadbalancer&lt;/artifactId&gt;
-&lt;/dependency&gt;
+<!--引入负载均衡的依赖-->
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-loadbalancer</artifactId>
+</dependency>
 ```
 
 **第二步：注入 **`**LoadBalancerClient**`**对象代替 **`**DiscoveryClient**`
@@ -1108,11 +1108,11 @@ order.inventory.timeout=5000
 由于所有的微服务有可能都需要这个依赖，将依赖添加到 `jike-services`：
 
 ```xml
-&lt;!--配置中心--&gt;
-&lt;dependency&gt;
-    &lt;groupId&gt;com.alibaba.cloud&lt;/groupId&gt;
-    &lt;artifactId&gt;spring-cloud-starter-alibaba-nacos-config&lt;/artifactId&gt;
-&lt;/dependency&gt;
+<!--配置中心-->
+<dependency>
+    <groupId>com.alibaba.cloud</groupId>
+    <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+</dependency>
 ```
 
 ### 导入配置
@@ -1184,10 +1184,10 @@ public class OrderController {
 当父工程中引入了以下依赖：
 
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;com.alibaba.cloud&lt;/groupId&gt;
-    &lt;artifactId&gt;spring-cloud-starter-alibaba-nacos-config&lt;/artifactId&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>com.alibaba.cloud</groupId>
+    <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+</dependency>
 ```
 
 这个父工程下的所有子模块都会受到影响，默认情况下要求每个子模块必须添加以下的配置：

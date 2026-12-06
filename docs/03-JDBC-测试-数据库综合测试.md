@@ -143,7 +143,7 @@ D. MVCC完全避免了所有的锁竞争，大幅提升了系统并发性能
  * @param userId 用户ID
  * @return 包含订单基本信息和订单明细的Map列表
  */
-public List&lt;Map&lt;String, Object&gt;> getUserOrders(int userId) {
+public List<Map<String, Object>> getUserOrders(int userId) {
     // 实现代码
     // 要求：
     // 1. 使用PreparedStatement防止SQL注入

@@ -266,13 +266,13 @@ public class JsonObject {
         }
 
         // 5. 解析键值对
-        List&lt;String&gt; keyList = new ArrayList<>();
-        List&lt;Object&gt; valueList = new ArrayList<>();
+        List<String> keyList = new ArrayList<>();
+        List<Object> valueList = new ArrayList<>();
 
         int i = 0;
         int len = content.length();
 
-        while (i &lt; len) {
+        while (i < len) {
             // 跳过逗号
             if (content.charAt(i) == ',') {
                 i++;
@@ -280,7 +280,7 @@ public class JsonObject {
             }
 
             // 跳过空格
-            while (i &lt; len && Character.isWhitespace(content.charAt(i))) {
+            while (i < len && Character.isWhitespace(content.charAt(i))) {
                 i++;
             }
 
@@ -300,11 +300,11 @@ public class JsonObject {
             i = keyEnd + 1;
 
             // 跳过空格找冒号
-            while (i &lt; len && Character.isWhitespace(content.charAt(i))) {
+            while (i < len && Character.isWhitespace(content.charAt(i))) {
                 i++;
             }
             if (i >= len || content.charAt(i) != ':') {
-                throw new IllegalArgumentException("第" + i + "个位置期望的是':'，但找到了'" + (i &lt; len ? content.charAt(i) : "字符串结尾") + "'");
+                throw new IllegalArgumentException("第" + i + "个位置期望的是':'，但找到了'" + (i < len ? content.charAt(i) : "字符串结尾") + "'");
             }
             i++; // 跳过冒号
 
@@ -341,7 +341,7 @@ public class JsonObject {
         int i = start;
 
         // 跳过空格
-        while (i &lt; len && Character.isWhitespace(str.charAt(i))) {
+        while (i < len && Character.isWhitespace(str.charAt(i))) {
             i++;
         }
 
@@ -367,7 +367,7 @@ public class JsonObject {
         if (c == '-' || (c >= '0' && c <= '9')) {
             int end = i;
             boolean hasDot = false;
-            while (end &lt; len) {
+            while (end < len) {
                 char ch = str.charAt(end);
                 if (ch >= '0' && ch <= '9') {
                     end++;
@@ -425,7 +425,7 @@ public class JsonObject {
      * 找到字符串结束位置（处理转义符）
      */
     private static int findStringEnd(String str, int start) {
-        for (int i = start; i &lt; str.length(); i++) {
+        for (int i = start; i < str.length(); i++) {
             char c = str.charAt(i);
             if (c == '"') {
                 // 检查是否是转义引号（前面有奇数个反斜杠）
@@ -450,7 +450,7 @@ public class JsonObject {
         int depth = 1;
         boolean inString = false;
 
-        for (int i = start + 1; i &lt; str.length(); i++) {
+        for (int i = start + 1; i < str.length(); i++) {
             char c = str.charAt(i);
 
             // 处理字符串内的括号
@@ -488,7 +488,7 @@ public class JsonObject {
         StringBuilder sb = new StringBuilder();
         boolean inString = false;
 
-        for (int i = 0; i &lt; str.length(); i++) {
+        for (int i = 0; i < str.length(); i++) {
             char c = str.charAt(i);
 
             // 检测字符串开始或结束
@@ -527,7 +527,7 @@ public class JsonObject {
      */
     public Object get(String key) {
         if (key == null) return null;
-        for (int i = 0; i &lt; keys.length; i++) {
+        for (int i = 0; i < keys.length; i++) {
             if (keys[i].equals(key)) {
                 return values[i];
             }
@@ -591,9 +591,9 @@ public class JsonObject {
         StringBuilder sb = new StringBuilder();
         sb.append("{\n");
 
-        for (int i = 0; i &lt; keys.length; i++) {
+        for (int i = 0; i < keys.length; i++) {
             // 添加缩进
-            for (int j = 0; j &lt; indent + 2; j++) {
+            for (int j = 0; j < indent + 2; j++) {
                 sb.append(" ");
             }
 
@@ -610,14 +610,14 @@ public class JsonObject {
                 sb.append(val);
             }
 
-            if (i &lt; keys.length - 1) {
+            if (i < keys.length - 1) {
                 sb.append(",");
             }
             sb.append("\n");
         }
 
         // 结尾缩进
-        for (int j = 0; j &lt; indent; j++) {
+        for (int j = 0; j < indent; j++) {
             sb.append(" ");
         }
         sb.append("}");

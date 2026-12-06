@@ -3,7 +3,6 @@ title: "Ajax和axios"
 ---
 
 # 传统请求及缺点
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 如何发送传统请求
 1. 直接在浏览器地址栏上输入URL。
@@ -26,7 +25,6 @@ title: "Ajax和axios"
 ![](/images/001f87556713b64e.png)
 
 # 初识 AJAX
-![](/images/95f67f0f8154959b.jpeg)
 
 ## AJAX 概述
 1. AJAX：Asynchronous Javascript And XML（异步的 JavaScript 和 XML）
@@ -49,7 +47,6 @@ title: "Ajax和axios"
 + **第三方库方式**：Axios 等
 
 # XHR 实现 AJAX
-![](/images/95f67f0f8154959b.jpeg)
 
 ## XMLHttpRequest 概述
 1. 浏览器原生 API，1999 年 IE5 引入。
@@ -109,12 +106,12 @@ psw：可选的密码 |
 ### 准备页面
 ```html
 &lt;!DOCTYPE html>
-&lt;html lang="zh-CN"&gt;
-&lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-    &lt;title&gt;用户名验证&lt;/title&gt;
-    &lt;style&gt;
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户名验证</title>
+    <style>
         body {
 			font-family: 'Roboto', 'Microsoft YaHei', sans-serif;
 			background-color: #f5f5f5;
@@ -214,19 +211,19 @@ psw：可选的密码 |
 		@keyframes spin {
 			to { transform: rotate(360deg); }
 		}
-    &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
+    </style>
+</head>
+<body>
     
-        &lt;h1&gt;用户注册&lt;/h1&gt;
+        <h1>用户注册</h1>
         
-            &lt;label for="username"&gt;用户名：&lt;/label&gt;
-            &lt;input type="text" id="username" name="username" placeholder="请输入用户名" autocomplete="off"&gt;
+            <label for="username">用户名：</label>
+            <input type="text" id="username" name="username" placeholder="请输入用户名" autocomplete="off">
             
         
     
 
-    &lt;script&gt;
+    <script>
 		document.addEventListener('DOMContentLoaded', function() {
 			const usernameInput = document.getElementById('username');
 			const feedbackElement = document.getElementById('username-feedback');
@@ -270,9 +267,9 @@ psw：可选的密码 |
 				feedbackElement.className = 'feedback';
 			});
 		});
-    &lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+    </script>
+</body>
+</html>
 ```
 
 
@@ -392,7 +389,7 @@ const xhr = new XMLHttpRequest();
 xhr.open('GET', `check?username=${encodeURIComponent(username)}&_=${Date.now()}`, true);
 // 3. 注册回调函数
 xhr.onload = function(){
-    if(xhr.status >= 200 && xhr.status &lt; 300){
+    if(xhr.status >= 200 && xhr.status < 300){
         try{
             const result = JSON.parse(xhr.responseText);
             if(result.success){
@@ -436,7 +433,7 @@ const xhr = new XMLHttpRequest();
 xhr.open('POST', 'check', true);
 // 3. 注册回调函数
 xhr.onload = function(){
-  if(xhr.status >= 200 && xhr.status &lt; 300){
+  if(xhr.status >= 200 && xhr.status < 300){
     try{
       const result = JSON.parse(xhr.responseText);
       if(result.success){
@@ -462,7 +459,6 @@ xhr.send(`username=${encodeURIComponent(username)}`);
 ```
 
 # Promise 编程风格
-![](/images/95f67f0f8154959b.jpeg)
 
 `Promise`的学习可以参考官方文档：[**MDN Web Docs**](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
 
@@ -587,7 +583,7 @@ new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open('GET', `check?username=${encodeURIComponent(username)}&_=${Date.now()}`, true);
     xhr.onload = function(){
-        if(xhr.status >= 200 && xhr.status &lt; 300){
+        if(xhr.status >= 200 && xhr.status < 300){
             try{
                 const result = JSON.parse(xhr.responseText);
                 if(result.success){
@@ -625,7 +621,7 @@ function fetch(url){
         const xhr = new XMLHttpRequest();
         xhr.open('GET', `${url}&_=${Date.now()}`, true);
         xhr.onload = function(){
-            if(xhr.status >= 200 && xhr.status &lt; 300){
+            if(xhr.status >= 200 && xhr.status < 300){
                 let response;
                 try{
                     response = JSON.parse(xhr.responseText);
@@ -717,7 +713,7 @@ import java.util.Map;
 public class SaveUserServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        Map&lt;String, Boolean&gt; map = new HashMap<>();
+        Map<String, Boolean> map = new HashMap<>();
         String username = request.getParameter("username");
         String sql = "insert into t_user(username) values(?)";
         try(Connection conn = DbUtils.getConnection();
@@ -763,7 +759,7 @@ let num = 100;
 
 // 第一种写法
 let promise = new Promise((resolve, reject) => {
-    if(num &lt; 0){
+    if(num < 0){
         // 将Promise对象状态从待定变成拒绝，并将错误值保存。
         reject(new Error("数字不能小于0"));
     }else{
@@ -778,7 +774,7 @@ promise.then(result => {
 
 // 第二种写法
 async function fetchData(){
-    if(num &lt; 0){
+    if(num < 0){
         // 如果函数执行过程中出现了异常，异常将被当做失败的值保存起来。
         throw new Error("数字不能小于0");
     }
@@ -844,7 +840,6 @@ checkAndSaveUser(username);
 到此为止，Promise 编程风格就说完了。
 
 # Fetch API 实现 AJAX
-![](/images/95f67f0f8154959b.jpeg)
 
 在之前的课程中，`fetch`函数是我们自己定义的，实际上在 2015 年的时候，浏览器提供了一套原生的 API，称为 Fetch API，基于 Promise 实现的，也就是说 2015 年之后，浏览器内置了 `fetch`函数，可以直接使用。
 
@@ -1015,12 +1010,11 @@ try{
 ```
 
 # Axios 实现 AJAX
-![](/images/95f67f0f8154959b.jpeg)
 
 第三方库，底层基于 Promise+XHR 封装，并不是对 Fetch API 的封装，比 Fetch API 好用。使用它需要引入 `axios.js`库文件。使用国内 CDN 加速引入：
 
 ```html
-&lt;script src="https://cdn.bootcdn.net/ajax/libs/axios/1.6.7/axios.min.js"&gt;&lt;/script&gt;
+<script src="https://cdn.bootcdn.net/ajax/libs/axios/1.6.7/axios.min.js"></script>
 ```
 
 ## 发送 GET 请求
@@ -1144,19 +1138,19 @@ axios.post('check', {username: username}, {
 ### 提交图片数据
 ```html
 &lt;!DOCTYPE html>
-&lt;html lang="zh-CN"&gt;
-&lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-    &lt;title&gt;文件上传&lt;/title&gt;
-    &lt;script src="https://cdn.bootcdn.net/ajax/libs/axios/1.6.7/axios.min.js"&gt;&lt;/script&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;input type="file" id="file-upload"&gt;
-    &lt;button id="upload-btn"&gt;上传&lt;/button&gt;
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件上传</title>
+    <script src="https://cdn.bootcdn.net/ajax/libs/axios/1.6.7/axios.min.js"></script>
+</head>
+<body>
+    <input type="file" id="file-upload">
+    <button id="upload-btn">上传</button>
     
 
-    &lt;script&gt;
+    <script>
         document.getElementById('upload-btn').addEventListener('click', function() {
             const file = document.getElementById('file-upload').files[0];
             if (!file) return;
@@ -1176,9 +1170,9 @@ axios.post('check', {username: username}, {
                 document.getElementById('feedback').textContent = '上传失败';
             });
         });
-    &lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+    </script>
+</body>
+</html>
 ```
 
 目前后端的 Servlet 没有编写，因此以上代码会出现 404 的错误!
@@ -1207,7 +1201,6 @@ checkUsername(username);
 ```
 
 # pushState()+AJAX 实现无刷新路由
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 什么是路由
 路由（Routing） 的本质是 根据 URL 的变化，匹配对应的内容或逻辑。
@@ -1236,19 +1229,19 @@ BOM 编程中的 history.pushState()方法可以模拟历史记录，并且修�
 
 ```html
 &lt;!DOCTYPE html>
-&lt;html lang="en"&gt;
-&lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;title&gt;Document&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+</head>
+<body>
 
-&lt;button id="home"&gt;Home&lt;/button&gt;
-&lt;button id="about"&gt;About&lt;/button&gt;
-&lt;button id="concat"&gt;Contact&lt;/button&gt;
-&lt;button id="replace"&gt;Replace&lt;/button&gt;
+<button id="home">Home</button>
+<button id="about">About</button>
+<button id="concat">Contact</button>
+<button id="replace">Replace</button>
 
-&lt;script&gt;
+<script>
     document.addEventListener("DOMContentLoaded", function (){
 
         // history.pushState({name: value}, "", url)
@@ -1279,10 +1272,10 @@ BOM 编程中的 history.pushState()方法可以模拟历史记录，并且修�
             console.log(event.state.myState)
         });
     });
-&lt;/script&gt;
+</script>
 
-&lt;/body&gt;
-&lt;/html&gt;
+</body>
+</html>
 
 ```
 
@@ -1302,21 +1295,21 @@ BOM 编程中的 history.pushState()方法可以模拟历史记录，并且修�
 ### 前端代码
 ```html
 &lt;!DOCTYPE html>
-&lt;html lang="en"&gt;
-&lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;title&gt;pushState + AJAX&lt;/title&gt;
-    &lt;script src="https://cdn.bootcdn.net/ajax/libs/axios/1.6.7/axios.min.js"&gt;&lt;/script&gt;
-&lt;/head&gt;
-&lt;body&gt;
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>pushState + AJAX</title>
+    <script src="https://cdn.bootcdn.net/ajax/libs/axios/1.6.7/axios.min.js"></script>
+</head>
+<body>
 
-&lt;button id="home"&gt;Home&lt;/button&gt;
-&lt;button id="about"&gt;About&lt;/button&gt;
-&lt;button id="concat"&gt;Contact&lt;/button&gt;
+<button id="home">Home</button>
+<button id="about">About</button>
+<button id="concat">Contact</button>
 
 
 
-&lt;script&gt;
+<script>
     document.addEventListener("DOMContentLoaded", function (){
 
         // 初始化加载页面
@@ -1349,10 +1342,10 @@ BOM 编程中的 history.pushState()方法可以模拟历史记录，并且修�
         let response = await axios.get(url);
         document.getElementById("content").innerHTML = response.data;
     }
-&lt;/script&gt;
+</script>
 
-&lt;/body&gt;
-&lt;/html&gt;
+</body>
+</html>
 
 ```
 
@@ -1378,16 +1371,16 @@ public class PageServlet extends HttpServlet {
 
         switch (path) {
             case "/home":
-                out.println("&lt;h1&gt;Welcome to Home&lt;/h1&gt;This is the home page.");
+                out.println("<h1>Welcome to Home</h1>This is the home page.");
                 break;
             case "/about":
-                out.println("&lt;h1&gt;About Us&lt;/h1&gt;This is the about page.");
+                out.println("<h1>About Us</h1>This is the about page.");
                 break;
             case "/contact":
-                out.println("&lt;h1&gt;Contact&lt;/h1&gt;Email: test@example.com");
+                out.println("<h1>Contact</h1>Email: test@example.com");
                 break;
             default:
-                out.println("&lt;h1&gt;404 Not Found&lt;/h1&gt;");
+                out.println("<h1>404 Not Found</h1>");
         }
     }
 }
@@ -1398,7 +1391,6 @@ public class PageServlet extends HttpServlet {
 注意：后面的 Vue 框架中已经将无刷新路由实现了，以上所讲是它的实现原理。
 
 # AJAX跨域问题
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 跨域
 + 跨域是指从一个域名的网页去请求另一个域名的资源。比如从百度(https://baidu.com)页面去请求京东(https://www.jd.com)的资源。
@@ -1440,13 +1432,13 @@ public class PageServlet extends HttpServlet {
 
 ```html
 &lt;!DOCTYPE html>
-&lt;html lang="en"&gt;
-&lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;title&gt;a应用发送ajax请求，访问b应用的servlet&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;script type="text/javascript"&gt;
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>a应用发送ajax请求，访问b应用的servlet</title>
+</head>
+<body>
+<script type="text/javascript">
     window.onload = function(){
         document.getElementById("btn").onclick = function (){
             // 1.创建ajax核心对象
@@ -1461,10 +1453,10 @@ public class PageServlet extends HttpServlet {
             xmlHttpRequest.send()
         }
     }
-&lt;/script&gt;
-&lt;button id="btn"&gt;a应用发送ajax请求，访问b应用的servlet&lt;/button&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+</script>
+<button id="btn">a应用发送ajax请求，访问b应用的servlet</button>
+</body>
+</html>
 ```
 
 + b应用的后端代码如下：
@@ -1507,25 +1499,25 @@ public class HelloServlet extends HttpServlet {
 
 ```html
 &lt;!DOCTYPE html>
-&lt;html lang="en"&gt;
-&lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;title&gt;a应用发送ajax请求，访问b应用的servlet&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;script src="https://cdn.bootcdn.net/ajax/libs/axios/1.6.7/axios.min.js"&gt;&lt;/script&gt;
-&lt;script&gt;
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>a应用发送ajax请求，访问b应用的servlet</title>
+</head>
+<body>
+<script src="https://cdn.bootcdn.net/ajax/libs/axios/1.6.7/axios.min.js"></script>
+<script>
     document.addEventListener("DOMContentLoaded", function (){
         document.getElementById("btn").addEventListener("click", async function (){
             let response = await axios.get("http://localhost:8081/b/hello");
             document.getElementById("mydiv").innerHTML = response.data;
         });
     });
-&lt;/script&gt;
-&lt;button id="btn"&gt;a应用发送ajax请求，访问b应用的servlet&lt;/button&gt;
+</script>
+<button id="btn">a应用发送ajax请求，访问b应用的servlet</button>
 
-&lt;/body&gt;
-&lt;/html&gt;
+</body>
+</html>
 ```
 
 + b站点服务端代码：
@@ -1550,7 +1542,7 @@ public class HelloServlet extends HttpServlet {
         // 设置相应内容类型
         response.setContentType("text/html;charset=UTF-8");
         PrintWriter out = response.getWriter();
-        out.print("&lt;h1&gt;hello ajax!!&lt;/h1&gt;");
+        out.print("<h1>hello ajax!!</h1>");
     }
 }
 ```
@@ -1667,7 +1659,7 @@ public class HttpClientPostForm {
             HttpPost httpPost = new HttpPost("https://example.com/api/login");
 
             // 设置表单数据
-            List&lt;NameValuePair&gt; params = new ArrayList<>();
+            List<NameValuePair> params = new ArrayList<>();
             params.add(new BasicNameValuePair("username", "user123"));
             params.add(new BasicNameValuePair("password", "pass123"));
 
@@ -1778,19 +1770,18 @@ Vite把数据返回给浏览器
 
 
 # 作业
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 实现省市联动效果
 页面给大家：
 
 ```html
 &lt;!DOCTYPE html>
-&lt;html lang="zh-CN"&gt;
-&lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-    &lt;title&gt;省市联动选择器&lt;/title&gt;
-    &lt;style&gt;
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>省市联动选择器</title>
+    <style>
         * {
             box-sizing: border-box;
             margin: 0;
@@ -1902,24 +1893,24 @@ Vite把数据返回给浏览器
             font-size: 14px;
             color: #95a5a6;
         }
-    &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
+    </style>
+</head>
+<body>
     
-        &lt;h1&gt;省市联动选择器&lt;/h1&gt;
+        <h1>省市联动选择器</h1>
         
         
-            &lt;label for="province"&gt;选择省份&lt;/label&gt;
-            &lt;select id="province"&gt;
-                &lt;option value=""&gt;请选择省份&lt;/option&gt;
-            &lt;/select&gt;
+            <label for="province">选择省份</label>
+            <select id="province">
+                <option value="">请选择省份</option>
+            </select>
         
         
         
-            &lt;label for="city"&gt;选择城市&lt;/label&gt;
-            &lt;select id="city" disabled&gt;
-                &lt;option value=""&gt;请先选择省份&lt;/option&gt;
-            &lt;/select&gt;
+            <label for="city">选择城市</label>
+            <select id="city" disabled>
+                <option value="">请先选择省份</option>
+            </select>
         
         
         加载中
@@ -1931,7 +1922,7 @@ Vite把数据返回给浏览器
         
     
 
-    &lt;script&gt;
+    <script>
         document.addEventListener('DOMContentLoaded', function() {
             const provinceSelect = document.getElementById('province');
             const citySelect = document.getElementById('city');
@@ -1946,7 +1937,7 @@ Vite把数据返回给浏览器
                 const provinceId = this.value;
                 
                 // 重置城市选择
-                citySelect.innerHTML = '&lt;option value=""&gt;请选择城市&lt;/option&gt;';
+                citySelect.innerHTML = '<option value="">请选择城市</option>';
                 citySelect.disabled = !provinceId;
                 resultDiv.style.display = 'none';
                 
@@ -1961,7 +1952,7 @@ Vite把数据返回给浏览器
                     const provinceText = provinceSelect.options[provinceSelect.selectedIndex].text;
                     const cityText = this.options[this.selectedIndex].text;
                     
-                    resultDiv.innerHTML = `您选择了: &lt;strong&gt;${provinceText} - ${cityText}&lt;/strong&gt;`;
+                    resultDiv.innerHTML = `您选择了: <strong>${provinceText} - ${cityText}</strong>`;
                     resultDiv.style.display = 'block';
                 } else {
                     resultDiv.style.display = 'none';
@@ -2005,7 +1996,7 @@ Vite把数据返回给浏览器
                 // 这里应该是axios请求，我们模拟一下
                 setTimeout(() => {
                     // 清空现有城市选项（保留第一个提示选项）
-                    citySelect.innerHTML = '&lt;option value=""&gt;请选择城市&lt;/option&gt;';
+                    citySelect.innerHTML = '<option value="">请选择城市</option>';
                     
                     // 模拟不同省份的城市数据
                     const citiesData = {
@@ -2082,9 +2073,9 @@ Vite把数据返回给浏览器
                 loadingDiv.style.display = 'none';
             }
         });
-    &lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+    </script>
+</body>
+</html>
 ```
 
 
@@ -2098,12 +2089,12 @@ Vite把数据返回给浏览器
 
 ```html
 &lt;!DOCTYPE html>
-&lt;html lang="zh-CN"&gt;
-&lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-    &lt;title&gt;自动补全输入框&lt;/title&gt;
-    &lt;style&gt;
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自动补全输入框</title>
+    <style>
         * {
             box-sizing: border-box;
             margin: 0;
@@ -2201,14 +2192,14 @@ Vite把数据返回给浏览器
             text-align: center;
             display: none;
         }
-    &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
+    </style>
+</head>
+<body>
     
-        &lt;h1&gt;自动补全输入框&lt;/h1&gt;
+        <h1>自动补全输入框</h1>
         
         
-            &lt;input type="text" id="autocomplete-input" placeholder="请输入内容..." autocomplete="off"&gt;
+            <input type="text" id="autocomplete-input" placeholder="请输入内容..." autocomplete="off">
             
                 加载中...
                 无匹配项
@@ -2217,7 +2208,7 @@ Vite把数据返回给浏览器
         
     
 
-    &lt;script&gt;
+    <script>
         document.addEventListener('DOMContentLoaded', function() {
             const input = document.getElementById('autocomplete-input');
             const suggestionsContainer = document.getElementById('suggestions');
@@ -2265,7 +2256,7 @@ Vite把数据返回给浏览器
                 }
                 // 回车键
                 else if (e.key === 'Enter') {
-                    if (highlightedIndex >= 0 && highlightedIndex &lt; currentSuggestions.length) {
+                    if (highlightedIndex >= 0 && highlightedIndex < currentSuggestions.length) {
                         selectSuggestion(currentSuggestions[highlightedIndex]);
                     }
                 }
@@ -2344,7 +2335,7 @@ Vite把数据返回给浏览器
                 highlightedIndex += direction;
                 
                 // 循环处理
-                if (highlightedIndex &lt; 0) {
+                if (highlightedIndex < 0) {
                     highlightedIndex = currentSuggestions.length - 1;
                 } else if (highlightedIndex >= currentSuggestions.length) {
                     highlightedIndex = 0;
@@ -2400,9 +2391,9 @@ Vite把数据返回给浏览器
                 suggestionsList.style.display = 'block';
             }
         });
-    &lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+    </script>
+</body>
+</html>
 ```
 
 

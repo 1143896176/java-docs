@@ -140,12 +140,12 @@ MCP服务器通过以下三种主要功能向客户端提供能力：
 在项目的 `pom.xml` 文件中，添加指定的 `spring-ai-starter-mcp-server-webmvc` 依赖。这个依赖会自动配置一个 MCP 服务器端点。
 
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt;
-    &lt;artifactId&gt;spring-ai-starter-mcp-server-webmvc&lt;/artifactId&gt;
-    &lt;version&gt;1.1.8&lt;/version&gt;
-    &lt;scope&gt;compile&lt;/scope&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>org.springframework.ai</groupId>
+    <artifactId>spring-ai-starter-mcp-server-webmvc</artifactId>
+    <version>1.1.8</version>
+    <scope>compile</scope>
+</dependency>
 ```
 
 ## 第二步：**启用MCP（模型上下文协议）服务器功能**
@@ -209,7 +209,7 @@ public class PackageMcpTools {
      * 根据套餐ID查询套餐详情
      */
     @Tool(description = "根据套餐ID查询体检套餐的完整详细信息，包含体检项目、价格、图片等")
-    public Map&lt;String, Object&gt; getPackageDetail(
+    public Map<String, Object> getPackageDetail(
             @ToolParam(description = "体检套餐的ID，比如 1、2、3", required = true) 
             Integer id) {
         return goodsService.getById(id);
@@ -219,7 +219,7 @@ public class PackageMcpTools {
      * 分页查询在售套餐列表
      */
     @Tool(description = "分页查询所有上架的体检套餐列表，支持按关键词、套餐类型、性别、价格区间筛选")
-    public Map&lt;String, Object&gt; listPackages(
+    public Map<String, Object> listPackages(
             @ToolParam(description = "页码，从1开始", required = true) 
             Integer pageNo, 
             @ToolParam(description = "每页大小，建议10-20", required = true) 
@@ -229,7 +229,7 @@ public class PackageMcpTools {
             @ToolParam(description = "套餐类型：父母体检/入职体检/职场白领/个人高端/中青年体检，可选", required = false) 
             String packageType) {
 
-        Map&lt;String, Object&gt; params = new HashMap<>();
+        Map<String, Object> params = new HashMap<>();
         params.put("pageNo", pageNo);
         params.put("pageSize", pageSize);
         params.put("startIndex", (pageNo - 1) * pageSize);
@@ -240,8 +240,8 @@ public class PackageMcpTools {
             params.put("packageType", packageType);
         }
 
-        PageResult&lt;Map&lt;String, Object&gt;> pageResult = goodsService.queryPage(params);
-        Map&lt;String, Object&gt; result = new HashMap<>();
+        PageResult<Map<String, Object>> pageResult = goodsService.queryPage(params);
+        Map<String, Object> result = new HashMap<>();
         result.put("total", pageResult.getTotal());
         result.put("list", pageResult.getRecords());
         result.put("pageNo", pageNo);
@@ -253,7 +253,7 @@ public class PackageMcpTools {
      * 获取各分类销量TOP4套餐
      */
     @Tool(description = "获取每个分类下销量排名前4的热门体检套餐，用于首页推荐展示")
-    public Map&lt;Integer, List&lt;Map&lt;String, Object&gt;>> getTop4Packages(
+    public Map<Integer, List<Map<String, Object>>> getTop4Packages(
             @ToolParam(description = "分类ID数组，比如 [1, 2, 3] 分别对应活动专区、热卖套餐、新品推荐", required = true) 
             Integer[] categoryIds) {
         return goodsService.getTop4CategoryIds(categoryIds);
@@ -263,7 +263,7 @@ public class PackageMcpTools {
      * 根据快照ID查询套餐快照
      */
     @Tool(description = "根据商品快照ID查询套餐在购买时的完整快照信息，包含所有体检项目明细")
-    public Map&lt;String, Object&gt; getPackageSnapshot(
+    public Map<String, Object> getPackageSnapshot(
             @ToolParam(description = "商品快照ID，一般是24位十六进制字符串", required = true) 
             String snapshotId) {
         // 注意：这个方法需要customerId，传null表示不需要权限校验（供内部调用）
@@ -362,7 +362,7 @@ public class AppointmentMcpTools {
      * 分页查询预约列表
      */
     @Tool(description = "分页查询客户的体检预约记录列表，支持按状态和日期筛选")
-    public Map&lt;String, Object&gt; listAppointments(
+    public Map<String, Object> listAppointments(
             @ToolParam(description = "客户ID", required = true) 
             Integer customerId, 
             @ToolParam(description = "页码，从1开始", required = true) 
@@ -372,7 +372,7 @@ public class AppointmentMcpTools {
             @ToolParam(description = "预约状态：1-未签到，2-已签到，3-已完成，选填", required = false) 
             String status) {
 
-        Map&lt;String, Object&gt; params = new HashMap<>();
+        Map<String, Object> params = new HashMap<>();
         params.put("customerId", customerId);
         params.put("pageNo", pageNo);
         params.put("pageSize", pageSize);
@@ -381,8 +381,8 @@ public class AppointmentMcpTools {
             params.put("status", status);
         }
 
-        PageResult&lt;Map&lt;String, Object&gt;> pageResult = appointmentService.queryPage(params);
-        Map&lt;String, Object&gt; result = new HashMap<>();
+        PageResult<Map<String, Object>> pageResult = appointmentService.queryPage(params);
+        Map<String, Object> result = new HashMap<>();
         result.put("total", pageResult.getTotal());
         result.put("list", pageResult.getRecords());
         result.put("pageNo", pageNo);
@@ -394,7 +394,7 @@ public class AppointmentMcpTools {
      * 查询预约详情
      */
     @Tool(description = "根据预约编号查询预约的完整详细信息，包含体检人信息、预约状态等")
-    public Map&lt;String, Object&gt; getAppointmentDetail(
+    public Map<String, Object> getAppointmentDetail(
             @ToolParam(description = "预约编号，如 F7ADC0D6C1AB4E18A5B7C72005E72AA5", required = true) 
             String appointmentNo) {
         return misAppointmentService.getByAppointmentNo(appointmentNo);
@@ -430,7 +430,7 @@ public class OrderMcpTools {
      * 创建支付订单
      */
     @Tool(description = "为指定客户创建支付订单，生成微信支付二维码。下单成功后会自动检查风控规则。")
-    public Map&lt;String, Object&gt; createOrder(
+    public Map<String, Object> createOrder(
             @ToolParam(description = "客户ID", required = true) 
             Integer customerId, 
             @ToolParam(description = "体检套餐商品ID", required = true) 
@@ -438,9 +438,9 @@ public class OrderMcpTools {
             @ToolParam(description = "购买数量，至少1份", required = true) 
             Integer quantity) {
 
-        Map&lt;String, Object&gt; result = tradeOrderService.createPayment(customerId, goodsId, quantity);
+        Map<String, Object> result = tradeOrderService.createPayment(customerId, goodsId, quantity);
         if (result == null) {
-            Map&lt;String, Object&gt; error = new HashMap<>();
+            Map<String, Object> error = new HashMap<>();
             error.put("success", false);
             error.put("message", "订单创建失败：触发风控限制，该客户今日下单已达上限");
             return error;
@@ -454,7 +454,7 @@ public class OrderMcpTools {
      * 分页查询订单列表
      */
     @Tool(description = "分页查询客户的订单列表，支持按订单状态和关键词筛选")
-    public Map&lt;String, Object&gt; listOrders(
+    public Map<String, Object> listOrders(
             @ToolParam(description = "客户ID", required = true) 
             Integer customerId, 
             @ToolParam(description = "页码，从1开始", required = true) 
@@ -464,7 +464,7 @@ public class OrderMcpTools {
             @ToolParam(description = "订单状态：1-待支付，3-已完成，5-已预约，6-已完成体检，选填", required = false) 
             String orderStatus) {
 
-        Map&lt;String, Object&gt; params = new HashMap<>();
+        Map<String, Object> params = new HashMap<>();
         params.put("customerId", customerId);
         params.put("pageNo", pageNo);
         params.put("pageSize", pageSize);
@@ -473,8 +473,8 @@ public class OrderMcpTools {
             params.put("orderStatus", orderStatus);
         }
 
-        PageResult&lt;Map&lt;String, Object&gt;> pageResult = tradeOrderService.queryPage(params);
-        Map&lt;String, Object&gt; result = new HashMap<>();
+        PageResult<Map<String, Object>> pageResult = tradeOrderService.queryPage(params);
+        Map<String, Object> result = new HashMap<>();
         result.put("total", pageResult.getTotal());
         result.put("list", pageResult.getRecords());
         result.put("pageNo", pageNo);
@@ -486,11 +486,11 @@ public class OrderMcpTools {
      * 查询订单支付状态
      */
     @Tool(description = "根据订单流水号查询支付结果，返回是否已支付")
-    public Map&lt;String, Object&gt; getPaymentStatus(
+    public Map<String, Object> getPaymentStatus(
             @ToolParam(description = "订单流水号，如 5F8E9A2B3C4D5E6F7G8H9I0J1K2L3M4N", required = true) 
             String outTradeNo) {
         boolean paid = tradeOrderService.getPaymentResult(outTradeNo);
-        Map&lt;String, Object&gt; result = new HashMap<>();
+        Map<String, Object> result = new HashMap<>();
         result.put("outTradeNo", outTradeNo);
         result.put("paid", paid);
         result.put("status", paid ? "已支付" : "未支付");
@@ -543,7 +543,7 @@ public class FlowRegulationMcpTools {
      * 获取推荐科室列表（核心功能）
      */
     @Tool(description = "获取当前系统推荐的就诊科室列表，按流量调控策略（自动按权重/手动按优先级）排序，用于导诊分流")
-    public List&lt;JSONObject&gt; getRecommendedDepartments() {
+    public List<JSONObject> getRecommendedDepartments() {
         return flowRegulationService.getRecommendations();
     }
 
@@ -556,7 +556,7 @@ public class FlowRegulationMcpTools {
             String departmentName) {
         // 这里可以调用您已有的方法，如果暂时没有，可以返回占位信息
         // 实际项目中可以扩展 FlowRegulationService 添加按名称查询的方法
-        List&lt;JSONObject&gt; list = flowRegulationService.getRecommendations();
+        List<JSONObject> list = flowRegulationService.getRecommendations();
         for (JSONObject item : list) {
             if (departmentName.equals(item.getStr("departmentName"))) {
                 return item.toStringPretty();
@@ -858,7 +858,7 @@ public class AppointmentMcpTools {
      * 分页查询预约列表（需要登录，只查当前用户的）
      */
     @Tool(description = "分页查询当前登录客户的体检预约记录列表，支持按状态筛选。需要登录，客户ID从Token中解析。")
-    public Map&lt;String, Object&gt; listAppointments(
+    public Map<String, Object> listAppointments(
         @ToolParam(description = "用户登录Token，从 /front/customer/login 接口获取", required = true) String token, 
         @ToolParam(description = "页码，从1开始", required = true) Integer pageNo, 
         @ToolParam(description = "每页大小", required = true) Integer pageSize, 
@@ -866,7 +866,7 @@ public class AppointmentMcpTools {
 
         int customerId = McpAuthUtil.requireCustomerId(token);
 
-        Map&lt;String, Object&gt; params = new HashMap<>();
+        Map<String, Object> params = new HashMap<>();
         params.put("customerId", customerId);
         params.put("pageNo", pageNo);
         params.put("pageSize", pageSize);
@@ -875,8 +875,8 @@ public class AppointmentMcpTools {
             params.put("status", status);
         }
 
-        PageResult&lt;Map&lt;String, Object&gt;> pageResult = appointmentService.queryPage(params);
-        Map&lt;String, Object&gt; result = new HashMap<>();
+        PageResult<Map<String, Object>> pageResult = appointmentService.queryPage(params);
+        Map<String, Object> result = new HashMap<>();
         result.put("total", pageResult.getTotal());
         result.put("list", pageResult.getRecords());
         result.put("pageNo", pageNo);
@@ -888,14 +888,14 @@ public class AppointmentMcpTools {
      * 查询预约详情（需要登录，通过订单归属校验）
      */
     @Tool(description = "根据预约编号查询预约的完整详细信息，包含体检人信息、预约状态等。需要登录，只允许查询当前用户自己的预约。")
-    public Map&lt;String, Object&gt; getAppointmentDetail(
+    public Map<String, Object> getAppointmentDetail(
         @ToolParam(description = "用户登录Token，从 /front/customer/login 接口获取", required = true) String token, 
         @ToolParam(description = "预约编号，如 F7ADC0D6C1AB4E18A5B7C72005E72AA5", required = true) String appointmentNo) {
 
         int customerId = McpAuthUtil.requireCustomerId(token);
 
         // 查询预约详情
-        Map&lt;String, Object&gt; detail = misAppointmentService.getByAppointmentNo(appointmentNo);
+        Map<String, Object> detail = misAppointmentService.getByAppointmentNo(appointmentNo);
 
         // 通过 orderId 校验预约归属
         Object orderIdObj = detail.get("orderId");
@@ -937,7 +937,7 @@ public class FlowRegulationMcpTools {
      * 获取推荐科室列表（公开接口，无需登录）
      */
     @Tool(description = "获取当前系统推荐的就诊科室列表，按流量调控策略（自动按权重/手动按优先级）排序，用于导诊分流。此接口为公开数据，无需登录。")
-    public List&lt;JSONObject&gt; getRecommendedDepartments() {
+    public List<JSONObject> getRecommendedDepartments() {
         return flowRegulationService.getRecommendations();
     }
 
@@ -947,7 +947,7 @@ public class FlowRegulationMcpTools {
     @Tool(description = "根据科室名称查询科室的流量调控详情，包含当前排队人数、最大容量、权重等。此接口为公开数据，无需登录。")
     public String getDepartmentDetail(
         @ToolParam(description = "科室名称，如'眼科'、'内科'", required = true) String departmentName) {
-        List&lt;JSONObject&gt; list = flowRegulationService.getRecommendations();
+        List<JSONObject> list = flowRegulationService.getRecommendations();
         for (JSONObject item : list) {
             if (departmentName.equals(item.getStr("departmentName"))) {
                 return item.toStringPretty();
@@ -990,16 +990,16 @@ public class OrderMcpTools {
      * 创建支付订单（需要登录）
      */
     @Tool(description = "为当前登录客户创建支付订单，生成微信支付二维码。下单成功后会自动检查风控规则。需要登录，客户ID从Token中解析。")
-    public Map&lt;String, Object&gt; createOrder(
+    public Map<String, Object> createOrder(
         @ToolParam(description = "用户登录Token，从 /front/customer/login 接口获取", required = true) String token, 
         @ToolParam(description = "体检套餐商品ID", required = true) Integer goodsId, 
         @ToolParam(description = "购买数量，至少1份", required = true) Integer quantity) {
 
         int customerId = McpAuthUtil.requireCustomerId(token);
 
-        Map&lt;String, Object&gt; result = tradeOrderService.createPayment(customerId, goodsId, quantity);
+        Map<String, Object> result = tradeOrderService.createPayment(customerId, goodsId, quantity);
         if (result == null) {
-            Map&lt;String, Object&gt; error = new HashMap<>();
+            Map<String, Object> error = new HashMap<>();
             error.put("success", false);
             error.put("message", "订单创建失败：触发风控限制，该客户今日下单已达上限");
             return error;
@@ -1013,7 +1013,7 @@ public class OrderMcpTools {
      * 分页查询订单列表（需要登录，只查当前用户的）
      */
     @Tool(description = "分页查询当前登录客户的订单列表，支持按订单状态和关键词筛选。需要登录，客户ID从Token中解析。")
-    public Map&lt;String, Object&gt; listOrders(
+    public Map<String, Object> listOrders(
         @ToolParam(description = "用户登录Token，从 /front/customer/login 接口获取", required = true) String token, 
         @ToolParam(description = "页码，从1开始", required = true) Integer pageNo, 
         @ToolParam(description = "每页大小", required = true) Integer pageSize, 
@@ -1021,7 +1021,7 @@ public class OrderMcpTools {
 
         int customerId = McpAuthUtil.requireCustomerId(token);
 
-        Map&lt;String, Object&gt; params = new HashMap<>();
+        Map<String, Object> params = new HashMap<>();
         params.put("customerId", customerId);
         params.put("pageNo", pageNo);
         params.put("pageSize", pageSize);
@@ -1030,8 +1030,8 @@ public class OrderMcpTools {
             params.put("orderStatus", orderStatus);
         }
 
-        PageResult&lt;Map&lt;String, Object&gt;> pageResult = tradeOrderService.queryPage(params);
-        Map&lt;String, Object&gt; result = new HashMap<>();
+        PageResult<Map<String, Object>> pageResult = tradeOrderService.queryPage(params);
+        Map<String, Object> result = new HashMap<>();
         result.put("total", pageResult.getTotal());
         result.put("list", pageResult.getRecords());
         result.put("pageNo", pageNo);
@@ -1043,7 +1043,7 @@ public class OrderMcpTools {
      * 查询订单支付状态（需要登录，严格校验订单归属）
      */
     @Tool(description = "根据订单流水号查询支付结果，返回是否已支付。需要登录，且只允许查询当前用户自己的订单。")
-    public Map&lt;String, Object&gt; getPaymentStatus(
+    public Map<String, Object> getPaymentStatus(
         @ToolParam(description = "用户登录Token，从 /front/customer/login 接口获取", required = true) String token, 
         @ToolParam(description = "订单流水号，如 5F8E9A2B3C4D5E6F7G8H9I0J1K2L3M4N", required = true) String outTradeNo) {
 
@@ -1060,7 +1060,7 @@ public class OrderMcpTools {
 
         boolean paid = tradeOrderService.getPaymentResult(outTradeNo);
 
-        Map&lt;String, Object&gt; result = new HashMap<>();
+        Map<String, Object> result = new HashMap<>();
         result.put("outTradeNo", outTradeNo);
         result.put("paid", paid);
         result.put("status", paid ? "已支付" : "未支付");
@@ -1119,7 +1119,7 @@ public class PackageMcpTools {
      * 根据套餐ID查询套餐详情（公开接口，无需登录）
      */
     @Tool(description = "根据套餐ID查询体检套餐的完整详细信息，包含体检项目、价格、图片等。此接口为公开数据，无需登录。")
-    public Map&lt;String, Object&gt; getPackageDetail(
+    public Map<String, Object> getPackageDetail(
         @ToolParam(description = "体检套餐的ID，比如 1、2、3", required = true) Integer id) {
         return goodsService.getById(id);
     }
@@ -1128,13 +1128,13 @@ public class PackageMcpTools {
      * 分页查询在售套餐列表（公开接口，无需登录）
      */
     @Tool(description = "分页查询所有上架的体检套餐列表，支持按关键词、套餐类型筛选。此接口为公开数据，无需登录。")
-    public Map&lt;String, Object&gt; listPackages(
+    public Map<String, Object> listPackages(
         @ToolParam(description = "页码，从1开始", required = true) Integer pageNo, 
         @ToolParam(description = "每页大小，建议10-20", required = true) Integer pageSize, 
         @ToolParam(description = "搜索关键词，如'入职体检'，可选", required = false) String keyword, 
         @ToolParam(description = "套餐类型：父母体检/入职体检/职场白领/个人高端/中青年体检，可选", required = false) String packageType) {
 
-        Map&lt;String, Object&gt; params = new HashMap<>();
+        Map<String, Object> params = new HashMap<>();
         params.put("pageNo", pageNo);
         params.put("pageSize", pageSize);
         params.put("startIndex", (pageNo - 1) * pageSize);
@@ -1145,8 +1145,8 @@ public class PackageMcpTools {
             params.put("packageType", packageType);
         }
 
-        PageResult&lt;Map&lt;String, Object&gt;> pageResult = goodsService.queryPage(params);
-        Map&lt;String, Object&gt; result = new HashMap<>();
+        PageResult<Map<String, Object>> pageResult = goodsService.queryPage(params);
+        Map<String, Object> result = new HashMap<>();
         result.put("total", pageResult.getTotal());
         result.put("list", pageResult.getRecords());
         result.put("pageNo", pageNo);
@@ -1158,7 +1158,7 @@ public class PackageMcpTools {
      * 获取各分类销量TOP4套餐（公开接口，无需登录）
      */
     @Tool(description = "获取每个分类下销量排名前4的热门体检套餐，用于首页推荐展示。此接口为公开数据，无需登录。")
-    public Map&lt;Integer, List&lt;Map&lt;String, Object&gt;>> getTop4Packages(
+    public Map<Integer, List<Map<String, Object>>> getTop4Packages(
         @ToolParam(description = "分类ID数组，比如 [1, 2, 3] 分别对应活动专区、热卖套餐、新品推荐", required = true) 
         Integer[] categoryIds) {
         return goodsService.getTop4CategoryIds(categoryIds);
@@ -1168,7 +1168,7 @@ public class PackageMcpTools {
      * 根据快照ID查询套餐快照（需要登录，校验归属权）
      */
     @Tool(description = "根据商品快照ID查询套餐在购买时的完整快照信息，包含所有体检项目明细。需要登录，且只允许查询当前用户自己拥有的快照。")
-    public Map&lt;String, Object&gt; getPackageSnapshot(
+    public Map<String, Object> getPackageSnapshot(
         @ToolParam(description = "用户登录Token，从 /front/customer/login 接口获取", required = true) String token, 
         @ToolParam(description = "商品快照ID，一般是24位十六进制字符串", required = true) String snapshotId) {
 
@@ -1238,11 +1238,11 @@ spring:
 
 ## 后端依赖
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt;
-    &lt;artifactId&gt;spring-ai-starter-model-openai&lt;/artifactId&gt;
-    &lt;version&gt;1.1.8&lt;/version&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>org.springframework.ai</groupId>
+    <artifactId>spring-ai-starter-model-openai</artifactId>
+    <version>1.1.8</version>
+</dependency>
 ```
 
 这是 **Spring AI 的 OpenAI 模型启动器依赖**，用于在 Spring Boot 项目中快速接入 OpenAI 及其兼容 API。
@@ -1260,7 +1260,7 @@ package com.mnd.healthhub.mcp.config;
 
 public final class McpToolContextHolder {
 
-    private static final ThreadLocal&lt;String&gt; TOKEN_HOLDER = new ThreadLocal<>();
+    private static final ThreadLocal<String> TOKEN_HOLDER = new ThreadLocal<>();
 
     private McpToolContextHolder() {
     }
@@ -1380,7 +1380,7 @@ public class PackageMcpTools {
      * 根据套餐ID查询套餐详情（公开接口，无需登录）
      */
     @Tool(description = "根据套餐ID查询体检套餐的完整详细信息，包含体检项目、价格、图片等。此接口为公开数据，无需登录。")
-    public Map&lt;String, Object&gt; getPackageDetail(
+    public Map<String, Object> getPackageDetail(
             @ToolParam(description = "体检套餐的ID，比如 1、2、3", required = true)
             Integer id) {
         return goodsService.getById(id);
@@ -1390,7 +1390,7 @@ public class PackageMcpTools {
      * 分页查询在售套餐列表（公开接口，无需登录）
      */
     @Tool(description = "分页查询所有上架的体检套餐列表，支持按关键词、套餐类型筛选。此接口为公开数据，无需登录。")
-    public Map&lt;String, Object&gt; listPackages(
+    public Map<String, Object> listPackages(
             @ToolParam(description = "页码，从1开始", required = true)
             Integer pageNo,
             @ToolParam(description = "每页大小，建议10-20", required = true)
@@ -1400,7 +1400,7 @@ public class PackageMcpTools {
             @ToolParam(description = "套餐类型：父母体检/入职体检/职场白领/个人高端/中青年体检，可选", required = false)
             String packageType) {
 
-        Map&lt;String, Object&gt; params = new HashMap<>();
+        Map<String, Object> params = new HashMap<>();
         params.put("pageNo", pageNo);
         params.put("pageSize", pageSize);
         params.put("startIndex", (pageNo - 1) * pageSize);
@@ -1411,8 +1411,8 @@ public class PackageMcpTools {
             params.put("packageType", packageType);
         }
 
-        PageResult&lt;Map&lt;String, Object&gt;> pageResult = goodsService.queryPage(params);
-        Map&lt;String, Object&gt; result = new HashMap<>();
+        PageResult<Map<String, Object>> pageResult = goodsService.queryPage(params);
+        Map<String, Object> result = new HashMap<>();
         result.put("total", pageResult.getTotal());
         result.put("list", pageResult.getRecords());
         result.put("pageNo", pageNo);
@@ -1424,7 +1424,7 @@ public class PackageMcpTools {
      * 获取各分类销量TOP4套餐（公开接口，无需登录）
      */
     @Tool(description = "获取每个分类下销量排名前4的热门体检套餐，用于首页推荐展示。此接口为公开数据，无需登录。")
-    public Map&lt;Integer, List&lt;Map&lt;String, Object&gt;>> getTop4Packages(
+    public Map<Integer, List<Map<String, Object>>> getTop4Packages(
             @ToolParam(description = "分类ID数组，比如 [1, 2, 3] 分别对应活动专区、热卖套餐、新品推荐", required = true)
             Integer[] categoryIds) {
         return goodsService.getTop4CategoryIds(categoryIds);
@@ -1434,7 +1434,7 @@ public class PackageMcpTools {
      * 根据快照ID查询套餐快照（需要登录，校验归属权）
      */
     @Tool(description = "根据商品快照ID查询套餐在购买时的完整快照信息，包含所有体检项目明细。需要登录，且只允许查询当前用户自己拥有的快照。")
-    public Map&lt;String, Object&gt; getPackageSnapshot(
+    public Map<String, Object> getPackageSnapshot(
             @ToolParam(description = "商品快照ID，一般是24位十六进制字符串", required = true)
             String snapshotId) {
         int customerId = McpAuthUtil.requireCustomerId();
@@ -1535,7 +1535,7 @@ public class AppointmentMcpTools {
      * 分页查询预约列表（需要登录，只查当前用户的）
      */
     @Tool(description = "分页查询当前登录客户的体检预约记录列表，支持按状态筛选。需要登录，客户ID从当前登录状态自动解析。")
-    public Map&lt;String, Object&gt; listAppointments(
+    public Map<String, Object> listAppointments(
             @ToolParam(description = "页码，从1开始", required = true)
             Integer pageNo,
             @ToolParam(description = "每页大小", required = true)
@@ -1545,7 +1545,7 @@ public class AppointmentMcpTools {
 
         int customerId = McpAuthUtil.requireCustomerId();
 
-        Map&lt;String, Object&gt; params = new HashMap<>();
+        Map<String, Object> params = new HashMap<>();
         params.put("customerId", customerId);
         params.put("pageNo", pageNo);
         params.put("pageSize", pageSize);
@@ -1554,8 +1554,8 @@ public class AppointmentMcpTools {
             params.put("status", status);
         }
 
-        PageResult&lt;Map&lt;String, Object&gt;> pageResult = appointmentService.queryPage(params);
-        Map&lt;String, Object&gt; result = new HashMap<>();
+        PageResult<Map<String, Object>> pageResult = appointmentService.queryPage(params);
+        Map<String, Object> result = new HashMap<>();
         result.put("total", pageResult.getTotal());
         result.put("list", pageResult.getRecords());
         result.put("pageNo", pageNo);
@@ -1567,14 +1567,14 @@ public class AppointmentMcpTools {
      * 查询预约详情（需要登录，通过订单归属校验）
      */
     @Tool(description = "根据预约编号查询预约的完整详细信息，包含体检人信息、预约状态等。需要登录，只允许查询当前用户自己的预约。")
-    public Map&lt;String, Object&gt; getAppointmentDetail(
+    public Map<String, Object> getAppointmentDetail(
             @ToolParam(description = "预约编号，如 F7ADC0D6C1AB4E18A5B7C72005E72AA5", required = true)
             String appointmentNo) {
 
         int customerId = McpAuthUtil.requireCustomerId();
 
         // 查询预约详情
-        Map&lt;String, Object&gt; detail = misAppointmentService.getByAppointmentNo(appointmentNo);
+        Map<String, Object> detail = misAppointmentService.getByAppointmentNo(appointmentNo);
 
         // 通过 orderId 校验预约归属
         Object orderIdObj = detail.get("orderId");
@@ -1624,7 +1624,7 @@ public class OrderMcpTools {
      * 创建支付订单（需要登录）
      */
     @Tool(description = "为当前登录客户创建支付订单，生成微信支付二维码。下单成功后会自动检查风控规则。需要登录，客户ID从当前登录状态自动解析。")
-    public Map&lt;String, Object&gt; createOrder(
+    public Map<String, Object> createOrder(
             @ToolParam(description = "体检套餐商品ID", required = true)
             Integer goodsId,
             @ToolParam(description = "购买数量，至少1份", required = true)
@@ -1632,9 +1632,9 @@ public class OrderMcpTools {
 
         int customerId = McpAuthUtil.requireCustomerId();
 
-        Map&lt;String, Object&gt; result = tradeOrderService.createPayment(customerId, goodsId, quantity);
+        Map<String, Object> result = tradeOrderService.createPayment(customerId, goodsId, quantity);
         if (result == null) {
-            Map&lt;String, Object&gt; error = new HashMap<>();
+            Map<String, Object> error = new HashMap<>();
             error.put("success", false);
             error.put("message", "订单创建失败：触发风控限制，该客户今日下单已达上限");
             return error;
@@ -1648,7 +1648,7 @@ public class OrderMcpTools {
      * 分页查询订单列表（需要登录，只查当前用户的）
      */
     @Tool(description = "分页查询当前登录客户的订单列表，支持按订单状态和关键词筛选。需要登录，客户ID从当前登录状态自动解析。")
-    public Map&lt;String, Object&gt; listOrders(
+    public Map<String, Object> listOrders(
             @ToolParam(description = "页码，从1开始", required = true)
             Integer pageNo,
             @ToolParam(description = "每页大小", required = true)
@@ -1658,7 +1658,7 @@ public class OrderMcpTools {
 
         int customerId = McpAuthUtil.requireCustomerId();
 
-        Map&lt;String, Object&gt; params = new HashMap<>();
+        Map<String, Object> params = new HashMap<>();
         params.put("customerId", customerId);
         params.put("pageNo", pageNo);
         params.put("pageSize", pageSize);
@@ -1667,8 +1667,8 @@ public class OrderMcpTools {
             params.put("orderStatus", orderStatus);
         }
 
-        PageResult&lt;Map&lt;String, Object&gt;> pageResult = tradeOrderService.queryPage(params);
-        Map&lt;String, Object&gt; result = new HashMap<>();
+        PageResult<Map<String, Object>> pageResult = tradeOrderService.queryPage(params);
+        Map<String, Object> result = new HashMap<>();
         result.put("total", pageResult.getTotal());
         result.put("list", pageResult.getRecords());
         result.put("pageNo", pageNo);
@@ -1680,7 +1680,7 @@ public class OrderMcpTools {
      * 查询订单支付状态（需要登录，严格校验订单归属）
      */
     @Tool(description = "根据订单流水号查询支付结果，返回是否已支付。需要登录，且只允许查询当前用户自己的订单。")
-    public Map&lt;String, Object&gt; getPaymentStatus(
+    public Map<String, Object> getPaymentStatus(
             @ToolParam(description = "订单流水号，如 5F8E9A2B3C4D5E6F7G8H9I0J1K2L3M4N", required = true)
             String outTradeNo) {
 
@@ -1697,7 +1697,7 @@ public class OrderMcpTools {
 
         boolean paid = tradeOrderService.getPaymentResult(outTradeNo);
 
-        Map&lt;String, Object&gt; result = new HashMap<>();
+        Map<String, Object> result = new HashMap<>();
         result.put("outTradeNo", outTradeNo);
         result.put("paid", paid);
         result.put("status", paid ? "已支付" : "未支付");
@@ -1751,7 +1751,7 @@ public class FlowRegulationMcpTools {
      * 获取推荐科室列表（公开接口，无需登录）
      */
     @Tool(description = "获取当前系统推荐的就诊科室列表，按流量调控策略（自动按权重/手动按优先级）排序，用于导诊分流。此接口为公开数据，无需登录。")
-    public List&lt;JSONObject&gt; getRecommendedDepartments() {
+    public List<JSONObject> getRecommendedDepartments() {
         return flowRegulationService.getRecommendations();
     }
 
@@ -1762,7 +1762,7 @@ public class FlowRegulationMcpTools {
     public String getDepartmentDetail(
             @ToolParam(description = "科室名称，如'眼科'、'内科'", required = true)
             String departmentName) {
-        List&lt;JSONObject&gt; list = flowRegulationService.getRecommendations();
+        List<JSONObject> list = flowRegulationService.getRecommendations();
         for (JSONObject item : list) {
             if (departmentName.equals(item.getStr("departmentName"))) {
                 return item.toStringPretty();
@@ -1907,7 +1907,7 @@ public class AiAssistantServiceImpl implements AiAssistantService {
      * 
      * 用于清理长时间不活跃的会话，避免内存无限增长。
      */
-    private final ConcurrentHashMap&lt;String, Long&gt; sessionActivity = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<String, Long> sessionActivity = new ConcurrentHashMap<>();
 
     /**
      * 会话过期时间：30 分钟
@@ -2107,7 +2107,7 @@ public class AiAssistantController {
         String reply = aiAssistantService.chat(form.getMessage(), token, conversationId);
 
         // 返回实际使用的 conversationId（不是 form 里的）
-        Map&lt;String, Object&gt; result = new HashMap<>();
+        Map<String, Object> result = new HashMap<>();
         result.put("reply", reply);
         result.put("conversationId", conversationId);
         return R.ok().put("result", result);
@@ -2134,7 +2134,7 @@ export interface AiChatResponse {
 export async function chatWithAi(
   message: string,
   conversationId?: string | null,
-): Promise&lt;AiChatResponse&gt; {
+): Promise<AiChatResponse> {
   const token = localStorage.getItem("token");
   const response = await axios.post(
     "/api/front/ai/chat",
@@ -2158,56 +2158,56 @@ export async function chatWithAi(
 
 ## 前端新增`src/components/AiAssistant.vue`
 ```vue
-&lt;template&gt;
-  &lt;!-- 右下角悬浮球 --&gt;
+<template>
+  <!-- 右下角悬浮球 -->
   
-    &lt;el-icon v-if="!visible" :size="26"&gt;
-      &lt;ChatDotRound /&gt;
-    &lt;/el-icon&gt;
-    &lt;el-icon v-else :size="26"&gt;
-      &lt;Close /&gt;
-    &lt;/el-icon&gt;
+    <el-icon v-if="!visible" :size="26">
+      <ChatDotRound />
+    </el-icon>
+    <el-icon v-else :size="26">
+      <Close />
+    </el-icon>
     
   
 
-  &lt;!-- 对话窗口 --&gt;
-  &lt;transition name="ai-slide"&gt;
+  <!-- 对话窗口 -->
+  <transition name="ai-slide">
     
-      &lt;!-- 头部 --&gt;
+      <!-- 头部 -->
       
         
-          &lt;el-icon :size="22"&gt;&lt;Service /&gt;&lt;/el-icon&gt;
+          <el-icon :size="22"><Service /></el-icon>
         
         
           AI 健康助手
           为您解答体检、订单、预约等问题
         
-        &lt;el-icon class="ai-header__close" :size="20" @click="toggleVisible"&gt;
-          &lt;Close /&gt;
-        &lt;/el-icon&gt;
+        <el-icon class="ai-header__close" :size="20" @click="toggleVisible">
+          <Close />
+        </el-icon>
       
 
-      &lt;!-- 消息列表 --&gt;
+      <!-- 消息列表 -->
       
-        &lt;!-- 欢迎语 --&gt;
+        <!-- 欢迎语 -->
         
           
-            &lt;el-icon :size="42"&gt;&lt;Service /&gt;&lt;/el-icon&gt;
+            <el-icon :size="42"><Service /></el-icon>
           
           你好，我是 AI 健康助手
           我可以帮你：
-          &lt;ul class="ai-welcome__list"&gt;
-            &lt;li&gt;查询体检套餐、订单、预约信息&lt;/li&gt;
-            &lt;li&gt;下单购买体检套餐&lt;/li&gt;
-            &lt;li&gt;创建体检预约、申请退款&lt;/li&gt;
-            &lt;li&gt;解答体检相关问题&lt;/li&gt;
-          &lt;/ul&gt;
+          <ul class="ai-welcome__list">
+            <li>查询体检套餐、订单、预约信息</li>
+            <li>下单购买体检套餐</li>
+            <li>创建体检预约、申请退款</li>
+            <li>解答体检相关问题</li>
+          </ul>
         
 
-        &lt;!-- 消息气泡 --&gt;
+        <!-- 消息气泡 -->
         
           
-            &lt;el-icon :size="18"&gt;&lt;Service /&gt;&lt;/el-icon&gt;
+            <el-icon :size="18"><Service /></el-icon>
           
           
             
@@ -2216,14 +2216,14 @@ export async function chatWithAi(
             
           
           
-            &lt;el-icon :size="18"&gt;&lt;User /&gt;&lt;/el-icon&gt;
+            <el-icon :size="18"><User /></el-icon>
           
         
       
 
-      &lt;!-- 输入框 --&gt;
+      <!-- 输入框 -->
       
-        &lt;textarea
+        <textarea
           v-model="input"
           class="ai-input__textarea"
           placeholder="输入您的问题，Enter 发送，Shift+Enter 换行"
@@ -2231,8 +2231,8 @@ export async function chatWithAi(
           maxlength="2000"
           @keydown.enter.exact.prevent="send"
           @keydown.enter.shift.exact.stop
-        >&lt;/textarea&gt;
-        &lt;el-button
+        ></textarea>
+        <el-button
           type="primary"
           size="default"
           :loading="sending"
@@ -2241,10 +2241,10 @@ export async function chatWithAi(
           @click="send"
         >
           发送
-        &lt;/el-button&gt;
+        </el-button>
       
 
-      &lt;!-- 底部提示 --&gt;
+      <!-- 底部提示 -->
       
         AI 助手可能出错，请核实重要信息
         
@@ -2252,10 +2252,10 @@ export async function chatWithAi(
         
       
     
-  &lt;/transition&gt;
-&lt;/template&gt;
+  </transition>
+</template>
 
-&lt;script setup lang="ts"&gt;
+<script setup lang="ts">
 import { ref, nextTick, onMounted, onUnmounted } from "vue";
 import { ElMessage } from "element-plus";
 import { ChatDotRound, Close, Service, User } from "@element-plus/icons-vue";
@@ -2281,7 +2281,7 @@ interface Message {
   content: string;
   loading?: boolean;
 }
-const messages = ref&lt;Message[]&gt;([]);
+const messages = ref<Message[]>([]);
 
 /** 输入内容 */
 const input = ref("");
@@ -2290,10 +2290,10 @@ const input = ref("");
 const sending = ref(false);
 
 /** 会话ID */
-const conversationId = ref&lt;string | null&gt;(null);
+const conversationId = ref<string | null>(null);
 
 /** 消息列表 DOM 引用 */
-const messageListRef = ref&lt;HTMLElement | null&gt;(null);
+const messageListRef = ref<HTMLElement | null>(null);
 
 /** 切换面板可见性 */
 const toggleVisible = () => {
@@ -2398,9 +2398,9 @@ onMounted(() => {
 onUnmounted(() => {
   document.removeEventListener("keydown", handleKeyDown);
 });
-&lt;/script&gt;
+</script>
 
-&lt;style lang="less" scoped&gt;
+<style lang="less" scoped>
 /* ============ 悬浮球 ============ */
 .ai-float-btn {
   position: fixed;
@@ -2944,7 +2944,7 @@ onUnmounted(() => {
     }
   }
 }
-&lt;/style&gt;
+</style>
 
 ```
 
@@ -2954,8 +2954,8 @@ onUnmounted(() => {
 修改 1：
 
 ```vue
-  &lt;!-- AI 助手悬浮球 --&gt;
-  &lt;AiAssistant /&gt;
+  <!-- AI 助手悬浮球 -->
+  <AiAssistant />
 ```
 
 修改 2：

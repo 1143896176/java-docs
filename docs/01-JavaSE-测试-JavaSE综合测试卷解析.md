@@ -101,7 +101,7 @@ D) 编译错误
 
 ## 这段代码会？
 ```java
-List&lt;Integer&gt; list = new ArrayList<>();
+List<Integer> list = new ArrayList<>();
 list.add(1);
 list.add(2);
 list.add(3);
@@ -240,8 +240,8 @@ D) 编译错误
 
 ## 这段代码会？
 ```java
-List&lt;String&gt; list = Arrays.asList("a", "b", "c");
-Stream&lt;String&gt; stream = list.stream();
+List<String> list = Arrays.asList("a", "b", "c");
+Stream<String> stream = list.stream();
 
 stream.forEach(System.out::print);
 stream.forEach(System.out::print);
@@ -394,7 +394,7 @@ D) x=5, y=0 然后 x=5, y=5
 ```java
 public class MethodReference {
     public static void main(String[] args) {
-        List&lt;String&gt; list = Arrays.asList("a", "b", "c");
+        List<String> list = Arrays.asList("a", "b", "c");
         list.forEach(System.out::println);
         
         // 下面这行会怎样？
@@ -419,11 +419,11 @@ D) 输出abc然后编译错误
 ## 程序输出结果是？
 ```java
 public class GenericErasure {
-    public void method(List&lt;String&gt; list) {
+    public void method(List<String> list) {
         System.out.println("String");
     }
     
-    public void method(List&lt;Integer&gt; list) {
+    public void method(List<Integer> list) {
         System.out.println("Integer");
     }
     
@@ -445,7 +445,7 @@ D) 运行时报错
 ## 这段代码会？
 ```java
 public class ThreadLocalTrap {
-    private static ThreadLocal&lt;Integer&gt; threadLocal = new ThreadLocal<>();
+    private static ThreadLocal<Integer> threadLocal = new ThreadLocal<>();
     
     public static void main(String[] args) {
         threadLocal.set(1);
@@ -549,7 +549,7 @@ D) -2147483648, -2147483648, 2147483647
 ```java
 public class OptionalTrap {
     public static void main(String[] args) {
-        Optional&lt;String&gt; optional = Optional.of("hello");
+        Optional<String> optional = Optional.of("hello");
         optional = optional.filter(s -> s.startsWith("x"));
         
         System.out.println(optional.orElse("world"));

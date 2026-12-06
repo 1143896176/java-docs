@@ -149,8 +149,8 @@ export const url = {
 在`move.vue`页面中，我们先来看一下按钮标签
 
 ```html
-&lt;up-button class="confirm-btn" v-if="status == 2 || status == 3" text="司机到达"
-  @click="driverArrivedHandle">&lt;/up-button&gt;
+<up-button class="confirm-btn" v-if="status == 2 || status == 3" text="司机到达"
+  @click="driverArrivedHandle"></up-button>
 ```
 
 按钮点击事件的回调函数，我们来实现一下
@@ -200,14 +200,14 @@ function driverArrivedHandle() {
 在`com.example.zxds.odr.service`包`OrderService.java`接口中，定义抽象方法
 
 ```java
-int startDriving(Map&lt;String, Object&gt; param);
+int startDriving(Map<String, Object> param);
 ```
 
 在`com.example.zxds.odr.service.impl`包`OrderServiceImpl.java`类中，实现抽象方法
 
 ```java
 @Override
-public int startDriving(Map&lt;String, Object&gt; param) {
+public int startDriving(Map<String, Object> param) {
     long orderId = MapUtil.getLong(param, "orderId");
     String key = "order_driver_arrived#" + orderId;
     String value = stringRedisTemplate.opsForValue().get(key);
@@ -255,7 +255,7 @@ public class StartDrivingForm {
 @PutMapping("/start-driving")
 @Operation(summary = "开始代驾")
 public R startDriving(@RequestBody @Valid StartDrivingForm form) {
-    Map&lt;String, Object&gt; param = BeanUtil.beanToMap(form);
+    Map<String, Object> param = BeanUtil.beanToMap(form);
     param.put("status", 4);
     int rows = orderService.startDriving(param);
     return R.ok().put("rows", rows);
@@ -350,11 +350,11 @@ export const url = {
 在工作台页面上，有开始代驾按钮，我们先来看看具体的标签
 
 ```html
-&lt;view class="item" v-show="workStatus == '到达代驾点'" @tap="startDrivingHandle"&gt;
-  &lt;image src="../../static/workbench/drive-start-icon.png" mode="widthFix"
-    class="drive-start-icon">&lt;/image&gt;
-  &lt;text class="drive-start-text"&gt;开始代驾&lt;/text&gt;
-&lt;/view&gt;
+<view class="item" v-show="workStatus == '到达代驾点'" @tap="startDrivingHandle">
+  <image src="../../static/workbench/drive-start-icon.png" mode="widthFix"
+    class="drive-start-icon"></image>
+  <text class="drive-start-text">开始代驾</text>
+</view>
 ```
 
 开始代驾按钮的点击事件回调函数，我们需要实现一下
@@ -413,11 +413,11 @@ function startDrivingHandle() {
 
 ## 熟悉工作台页面的定位导航按钮
 ```html
-&lt;view class="item" @tap="showNavigationHandle"&gt;
-  &lt;image src="../../static/workbench/other-icon-1.png" mode="widthFix" class="location-icon"&gt;
-  &lt;/image&gt;
-  &lt;text class="location-text"&gt;定位导航&lt;/text&gt;
-&lt;/view&gt;
+<view class="item" @tap="showNavigationHandle">
+  <image src="../../static/workbench/other-icon-1.png" mode="widthFix" class="location-icon">
+  </image>
+  <text class="location-text">定位导航</text>
+</view>
 ```
 
 ## 实现回调函数
@@ -583,7 +583,7 @@ scan 'mytest:test01',FILTER=>"RowFilter(=,'substring:202006')",LIMIT=>1
 
 ### 导入镜像
 ```shell
-docker load &lt; phoenix.tar.gz
+docker load < phoenix.tar.gz
 ```
 
 ### 创建容器
@@ -851,9 +851,9 @@ public interface OrderVoiceTextDao {
 &lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-&lt;mapper namespace="com.example.zxds.nebula.db.dao.OrderGpsDao"&gt;
+<mapper namespace="com.example.zxds.nebula.db.dao.OrderGpsDao">
 
-&lt;/mapper&gt;
+</mapper>
 ```
 
 ```xml
@@ -861,9 +861,9 @@ public interface OrderVoiceTextDao {
 &lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-&lt;mapper namespace="com.example.zxds.nebula.db.dao.OrderMonitoringDao"&gt;
+<mapper namespace="com.example.zxds.nebula.db.dao.OrderMonitoringDao">
 
-&lt;/mapper&gt;
+</mapper>
 ```
 
 ```xml
@@ -871,9 +871,9 @@ public interface OrderVoiceTextDao {
 &lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-&lt;mapper namespace="com.example.zxds.nebula.db.dao.OrderVoiceTextDao"&gt;
+<mapper namespace="com.example.zxds.nebula.db.dao.OrderVoiceTextDao">
   
-&lt;/mapper&gt;
+</mapper>
 ```
 
 ### 运行子系统
@@ -888,10 +888,10 @@ public interface OrderVoiceTextDao {
 在`OrderVoiceTextDao.xml`文件中，声明SQL语句。Phoenix的**添加和修改**操作都用的是`UPSERT INTO`关键字。
 
 ```xml
-&lt;insert id="insert" parameterType="com.example.zxds.nebula.db.pojo.OrderVoiceTextEntity"&gt;
+<insert id="insert" parameterType="com.example.zxds.nebula.db.pojo.OrderVoiceTextEntity">
     UPSERT INTO zxds.order_voice_text("id", "uuid", "order_id", "record_file", "text", "create_time")
     VALUES(NEXT VALUE FOR zxds.ovt_sequence, '${uuid}', #{orderId}, '${recordFile}', '${text}', NOW())
-&lt;/insert&gt;
+</insert>
 ```
 
 **注意事项：**
@@ -1237,14 +1237,14 @@ public class MonitoringController {
 在`com.example.zxds.odr.service`包`OrderService.java`接口中，声明抽象方法
 
 ```java
-int updateOrderStatus(Map&lt;String, Object&gt; param);
+int updateOrderStatus(Map<String, Object> param);
 ```
 
 在`com.example.zxds.odr.service.impl`包`OrderServiceImpl.java`类中，实现抽象方法
 
 ```java
 @Override
-public int updateOrderStatus(Map&lt;String, Object&gt; param) {
+public int updateOrderStatus(Map<String, Object> param) {
     int rows = orderDao.updateOrderStatus(param);
     if (rows != 1) {
         throw new ZxdsException("更新订单记录失败");
@@ -1287,7 +1287,7 @@ public class UpdateOrderStatusForm {
 @PutMapping("/status")
 @Operation(summary = "更新订单状态")
 public R updateOrderStatus(@RequestBody @Valid UpdateOrderStatusForm form) {
-    Map&lt;String, Object&gt; param = BeanUtil.beanToMap(form);
+    Map<String, Object> param = BeanUtil.beanToMap(form);
     int rows = orderService.updateOrderStatus(param);
     return R.ok().put("rows", rows);
 }

@@ -3,7 +3,6 @@ title: "Redis"
 ---
 
 # Redis概述
-![](/images/95f67f0f8154959b.jpeg)
 
 ## Redis是什么
 Redis是一个缓存数据库。Redis以键值对（key-value）的方式存储数据。
@@ -123,7 +122,6 @@ Redis 的典型应用场景，包括但不限于：缓存、会话存储、排�
     2. 改数据：先改数据库，再删Redis。
 
 # Redis安装、启动、关闭
-![](/images/95f67f0f8154959b.jpeg)
 
 Redis 官方在 3.2 版本 之后已不再支持 windows。因此我们将在Linux中安装Redis。
 
@@ -316,7 +314,6 @@ sysctl vm.overcommit_memory=1
 未持久化的数据会丢失，且可能损坏 AOF/RDB 文件。（一般不要用）
 
 # Redis的核心设计
-![](/images/95f67f0f8154959b.jpeg)
 
 Redis 是一个高性能的内存数据库，它的核心设计采用了 **单线程模型**、**I/O 多路复用** 和 **多线程辅助** 等技术来保证高效运行。
 
@@ -380,7 +377,6 @@ Redis 是一个高性能的内存数据库，它的核心设计采用了 **单�
 + 多线程辅助是锦上添花，不是推翻单线程设计。
 
 # **Redis的常用数据类型**
-![](/images/95f67f0f8154959b.jpeg)
 
 1. redis数据类型说的是value的数据类型。**key永远都是string类型**。
 2. value不同的数据类型，对应不同的数据结构。
@@ -392,7 +388,6 @@ Redis 是一个高性能的内存数据库，它的核心设计采用了 **单�
     5. zset类型（sortedset）：可排序的set集合
 
 # Redis常用命令
-![](/images/95f67f0f8154959b.jpeg)
 
 ## key相关命令
 | **命令** | **说明** |
@@ -529,7 +524,6 @@ rpoplpush：source列表右弹，destination列表左压。 |
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # Java使用Jedis操作Redis
 **Redis官方提供的Java客户端有两个：**
@@ -601,11 +595,11 @@ sudo netstat -tulnp | grep redis
 ## 开发环境准备
 ### 添加Jedis依赖
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;redis.clients&lt;/groupId&gt;
-    &lt;artifactId&gt;jedis&lt;/artifactId&gt;
-    &lt;version&gt;4.3.1&lt;/version&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>redis.clients</groupId>
+    <artifactId>jedis</artifactId>
+    <version>4.3.1</version>
+</dependency>
 ```
 
 ### 创建Jedis连接
@@ -686,7 +680,7 @@ public class ListDemo {
         System.out.println("长度：" + len);
 
         // 4.取范围
-        List&lt;String&gt; names = jedis.lrange("names", 0, -1);
+        List<String> names = jedis.lrange("names", 0, -1);
         names.forEach(System.out::println);
 
         // 5.右弹出
@@ -717,7 +711,7 @@ public class HashDemo {
         jedis.hset("user:110", "age", "20");
         jedis.hset("user:110", "phone", "12345645685");
         // 创建Map集合
-        Map&lt;String,String&gt; userMap = new HashMap<>();
+        Map<String,String> userMap = new HashMap<>();
         userMap.put("sex", "f");
         userMap.put("id", "110");
         jedis.hmset("user:110", userMap);
@@ -727,7 +721,7 @@ public class HashDemo {
         System.out.println("phone:" + phone);
 
         // 3.取所有
-        Map&lt;String, String&gt; map = jedis.hgetAll("user:110");
+        Map<String, String> map = jedis.hgetAll("user:110");
         System.out.println(map);
 
         // 4.根据field删除
@@ -759,7 +753,7 @@ public class SetDemo {
         jedis.sadd("names", "jack", "lucy", "tom", "cat");
 
         // 2. 获取所有成员
-        Set&lt;String&gt; names = jedis.smembers("names");
+        Set<String> names = jedis.smembers("names");
         names.forEach(System.out::println);
 
         // 3. 删除成员
@@ -797,7 +791,7 @@ public class SortedSetDemo {
         jedis.zadd("students", 100, "陈琦");
 
         // 按照升序取出
-        List&lt;String&gt; students = jedis.zrange("students", 0, -1);
+        List<String> students = jedis.zrange("students", 0, -1);
         students.forEach(System.out::println);
 
         // 按照降序取出
@@ -850,7 +844,6 @@ public class RedisExample {
 4. 生产环境应考虑添加密码认证
 
 # Jedis连接池技术
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 连接池基础概念
 ### 什么是连接池？
@@ -991,7 +984,6 @@ jedis.set("key", "value");
 + 开启 `testOnBorrow` 或 `testWhileIdle`。
 
 # Redis的ACL
-![](/images/95f67f0f8154959b.jpeg)
 
 Redis ACL (**Access Control List**) 是 Redis 6.0 引入的访问控制系统，它提供了更细粒度的权限控制机制。
 
@@ -1069,7 +1061,6 @@ redis-cli -u redis://laodu:laodu123@localhost:6379/0
 ACL 是 Redis 安全性的重要组成部分，特别适合多用户共享的 Redis 环境。
 
 # Redis7 + ACL的连接方式
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 使用 `DefaultJedisClientConfig`
 Jedis 4.x 版本推荐使用 `DefaultJedisClientConfig` 配置用户名和密码（ACL 需要用户名+密码，而不仅仅是密码）。
@@ -1290,7 +1281,6 @@ redis-cli --tls -u redis://default:123456@localhost:6379 --insecure
 ```
 
 # Spring Data Redis
-![](/images/95f67f0f8154959b.jpeg)
 
 基于ACL + 密码（**注意：以下案例讲解的是在Redis未启用TLS/SSL的前提下进行的。**）
 
@@ -1310,17 +1300,17 @@ redis-cli --tls -u redis://default:123456@localhost:6379 --insecure
 ## SpringBoot 项目配置
 ### 添加依赖
 ```xml
-&lt;dependency&gt;
-  &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-  &lt;artifactId&gt;spring-boot-starter-data-redis&lt;/artifactId&gt;
-&lt;/dependency&gt;
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-data-redis</artifactId>
+</dependency>
 
-&lt;!--做连接池优化的--&gt;
-&lt;dependency&gt;
-  &lt;groupId&gt;org.apache.commons&lt;/groupId&gt;
-  &lt;artifactId&gt;commons-pool2&lt;/artifactId&gt;
-  &lt;version&gt;2.12.0&lt;/version&gt;
-&lt;/dependency&gt;
+<!--做连接池优化的-->
+<dependency>
+  <groupId>org.apache.commons</groupId>
+  <artifactId>commons-pool2</artifactId>
+  <version>2.12.0</version>
+</dependency>
 ```
 
 ### 配置 application.properties
@@ -1351,8 +1341,8 @@ import org.springframework.data.redis.serializer.StringRedisSerializer;
 @Configuration
 public class RedisConfig {
     @Bean
-    public RedisTemplate&lt;String, Object&gt; redisTemplate(RedisConnectionFactory connectionFactory) {
-        RedisTemplate&lt;String, Object&gt; template = new RedisTemplate<>();
+    public RedisTemplate<String, Object> redisTemplate(RedisConnectionFactory connectionFactory) {
+        RedisTemplate<String, Object> template = new RedisTemplate<>();
         template.setConnectionFactory(connectionFactory);
 
         // 设置string/list/set/zset类型的序列化器
@@ -1442,7 +1432,7 @@ import java.util.concurrent.TimeUnit;
 public class RedisService {
 
     @Autowired
-    private RedisTemplate&lt;String, Object&gt; redisTemplate;
+    private RedisTemplate<String, Object> redisTemplate;
 
     public void setValue(String key, Object value) {
         redisTemplate.opsForValue().set(key, value);
@@ -1514,7 +1504,6 @@ public class RedisController {
     - curl "[http://localhost:8080/api/redis/has/test"](http://localhost:8080/api/redis/hasKey?key=test")
 
 # Redis的持久化
-![](/images/95f67f0f8154959b.jpeg)
 
 Redis提供了两种持久化：
 
@@ -1901,7 +1890,6 @@ ls -lh /usr/local/bin/appendonlydir/
 
 
 # Spring Cache 搭建高速缓存
-![](/images/95f67f0f8154959b.jpeg)
 
 使用`SpringBoot3 + MySQL8 + Redis7 + MyBatisPlus`实现高速缓存。
 
@@ -1912,47 +1900,47 @@ ls -lh /usr/local/bin/appendonlydir/
 确保pom.xml包含以下依赖：
 
 ```xml
-&lt;dependencies&gt;
-    &lt;!-- Spring Boot Starter --&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
-    &lt;/dependency&gt;
+<dependencies>
+    <!-- Spring Boot Starter -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
     
-    &lt;!-- Redis --&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-data-redis&lt;/artifactId&gt;
-    &lt;/dependency&gt;
+    <!-- Redis -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-data-redis</artifactId>
+    </dependency>
     
-    &lt;!-- MySQL --&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;com.mysql&lt;/groupId&gt;
-        &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
-        &lt;scope&gt;runtime&lt;/scope&gt;
-    &lt;/dependency&gt;
+    <!-- MySQL -->
+    <dependency>
+        <groupId>com.mysql</groupId>
+        <artifactId>mysql-connector-j</artifactId>
+        <scope>runtime</scope>
+    </dependency>
     
-    &lt;!-- MyBatis-Plus --&gt;
-    &lt;dependency&gt;
-			&lt;groupId&gt;com.baomidou&lt;/groupId&gt;
-			&lt;artifactId&gt;mybatis-plus-spring-boot3-starter&lt;/artifactId&gt;
-			&lt;version&gt;3.5.11&lt;/version&gt;
-		&lt;/dependency&gt;
+    <!-- MyBatis-Plus -->
+    <dependency>
+			<groupId>com.baomidou</groupId>
+			<artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+			<version>3.5.11</version>
+		</dependency>
     
-    &lt;!-- Lombok --&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
-        &lt;artifactId&gt;lombok&lt;/artifactId&gt;
-        &lt;optional&gt;true&lt;/optional&gt;
-    &lt;/dependency&gt;
+    <!-- Lombok -->
+    <dependency>
+        <groupId>org.projectlombok</groupId>
+        <artifactId>lombok</artifactId>
+        <optional>true</optional>
+    </dependency>
     
-    &lt;!-- 测试 --&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
-        &lt;scope&gt;test&lt;/scope&gt;
-    &lt;/dependency&gt;
-&lt;/dependencies&gt;
+    <!-- 测试 -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-test</artifactId>
+        <scope>test</scope>
+    </dependency>
+</dependencies>
 
 ```
 
@@ -2299,7 +2287,6 @@ curl -X DELETE http://localhost:8080/product/1
 ```
 
 # 主从复制
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 主从复制的理解
 主从复制指将一个Redis服务器（主节点）的数据复制到其他Redis服务器（从节点）。主节点负责**写操作**，从节点同步主节点数据并支持**读操作**。
@@ -2568,7 +2555,6 @@ SLAVEOF 192.168.48.200 6379 # redis-cli客户端工具登录后，执行这个�
 4. 生产环境集群标准配置：1 主 2 从 3 哨兵。
 
 # Redis 事务
-![](/images/95f67f0f8154959b.jpeg)
 
 ## Redis是单线程的
 + **Redis 采用单线程的方式执行命令。**
@@ -2655,9 +2641,9 @@ EXEC
 public void basicTransaction() {
     
     // 使用SessionCallback确保所有操作在同一个连接
-    redisTemplate.execute(new SessionCallback&lt;List&lt;Object&gt;>() {
+    redisTemplate.execute(new SessionCallback<List<Object>>() {
         @Override
-        public List&lt;Object&gt; execute(RedisOperations operations) throws DataAccessException {
+        public List<Object> execute(RedisOperations operations) throws DataAccessException {
             // 1. 开启事务
             operations.multi();
             
@@ -2680,9 +2666,9 @@ public void basicTransaction() {
 ```java
 // 带乐观锁的事务示例
 public void watchTransaction() {
-    List&lt;Object&gt; results = redisTemplate.execute(new SessionCallback&lt;List&lt;Object&gt;>() {
+    List<Object> results = redisTemplate.execute(new SessionCallback<List<Object>>() {
         @Override
-        public List&lt;Object&gt; execute(RedisOperations operations) throws DataAccessException {
+        public List<Object> execute(RedisOperations operations) throws DataAccessException {
             String key = "counter";
             
             // 1. 监控key，如果被其他客户端修改，事务会失败
@@ -2702,7 +2688,7 @@ public void watchTransaction() {
             // 5. 提交事务
             // 如果key被其他客户端修改过，exec()会返回一个空的List集合。
             // 注意：execResults不可能为null，至少是一个非空的List集合，如果执行失败，List集合中元素个数为0
-            List&lt;Object&gt; execResults = operations.exec();
+            List<Object> execResults = operations.exec();
             
             if (execResults.isEmpty()) {
                 System.out.println("事务失败：key被其他客户端修改");
@@ -2795,7 +2781,7 @@ if stock <= 0 then
     return -1   -- 库存为0
 end
 
-if stock &lt; num then
+if stock < num then
     return -2   -- 库存不够扣
 end
 
@@ -2820,7 +2806,7 @@ return 1        -- 扣减成功
 SET stock 10
 
 # 2. 执行脚本扣 5 个（这个就是执行Lua脚本）
-EVAL "local key=KEYS[1] local num=tonumber(ARGV[1]) or 1 local stock=tonumber(redis.call('GET',key) or 0) if stock<=0 then return -1 end if stock&lt;num then return -2 end redis.call('DECRBY',key,num) return 1" 1 stock 5
+EVAL "local key=KEYS[1] local num=tonumber(ARGV[1]) or 1 local stock=tonumber(redis.call('GET',key) or 0) if stock<=0 then return -1 end if stock<num then return -2 end redis.call('DECRBY',key,num) return 1" 1 stock 5
 
 # 3. 查看剩余库存（应该是 5）
 GET stock
@@ -2857,14 +2843,14 @@ public class StockService {
             "if stock <= 0 then " +
             "    return -1 " +
             "end " +
-            "if stock &lt; num then " +
+            "if stock < num then " +
             "    return -2 " +
             "end " +
             "redis.call('DECRBY', key, num) " +
             "return 1";
 
         // 2. 创建脚本对象
-        DefaultRedisScript&lt;Long&gt; redisScript = new DefaultRedisScript<>();
+        DefaultRedisScript<Long> redisScript = new DefaultRedisScript<>();
         redisScript.setScriptText(luaScript);  // 直接设置脚本字符串
         redisScript.setResultType(Long.class); // 返回值类型
 

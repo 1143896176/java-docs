@@ -61,17 +61,17 @@ public class IndexController {
 
 ```html
 &lt;!DOCTYPE html>
-&lt;html lang="en" xmlns:th="https://www.thymeleaf.org"&gt;
-&lt;head&gt;
-  &lt;meta charset="UTF-8"&gt;
-  &lt;title&gt;这是一个受Spring Security保护的资源&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;h1&gt;你好，Spring Security！&lt;/h1&gt;
-&lt;!-- 注意:Spring Security中自动为我们提供了 /logout 请求的默认处理流程--&gt;
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>这是一个受Spring Security保护的资源</title>
+</head>
+<body>
+<h1>你好，Spring Security！</h1>
+<!-- 注意:Spring Security中自动为我们提供了 /logout 请求的默认处理流程-->
 [退出系统](@{/logout})
-&lt;/body&gt;
-&lt;/html&gt;
+</body>
+</html>
 ```
 
 ### 启动项目测试
@@ -298,12 +298,12 @@ Spring Security 的本质就是一个精心编排的过滤器链，每个过滤�
 private static final class VirtualFilterChain implements FilterChain {
     
     private final FilterChain originalChain;          // 原生Servlet过滤器链
-    private final List&lt;Filter&gt; additionalFilters;     // Spring Security的过滤器列表
+    private final List<Filter> additionalFilters;     // Spring Security的过滤器列表
     private final int size;                           // 过滤器数量
     private int currentPosition = 0;                  // 当前执行位置
 
     // 构造函数：传入原生链和Security过滤器
-    private VirtualFilterChain(FilterChain chain, List&lt;Filter&gt; additionalFilters) {
+    private VirtualFilterChain(FilterChain chain, List<Filter> additionalFilters) {
         this.originalChain = chain;
         this.additionalFilters = additionalFilters;
         this.size = additionalFilters.size();         // 缓存大小
@@ -581,21 +581,21 @@ INSERT INTO `user` (`username`, `password`, `enabled`) VALUES
 
 ### 引入依赖
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;com.baomidou&lt;/groupId&gt;
-    &lt;artifactId&gt;mybatis-plus-spring-boot3-starter&lt;/artifactId&gt;
-    &lt;version&gt;3.5.14&lt;/version&gt;
-&lt;/dependency&gt;
-&lt;dependency&gt;
-    &lt;groupId&gt;com.mysql&lt;/groupId&gt;
-    &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
-    &lt;scope&gt;runtime&lt;/scope&gt;
-&lt;/dependency&gt;
-&lt;dependency&gt;
-    &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
-    &lt;artifactId&gt;lombok&lt;/artifactId&gt;
-    &lt;optional&gt;true&lt;/optional&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>com.baomidou</groupId>
+    <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+    <version>3.5.14</version>
+</dependency>
+<dependency>
+    <groupId>com.mysql</groupId>
+    <artifactId>mysql-connector-j</artifactId>
+    <scope>runtime</scope>
+</dependency>
+<dependency>
+    <groupId>org.projectlombok</groupId>
+    <artifactId>lombok</artifactId>
+    <optional>true</optional>
+</dependency>
 ```
 
 ### 配置数据源
@@ -638,7 +638,7 @@ import com.example.demo.entity.User;
 import org.apache.ibatis.annotations.Mapper;
 
 @Mapper
-public interface UserMapper extends BaseMapper&lt;User&gt; {
+public interface UserMapper extends BaseMapper<User> {
 }
 
 ```
@@ -651,8 +651,8 @@ public interface UserMapper extends BaseMapper&lt;User&gt; {
 &lt;!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-&lt;mapper namespace="com.example.demo.mapper.UserMapper"&gt;
-&lt;/mapper&gt;
+<mapper namespace="com.example.demo.mapper.UserMapper">
+</mapper>
 ```
 
 ### 编写 Service 接口和实现类
@@ -664,7 +664,7 @@ package com.example.demo.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.example.demo.entity.User;
 
-public interface UserService extends IService&lt;User&gt; {
+public interface UserService extends IService<User> {
 }
 ```
 
@@ -680,7 +680,7 @@ import com.example.demo.service.UserService;
 import org.springframework.stereotype.Service;
 
 @Service
-public class UserServiceImpl extends ServiceImpl&lt;UserMapper, User&gt; implements UserService {
+public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
 }
 
 ```
@@ -706,7 +706,7 @@ public class UserController {
     private final UserService userService;
 
     @GetMapping("/list")
-    public List&lt;User&gt; listUser() {
+    public List<User> listUser() {
         return userService.list();
     }
 }
@@ -759,14 +759,14 @@ public class DBUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        QueryWrapper&lt;User&gt; queryWrapper = new QueryWrapper<>();
+        QueryWrapper<User> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("username", username);
         User user = userMapper.selectOne(queryWrapper);
         if (user == null) {
             throw new UsernameNotFoundException(username);
         }
         // 先给一个空的权限列表，后期从数据库中动态查询这个用户所拥有的权限。
-        List&lt;GrantedAuthority&gt; authorities = new ArrayList<>();
+        List<GrantedAuthority> authorities = new ArrayList<>();
         // 构建一个 Spring Security 的 UserDetails 对象并返回。
         return org.springframework.security.core.userdetails.User
                 .withUsername(user.getUsername())
@@ -932,7 +932,7 @@ UserServiceImpl 实现类中添加方法实现：
 ```java
 @Service
 @RequiredArgsConstructor
-public class UserServiceImpl extends ServiceImpl&lt;UserMapper, User&gt; implements UserService {
+public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
 
     // 注入密码编码器
     private final PasswordEncoder passwordEncoder;
@@ -956,12 +956,12 @@ public class UserServiceImpl extends ServiceImpl&lt;UserMapper, User&gt; impleme
 添加依赖：
 
 ```xml
-&lt;!--swagger--&gt;
-&lt;dependency&gt;
-    &lt;groupId&gt;com.github.xiaoymin&lt;/groupId&gt;
-    &lt;artifactId&gt;knife4j-openapi3-jakarta-spring-boot-starter&lt;/artifactId&gt;
-    &lt;version&gt;4.5.0&lt;/version&gt;
-&lt;/dependency&gt;
+<!--swagger-->
+<dependency>
+    <groupId>com.github.xiaoymin</groupId>
+    <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
+    <version>4.5.0</version>
+</dependency>
 ```
 
 
@@ -1229,15 +1229,15 @@ resources/templates/login.html
 
 ```html
 &lt;!DOCTYPE html>
-&lt;html lang="en" xml:ns="https://www.thymeleaf.org"&gt;
-&lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;title&gt;自定义登录页&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;h1&gt;自定义登录页&lt;/h1&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+<html lang="en" xml:ns="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>自定义登录页</title>
+</head>
+<body>
+<h1>自定义登录页</h1>
+</body>
+</html>
 ```
 
 内容先不要写全，先简单测试一下，看看能不能跳转到我们自定义的登录页。启动服务器测试：[http://localhost:8080/login](http://localhost:8080/login)
@@ -1288,22 +1288,22 @@ resources/templates/login.html
 
 ```html
 &lt;!DOCTYPE html>
-&lt;html lang="en" xml:ns="https://www.thymeleaf.org"&gt;
-&lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;title&gt;自定义登录页&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;h1&gt;自定义登录页&lt;/h1&gt;
-&lt;form th:action="@{/login}" method="post"&gt;
-用户名：&lt;input type="text" name="username"&gt;
+<html lang="en" xml:ns="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>自定义登录页</title>
+</head>
+<body>
+<h1>自定义登录页</h1>
+<form th:action="@{/login}" method="post">
+用户名：<input type="text" name="username">
 
-密码：&lt;input type="password" name="password"&gt;
+密码：<input type="password" name="password">
 
-&lt;input type="submit" value="登录"&gt;
-&lt;/form&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+<input type="submit" value="登录">
+</form>
+</body>
+</html>
 ```
 
 重启服务器，测试如下：
@@ -1342,25 +1342,25 @@ resources/templates/login.html
 
 ```html
 &lt;!DOCTYPE html>
-&lt;html lang="en" xml:ns="https://www.thymeleaf.org"&gt;
-&lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;title&gt;自定义登录页&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;h1&gt;自定义登录页&lt;/h1&gt;
-&lt;form th:action="@{/login}" method="post"&gt;
-用户名：&lt;input type="text" name="username"&gt;
+<html lang="en" xml:ns="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>自定义登录页</title>
+</head>
+<body>
+<h1>自定义登录页</h1>
+<form th:action="@{/login}" method="post">
+用户名：<input type="text" name="username">
 
-密码：&lt;input type="password" name="password"&gt;
+密码：<input type="password" name="password">
 
-&lt;input type="submit" value="登录"&gt;
-&lt;/form&gt;
+<input type="submit" value="登录">
+</form>
 
 用户名不存在或者密码错误
 
-&lt;/body&gt;
-&lt;/html&gt;
+</body>
+</html>
 ```
 
 当登录失败的时候，测试结果如下：
@@ -1678,12 +1678,12 @@ Refresh Token 不参与业务请求，暴露面极小。
 ### 双 Token 在 Redis 里的结构
 ```text
 # 在Redis中设置 Refresh Token 白名单（只要能从名单中查到就代表有效）
-key:   refresh:&lt;jti&gt;
+key:   refresh:<jti>
 value: {"userId":"10086","deviceId":"xxx"}
 TTL:   7天
 
 # 在Redis中设置 Access Token 黑名单（只要名单中有则代表失效）
-key:   jwt:blacklist:&lt;jti&gt;
+key:   jwt:blacklist:<jti>
 value: "1"
 TTL:   Access Token 剩余有效期
 ```
@@ -1738,96 +1738,96 @@ Access Token 过期 → 用 Refresh Token 换新
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+    <modelVersion>4.0.0</modelVersion>
     
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
-        &lt;version&gt;3.5.6&lt;/version&gt;
-        &lt;relativePath/&gt;
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.6</version>
+        <relativePath/>
     
-    &lt;groupId&gt;com.example&lt;/groupId&gt;
-    &lt;artifactId&gt;security-jwt-redis&lt;/artifactId&gt;
-    &lt;version&gt;1.0.0&lt;/version&gt;
+    <groupId>com.example</groupId>
+    <artifactId>security-jwt-redis</artifactId>
+    <version>1.0.0</version>
     
-        &lt;java.version&gt;21&lt;/java.version&gt;
-        &lt;jjwt.version&gt;0.12.6&lt;/jjwt.version&gt;
-        &lt;hutool.version&gt;5.8.40&lt;/hutool.version&gt;
-        &lt;mybatis-plus.version&gt;3.5.6&lt;/mybatis-plus.version&gt;
+        <java.version>21</java.version>
+        <jjwt.version>0.12.6</jjwt.version>
+        <hutool.version>5.8.40</hutool.version>
+        <mybatis-plus.version>3.5.6</mybatis-plus.version>
     
-    &lt;dependencies&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
-        &lt;/dependency&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-security&lt;/artifactId&gt;
-        &lt;/dependency&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-data-redis&lt;/artifactId&gt;
-        &lt;/dependency&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;com.baomidou&lt;/groupId&gt;
-            &lt;artifactId&gt;mybatis-plus-spring-boot3-starter&lt;/artifactId&gt;
-            &lt;version&gt;${mybatis-plus.version}&lt;/version&gt;
-        &lt;/dependency&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;com.mysql&lt;/groupId&gt;
-            &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
-            &lt;scope&gt;runtime&lt;/scope&gt;
-        &lt;/dependency&gt;
-        &lt;!-- JWT：jjwt 三件套 --&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;io.jsonwebtoken&lt;/groupId&gt;
-            &lt;artifactId&gt;jjwt-api&lt;/artifactId&gt;
-            &lt;version&gt;${jjwt.version}&lt;/version&gt;
-        &lt;/dependency&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;io.jsonwebtoken&lt;/groupId&gt;
-            &lt;artifactId&gt;jjwt-impl&lt;/artifactId&gt;
-            &lt;version&gt;${jjwt.version}&lt;/version&gt;
-            &lt;scope&gt;runtime&lt;/scope&gt;
-        &lt;/dependency&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;io.jsonwebtoken&lt;/groupId&gt;
-            &lt;artifactId&gt;jjwt-jackson&lt;/artifactId&gt;
-            &lt;version&gt;${jjwt.version}&lt;/version&gt;
-            &lt;scope&gt;runtime&lt;/scope&gt;
-        &lt;/dependency&gt;
-        &lt;!-- Hutool：工具库，用于 UUID、字符串、日期等 --&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;cn.hutool&lt;/groupId&gt;
-            &lt;artifactId&gt;hutool-all&lt;/artifactId&gt;
-            &lt;version&gt;${hutool.version}&lt;/version&gt;
-        &lt;/dependency&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
-            &lt;artifactId&gt;lombok&lt;/artifactId&gt;
-            &lt;optional&gt;true&lt;/optional&gt;
-        &lt;/dependency&gt;
-        &lt;!-- 参数校验 --&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-validation&lt;/artifactId&gt;
-        &lt;/dependency&gt;
-    &lt;/dependencies&gt;
-    &lt;build&gt;
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+            <version>${mybatis-plus.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- JWT：jjwt 三件套 -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>${jjwt.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>${jjwt.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>${jjwt.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- Hutool：工具库，用于 UUID、字符串、日期等 -->
+        <dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-all</artifactId>
+            <version>${hutool.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <!-- 参数校验 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+    </dependencies>
+    <build>
         
             
-                &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-                &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
-                &lt;configuration&gt;
-                    &lt;excludes&gt;
-                        &lt;exclude&gt;
-                            &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
-                            &lt;artifactId&gt;lombok&lt;/artifactId&gt;
-                        &lt;/exclude&gt;
-                    &lt;/excludes&gt;
-                &lt;/configuration&gt;
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
             
         
-    &lt;/build&gt;
+    </build>
 
 
 ```
@@ -1965,7 +1965,7 @@ import java.io.Serializable;
  * 所有接口返回这个格式，前端统一处理
  */
 @Data
-public class R&lt;T&gt; implements Serializable {
+public class R<T> implements Serializable {
 
     /**
      * 状态码：200 成功，其他失败
@@ -1993,25 +1993,25 @@ public class R&lt;T&gt; implements Serializable {
 
     // ========== 成功 ==========
 
-    public static &lt;T&gt; R&lt;T&gt; ok() {
+    public static <T> R<T> ok() {
         return new R<>(200, "操作成功", null);
     }
 
-    public static &lt;T&gt; R&lt;T&gt; ok(T data) {
+    public static <T> R<T> ok(T data) {
         return new R<>(200, "操作成功", data);
     }
 
-    public static &lt;T&gt; R&lt;T&gt; ok(String message, T data) {
+    public static <T> R<T> ok(String message, T data) {
         return new R<>(200, message, data);
     }
 
     // ========== 失败 ==========
 
-    public static &lt;T&gt; R&lt;T&gt; fail(String message) {
+    public static <T> R<T> fail(String message) {
         return new R<>(500, message, null);
     }
 
-    public static &lt;T&gt; R&lt;T&gt; fail(int code, String message) {
+    public static <T> R<T> fail(int code, String message) {
         return new R<>(code, message, null);
     }
 }
@@ -2125,7 +2125,7 @@ public class GlobalExceptionHandler {
      * 状态码由 BusinessException 携带的 code 决定
      */
     @ExceptionHandler(BusinessException.class)
-    public ResponseEntity&lt;R&lt;Void&gt;> handleBusinessException(BusinessException e) {
+    public ResponseEntity<R<Void>> handleBusinessException(BusinessException e) {
         log.warn("业务异常：code={}, message={}", e.getCode(), e.getMessage());
         return ResponseEntity.status(e.getCode()).body(R.fail(e.getCode(), e.getMessage()));
     }
@@ -2135,7 +2135,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public R&lt;Void&gt; handleValidationException(MethodArgumentNotValidException e) {
+    public R<Void> handleValidationException(MethodArgumentNotValidException e) {
         String message = e.getBindingResult().getFieldErrors().stream().map(FieldError::getDefaultMessage).collect(Collectors.joining("；"));
         log.warn("参数校验失败：{}", message);
         return R.fail(400, message);
@@ -2146,7 +2146,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(AuthenticationException.class)
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
-    public R&lt;Void&gt; handleAuthenticationException(AuthenticationException e) {
+    public R<Void> handleAuthenticationException(AuthenticationException e) {
         log.warn("认证异常：{}", e.getMessage());
         return R.fail(401, "认证失败：" + e.getMessage());
     }
@@ -2156,7 +2156,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(AccessDeniedException.class)
     @ResponseStatus(HttpStatus.FORBIDDEN)
-    public R&lt;Void&gt; handleAccessDeniedException(AccessDeniedException e) {
+    public R<Void> handleAccessDeniedException(AccessDeniedException e) {
         log.warn("授权异常：{}", e.getMessage());
         return R.fail(403, "无权限访问");
     }
@@ -2166,7 +2166,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public R&lt;Void&gt; handleGenericException(Exception e, HttpServletRequest request) {
+    public R<Void> handleGenericException(Exception e, HttpServletRequest request) {
         log.error("系统异常，path={}", request.getRequestURI(), e);
         return R.fail(500, "系统繁忙，请稍后再试");
     }
@@ -2220,7 +2220,7 @@ package com.example.jwt.mapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.example.jwt.entity.User;
 
-public interface UserMapper extends BaseMapper&lt;User&gt; {
+public interface UserMapper extends BaseMapper<User> {
 }
 ```
 
@@ -2556,7 +2556,7 @@ public class CustomUserDetailsService implements UserDetailsService {
      */
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        User user = userMapper.selectOne(new LambdaQueryWrapper&lt;User&gt;().eq(User::getUsername, username));
+        User user = userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getUsername, username));
         if (user == null) {
             throw new UsernameNotFoundException("用户不存在: " + username);
         }
@@ -2877,7 +2877,7 @@ public class AuthController {
      * 签发 Access Token + Refresh Token
      */
     @PostMapping("/login")
-    public R&lt;TokenResponse&gt; login(@Valid @RequestBody LoginRequest request) {
+    public R<TokenResponse> login(@Valid @RequestBody LoginRequest request) {
         // 认证，失败抛业务异常
         Authentication authentication;
         try {
@@ -2909,7 +2909,7 @@ public class AuthController {
      * 用 Refresh Token 换新 Access Token（轮换）
      */
     @PostMapping("/refresh")
-    public R&lt;TokenResponse&gt; refresh(@Valid @RequestBody RefreshRequest request) {
+    public R<TokenResponse> refresh(@Valid @RequestBody RefreshRequest request) {
         String refreshToken = request.getRefreshToken();
 
         Claims claims;
@@ -2949,7 +2949,7 @@ public class AuthController {
      * Access Token 进黑名单，Refresh Token 从白名单删除
      */
     @PostMapping("/logout")
-    public R&lt;Void&gt; logout(@RequestHeader(value = "Authorization", required = false) String header,
+    public R<Void> logout(@RequestHeader(value = "Authorization", required = false) String header,
                           @RequestBody(required = false) RefreshRequest request) {
         // 1. Access Token 进黑名单（如果带了）
         if (header != null && header.startsWith("Bearer ")) {
@@ -3030,7 +3030,7 @@ import java.util.Map;
 public class HelloController {
 
     @GetMapping("/me")
-    public R&lt;Map&lt;String, Object&gt;> me(Authentication authentication) {
+    public R<Map<String, Object>> me(Authentication authentication) {
         LoginUser loginUser = (LoginUser) authentication.getPrincipal();
         return R.ok(Map.of(
                 "userId", loginUser.getUserId(),
@@ -3089,7 +3089,7 @@ curl -X POST http://localhost:8080/api/auth/login -H "Content-Type: application/
 
 ### 访问受保护接口
 ```bash
-curl http://localhost:8080/api/me -H "Authorization: Bearer &lt;access token&gt;"
+curl http://localhost:8080/api/me -H "Authorization: Bearer <access token>"
 ```
 
 **响应：**
@@ -3107,12 +3107,12 @@ curl http://localhost:8080/api/me -H "Authorization: Bearer &lt;access token&gt;
 
 ### 刷新
 ```bash
-curl -X POST http://localhost:8080/api/auth/refresh -H "Content-Type: application/json" -d "{\"refreshToken\":\"&lt;refreshToken&gt;\"}"
+curl -X POST http://localhost:8080/api/auth/refresh -H "Content-Type: application/json" -d "{\"refreshToken\":\"<refreshToken>\"}"
 ```
 
 ### 注销
 ```bash
-curl -X POST http://localhost:8080/api/auth/logout -H "Authorization: Bearer &lt;accessToken&gt;" -H "Content-Type: application/json" -d "{\"refreshToken\":\"&lt;refreshToken&gt;\"}"
+curl -X POST http://localhost:8080/api/auth/logout -H "Authorization: Bearer <accessToken>" -H "Content-Type: application/json" -d "{\"refreshToken\":\"<refreshToken>\"}"
 ```
 
 ### 未认证访问
@@ -3304,7 +3304,7 @@ Spring Security 内部遍历用户的 `authorities`，看有没有匹配项。�
 // 方法级：删除用户需要 user:delete 权限
 @PreAuthorize("hasAuthority('user:delete')")
 @DeleteMapping("/user/delete")
-public R&lt;Void&gt; delete() { ... }
+public R<Void> delete() { ... }
 
 // URL 级（不推荐这么细，但也能用）
 .requestMatchers("/api/user/delete").hasAuthority("user:delete")
@@ -3404,7 +3404,7 @@ public class PermissionService {
 // 在注解里调用
 @PreAuthorize("@perm.check('user:delete')")
 @DeleteMapping("/user/delete")
-public R&lt;Void&gt; delete() { ... }
+public R<Void> delete() { ... }
 ```
 
 
@@ -3572,7 +3572,7 @@ import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 
-public interface RoleMapper extends BaseMapper&lt;Role&gt; {
+public interface RoleMapper extends BaseMapper<Role> {
 
     /**
      * 根据 userId 查询用户的所有角色
@@ -3582,7 +3582,7 @@ public interface RoleMapper extends BaseMapper&lt;Role&gt; {
                 INNER JOIN user_role ur ON r.id = ur.role_id
                 WHERE ur.user_id = #{userId}
             """)
-    List&lt;Role&gt; selectRolesByUserId(@Param("userId") Integer userId);
+    List<Role> selectRolesByUserId(@Param("userId") Integer userId);
 }
 ```
 
@@ -3710,10 +3710,10 @@ private final PermissionMapper permissionMapper;
  * 构建 LoginUser：联表查询角色和权限
  */
 private LoginUser buildLoginUser(User user) {
-    List&lt;GrantedAuthority&gt; authorities = new ArrayList<>();
+    List<GrantedAuthority> authorities = new ArrayList<>();
 
     // 1. 查询角色，角色加 ROLE_ 前缀
-    List&lt;Role&gt; roles = roleMapper.selectRolesByUserId(user.getId());
+    List<Role> roles = roleMapper.selectRolesByUserId(user.getId());
     for (Role role : roles) {
         authorities.add(new SimpleGrantedAuthority("ROLE_" + role.getCode()));
     }
@@ -3774,7 +3774,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class AdminController {
 
     @GetMapping("/dashboard")
-    public R&lt;String&gt; dashboard() {
+    public R<String> dashboard() {
         return R.ok("管理员面板");
     }
 }
@@ -3796,31 +3796,31 @@ public class UserController {
 
     @PreAuthorize("hasAuthority('user:list')")
     @GetMapping("/list")
-    public R&lt;List&lt;String&gt;> list() {
+    public R<List<String>> list() {
         return R.ok(List.of("admin", "jack", "lucy"));
     }
 
     @PreAuthorize("hasAuthority('user:add')")
     @PostMapping("/add")
-    public R&lt;String&gt; add() {
+    public R<String> add() {
         return R.ok("新增成功");
     }
 
     @PreAuthorize("hasAuthority('user:edit')")
     @PutMapping("/edit")
-    public R&lt;String&gt; edit() {
+    public R<String> edit() {
         return R.ok("编辑成功");
     }
 
     @PreAuthorize("hasAuthority('user:delete')")
     @DeleteMapping("/delete")
-    public R&lt;String&gt; delete() {
+    public R<String> delete() {
         return R.ok("删除成功");
     }
 
     @PreAuthorize("hasAuthority('user:export')")
     @GetMapping("/export")
-    public R&lt;String&gt; export() {
+    public R<String> export() {
         return R.ok("导出成功");
     }
 }
@@ -3847,7 +3847,7 @@ import java.util.Map;
 public class HelloController {
 
     @GetMapping("/me")
-    public R&lt;Map&lt;String, Object&gt;> me(Authentication authentication) {
+    public R<Map<String, Object>> me(Authentication authentication) {
         LoginUser loginUser = (LoginUser) authentication.getPrincipal();
         return R.ok(Map.of(
                 "userId", loginUser.getUserId(),
@@ -3865,7 +3865,7 @@ public class HelloController {
 ```text
 curl -X POST http://localhost:8080/api/auth/login -H "Content-Type: application/json" -d "{\"username\":\"admin\",\"password\":\"password\"}"
 
-curl http://localhost:8080/api/me -H "Authorization: Bearer &lt;admin的accessToken&gt;"
+curl http://localhost:8080/api/me -H "Authorization: Bearer <admin的accessToken>"
 ```
 
 **期望：** `authorities` 包含 `ROLE_ADMIN`、`user:list`、`user:add`、`user:edit`、`user:delete`、`user:export`。
@@ -3875,7 +3875,7 @@ curl http://localhost:8080/api/me -H "Authorization: Bearer &lt;admin的accessTo
 ```text
 curl -X POST http://localhost:8080/api/auth/login -H "Content-Type: application/json" -d "{\"username\":\"jack\",\"password\":\"password\"}"
 
-curl http://localhost:8080/api/me -H "Authorization: Bearer &lt;jack的accessToken&gt;"
+curl http://localhost:8080/api/me -H "Authorization: Bearer <jack的accessToken>"
 ```
 
 **期望：** `authorities` 包含 `ROLE_USER`、`user:list`、`user:export`。
@@ -4036,11 +4036,11 @@ Spring Security 框架中 OAuth2 的文档：[https://docs.spring.io/spring-secu
 **归属：Spring Security 核心项目**
 
 ```xml
-&lt;!-- 如果你要开发 OAuth2 的客户应用，请引入以下这个依赖： --&gt;
-&lt;dependency&gt;
-    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-    &lt;artifactId&gt;spring-boot-starter-oauth2-client&lt;/artifactId&gt;
-&lt;/dependency&gt;
+<!-- 如果你要开发 OAuth2 的客户应用，请引入以下这个依赖： -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-oauth2-client</artifactId>
+</dependency>
 ```
 
 + ✅ **内置在 Spring Security 主项目中（Spring Security 下的子项目）**
@@ -4051,11 +4051,11 @@ Spring Security 框架中 OAuth2 的文档：[https://docs.spring.io/spring-secu
 **归属：Spring Security 核心项目**
 
 ```xml
-&lt;!-- 如果你要开发 OAuth2 的资源服务器，请引入以下这个依赖： --&gt;
-&lt;dependency&gt;
-    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-    &lt;artifactId&gt;spring-boot-starter-oauth2-resource-server&lt;/artifactId&gt;
-&lt;/dependency&gt;
+<!-- 如果你要开发 OAuth2 的资源服务器，请引入以下这个依赖： -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+</dependency>
 ```
 
 + ✅ **内置在 Spring Security 主项目中（Spring Security 下的子项目）**
@@ -4066,12 +4066,12 @@ Spring Security 框架中 OAuth2 的文档：[https://docs.spring.io/spring-secu
 **归属：独立项目**
 
 ```xml
-&lt;!-- 如果你要开发 OAuth2 的授权服务器，请引入以下这个依赖： --&gt;
-&lt;dependency&gt;
-    &lt;groupId&gt;org.springframework.security&lt;/groupId&gt; &lt;!-- groupId 和其它两个不一样 --&gt;
-    &lt;artifactId&gt;spring-security-oauth2-authorization-server&lt;/artifactId&gt;
-    &lt;version&gt;1.5.2&lt;/version&gt; &lt;!-- 需要手动指定版本号 --&gt;
-&lt;/dependency&gt;
+<!-- 如果你要开发 OAuth2 的授权服务器，请引入以下这个依赖： -->
+<dependency>
+    <groupId>org.springframework.security</groupId> <!-- groupId 和其它两个不一样 -->
+    <artifactId>spring-security-oauth2-authorization-server</artifactId>
+    <version>1.5.2</version> <!-- 需要手动指定版本号 -->
+</dependency>
 ```
 
 + ❌ **不在 Spring Security 主项目中**
@@ -4097,11 +4097,11 @@ Spring Security 框架中 OAuth2 的文档：[https://docs.spring.io/spring-secu
 
 ## pom.xml 加依赖
 ```xml
-&lt;!-- OAuth2 客户端 --&gt;
-&lt;dependency&gt;
-    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-    &lt;artifactId&gt;spring-boot-starter-oauth2-client&lt;/artifactId&gt;
-&lt;/dependency&gt;
+<!-- OAuth2 客户端 -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-oauth2-client</artifactId>
+</dependency>
 ```
 
 **作用：** 引入 Spring Security 的 OAuth2 客户端支持，提供 `OAuth2UserService`、`OAuth2UserRequest`、`DefaultOAuth2UserService` 等核心类。
@@ -4227,7 +4227,7 @@ public class OAuth2UserWrapper implements OAuth2User {
     }
 
     @Override
-    public Map&lt;String, Object&gt; getAttributes() {
+    public Map<String, Object> getAttributes() {
         return oAuth2User.getAttributes();
     }
 
@@ -4268,7 +4268,7 @@ import org.springframework.stereotype.Service;
  */
 @Service
 @RequiredArgsConstructor
-public class CustomOAuth2UserService implements OAuth2UserService&lt;OAuth2UserRequest, OAuth2User&gt; {
+public class CustomOAuth2UserService implements OAuth2UserService<OAuth2UserRequest, OAuth2User> {
 
     private final UserMapper userMapper;
 
@@ -4288,7 +4288,7 @@ public class CustomOAuth2UserService implements OAuth2UserService&lt;OAuth2UserR
 
         // 3. 查本地是否已绑定
         User user = userMapper.selectOne(
-                new LambdaQueryWrapper&lt;User&gt;().eq(User::getGithubId, githubId)
+                new LambdaQueryWrapper<User>().eq(User::getGithubId, githubId)
         );
 
         // 4. 没有则自动注册
@@ -4560,7 +4560,7 @@ http://localhost:8080/oauth2/authorization/github
 **4. 用返回的 accessToken 访问 **`/api/me`**：**
 
 ```text
-curl http://localhost:8080/api/me -H "Authorization: Bearer &lt;accessToken&gt;"
+curl http://localhost:8080/api/me -H "Authorization: Bearer <accessToken>"
 ```
 
 **期望：** 返回 GitHub 用户的本地 `userId`、`username`（`gh_xxx`）和权限列表。

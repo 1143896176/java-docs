@@ -556,8 +556,8 @@ mkdir api
 cd api
 
 # 创建index.html文件，并提供文件内容
-cat > index.html <&lt; EOF
-&lt;h1&gt;API&lt;/h1&gt;
+cat > index.html << EOF
+<h1>API</h1>
 EOF
 
 exit
@@ -576,8 +576,8 @@ mkdir front
 cd front
 
 # 创建index.html文件，并提供文件内容
-cat > index.html <&lt; EOF
-&lt;h1&gt;FRONT&lt;/h1&gt;
+cat > index.html << EOF
+<h1>FRONT</h1>
 EOF
 
 exit
@@ -793,8 +793,8 @@ mkdir api
 cd api
 
 # 创建index.html文件，并提供文件内容
-cat > index.html <&lt; EOF
-&lt;h1&gt;API2&lt;/h1&gt;
+cat > index.html << EOF
+<h1>API2</h1>
 EOF
 
 exit
@@ -966,7 +966,7 @@ docker run -d --name mynginx \
 向宿主机的 `/data/html`目录中放一个 `index.html`页面。
 
 ```html
-&lt;h1&gt;Hello Nginx!&lt;/h1&gt;
+<h1>Hello Nginx!</h1>
 ```
 
 向宿主机的 `/data/image`目录中放一个 `1.jpg`图片。
@@ -1281,7 +1281,7 @@ vrrp_instance VI_1 {
     state BACKUP           # 改为BACKUP
     interface ens160       # 网卡名称，与master相同
     virtual_router_id 51   # 必须与master相同
-    priority 90           # 优先级低于master（90 &lt; 100）
+    priority 90           # 优先级低于master（90 < 100）
     
     advert_int 1
     

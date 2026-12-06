@@ -312,40 +312,40 @@ DDD 要解决的核心问题是：**代码结构怎么对齐业务结构**。这
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+    <modelVersion>4.0.0</modelVersion>
     
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
-        &lt;version&gt;4.1.2&lt;/version&gt;
-        &lt;relativePath/&gt;
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.1.2</version>
+        <relativePath/>
     
-    &lt;groupId&gt;com.example&lt;/groupId&gt;
-    &lt;artifactId&gt;product-service&lt;/artifactId&gt;
-    &lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
-    &lt;name&gt;product-service&lt;/name&gt;
-    &lt;description&gt;product-service&lt;/description&gt;
+    <groupId>com.example</groupId>
+    <artifactId>product-service</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>product-service</name>
+    <description>product-service</description>
     
-        &lt;java.version&gt;21&lt;/java.version&gt;
+        <java.version>21</java.version>
     
-    &lt;dependencies&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-webmvc&lt;/artifactId&gt;
-        &lt;/dependency&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-webmvc-test&lt;/artifactId&gt;
-            &lt;scope&gt;test&lt;/scope&gt;
-        &lt;/dependency&gt;
-    &lt;/dependencies&gt;
-    &lt;build&gt;
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    <build>
         
             
-                &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-                &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
             
         
-    &lt;/build&gt;
+    </build>
 
 
 ```
@@ -390,8 +390,8 @@ public class Product {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("商品名称不能为空");
         }
-        if (stock &lt; 0) throw new IllegalArgumentException("库存不能为负");
-        if (priceCents &lt; 0) throw new IllegalArgumentException("价格不能为负");
+        if (stock < 0) throw new IllegalArgumentException("库存不能为负");
+        if (priceCents < 0) throw new IllegalArgumentException("价格不能为负");
         Product p = new Product();
         p.name = name;
         p.stock = stock;
@@ -404,7 +404,7 @@ public class Product {
      */
     public void deductStock(int quantity) {
         if (quantity <= 0) throw new IllegalArgumentException("扣减数量必须大于 0");
-        if (this.stock &lt; quantity) {
+        if (this.stock < quantity) {
             throw new IllegalStateException("库存不足，当前：" + this.stock);
         }
         this.stock -= quantity;
@@ -568,7 +568,7 @@ import java.util.concurrent.atomic.AtomicLong;
 @Repository
 public class ProductRepositoryImpl implements ProductRepository {
 
-    private final Map&lt;Long, Product&gt; store = new ConcurrentHashMap<>();
+    private final Map<Long, Product> store = new ConcurrentHashMap<>();
     private final AtomicLong idGen = new AtomicLong(1);
 
     @Override
@@ -615,41 +615,41 @@ spring:
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+    <modelVersion>4.0.0</modelVersion>
     
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
-        &lt;version&gt;4.1.2&lt;/version&gt;
-        &lt;relativePath/&gt;
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.1.2</version>
+        <relativePath/>
     
-    &lt;groupId&gt;com.example&lt;/groupId&gt;
-    &lt;artifactId&gt;order-service&lt;/artifactId&gt;
-    &lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
-    &lt;name&gt;order-service&lt;/name&gt;
-    &lt;description&gt;order-service&lt;/description&gt;
+    <groupId>com.example</groupId>
+    <artifactId>order-service</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>order-service</name>
+    <description>order-service</description>
     
-        &lt;java.version&gt;21&lt;/java.version&gt;
+        <java.version>21</java.version>
     
-    &lt;dependencies&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-webmvc&lt;/artifactId&gt;
-        &lt;/dependency&gt;
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
 
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-webmvc-test&lt;/artifactId&gt;
-            &lt;scope&gt;test&lt;/scope&gt;
-        &lt;/dependency&gt;
-    &lt;/dependencies&gt;
-    &lt;build&gt;
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    <build>
         
             
-                &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-                &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
             
         
-    &lt;/build&gt;
+    </build>
 
 
 
@@ -735,7 +735,7 @@ public class Order {
 
     private Long id;
     private Status status;
-    private final List&lt;OrderItem&gt; items = new ArrayList<>();
+    private final List<OrderItem> items = new ArrayList<>();
 
     private Order() {
     }
@@ -795,7 +795,7 @@ public class Order {
      * Collections.unmodifiableList(items) 的作用是返回一个只读视图，外部只能遍历和读取
      * 外部如果修改就会抛异常
      */
-    public List&lt;OrderItem&gt; getItems() {
+    public List<OrderItem> getItems() {
         return Collections.unmodifiableList(items);
     }
 }
@@ -939,7 +939,7 @@ import java.util.concurrent.atomic.AtomicLong;
 @Repository
 public class OrderRepositoryImpl implements OrderRepository {
 
-    private final Map&lt;Long, Order&gt; store = new ConcurrentHashMap<>();
+    private final Map<Long, Order> store = new ConcurrentHashMap<>();
     private final AtomicLong idGen = new AtomicLong(1);
 
     @Override

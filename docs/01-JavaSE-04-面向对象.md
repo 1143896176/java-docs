@@ -2,7 +2,6 @@
 title: "04-面向对象"
 ---
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 面向对象概述
 ## 软件开发方法
@@ -33,7 +32,6 @@ title: "04-面向对象"
 
 ![](/images/74945d88849f3630.png)
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 面向对象三大特征
 面向对象有三大特征：
@@ -63,7 +61,6 @@ title: "04-面向对象"
 
 ![](/images/905539d8c2cf1751.png)
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 对象的创建和使用
 之前所讲的面向对象，使用 Java 语言完全可以实现，Java 语言就是站在完全面向对象的角度实现的。
@@ -133,7 +130,6 @@ Student s2 = new Student();
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 对象的内存分析（对象与引用）
 1. JVM 是一套规范，**规范中规定的**主要内存空间有：虚拟机栈（VM Stack）、堆（Heap）、方法区（Method Area）等。这是逻辑名称，不是物理存储。
@@ -170,7 +166,6 @@ Student s2 = new Student();
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 封装
 ## 对封装的理解
@@ -263,7 +258,7 @@ public class User {
     /*
     public void setAge(int x){
         // 安全控制代码
-        if (x &lt; 0 || x > 150) {
+        if (x < 0 || x > 150) {
             System.out.println("对不起，您提供的年龄不合法！");
             return;
         }
@@ -273,7 +268,7 @@ public class User {
     */
 
     public void setAge(int age){
-        if (age &lt; 0 || age > 150) {
+        if (age < 0 || age > 150) {
             System.out.println("对不起，您提供的年龄不合法！");
             return;
         }
@@ -344,7 +339,6 @@ IDEA 支持自动生成 setter 和 getter 方法，在需要生成方法的类�
 3. 定义一个员工类，包含属性：姓名、年龄、工资等。并对其中的工资进行封装，工资不得低于800元。另外定义一个raise方法用来涨薪，如果涨薪后的工资超过了10000元，则不再涨薪。
 4. 定义一个顾客类Customer，包括属性：姓名，生日，性别，联系电话等属性。对所有属性进行封装。然后提供一个购物的shopping()方法，再提供一个付款的pay()方法，在shopping()方法中购物，购物行为在结束前需要完成支付，因此在shopping()方法的最后调用pay()方法。**体会实例方法中调用实例方法**。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 构造方法
 构造方法又称为构造器（Constructor）。
@@ -616,7 +610,6 @@ public class PersonTest {
 2. 编写 Java 程序，模拟简单的计算器。定义名为 Number 的类，其中有两个int类型属性n1,n2，属性封装。编写构造方法为n1和n2赋初始值，再为该类定义 加(add)、减(sub)、乘(mul)、除(div)等实例方法，分别对两个属性执行加、减、乘、除的运算。在main方法中创建Number类的对象，调用各个方法，并显示计算结果。
 3. 定义一个网络用户类，要处理的信息有用户id、用户密码、 email地址。在建立类的实例时，把以上三个信息都作为构造方法的参数输入，其中用户id和用户密码是必须的，缺省的 email 地址是用户id加上字符串"@jkweilai.com"
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # this 关键字
 ## 语法规则
@@ -1027,7 +1020,6 @@ public class StaticTest04 {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # JVM 体系结构
 ## JVM 是一套规范
@@ -1055,7 +1047,6 @@ public class StaticTest04 {
 5. Run-Time Constant Pool（运行时常量池）
 6. Native Method Stacks（本地方法栈）
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## JVM 规范中的运行时数据区
 1. The pc Register（程序计数器）【线程私有】：是一块较小的内存空间，此计数器记录的是正在执行的虚拟机字节码指令的地址；
@@ -1072,7 +1063,6 @@ public class StaticTest04 {
 ## JVM 体系结构图（规范）
 ![](/images/759461e95be52186.png)
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## JVM 规范的代表实现
 JVM规范的实现：HotSpot（Oracle JDK/Open JDK内部使用的JVM就是HotSpot）
@@ -1135,7 +1125,6 @@ JVM内存（Java 8+）
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 单例模式
 ## 设计模式概述
@@ -1164,7 +1153,6 @@ JVM内存（Java 8+）
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 单例模式
 单例模式（GoF23种设计模式之一，最简单的设计模式：如何保证某种类型的对象只创建一个）
@@ -1224,7 +1212,6 @@ public class Singleton {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 继承
 **面向对象三大特征之一：继承**
@@ -1366,7 +1353,6 @@ public class ObjectTest {
 
 ****
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 方法覆盖
 **方法覆盖/override/方法重写/overwrite**
@@ -1532,7 +1518,6 @@ public class OverrideTest01 {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 多态
 ## 多态基础语法
@@ -1550,7 +1535,6 @@ public class OverrideTest01 {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 什么是多态
 1. 父类型引用指向子类对象。Animal a = new Cat(); a.move();
@@ -1680,10 +1664,10 @@ package com.jkweilai.p12;
 
 关于Java语言中引用数据类型中的向上转型和向下转型：
     1.向上转型/up casting（更加接近自动类型转换。）
-        子 ---&gt; 父
+        子 ---> 父
         Animal a = new Cat();
     2.向下转型/down casting（更加接近强制类型转换。）
-        父 ---&gt; 子
+        父 ---> 子
         Animal a = new Cat();
         Cat c = (Cat)a;
     3. java中允许引用数据类型进行类型转换。允许上面的这种语法。但是有前提：
@@ -1776,7 +1760,6 @@ public class Test01 {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 软件设计原则
 软件开发原则旨在引导软件行业的从业者在代码设计和开发过程中，遵循一些基本原则，以达到高质量、易维护、易扩展、安全性强等目标。软件开发原则与具体的编程语言无关的，属于软件设计方面的知识
@@ -1819,7 +1802,6 @@ public class Test01 {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 多态在开发中的作用
 尽量使用多态，面向抽象编程，不要面向具体编程。使用多态可以降低程序的耦合度，提高程序的扩展力。
@@ -1963,7 +1945,6 @@ public class Test {
     4. `CommissionedEmployee`类：通过继承`Employee`类，实现新的属性和方法，包括佣金比例和销售额，并重写父类的`getSalary()`方法，计算出按照销售额和佣金比例计算的工资。
     5. 在主方法中，实例化`HourlyEmployee`、`SalariedEmployee`和`CommissionedEmployee`对象，分别计算他们的工资并输出。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # super 关键字
 ## super 的基础语法规则
@@ -2648,7 +2629,6 @@ public abstract class Customer {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 接口
 ## 接口的基础语法
@@ -2668,7 +2648,6 @@ public abstract class Customer {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 接口的作用
 1. 面向接口调用的称为：接口调用者
@@ -2764,7 +2743,6 @@ public class Computer{
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 类之间关系
 ## UML
@@ -2797,7 +2775,6 @@ UML图包括：
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 类之间关系
 1. 泛化关系（is a）【继承关系】
@@ -2816,7 +2793,6 @@ UML图包括：
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 访问控制权限
 | **访问权限修饰符** | | | | |
@@ -2842,7 +2818,6 @@ UML图包括：
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # Object 类
 1. java.lang.Object是所有类的超类。java中所有类都实现了这个类中的方法。
@@ -2859,7 +2834,6 @@ UML图包括：
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 内部类
 1. 什么是内部类？

@@ -832,7 +832,7 @@ EXPLAIN SELECT * FROM users WHERE city = '北京';
 6. range：使用索引进行**范围查询**。例如 `>、<、>=、<=、BETWEEN、IN、LIKE '前缀%'` 等。
 
 ```sql
-EXPLAIN SELECT * FROM users WHERE id > 2 AND id &lt; 5;
+EXPLAIN SELECT * FROM users WHERE id > 2 AND id < 5;
 ```
 
 + _说明：在主键 _`id`_ 上做 _`>`_ 和 _`<`_ 的范围扫描，不用全表扫，只扫索引树的一部分，级别是 _`range`_。_

@@ -2,7 +2,6 @@
 title: "17-Java新特性"
 ---
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 新特性的概述
 在Java被收入Oracle之后，Java以小步快跑的迭代方式，在功能更新上迈出了更加轻快的步伐。每半年发布一版。
@@ -46,7 +45,6 @@ Java9经过4次推迟，历经曲折的Java9最终在2017年9月21日发布，�
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## Java10新特性
 2018年3月21日，Oracle官方宣布JAVA10正式发布。JAVA10一共定义了109个新特性，其中包含JEP，对开发人员来说，真正的新特性也就一个，还有一些新的API和JVM规范以及JAVA语言规范上的改动。
@@ -77,7 +75,6 @@ Java9经过4次推迟，历经曲折的Java9最终在2017年9月21日发布，�
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## Java11新特性
 2018年9月26日，Oracle官方发布JAVA11。这是JAVA大版本周期变化后的第一个长期支持版本，官方支持到2026年。
@@ -150,7 +147,6 @@ Java9经过4次推迟，历经曲折的Java9最终在2017年9月21日发布，�
 
 - 355：文本块（预览）
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## Java14新特性
 - 305：instanceof 的模式匹配（预览）
@@ -251,7 +247,6 @@ Java9经过4次推迟，历经曲折的Java9最终在2017年9月21日发布，�
 
 - 397：密封类（第二次预览）
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## Java17新特性
 2021年9月14日，java17正式发布（LTS）。长期支持版，支持到2029年。Oracle 宣布，从JDK17开始，后面的JDK都全部免费提供。
@@ -344,7 +339,6 @@ Java9经过4次推迟，历经曲折的Java9最终在2017年9月21日发布，�
 + JEP 439：Generational ZGC
 + JEP 451：Prepare to Disallow the Dynamic Loading of Agents
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 新语法方面的变化
 ## jShell命令
@@ -408,7 +402,6 @@ $5 ==> [2, 4, 6]
 3. /methods：查看所有定义过的方法
 4. /save：保存代码
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## try-with-resources
 众所周知，所有被打开的系统资源，比如流、文件、Socket连接等，都需要被开发者手动关闭，否则随着程序的不断运行，资源泄露将会累积成重大的生产事故。
@@ -518,7 +511,6 @@ public void copyFile(File srcFile, File destFile) throws FileNotFoundException {
 
 在以上代码中，表达式中引用了fis和fos，那么在fis和fos就自动变为常量啦，也就意味着在try代码块中不能修改fis和fos的指向，从而保证打开的资源肯定能够关闭。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 局部变量类型判断
 在Java10中，新增了局部变量类型判断。在方法体或代码块中，对于**可以在编译期确定的类型**，可以使用var来定义。这个特性并不意味着java是弱类型的语言，仅是提供了更简洁的书写方式。对于编译期无法确定的类型，依然要写清楚类型。
@@ -530,7 +522,7 @@ public void copyFile(File srcFile, File destFile) throws FileNotFoundException {
 var num = 123;
 var str = "hello world";
 var arr = new int[] {11, 22, 33};
-var arrayList = new ArrayList&lt;String&gt;();
+var arrayList = new ArrayList<String>();
 var calendar = Calendar.getInstance();
 // 以下为不可以声明为var的情况
 // 1.使用var必须要求变量必须初始化
@@ -626,7 +618,6 @@ public class Tiger {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## switch表达式
 目前switch表达式的问题：
@@ -723,7 +714,6 @@ public static void yieldSwitch1(int month) {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 文本块
 在Java语言中，通常需要使用String类型表达HTML，XML，SQL或JSON等格式的字符串，在进行字符串赋值时需要进行转义和连接操作，然后才能编译该代码，这种表达方式难以阅读并且难以维护。
@@ -734,19 +724,19 @@ public static void yieldSwitch1(int month) {
 
 ```java
 // 使用以前拼接的方式
-String html1 = "&lt;html&gt;\n" +
-        "      &lt;body&gt;\n" +
+String html1 = "<html>\n" +
+        "      <body>\n" +
         "            Hello， world\n" +
-        "      &lt;/body&gt;\n" +
-        "&lt;/html&gt;";
+        "      </body>\n" +
+        "</html>";
 System.out.println(html1);
 // 使用文本块的方式
 String html2 = """
-        &lt;html&gt;
-              &lt;body&gt;
+        <html>
+              <body>
                     Hello， world
-              &lt;/body&gt;
-        &lt;/html&gt;
+              </body>
+        </html>
         """;
 System.out.println(html2);
 ```
@@ -774,7 +764,6 @@ String json2 = """
 System.out.println(json2);
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## Record
 **传统写法（啰嗦）：**
@@ -855,7 +844,6 @@ public record Tiger(String name, int age)  {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 密封类
 Java15 引入的，密封类让你明确指定哪些类可以继承自己，关闭随意继承的权限。
@@ -917,7 +905,6 @@ sealed interface Flyable permits SuperMan { }
 record SuperMan(String name, int age) implements Flyable { }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # API层面的变化
 ## String存储结构改变
@@ -946,7 +933,7 @@ String repeat = "xixi".repeat(3);
 System.out.println(repeat); // 输出：xixixixixixi
 
 // 按照换行来分割字符串，返回的结果是Stream对象
-Stream&lt;String&gt; lines = "a\nb\nc\n".lines();
+Stream<String> lines = "a\nb\nc\n".lines();
 System.out.println(lines.count()); // 输出：3
 ```
 
@@ -960,7 +947,6 @@ String result2 = "Java Golang".indent(4);
 System.out.println(result2);
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 接口支持私有方法
 在Java8版本中，接口中支持“公开”的静态方法和公开的默认方法；在Java9版本中，接口中还允许定义“私有”的静态方法和成员方法，但是不能定义私有的默认方法。
@@ -1019,14 +1005,14 @@ public class HelloWorld {
 
 ```java
 // 创建不可变List集合
-List&lt;Integer&gt; list = List.of(1, 2, 3, 4, 5);
+List<Integer> list = List.of(1, 2, 3, 4, 5);
 System.out.println(list);
 // 创建不可变Set集合
 // 注意：如果Set集合中有相同的元素，则就会抛出IllegalArgumentException异常。
-Set&lt;Integer&gt; set = Set.of(1, 2, 3, 4, 5, 4);
+Set<Integer> set = Set.of(1, 2, 3, 4, 5, 4);
 System.out.println(set);
 // 创建不可变Map集合
-Map&lt;Integer, String&gt; map = Map.of(123, "武汉", 456, "成都");
+Map<Integer, String> map = Map.of(123, "武汉", 456, "成都");
 System.out.println(map);
 ```
 
@@ -1044,20 +1030,19 @@ Arrays.asList：不能向集合中添加或删除元素，但是可以修改集�
 
 ```java
 // 通过Arrays.asList()方法创建不可变集合
-List&lt;Integer&gt; list1 = Arrays.asList(1, 2, 3, 4, 5);
+List<Integer> list1 = Arrays.asList(1, 2, 3, 4, 5);
 // list1.add(6); // 抛出UnsupportedOperationException异常
 // list1.remove(2); // 抛出UnsupportedOperationException异常
 list1.set(2, 33); // 没有问题
 System.out.println(list1); // 输出：[1, 2, 33, 4, 5]
 
 // 通过List.of()方法创建不可变集合
-List&lt;Integer&gt; list2 = List.of(1, 2, 3, 4, 5);
+List<Integer> list2 = List.of(1, 2, 3, 4, 5);
 // list2.add(6); // 抛出UnsupportedOperationException异常
 // list2.remove(2); // 抛出UnsupportedOperationException异常
 // list2.set(2, 33); // 抛出UnsupportedOperationException异常
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## Optional API
 ### 了解 Optional API
@@ -1091,18 +1076,18 @@ System.out.println(result);
 ### 创建 Optional 对象
 ```java
 // 1.1 创建包含非null值的Optional
-Optional&lt;String&gt; name = Optional.of("张三"); // 如果为null会立即抛异常
+Optional<String> name = Optional.of("张三"); // 如果为null会立即抛异常
 
 // 1.2 创建可能为null的Optional
-Optional&lt;String&gt; emptyName = Optional.ofNullable(getName()); // 如果为null返回empty
+Optional<String> emptyName = Optional.ofNullable(getName()); // 如果为null返回empty
 
 // 1.3 创建空Optional
-Optional&lt;String&gt; empty = Optional.empty();
+Optional<String> empty = Optional.empty();
 ```
 
 ### 检查值是否存在
 ```java
-Optional&lt;User&gt; userOpt = findUserById(1);
+Optional<User> userOpt = findUserById(1);
 
 // 存在时执行操作（推荐）
 userOpt.ifPresent(user -> {
@@ -1118,7 +1103,7 @@ userOpt.ifPresentOrElse(
 
 ### 获取值（安全方式）
 ```java
-Optional&lt;String&gt; nameOpt = Optional.ofNullable(getName());
+Optional<String> nameOpt = Optional.ofNullable(getName());
 
 // 3.1 为null时返回默认值
 String name1 = nameOpt.orElse("未知用户");
@@ -1135,13 +1120,13 @@ String name4 = nameOpt.orElseThrow(); // 抛NoSuchElementException
 
 ### 转换和过滤
 ```java
-Optional&lt;User&gt; userOpt = findUserById(1);
+Optional<User> userOpt = findUserById(1);
 
 // 映射转换（类似Stream的map）
-Optional&lt;String&gt; nameOpt = userOpt.map(User::getName);
+Optional<String> nameOpt = userOpt.map(User::getName);
 
 // 过滤
-Optional&lt;User&gt; adultUser = userOpt.filter(user -> user.getAge() >= 18);
+Optional<User> adultUser = userOpt.filter(user -> user.getAge() >= 18);
 
 // 链式操作（Optional对象不是Stream对象，它借鉴了Stream对象的函数式编程的灵感，Optional对象是一个最多包含一个值的容器。）
 String result = userOpt
@@ -1153,7 +1138,6 @@ String result = userOpt
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # Java8 的新日期 API
 ## 为什么需要新的日期API
@@ -1247,7 +1231,6 @@ LocalDate nextWorkDay = today.with(temporal -> {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 日期比较和判断
 ```java
@@ -1326,7 +1309,7 @@ ZonedDateTime defaultZoneTime = ZonedDateTime.now();
 // 时区列表
 
 // 获取所有可用的时区ID集合（包含所有支持的时区字符串）
-Set&lt;String&gt; zoneIds = ZoneId.getAvailableZoneIds();
+Set<String> zoneIds = ZoneId.getAvailableZoneIds();
 ```
 
 ## 时间间隔计算

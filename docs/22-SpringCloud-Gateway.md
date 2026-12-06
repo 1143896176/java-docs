@@ -70,20 +70,20 @@ Spring Cloud Gateway 官方文档地址：[https://docs.spring.io/spring-cloud-g
 **第二步：引入 gateway、nacos、loadbalancer 的依赖**
 
 ```xml
-&lt;dependencies&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.springframework.cloud&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-cloud-starter-loadbalancer&lt;/artifactId&gt;
-    &lt;/dependency&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;com.alibaba.cloud&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-cloud-starter-alibaba-nacos-discovery&lt;/artifactId&gt;
-    &lt;/dependency&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.springframework.cloud&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-cloud-starter-gateway-server-webflux&lt;/artifactId&gt;
-    &lt;/dependency&gt;
-&lt;/dependencies&gt;
+<dependencies>
+    <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-loadbalancer</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>com.alibaba.cloud</groupId>
+        <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-gateway-server-webflux</artifactId>
+    </dependency>
+</dependencies>
 ```
 
 
@@ -583,7 +583,7 @@ import java.util.List;
 import java.util.function.Predicate;
 
 @Component
-public class VipRoutePredicateFactory extends AbstractRoutePredicateFactory&lt;VipRoutePredicateFactory.Config&gt; {
+public class VipRoutePredicateFactory extends AbstractRoutePredicateFactory<VipRoutePredicateFactory.Config> {
 
     // 无参数构造方法必须提供，让断言工厂使用Config配置。
     public VipRoutePredicateFactory() {
@@ -592,13 +592,13 @@ public class VipRoutePredicateFactory extends AbstractRoutePredicateFactory&lt;V
 
     // 短格式的参数顺序
     @Override
-    public List&lt;String&gt; shortcutFieldOrder() {
+    public List<String> shortcutFieldOrder() {
         return Arrays.asList("name", "value");
     }
 
     // 具体的判断规则
     @Override
-    public Predicate&lt;ServerWebExchange&gt; apply(Config config) {
+    public Predicate<ServerWebExchange> apply(Config config) {
         return new GatewayPredicate() {
             // 返回true表示断言通过，false表示不通过。
             @Override
@@ -748,7 +748,7 @@ Gateway 内置了很多过滤器（38 个），官方文档的例子也非常详
 
 ```yaml
           filters:
-            - RewritePath=/api/order/?(?&lt;segment&gt;.*), /$\{segment}
+            - RewritePath=/api/order/?(?<segment>.*), /$\{segment}
 ```
 
 第一个参数 `/api/order/?(?<segment>.*)` 是原始 Path，第二个参数 `/$\{segment}` 是重写之后的 Path。
@@ -849,9 +849,9 @@ import reactor.core.publisher.Mono;
 @Component
 @Slf4j
 public class RtGlobalFilter implements GlobalFilter, Ordered {
-    // Mono&lt;Void&gt; 是 Reactor 中的一种响应式流对象，表示一个异步的、最多发出一个信号（且不携带数据）的操作
+    // Mono<Void> 是 Reactor 中的一种响应式流对象，表示一个异步的、最多发出一个信号（且不携带数据）的操作
     @Override
-    public Mono&lt;Void&gt; filter(ServerWebExchange exchange, GatewayFilterChain chain) {
+    public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
         // 前置过滤
         ServerHttpRequest request = exchange.getRequest();
         ServerHttpResponse response = exchange.getResponse();
@@ -862,9 +862,9 @@ public class RtGlobalFilter implements GlobalFilter, Ordered {
         // =====================以上是前置过滤========================
 
         // 放行
-        // doFinally 会在这个 Mono&lt;Void&gt; 异步操作完成时被回调
+        // doFinally 会在这个 Mono<Void> 异步操作完成时被回调
         // 异步操作完成指的是：chain.filter(exchange) 走完后面所有过滤链、把请求发到目标服务并拿到响应，整个过程结束。
-        Mono&lt;Void&gt; execution = chain.filter(exchange).doFinally((result) -> {
+        Mono<Void> execution = chain.filter(exchange).doFinally((result) -> {
             // 注意：响应式编程的后置过滤需要编写到 doFinally 方法中。
             // doFinally 是响应式编程的"最终回调"，无论请求成功、失败还是取消，它都会在响应式流结束时执行
             long end = System.currentTimeMillis();
@@ -931,9 +931,9 @@ public class OnceTokenGatewayFilterFactory extends AbstractNameValueGatewayFilte
         // 生产一个过滤器对象
         return new GatewayFilter() {
             @Override
-            public Mono&lt;Void&gt; filter(ServerWebExchange exchange, GatewayFilterChain chain) {
+            public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
                 // 因为是对响应进行过滤，因此一上来就应该放行
-                Mono&lt;Void&gt; execution = chain.filter(exchange);
+                Mono<Void> execution = chain.filter(exchange);
                 // 放行后，then表示然后，在then中启动一个异步线程来完成向响应头中添加数据
                 return execution.then(Mono.fromRunnable(() -> {
                     ServerHttpResponse response = exchange.getResponse();

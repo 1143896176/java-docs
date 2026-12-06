@@ -373,11 +373,11 @@ sql脚本位置：`/xxl-job-master/doc/db/tables_xxl_job.sql`
 添加`xxl-job-core`公共依赖：
 
 ```xml
-&lt;dependency&gt;
-  &lt;groupId&gt;com.xuxueli&lt;/groupId&gt;
-  &lt;artifactId&gt;xxl-job-core&lt;/artifactId&gt;
-  &lt;version&gt;3.0.0&lt;/version&gt;
-&lt;/dependency&gt;
+<dependency>
+  <groupId>com.xuxueli</groupId>
+  <artifactId>xxl-job-core</artifactId>
+  <version>3.0.0</version>
+</dependency>
 ```
 
 ## 执行器项目的配置文件
@@ -734,24 +734,24 @@ public class DemoGlueJobHandler extends IJobHandler {
 
 ## 添加依赖
 ```xml
-&lt;!--mybatis依赖--&gt;
-&lt;dependency&gt;
-  &lt;groupId&gt;org.mybatis.spring.boot&lt;/groupId&gt;
-  &lt;artifactId&gt;mybatis-spring-boot-starter&lt;/artifactId&gt;
-  &lt;version&gt;3.0.4&lt;/version&gt;
-&lt;/dependency&gt;
-&lt;!--mysql依赖--&gt;
-&lt;dependency&gt;
-  &lt;groupId&gt;com.mysql&lt;/groupId&gt;
-  &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
-  &lt;scope&gt;runtime&lt;/scope&gt;
-&lt;/dependency&gt;
-&lt;!--lombok依赖--&gt;
-&lt;dependency&gt;
-  &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
-  &lt;artifactId&gt;lombok&lt;/artifactId&gt;
-  &lt;optional&gt;true&lt;/optional&gt;
-&lt;/dependency&gt;
+<!--mybatis依赖-->
+<dependency>
+  <groupId>org.mybatis.spring.boot</groupId>
+  <artifactId>mybatis-spring-boot-starter</artifactId>
+  <version>3.0.4</version>
+</dependency>
+<!--mysql依赖-->
+<dependency>
+  <groupId>com.mysql</groupId>
+  <artifactId>mysql-connector-j</artifactId>
+  <scope>runtime</scope>
+</dependency>
+<!--lombok依赖-->
+<dependency>
+  <groupId>org.projectlombok</groupId>
+  <artifactId>lombok</artifactId>
+  <optional>true</optional>
+</dependency>
 ```
 
 ## 添加数据源配置
@@ -793,7 +793,7 @@ import java.util.List;
 public interface UserMobilePlanMapper {
 
     @Select("select * from t_user_mobile_plan")
-    List&lt;UserMobilePlan&gt; selectAll();
+    List<UserMobilePlan> selectAll();
 }
 ```
 
@@ -805,7 +805,7 @@ private final UserMobilePlanMapper userMobilePlanMapper;
 
 @XxlJob("sendMsgHandler")
 public void sendMsgHandler(){
-    List&lt;UserMobilePlan&gt; userMobilePlans = userMobilePlanMapper.selectAll();
+    List<UserMobilePlan> userMobilePlans = userMobilePlanMapper.selectAll();
     System.out.println("任务开始时间：" + new Date() + "，要处理的任务数量：" + userMobilePlans.size());
     long begin = System.currentTimeMillis();
     userMobilePlans.forEach(item -> {
@@ -908,7 +908,7 @@ select * from t_user_mobile_plan where MOD(id,2) = 1;
 
 ```java
 @Select("select * from t_user_mobile_plan where mod(id, #{shardTotal}) = #{shardIndex}")
-List&lt;UserMobilePlan&gt; selectByMod(@Param("shardIndex") int shardIndex, @Param("shardTotal") int shardTotal);
+List<UserMobilePlan> selectByMod(@Param("shardIndex") int shardIndex, @Param("shardTotal") int shardTotal);
 ```
 
 然后再重新编写任务代码：
@@ -922,7 +922,7 @@ public void sendMsgHandler(){
     int shardIndex = XxlJobHelper.getShardIndex();
 
     // 查询数据
-    List&lt;UserMobilePlan&gt; userMobilePlans = null;
+    List<UserMobilePlan> userMobilePlans = null;
     if(shardTotal == 1) {
         userMobilePlans = userMobilePlanMapper.selectAll();
     }else{

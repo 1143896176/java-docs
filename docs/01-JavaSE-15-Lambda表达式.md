@@ -2,7 +2,6 @@
 title: "15-Lambda表达式"
 ---
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # Lambda表达式的概述
 ## Lambda表达式的引入
@@ -12,8 +11,8 @@ Lambda表达式是JDK1.8的一个新特性，可以取代大部分的匿名内�
 
 ```java
 // 方式一：使用匿名内部类来实现
-List&lt;Integer&gt; list = Arrays.asList(3, 6, 1, 7, 2, 5, 4);
-Collections.sort(list, new Comparator&lt;Integer&gt;() {
+List<Integer> list = Arrays.asList(3, 6, 1, 7, 2, 5, 4);
+Collections.sort(list, new Comparator<Integer>() {
     @Override
     public int compare(Integer o1, Integer o2) {
         return o2 - o1;
@@ -28,7 +27,7 @@ System.out.println("排序后：" + list);
 
 ```java
 // 方式二：使用Lambda表达式来实现
-List&lt;Integer&gt; list = Arrays.asList(3, 6, 1, 7, 2, 5, 4);
+List<Integer> list = Arrays.asList(3, 6, 1, 7, 2, 5, 4);
 Collections.sort(list, (o1, o2) -> o2 - o1);
 System.out.println("排序后：" + list);
 ```
@@ -47,7 +46,6 @@ Java自诞生以来一直以“一切皆对象”为核心理念，面向对象�
 
 **简单来说：在 JDK 1.8 及以后版本中，Lambda 表达式就是****函数式接口****的****实例****。只要一个接口是函数式接口，就可以使用 Lambda 表达式来实现它。**
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 如何去理解函数式接口
 能够使用Lambda表达式的一个重要依据是必须有相应的函数式接口，所谓的函数式接口，指的就是“一个接口中有且只能有一个抽象方法”。也就是说，如果一个接口只有一个抽象方法，那么该接口就是一个函数式接口。
@@ -109,7 +107,6 @@ public class Test01 {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # Lambda表达式的使用
 ## Lambda表达式的语法
@@ -128,8 +125,8 @@ Lambda 表达式本质上是一个匿名函数。在传统的方法定义中，�
 **原始匿名内部类写法：**
 
 ```java
-List&lt;Integer&gt; list = Arrays.asList(3, 6, 1, 7, 2, 5, 4);
-Collections.sort(list, new Comparator&lt;Integer&gt;() {
+List<Integer> list = Arrays.asList(3, 6, 1, 7, 2, 5, 4);
+Collections.sort(list, new Comparator<Integer>() {
     @Override
     public int compare(Integer o1, Integer o2) {
         return o2 - o1;  // 核心逻辑：降序排序
@@ -143,7 +140,7 @@ System.out.println("排序后：" + list);
 **转换为 Lambda 表达式：**
 
 ```java
-List&lt;Integer&gt; list = Arrays.asList(3, 6, 1, 7, 2, 5, 4);
+List<Integer> list = Arrays.asList(3, 6, 1, 7, 2, 5, 4);
 Collections.sort(list, (Integer o1, Integer o2) -> {
     return o2 - o1;
 });
@@ -222,14 +219,14 @@ public class Test01 {
         OneParameterNoReturn obj1 = new OneParameterNoReturn() {
             @Override
             public void test(int num) {
-                System.out.println("无返回值一个参数 --&gt; " + num);
+                System.out.println("无返回值一个参数 --> " + num);
             }
         };
         obj1.test(10);
 
         // 方式二：使用Lambda表达式来实现
         OneParameterNoReturn obj2 = (int num) -> {
-            System.out.println("无返回值一个参数 --&gt; " + num);
+            System.out.println("无返回值一个参数 --> " + num);
         };
         obj2.test(20);
     }
@@ -347,7 +344,6 @@ public class Test01 {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### Lambda表达式的语法精简
 在以上代码中，虽然Lambda表达式的语法已经很简洁了，但是Lambda表达式的语法格式还可以更加的精简，从而写出更加优雅的代码，但是相应的代码可读性也会变差。
@@ -411,7 +407,6 @@ public class Test01 {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 四个基本的函数式接口
 | **名字** | **接口名** | **对应的抽象方法** |
@@ -439,7 +434,7 @@ public class Test01 {
 **Lambda 表达式写法：**
 
 ```java
-Function&lt;Double, Long&gt; function = (Double x) -> {
+Function<Double, Long> function = (Double x) -> {
     return Math.round(x);  // 方法体只是单纯地调用 Math.round() 方法
 };
 ```
@@ -447,7 +442,7 @@ Function&lt;Double, Long&gt; function = (Double x) -> {
 **使用方法引用简化：**
 
 ```java
-Function&lt;Double, Long&gt; function = Math::round;
+Function<Double, Long> function = Math::round;
 ```
 
 
@@ -481,7 +476,6 @@ Function&lt;Double, Long&gt; function = Math::round;
 
 5. **数组引用** (`Type[]::new`) 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 实例方法引用
 语法：对象 :: 实例方法
@@ -494,7 +488,7 @@ Function&lt;Double, Long&gt; function = Math::round;
 
 ```java
 // 方式一：使用匿名内部类来实现
-Consumer&lt;String&gt; consumer1 = new Consumer&lt;String&gt;() {
+Consumer<String> consumer1 = new Consumer<String>() {
     @Override
     public void accept(String str) {
         System.out.println(str);
@@ -503,11 +497,11 @@ Consumer&lt;String&gt; consumer1 = new Consumer&lt;String&gt;() {
 consumer1.accept("hello world");
 
 // 方式二：使用Lambda表达式来实现
-Consumer&lt;String&gt; consumer2 = str -> System.out.println(str);
+Consumer<String> consumer2 = str -> System.out.println(str);
 consumer2.accept("hello world");
 
 // 方式三：使用方法引用来实现
-Consumer&lt;String&gt; consumer3 = System.out :: println;
+Consumer<String> consumer3 = System.out :: println;
 consumer3.accept("hello world");
 ```
 
@@ -518,7 +512,7 @@ consumer3.accept("hello world");
 ```java
 Teacher teacher = new Teacher("jack", 18);
 // 方式一：使用匿名内部类来实现
-Supplier&lt;String&gt; supplier1 = new Supplier&lt;String&gt;() {
+Supplier<String> supplier1 = new Supplier<String>() {
     @Override
     public String get() {
         return teacher.getName();
@@ -527,11 +521,11 @@ Supplier&lt;String&gt; supplier1 = new Supplier&lt;String&gt;() {
 System.out.println(supplier1.get());
 
 // 方式二：使用Lambda表达式来实现
-Supplier&lt;String&gt; supplier2 = () -> teacher.getName();
+Supplier<String> supplier2 = () -> teacher.getName();
 System.out.println(supplier2.get());
 
 // 方式三：使用方法引用来实现
-Supplier&lt;String&gt; supplier3 = teacher :: getName;
+Supplier<String> supplier3 = teacher :: getName;
 System.out.println(supplier3.get());
 ```
 
@@ -548,7 +542,7 @@ System.out.println(supplier3.get());
 
 ```java
 // 方式一：使用匿名内部类来实现
-Comparator&lt;Integer&gt; comparator1 = new Comparator&lt;Integer&gt;() {
+Comparator<Integer> comparator1 = new Comparator<Integer>() {
     @Override
     public int compare(Integer o1, Integer o2) {
         return Integer.compare(o1, o2);
@@ -557,11 +551,11 @@ Comparator&lt;Integer&gt; comparator1 = new Comparator&lt;Integer&gt;() {
 System.out.println(comparator1.compare(10, 20));
 
 // 方式二：使用Lambda表达式来实现
-Comparator&lt;Integer&gt; comparator2 = (o1, o2) -> Integer.compare(o1, o2);
+Comparator<Integer> comparator2 = (o1, o2) -> Integer.compare(o1, o2);
 System.out.println(comparator2.compare(10, 20));
 
 // 方式三：使用方法引用来实现
-Comparator&lt;Integer&gt; comparator3 = Integer :: compare;
+Comparator<Integer> comparator3 = Integer :: compare;
 System.out.println(comparator3.compare(10, 20));
 ```
 
@@ -569,7 +563,7 @@ System.out.println(comparator3.compare(10, 20));
 
 ```java
 // 方式一：使用匿名内部类来实现
-Function&lt;Double, Long&gt; function1 = new Function&lt;Double, Long&gt;() {
+Function<Double, Long> function1 = new Function<Double, Long>() {
     @Override
     public Long apply(Double aDouble) {
         return Math.round(aDouble);
@@ -578,15 +572,14 @@ Function&lt;Double, Long&gt; function1 = new Function&lt;Double, Long&gt;() {
 System.out.println(function1.apply(3.14));
 
 // 方式二：使用Lambda表达式来实现
-Function&lt;Double, Long&gt; function2 = aDouble -> Math.round(aDouble);
+Function<Double, Long> function2 = aDouble -> Math.round(aDouble);
 System.out.println(function2.apply(3.14));
 
 // 方式三：使用方法引用来实现
-Function&lt;Double, Long&gt; function3 = Math :: round;
+Function<Double, Long> function3 = Math :: round;
 System.out.println(function3.apply(3.14));
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 特殊方法引用
 语法：类名 :: 实例方法
@@ -599,7 +592,7 @@ System.out.println(function3.apply(3.14));
 
 ```java
 // 方式一：使用匿名内部类来实现
-Comparator&lt;Double&gt; comparator1 = new Comparator&lt;Double&gt;() {
+Comparator<Double> comparator1 = new Comparator<Double>() {
     @Override
     public int compare(Double o1, Double o2) {
         return o1.compareTo(o2);
@@ -608,11 +601,11 @@ Comparator&lt;Double&gt; comparator1 = new Comparator&lt;Double&gt;() {
 System.out.println(comparator1.compare(10.0, 20.0));
 
 // 方式二：使用Lambda表达式来实现
-Comparator&lt;Double&gt; comparator2 = (o1, o2) -> o1.compareTo(o2);
+Comparator<Double> comparator2 = (o1, o2) -> o1.compareTo(o2);
 System.out.println(comparator2.compare(10.0, 20.0));
 
 // 方式三：使用方法引用来实现
-Comparator&lt;Double&gt; comparator3 = Double :: compareTo;
+Comparator<Double> comparator3 = Double :: compareTo;
 System.out.println(comparator3.compare(10.0, 20.0));
 ```
 
@@ -623,7 +616,7 @@ System.out.println(comparator3.compare(10.0, 20.0));
 ```java
 // 方式一：使用匿名内部类来实现
 Teacher teacher = new Teacher("jack", 18);
-Function&lt;Teacher, String&gt; function1 = new Function&lt;Teacher, String&gt;() {
+Function<Teacher, String> function1 = new Function<Teacher, String>() {
     @Override
     public String apply(Teacher teacher) {
         return teacher.getName();
@@ -632,15 +625,14 @@ Function&lt;Teacher, String&gt; function1 = new Function&lt;Teacher, String&gt;(
 System.out.println(function1.apply(teacher));
 
 // 方式二：使用Lambda表达式来实现
-Function&lt;Teacher, String&gt; function2 = e -> e.getName();
+Function<Teacher, String> function2 = e -> e.getName();
 System.out.println(function2.apply(teacher));
 
 // 方式三：使用方法引用来实现
-Function&lt;Teacher, String &gt; function3 = Teacher :: getName;
+Function<Teacher, String > function3 = Teacher :: getName;
 System.out.println(function3.apply(teacher));
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 构造方法引用
 语法：类名 :: new
@@ -653,7 +645,7 @@ System.out.println(function3.apply(teacher));
 
 ```java
 // 方式一：使用匿名内部类来实现
-Supplier&lt;Teacher&gt; supplier1 = new Supplier&lt;Teacher&gt;() {
+Supplier<Teacher> supplier1 = new Supplier<Teacher>() {
     @Override
     public Teacher get() {
         return new Teacher();
@@ -662,12 +654,12 @@ Supplier&lt;Teacher&gt; supplier1 = new Supplier&lt;Teacher&gt;() {
 System.out.println(supplier1.get());
 
 // 方式二：使用Lambda表达式来实现
-Supplier&lt;Teacher&gt; supplier2 = () -> new Teacher();
+Supplier<Teacher> supplier2 = () -> new Teacher();
 System.out.println(supplier2.get());
 
 // 方式二：使用构造方法引用来实现
 // 注意：根据重写方法的形参列表，那么此处调用了Teacher类的无参构造方法
-Supplier&lt;Teacher&gt; supplier3 = Teacher :: new;
+Supplier<Teacher> supplier3 = Teacher :: new;
 System.out.println(supplier3.get());
 ```
 
@@ -677,7 +669,7 @@ System.out.println(supplier3.get());
 
 ```java
 // 方式一：使用匿名内部类来实现
-Function&lt;String, Teacher&gt; function1 = new Function&lt;String, Teacher&gt;() {
+Function<String, Teacher> function1 = new Function<String, Teacher>() {
     @Override
     public Teacher apply(String name) {
         return new Teacher(name);
@@ -686,12 +678,12 @@ Function&lt;String, Teacher&gt; function1 = new Function&lt;String, Teacher&gt;(
 System.out.println(function1.apply("jack"));
 
 // 方式二：使用Lambda表达式来实现
-Function&lt;String, Teacher&gt; function2 = name -> new Teacher(name);
+Function<String, Teacher> function2 = name -> new Teacher(name);
 System.out.println(function2.apply("jack"));
 
 // 方式二：使用构造方法引用来实现
 // 注意：根据重写方法的形参列表，那么此处调用了Teacher类name参数的构造方法
-Function&lt;String, Teacher&gt; function3 = Teacher :: new;
+Function<String, Teacher> function3 = Teacher :: new;
 System.out.println(function3.apply("jack"));
 ```
 
@@ -708,7 +700,7 @@ System.out.println(function3.apply("jack"));
 
 ```java
 // 方式一：使用匿名内部类来实
-Function&lt;Integer, int[]&gt; function1 = new Function&lt;Integer, int[]&gt;() {
+Function<Integer, int[]> function1 = new Function<Integer, int[]>() {
     @Override
     public int[] apply(Integer integer) {
         return new int[integer];
@@ -717,15 +709,14 @@ Function&lt;Integer, int[]&gt; function1 = new Function&lt;Integer, int[]&gt;() 
 System.out.println(Arrays.toString(function1.apply(10)));
 
 // 方式二：使用Lambda表达式来实现
-Function&lt;Integer, int[]&gt; function2 = num -> new int[num];
+Function<Integer, int[]> function2 = num -> new int[num];
 System.out.println(Arrays.toString(function2.apply(20)));
 
 // 方式三：使用方法引用来实现
-Function&lt;Integer, int[]&gt; function3 = int[] :: new;
+Function<Integer, int[]> function3 = int[] :: new;
 System.out.println(Arrays.toString(function3.apply(30)));
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # Lambda在集合当中的使用
 为了能够让Lambda和Java的集合类集更好的一起使用，集合当中也新增了部分方法，以便与Lambda表达式对接，要用Lambda操作集合就一定要看懂源码。
@@ -738,9 +729,9 @@ System.out.println(Arrays.toString(function3.apply(30)));
 【示例】遍历List集合中的元素
 
 ```java
-List&lt;Integer&gt; list = Arrays.asList(11, 22, 33, 44, 55);
+List<Integer> list = Arrays.asList(11, 22, 33, 44, 55);
 // 方式一：使用匿名内部类来实现
-list.forEach(new Consumer&lt;Integer&gt;() {
+list.forEach(new Consumer<Integer>() {
     /**
      * 获得遍历出来的元素
      * @param element 遍历出来的元素
@@ -763,10 +754,10 @@ list.forEach(System.out :: println);
 【示例】遍历Set集合中的元素
 
 ```java
-List&lt;String&gt; list = Arrays.asList("aa", "bb", "cc", "dd");
-HashSet&lt;String&gt; hashSet = new HashSet<>(list);
+List<String> list = Arrays.asList("aa", "bb", "cc", "dd");
+HashSet<String> hashSet = new HashSet<>(list);
 // 方式一：使用匿名内部类来实现
-hashSet.forEach(new Consumer&lt;String&gt;() {
+hashSet.forEach(new Consumer<String>() {
     /**
      * 获得遍历出来的元素
      * @param element 遍历出来的元素
@@ -791,12 +782,12 @@ hashSet.forEach(System.out :: println);
 
 ```java
 // 实例化Map集合并添加键值对
-HashMap&lt;String, String&gt; map = new HashMap<>();
+HashMap<String, String> map = new HashMap<>();
 map.put("张三", "成都");
 map.put("李四", "重庆");
 map.put("王五", "西安");
 // 方式一：使用匿名内部类来实现
-map.forEach(new BiConsumer&lt;String, String&gt;() {
+map.forEach(new BiConsumer<String, String>() {
     /**
      * 获得遍历出来的key和value
      * @param key 键
@@ -811,7 +802,6 @@ map.forEach(new BiConsumer&lt;String, String&gt;() {
 map.forEach((k, v) -> System.out.println("key：" + k + "，value：" + v));
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## removeIf()方法
 在Collection集合中，提供的removeIf()方法的形参为Predicate接口（判断型接口），通过该方法再配合Lambda表达式就可以遍历List和Set集合中的元素。
@@ -820,9 +810,9 @@ map.forEach((k, v) -> System.out.println("key：" + k + "，value：" + v));
 
 ```java
 // 创建List集合并添加元素
-List&lt;String&gt; list = new ArrayList<>(Arrays.asList("aa", "bb", "cc", "dd"));
+List<String> list = new ArrayList<>(Arrays.asList("aa", "bb", "cc", "dd"));
 // 方式一：使用匿名内部类来实现
-list.removeIf(new Predicate&lt;String&gt;() {
+list.removeIf(new Predicate<String>() {
     /**
      * 删除指定的某个元素
      * @param element 用于保存遍历出来的某个元素
@@ -845,10 +835,10 @@ System.out.println(list); // 输出：[aa, dd]
 【示例】删除Set集合中的某个元素
 
 ```java
-List&lt;String&gt; list = Arrays.asList("aa", "bb", "cc", "dd");
-HashSet&lt;String&gt; hashSet = new HashSet<>(list);
+List<String> list = Arrays.asList("aa", "bb", "cc", "dd");
+HashSet<String> hashSet = new HashSet<>(list);
 // 方式一：使用匿名内部类来实现
-hashSet.removeIf(new Predicate&lt;String&gt;() {
+hashSet.removeIf(new Predicate<String>() {
     /**
      * 删除指定的某个元素
      * @param element 用于保存遍历出来的某个元素

@@ -2,7 +2,6 @@
 title: "03-IntelliJ IDEA的使用"
 ---
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # IDEA的概述
 ## IDEA的介绍
@@ -17,7 +16,6 @@ IDEA 全称 IntelliJ IDEA，是java编程语言的集成开发环境。IntelliJ�
 
 ![](/images/cb236ce8455cd437.png)
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## IDEA的激活
 1. 激活过程中，IDEA 工具保持关闭。
@@ -105,7 +103,6 @@ IDEA安装破解完毕后，我们启动IDEA，则就呈现出以下的欢迎界
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 创建包（Package）
 选中src目录或某个包，然后鼠标右键选中New，接着选中Package，并给包进行命名。
@@ -127,7 +124,6 @@ IDEA安装破解完毕后，我们启动IDEA，则就呈现出以下的欢迎界
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # IDEA的编译和运行
 ## 使用IDEA编写程序
@@ -139,12 +135,10 @@ IDEA 会自动保存，自动编译，编译之后会输出到 `out`目录下。
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 使用IDEA运行程序 
 ![](/images/d5260fd8a1711036.png)
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # IDEA的常用设置
 ## 配置字体与大小
@@ -152,14 +146,12 @@ IDEA 会自动保存，自动编译，编译之后会输出到 `out`目录下。
 
 ![](/images/89cc3fe6bc5d2fa1.png)
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 配置主题风格
 选中导航栏的“File”，然后选中“Settings...”，最后按照下图所示来设置。
 
 ![](/images/240a65f4e0177858.png)
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 设置注释的样式
 选中导航栏的“File”，然后选中“Settings...”，接着按照下图所示来设置。
@@ -170,7 +162,6 @@ IDEA 会自动保存，自动编译，编译之后会输出到 `out`目录下。
 
 文档注释字体（Text）颜色：3F5FBF
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # IDEA实用快捷键
 | **快捷键** | **功能说明** |

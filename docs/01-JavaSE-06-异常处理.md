@@ -2,7 +2,6 @@
 title: "06-异常处理"
 ---
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 异常概述
 ## 异常的引入
@@ -19,7 +18,7 @@ title: "06-异常处理"
 ```java
 public static int getValue(int[] arr, int index) {
 	// 索引为负数的时候
-	if(index &lt; 0) {
+	if(index < 0) {
 		System.out.println("索引不能为负数！！");
 		return ???; // 此处该返回什么呢？
 	}	
@@ -42,7 +41,6 @@ public static int getValue(int[] arr, int index) {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 异常的概念
 实际开发中，异常从面向对象的角度考虑也是一类事物，我们可以向上抽取为异常类。这个异常类可以对一些不正常的现象进行描述，并封装为对象。
@@ -73,7 +71,6 @@ public class ExceptionTest {
 
 java是采用面向对象的方式来处理异常的。当程序出现问题时，就会创建异常类对象并抛出异常相关的信息（如异常出现的位置、原因等）。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 异常分类
 ## 异常体系
@@ -87,7 +84,6 @@ Thorwable类（表示可抛出）是所有异常和错误的超类，两个直�
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## Throwable
 Throwable类是所有异常或错误的超类，它有两个子类：Error和Exception，分别表示错误和异常。其中异常Exception又分为运行时异常(RuntimeException)和编译时异常。
@@ -122,7 +118,7 @@ Error类是java所有错误类的父类，描述了java运行时系统内部错�
 public class ExceptionDemo {
 	public static void main(String[] args) {
 		// 数组需要1G的内存，这样子就会造成内存溢出
-		int[] but = new int[1024*1024*1024]; // 1K--&gt;1M--&gt;1G
+		int[] but = new int[1024*1024*1024]; // 1K-->1M-->1G
 		System.out.println(but);
 	}
 }
@@ -161,7 +157,6 @@ Exception in thread "main" java.lang.StackOverflowError
 	...
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## Exception(异常)
 Exception类所有异常类的父类，其子类对应了各种各样可能出现的异常事件。Error是程序无法处理的错误，但是Exception是程序本身可以处理的异常，在程序中应当尽可能去处理这些异常。
@@ -180,7 +175,6 @@ Exception又分为两大类：
 1. UncheckedException 未检查异常（运行时异常）
 2. CheckedException 检查异常（编译时异常）
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 运行时异常
 RuntimeException及其子类异常，都属于运行时期异常。例如：ClassCastException、NullPointerException、IndexOutOfBoundsException、ArithmeticException等。因为程序编译时异常不能被检查出，所以又称为不检查异常（UnCheckedException）。
@@ -286,7 +280,6 @@ public static void main(String[] args) {
 Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 3
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 编译时异常
 Exception及其子类（不包含运行异常），统称为编译时异常。因为程序编译时异常可以被检查出，所以又称为检查异常（CheckedException）。
@@ -309,7 +302,6 @@ public class CheckedExceptionDemo {
 
 可以看看是不是编译报错了，具体报错信息也可以看一下。FileNotFoundException是一个编译时异常，必须在编写阶段进行预处理，不处理，编译器报错。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 异常处理
 ## 抛出异常(throw)
@@ -332,7 +324,7 @@ class ArraysTool {
 	// 根据索引获取数组中对应元素的值
 	public static int getValue(int[] arr, int index) {
 		// 判断索引是否合法
-		if(index &lt; 0 || index >= arr.length) {
+		if(index < 0 || index >= arr.length) {
 			// 当索引不合法时，抛出索引不合法异常。
 			// 这时就会结束当前方法的执行，并将异常告知给调用者
 			throw new ArrayIndexOutOfBoundsException("索引不合法");
@@ -360,7 +352,6 @@ Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: 索引不�
 	at com.jkweilai.exceprion.ExceptionDemo.main(ExceptionDemo.java:20)	
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 声明异常(throws)
 声明：将问题标识出来，报告给调用者。如果方法内通过throw 抛出了编译时异常，而没有捕获处理（稍后讲解该方式），那么必须通过throws关键字进行声明，让调用者去处理。
@@ -379,7 +370,7 @@ public class ArraysTool {
 	// 使用throws关键字声明异常，把可能发生的异常报告给调用者。
 	public static int getValue(int[] arr, int index) throws ArrayIndexOutOfBoundsException {
 		// 判断索引是否合法
-		if(index &lt; 0 || index >= arr.length) 
+		if(index < 0 || index >= arr.length) 
 			throw new ArrayIndexOutOfBoundsException("索引不合法");
 		// 返回元素值
 		return arr[index];
@@ -400,7 +391,7 @@ class ArraysTool {
 		if(null == arr) 
 			throw new NullPointerException("对象arr为null");
 		// 判断索引是否合法
-		if(index &lt; 0 || index >= arr.length) 
+		if(index < 0 || index >= arr.length) 
 			throw new ArrayIndexOutOfBoundsException("索引不合法");
 		// 返回元素值
 		return arr[index];
@@ -443,7 +434,6 @@ public class ThrowsExceptionDemo {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 捕获异常(try-catch-finally)
 如果程序出现了异常，自己又解决不了，那么可以把异常声明出来（throws），报告给调用者，让调用者来做处理。
@@ -477,7 +467,7 @@ class ArraysTool {
 	// ArrayIndexOutOfBoundsException属于运行时异常，不用强制throws声明
 	public static int getValue(int[] arr, int index) {
 		// 判断索引是否合法
-		if(index &lt; 0 || index >= arr.length) {
+		if(index < 0 || index >= arr.length) {
 			throw new ArrayIndexOutOfBoundsException("索引不合法");
 		}
 		// 返回元素值
@@ -517,7 +507,7 @@ class ArraysTool {
 		if(null == arr) 
 			throw new NullPointerException("对象arr不能为null");
 		// 判断索引是否大于等于arr.length
-		if(idx &lt; 0 || idx >= arr.length) 
+		if(idx < 0 || idx >= arr.length) 
 			throw new ArrayIndexOutOfBoundsException("索引越界异常");
 		// 返回元素值
 		return arr[idx];
@@ -557,7 +547,6 @@ public class TryCatchDemo {
 
 注意:这种异常处理方式，要求多个 catch 中的异常不能相同，并且若 catch 中的多个异常之间有子父类异常的关系，那么子类异常要求在上面的 catch 处理，父类异常在下面的 catch 处理。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### try-catch-finally组合方式
 try-catch-finally组合：检测异常，并把捕捉到的异常传递给catch代码块处理，然后在finally中进行资源释放。
@@ -590,7 +579,7 @@ class ArraysTool {
 		if(arr == null) 
 			throw new NullPointerException("对象arr不能为null");
 		// 判断索引是否合法
-		if(index &lt; 0 || index >= arr.length) 
+		if(index < 0 || index >= arr.length) 
 			throw new ArrayIndexOutOfBoundsException("索引不合法");
 		// 返回元素值
 		return arr[index];
@@ -665,7 +654,6 @@ public static void main(String[] args) {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### try-finally组合方式
 try-finally 组合: 对代码进行异常检测，检测到异常后因为没有catch，所以一样会被默认 jvm 抛出。异常是没有捕获处理的。但是功能所开启资源需要进行关闭，所有finally只为关闭资源。
@@ -696,7 +684,6 @@ public static void main(String[] args) throws Exception {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 自定义异常
 ## 自定义异常格式
@@ -742,7 +729,7 @@ class Person {
 	int age;
 	public Person(int age) throws AgeOutOfBoundsException {
 		// 判断年龄是否合法
-		if(age &lt; 0 || age >= 130) {
+		if(age < 0 || age >= 130) {
 			throw new AgeOutOfBoundsException("年龄数值非法异常");
 		}
 		// 进行属性赋值
@@ -773,7 +760,6 @@ public class MyException {
 1. 继承Exception属于非运行时异常，如果没有对其异常进行捕获处理（try-catch），那么必须在方法上声明异常（throws），以便告知调用者进行捕获。
 2. 继承RuntimeException属于运行时异常，方法上不需要声明异常（throws ），调用者也可以不捕获异常（try-catch）。代码一旦抛出异常，那么程序就会挂掉，并有JVM把异常信息显示到日志窗口上，让调用者看到异常并修改代码。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 异常技能补充
 ## 方法重写中的异常
@@ -816,7 +802,6 @@ class Child extends Parent {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 关于异常链
 异常需要封装，但是仅仅封装还是不够的，还需要传递异常。一个系统的友好型的标识，友好的界面功能是一方面，另一方面就是系统出现非预期的情况的处理方式了。

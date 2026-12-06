@@ -163,14 +163,14 @@ Product 2: 2026-06-26 出库 2台  管理员B
 ### 九、静态页面
 ```html
 &lt;!DOCTYPE html>
-&lt;html xmlns:th="http://www.thymeleaf.org"&gt;
-&lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-    &lt;title&gt;商品库存管理系统&lt;/title&gt;
-    &lt;!-- 引入 axios --&gt;
-    &lt;script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"&gt;&lt;/script&gt;
-    &lt;style&gt;
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品库存管理系统</title>
+    <!-- 引入 axios -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <style>
         * {
             margin: 0;
             padding: 0;
@@ -610,18 +610,18 @@ Product 2: 2026-06-26 出库 2台  管理员B
                 padding: 20px;
             }
         }
-    &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
+    </style>
+</head>
+<body>
 
     
-        &lt;!-- 头部 --&gt;
+        <!-- 头部 -->
         
-            &lt;h1&gt;📦 商品库存管理系统&lt;/h1&gt;
+            <h1>📦 商品库存管理系统</h1>
             
         
 
-        &lt;!-- 统计信息 --&gt;
+        <!-- 统计信息 -->
         
             
                 商品总数
@@ -641,87 +641,87 @@ Product 2: 2026-06-26 出库 2台  管理员B
             
         
 
-        &lt;!-- 表格 --&gt;
+        <!-- 表格 -->
         
-            &lt;table&gt;
-                &lt;thead&gt;
-                    &lt;tr&gt;
-                        &lt;th&gt;ID&lt;/th&gt;
-                        &lt;th&gt;商品名称&lt;/th&gt;
-                        &lt;th&gt;价格 (元)&lt;/th&gt;
-                        &lt;th&gt;库存量&lt;/th&gt;
-                        &lt;th&gt;最低库存&lt;/th&gt;
-                        &lt;th&gt;状态&lt;/th&gt;
-                        &lt;th style="min-width: 240px;"&gt;操作&lt;/th&gt;
-                    &lt;/tr&gt;
-                &lt;/thead&gt;
-                &lt;tbody id="productTableBody"&gt;
-                    &lt;!-- 数据由 Thymeleaf 渲染或 JavaScript 动态生成 --&gt;
-                &lt;/tbody&gt;
-            &lt;/table&gt;
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>商品名称</th>
+                        <th>价格 (元)</th>
+                        <th>库存量</th>
+                        <th>最低库存</th>
+                        <th>状态</th>
+                        <th style="min-width: 240px;">操作</th>
+                    </tr>
+                </thead>
+                <tbody id="productTableBody">
+                    <!-- 数据由 Thymeleaf 渲染或 JavaScript 动态生成 -->
+                </tbody>
+            </table>
         
     
 
-    &lt;!-- ========== 弹窗1: 入库/出库 ========== --&gt;
+    <!-- ========== 弹窗1: 入库/出库 ========== -->
     
         
             
-                &lt;h2 id="stockModalTitle"&gt;商品入库&lt;/h2&gt;
-                &lt;button class="modal-close" onclick="closeModal('stockModal')"&gt;&times;&lt;/button&gt;
+                <h2 id="stockModalTitle">商品入库</h2>
+                <button class="modal-close" onclick="closeModal('stockModal')">&times;</button>
             
             
                 
-                    &lt;label&gt;商品名称&lt;/label&gt;
-                    &lt;input type="text" id="stockProductName" readonly style="background:#f5f5f5;"&gt;
+                    <label>商品名称</label>
+                    <input type="text" id="stockProductName" readonly style="background:#f5f5f5;">
                 
                 
-                    &lt;label&gt;当前库存&lt;/label&gt;
-                    &lt;input type="text" id="stockCurrentStock" readonly style="background:#f5f5f5;"&gt;
+                    <label>当前库存</label>
+                    <input type="text" id="stockCurrentStock" readonly style="background:#f5f5f5;">
                 
                 
-                    &lt;label for="stockQuantity"&gt;操作数量&lt;/label&gt;
-                    &lt;input type="number" id="stockQuantity" placeholder="请输入数量" min="1"&gt;
+                    <label for="stockQuantity">操作数量</label>
+                    <input type="number" id="stockQuantity" placeholder="请输入数量" min="1">
                     请输入正整数
                 
                 
-                    &lt;label for="stockOperator"&gt;操作人&lt;/label&gt;
-                    &lt;input type="text" id="stockOperator" placeholder="请输入操作人姓名" value="管理员"&gt;
+                    <label for="stockOperator">操作人</label>
+                    <input type="text" id="stockOperator" placeholder="请输入操作人姓名" value="管理员">
                 
-                &lt;input type="hidden" id="stockProductId"&gt;
-                &lt;input type="hidden" id="stockType"&gt; &lt;!-- IN 或 OUT --&gt;
+                <input type="hidden" id="stockProductId">
+                <input type="hidden" id="stockType"> <!-- IN 或 OUT -->
             
             
-                &lt;button class="btn" onclick="closeModal('stockModal')"&gt;取消&lt;/button&gt;
-                &lt;button class="btn btn-primary" id="stockSubmitBtn" onclick="submitStock()"&gt;确认&lt;/button&gt;
+                <button class="btn" onclick="closeModal('stockModal')">取消</button>
+                <button class="btn btn-primary" id="stockSubmitBtn" onclick="submitStock()">确认</button>
             
         
     
 
-    &lt;!-- ========== 弹窗2: 查看操作记录 ========== --&gt;
+    <!-- ========== 弹窗2: 查看操作记录 ========== -->
     
         
             
-                &lt;h2 id="logModalTitle"&gt;操作记录&lt;/h2&gt;
-                &lt;button class="modal-close" onclick="closeModal('logModal')"&gt;&times;&lt;/button&gt;
+                <h2 id="logModalTitle">操作记录</h2>
+                <button class="modal-close" onclick="closeModal('logModal')">&times;</button>
             
             
                 
-                    商品：&lt;strong id="logProductName"&gt;-&lt;/strong&gt;
+                    商品：<strong id="logProductName">-</strong>
                 
                 
-                    &lt;!-- 动态渲染 --&gt;
+                    <!-- 动态渲染 -->
                 
             
             
-                &lt;button class="btn" onclick="closeModal('logModal')"&gt;关闭&lt;/button&gt;
+                <button class="btn" onclick="closeModal('logModal')">关闭</button>
             
         
     
 
-    &lt;!-- ========== Toast 提示 ========== --&gt;
+    <!-- ========== Toast 提示 ========== -->
     
 
-    &lt;script&gt;
+    <script>
         // ========== 全局变量 ==========
         // 模拟数据（实际项目中由后端返回）
         let productData = [];
@@ -786,7 +786,7 @@ Product 2: 2026-06-26 出库 2台  管理员B
         function renderTable(data) {
             const tbody = document.getElementById('productTableBody');
             if (!data || data.length === 0) {
-                tbody.innerHTML = `&lt;tr&gt;&lt;td colspan="7" style="text-align:center;color:#999;padding:40px 0;"&gt;暂无商品数据&lt;/td&gt;&lt;/tr&gt;`;
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#999;padding:40px 0;">暂无商品数据</td></tr>`;
                 return;
             }
 
@@ -794,21 +794,21 @@ Product 2: 2026-06-26 出库 2台  管理员B
             data.forEach(p => {
                 const statusHtml = getStatusBadge(p.stock, p.minStock);
                 html += `
-                    &lt;tr&gt;
-                        &lt;td&gt;${p.id}&lt;/td&gt;
-                        &lt;td&gt;&lt;strong&gt;${p.name}&lt;/strong&gt;&lt;/td&gt;
-                        &lt;td&gt;¥${p.price.toFixed(2)}&lt;/td&gt;
-                        &lt;td&gt;${p.stock}&lt;/td&gt;
-                        &lt;td&gt;${p.minStock}&lt;/td&gt;
-                        &lt;td&gt;${statusHtml}&lt;/td&gt;
-                        &lt;td&gt;
+                    <tr>
+                        <td>${p.id}</td>
+                        <td><strong>${p.name}</strong></td>
+                        <td>¥${p.price.toFixed(2)}</td>
+                        <td>${p.stock}</td>
+                        <td>${p.minStock}</td>
+                        <td>${statusHtml}</td>
+                        <td>
                             
-                                &lt;button class="btn btn-success btn-sm" onclick="openStockModal(${p.id}, 'IN')"&gt;入库&lt;/button&gt;
-                                &lt;button class="btn btn-warning btn-sm" onclick="openStockModal(${p.id}, 'OUT')" ${p.stock <= 0 ? 'disabled' : ''}>出库&lt;/button&gt;
-                                &lt;button class="btn btn-info btn-sm" onclick="viewLogs(${p.id})"&gt;查看记录&lt;/button&gt;
+                                <button class="btn btn-success btn-sm" onclick="openStockModal(${p.id}, 'IN')">入库</button>
+                                <button class="btn btn-warning btn-sm" onclick="openStockModal(${p.id}, 'OUT')" ${p.stock <= 0 ? 'disabled' : ''}>出库</button>
+                                <button class="btn btn-info btn-sm" onclick="viewLogs(${p.id})">查看记录</button>
                             
-                        &lt;/td&gt;
-                    &lt;/tr&gt;
+                        </td>
+                    </tr>
                 `;
             });
             tbody.innerHTML = html;
@@ -950,30 +950,30 @@ Product 2: 2026-06-26 出库 2台  管理员B
                 content.innerHTML = '暂无操作记录';
             } else {
                 let html = `
-                    &lt;table class="log-table"&gt;
-                        &lt;thead&gt;
-                            &lt;tr&gt;
-                                &lt;th&gt;操作类型&lt;/th&gt;
-                                &lt;th&gt;数量&lt;/th&gt;
-                                &lt;th&gt;操作人&lt;/th&gt;
-                                &lt;th&gt;操作时间&lt;/th&gt;
-                            &lt;/tr&gt;
-                        &lt;/thead&gt;
-                        &lt;tbody&gt;
+                    <table class="log-table">
+                        <thead>
+                            <tr>
+                                <th>操作类型</th>
+                                <th>数量</th>
+                                <th>操作人</th>
+                                <th>操作时间</th>
+                            </tr>
+                        </thead>
+                        <tbody>
                 `;
                 mockLogs.forEach(log => {
                     const typeLabel = log.type === 'IN' ? '📥 入库' : '📤 出库';
                     const typeClass = log.type === 'IN' ? 'log-type-in' : 'log-type-out';
                     html += `
-                        &lt;tr&gt;
-                            &lt;td&gt;${typeLabel}&lt;/td&gt;
-                            &lt;td&gt;${log.quantity}&lt;/td&gt;
-                            &lt;td&gt;${log.operator}&lt;/td&gt;
-                            &lt;td&gt;${log.time}&lt;/td&gt;
-                        &lt;/tr&gt;
+                        <tr>
+                            <td>${typeLabel}</td>
+                            <td>${log.quantity}</td>
+                            <td>${log.operator}</td>
+                            <td>${log.time}</td>
+                        </tr>
                     `;
                 });
-                html += '&lt;/tbody&gt;&lt;/table&gt;';
+                html += '</tbody></table>';
                 content.innerHTML = html;
             }
 
@@ -1011,8 +1011,8 @@ Product 2: 2026-06-26 出库 2台  管理员B
         window.submitStock = submitStock;
         window.viewLogs = viewLogs;
         window.closeModal = closeModal;
-    &lt;/script&gt;
+    </script>
 
-&lt;/body&gt;
-&lt;/html&gt;
+</body>
+</html>
 ```

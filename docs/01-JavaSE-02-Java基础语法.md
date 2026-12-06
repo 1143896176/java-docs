@@ -16,7 +16,6 @@ title: "02-Java基础语法"
 + 方法、方法重载、方法递归（掌握）
 + package 和 import（掌握）
 
-![](/images/95f67f0f8154959b.jpeg)
 
 # 本章内容详解
 ## 标识符(掌握)
@@ -39,7 +38,6 @@ Java中的标识符可以标识以下内容：
 
 以上是Java中常见的标识符，其中变量、方法、类、接口、枚举、注解和常量都是Java中的关键元素，而包和类型参数则是Java中的辅助元素。类型名称则是指Java中的基本类型和引用类型的名称，例如int、String、Object等。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 标识符命名规则
 Java中合法的标识符需要满足以下要求：
@@ -70,7 +68,6 @@ Java中合法的标识符需要满足以下要求：
 3. my-name（中间包含横线）
 4. MyClassName!（包含非法字符）
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 标识符命名规范
 1. 见名知意
@@ -97,7 +94,6 @@ Java中合法的标识符需要满足以下要求：
 12. $money
 13. 你好
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 关键字(理解)
 ### 什么是关键字
@@ -118,7 +114,6 @@ java中所有的关键字都是小写的。包括：
 
 abstract, assert, boolean, break, byte, case, catch, char, class, const, continue, default, do, double, else, enum, extends, final, finally, float, for, goto, if, implements, import, instanceof, int, interface, long, native, new, package, private, protected, public, return, short, static, strictfp, super, switch, synchronized, this, throw, throws, transient, try, void, volatile, while
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 字面量(理解)
 ### 什么是字面量
@@ -149,7 +144,6 @@ System.out.println(5 + "6" + 7);
 System.out.println(5 + (6 + "7")); // 添加小括号优先级较高
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 变量(掌握)
 ### 什么是变量
@@ -195,7 +189,6 @@ age = "30";
 
 编译器找到等号右边的数据，发现是String类型，然后发现age这个盒子只能存储int类型，类型不匹配，表示这种int盒子不能存放String类型的数据。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 变量的作用
 有这样一个需求：请用你当前所学知识，分别计算100和111、222、666、888、999的和，你该怎么编写代码？
@@ -266,7 +259,6 @@ System.out.println(π * r3 * r3);
 
 因此变量的出现可以提高程序的可读性。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 变量的声明、赋值、访问
 #### 变量的声明
@@ -318,7 +310,6 @@ age = "张三";
 int num = 200;
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### 变量的访问
 变量的访问不外乎包括两种情况：
@@ -347,7 +338,6 @@ int num2 = num1;
 int num3 = num1 + num2;
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 变量的小细节
 1. 变量必须先声明，再赋值，才能访问。
@@ -383,7 +373,6 @@ public static void main(String[] args){
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 变量的作用域
 #### 什么是变量作用域
@@ -395,7 +384,7 @@ public class MyClass {
     public static void main(String[] args){
         int i = 100;
         System.out.println(i);
-        for(int k = 0; k &lt; 10; i++){
+        for(int k = 0; k < 10; i++){
             int f = 100;
         }
         // 这里是无法访问f变量的
@@ -436,7 +425,6 @@ Java中的变量可以按照作用域的不同划分为以下几类：
     1. 静态变量：使用static关键字定义的变量。 
     2. 实例变量：没有使用static关键字定义的变量。 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 二进制(掌握)
 计算机底层只能识别二进制。计算机底层只识别二进制是因为计算机内部的电子元件只能识别两种状态，即开和关，或者高电平和低电平。二进制正好可以用两种状态来表示数字和字符，因此成为了计算机最基本的表示方法。在计算机内部，所有的数据都被转化为二进制形式进行处理和存储。虽然计算机可以通过不同的编程语言和程序来处理不同的数据类型和格式，但最终都需要将其转化为二进制形式才能被计算机底层识别和处理。
@@ -470,7 +458,6 @@ Java中的变量可以按照作用域的不同划分为以下几类：
 
 所以27的二进制数为11011。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### 二进制转换为十进制
 将二进制数每一位权值找出来，然后每个权值与对应二进制位相乘，最后将它们相加，即可得到十进制数。
@@ -504,7 +491,6 @@ Java中的变量可以按照作用域的不同划分为以下几类：
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 八进制与十六进制(了解)
 ### 什么是八进制
@@ -538,7 +524,6 @@ Java中的变量可以按照作用域的不同划分为以下几类：
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 什么是十六进制
 满十六进一。
@@ -574,7 +559,6 @@ Java中的变量可以按照作用域的不同划分为以下几类：
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 二进制与十六进制的转换
 #### 二进制转换为十六进制
@@ -622,7 +606,6 @@ Java中的变量可以按照作用域的不同划分为以下几类：
 
 A 对应的二进制数为 1010，F 对应的二进制数为 1111，因此 AF 对应的二进制数为 10101111。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 原码反码补码（掌握）
 ### byte与bit
@@ -647,7 +630,6 @@ byte（字节）是计算机存储和处理数据的基本单位，通常由8个
 
 在二进制当中，最高位表示符号位，0表示正数，1表示负数。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### 正数的原码反码补码
 正数的原码、反码和补码都是相同的。
@@ -675,7 +657,6 @@ byte（字节）是计算机存储和处理数据的基本单位，通常由8个
 #### -128的原码反码补码
 -128的原码为10000000，其反码为11111111，补码为10000000。注意，对于-128这个特殊的数，它的补码和原码相同。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 已知负数的补码怎么得到原码
 虽然计算机底层是采用补码的形式存储的，但最终显示给人类的时候是以原码的形式显示的。所以大家需要具备这个能力！！！
@@ -692,7 +673,6 @@ byte（字节）是计算机存储和处理数据的基本单位，通常由8个
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 数据类型(掌握)
 数据类型：决定了变量在内存中的空间大小。不同的数据类型，在内存中占用空间大小不同。
@@ -777,7 +757,6 @@ public class DefaultValue {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 整数型详解
 #### 整数型字面量的四种表示形式
@@ -821,7 +800,6 @@ long z = 2147483648;
 long z = 2147483648L;
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### 自动类型转换
 ![](/images/3ad3bc369ecc9267.jpeg)
@@ -847,7 +825,6 @@ short f = e;        // 将byte类型自动转换为short类型
 
 需要注意的是，自动类型转换只适用于基本数据类型之间的转换。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### 强制类型转换
 强制类型转换：Java中大容量是无法直接转换成小容量的。因为这种操作**可能**会导致精度损失，所以这种行为交给了程序员来决定，当然这种后果自然是程序员自己去承担。因此在代码中需要程序员自己亲手加上强制类型转换符，程序才能编译通过。
@@ -896,7 +873,6 @@ int类型的150的补码（150是正数：原码反码补码一样）：00000000
 
 因此int类型的150强转为byte类型之后，结果是-106
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### 当整数字面量没有超出byte的范围
 在Java中有这样一个规定，当整数型字面量没有超出byte的范围：可以直接赋值给byte类型的变量。
@@ -933,7 +909,6 @@ int c = a / b;
 System.out.println(c); // 3
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### 多种数据类型混合运算
 在Java中，多种数据类型混合运算时，各自先转换成容量最大的类型，再做运算。
@@ -984,7 +959,6 @@ byte x = (byte)a / b;
 
 这样还是编译报错，因为只是将a强转为byte了，b还是int。byte和int混合运算，结果还是int类型。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 浮点型详解
 浮点型类型包括：
@@ -1046,7 +1020,6 @@ double y = 123.34E-2; // 123.34 / 10的平方
 
 **从浮点型数据存储原理上可以看到，二进制中的指数位决定了数字呈指数级增大。因此float虽然是4个字节，但却可以表示比long更大的数值。因此float容量比long的容量大。**
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### 使用浮点数的注意事项
 计算机的二进制位有限，现实世界中有无限循环的数字，例如3.333333333333333333..........，因此计算机这种有限资源去存储无限数据是不可能的，所以浮点型数据在底层真实存储的时候都是采用近似值的方式存储的。尾数位越多精度越高。
@@ -1087,7 +1060,7 @@ if(z == 2.3){
 double x = 6.9;
 double y = 3.0;
 double z = x / y;
-if(z - 2.3 &lt; 0.000001){
+if(z - 2.3 < 0.000001){
     System.out.println("相等");
 }
 ```
@@ -1096,7 +1069,6 @@ if(z - 2.3 &lt; 0.000001){
 
 因此：如果有浮点型数据参与运算得出了结果，不要拿着这个结果和另一个数据进行“==”相等比较。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 字符型详解
 char：字符型，占用2个字节。取值范围0~65535。和short（-32768~32767）所表示的个数相同。但char可以表示更大的整数。
@@ -1134,7 +1106,6 @@ char c = '\u0000'; // 赋给 c 一个空字符
 
 **注意：空字符与空格字符完全是两码事。**
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### 转义字符
 Java 中的转义字符是一些在字符串中具有特殊含义的字符序列，它们以反斜线（\）开始。以下是 Java 中的一些常用转义字符：
@@ -1225,7 +1196,6 @@ How are you?
 
 乱码是指在字符编码和解码的过程中，由于编码和解码所采用的字符集不一致，或者编码和解码所采用的字符集不支持某些字符，导致最终显示的字符与原始字符不一致。为了避免乱码的问题，我们需要统一使用一个字符集，并且在进行字符编码和解码时要保持一致。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### 常见的字符编码
 常见的字符编码方式如下：
@@ -1307,7 +1277,6 @@ char c = '\u0041';
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### char参与的运算
 Java中允许将一个整数赋值给char类型变量，但这个整数会被当做ASCII码值来处理，例如：
@@ -1364,7 +1333,6 @@ short num = b + s + c;
 
 这里有一个结论需要记住：byte short char混合运算时，各自会先转换成int再做运算。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 布尔型详解
 #### 关于布尔型的值
@@ -1411,7 +1379,6 @@ if(gender){
 5. byte short char混合运算，各自先转换为int再做运算。
 6. 多种类型混合运算，各自先转换成容量最大的类型，再做运算。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 变量和数据类型的作业题
 1. 请定义合理的变量用来存储个人信息（姓名、年龄、性别、联系电话），并编写程序定义这些变量，给变量赋值，并打印输出。输出效果如下：
@@ -1447,7 +1414,6 @@ short s1 = 22;
 short x = b1 + s1;
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 运算符(掌握)
 ### 运算符总览及优先级
@@ -1522,7 +1488,6 @@ short x = b1 + s1;
 
 注意，优先级高的运算符会比优先级低的先执行，如果有多个操作符在同一个表达式中，则按照优先级解析。**在表达式中使用圆括号可以明确调整优先级**。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 算术运算符
 #### 算术运算符用法
@@ -1567,7 +1532,6 @@ y = -3;
 System.out.println(x % y); // 1
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### 自增/自减
 以自增为例讲解，自减自行研究。
@@ -1606,7 +1570,6 @@ System.out.println("i = " + i); // 11
 System.out.println("k = " + k); // 10
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### 接收用户键盘输入
 System.out.println()可以完成输出，怎么在控制台接收用户键盘输入呢？以下代码先照抄，后期学完面向对象就明白了：
@@ -1646,7 +1609,7 @@ public class ReadClass {
   public ReadClass();
     Code:
        0: aload_0
-       1: invokespecial #1                  // Method java/lang/Object."&lt;init&gt;":()V
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
        4: return
 
   public static void main(java.lang.String[]);
@@ -1699,7 +1662,7 @@ public class ReadClass {
   public ReadClass();
     Code:
        0: aload_0
-       1: invokespecial #1                  // Method java/lang/Object."&lt;init&gt;":()V
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
        4: return
 
   public static void main(java.lang.String[]);
@@ -1736,7 +1699,7 @@ public class ReadClass {
   public ReadClass();
     Code:
        0: aload_0
-       1: invokespecial #1                  // Method java/lang/Object."&lt;init&gt;":()V
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
        4: return
 
   public static void main(java.lang.String[]);
@@ -1750,7 +1713,6 @@ public class ReadClass {
 
 iinc指令：将局部变量表中第1个位置数据加1
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### 算术运算符相关作业题
 题目1：采用字节码解读的方式分析以下代码的区别
@@ -1809,7 +1771,6 @@ System.out.println(i);
 
 题目6：681分钟是多少个小时+多少分钟。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 关系运算符
 关系运算符又叫做比较运算符。包括：>、 >=、 <、 <=、 ==、 !=
@@ -1821,13 +1782,12 @@ int a = 10;
 int b = 10;
 System.out.println(a > b); // false
 System.out.println(a >= b); // true
-System.out.println(a &lt; b); // false
+System.out.println(a < b); // false
 System.out.println(a <= b); // true
 System.out.println(a == b); // true
 System.out.println(a != b); // false
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 逻辑运算符
 逻辑运算符：&（逻辑与）、 |（逻辑或）、 !（逻辑非）、^（逻辑异或）、 &&（短路与）、 ||（短路或）
@@ -1854,7 +1814,6 @@ System.out.println(a != b); // false
 
 虽然短路与&&效率高于逻辑与&，但逻辑与&也有用武之地，具体看需求是怎样的。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 按位运算符
 #### 按位运算符概述
@@ -1914,13 +1873,13 @@ b的二进制：00011001
 
 ```java
 int flag = 0;
-flag = flag | (1 <&lt; 1);
+flag = flag | (1 << 1);
 System.out.println(flag);
 
-flag = flag | (1 <&lt; 3);
+flag = flag | (1 << 3);
 System.out.println(flag);
 
-flag = flag | (1 <&lt; 5);
+flag = flag | (1 << 5);
 System.out.println(flag);
 ```
 
@@ -1972,7 +1931,7 @@ System.out.println(~100); // -101
 // 待清除数据
 int value = 0b01101101;
 // 需要清除第4个低位
-int flag = 1 <&lt; 3;  // 00001000  (它取反：11110111)
+int flag = 1 << 3;  // 00001000  (它取反：11110111)
 // 使用以下方式运算进行位清除
 int result = value & (~flag);
 System.out.println(result);
@@ -1993,7 +1952,7 @@ System.out.println(result);
 **应用一下**：如何将2快速变成8？
 
 ```java
-System.out.println(2 <&lt; 2);
+System.out.println(2 << 2);
 ```
 
 #### 右移 >>
@@ -2016,7 +1975,6 @@ System.out.println(2 <&lt; 2);
 2. 任意一个数字经过无符号右移之后，最终结果一定是非负数（0或正整数）
 3. 无符号右移运算符对溢出进行截断。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 赋值运算符
 赋值运算符包括：
@@ -2080,7 +2038,6 @@ System.out.println("最大值为：" + max);
 
 总的来说，条件运算符在 Java 中的使用相对简单，能够减少代码重复和代码量，常用于简单的条件处理和表达式值的判断。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 运算符作业题
 1. 编写 Java 代码，输入一个半径值，计算圆的面积和周长，并输出结果。注意：圆的面积公式为 pi * r * r，周长公式为 pi * 2 * r，其中 pi 取 3.14。
@@ -2137,7 +2094,7 @@ public class CheckConditions {
         int b = input.nextInt();
         int c = input.nextInt();
 
-        String result = (a > 0 && b &lt; 10 && c % 2 == 0) ? "三个条件都满足" : "不满足所有条件";
+        String result = (a > 0 && b < 10 && c % 2 == 0) ? "三个条件都满足" : "不满足所有条件";
         System.out.println(result);
     }
 }
@@ -2161,7 +2118,6 @@ public class LeapYear {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 控制语句(掌握)
 Java中的控制语句用于控制程序的执行流程，改变程序执行的次序。分为三大类：
@@ -2182,7 +2138,6 @@ Java中的控制语句用于控制程序的执行流程，改变程序执行的�
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 分支语句
 分支语句包括：
@@ -2306,7 +2261,6 @@ if (布尔表达式 1) {
 + 对于以上第2种和第4种，这两种写法是可以保证一定会有一个分支执行的。因为这两种写法都有else分支。
 + 对于以上第1种和第3种，这两种写法可能会没有分支执行。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### switch语句
 switch语句又叫做：**选择语句**。
@@ -2434,7 +2388,6 @@ switch(x){
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 循环语句
 当某代码片段需要频繁多次执行时，可以采用循环语句。循环语句包括：for、while、do-while
@@ -2539,13 +2492,13 @@ class DiamondPattern {
         int n = 5; // 上半部分的行数（包括中间行）
         
         // 打印上半部分（包括中间行）
-        for (int i = 0; i &lt; n; i++) {
+        for (int i = 0; i < n; i++) {
             // 打印前导空格
-            for (int j = 0; j &lt; i; j++) {
+            for (int j = 0; j < i; j++) {
                 System.out.print(" ");
             }
             // 打印星号
-            for (int k = 0; k &lt; 2 * (n - i) - 1; k++) {
+            for (int k = 0; k < 2 * (n - i) - 1; k++) {
                 System.out.print("*");
             }
             System.out.println();
@@ -2554,11 +2507,11 @@ class DiamondPattern {
         // 打印下半部分
         for (int i = n - 2; i >= 0; i--) {
             // 打印前导空格
-            for (int j = 0; j &lt; i; j++) {
+            for (int j = 0; j < i; j++) {
                 System.out.print(" ");
             }
             // 打印星号
-            for (int k = 0; k &lt; 2 * (n - i) - 1; k++) {
+            for (int k = 0; k < 2 * (n - i) - 1; k++) {
                 System.out.print("*");
             }
             System.out.println();
@@ -2617,7 +2570,7 @@ class NumberPyramid {
 class TwinPrimes {
     public static void main(String[] args) {
 		 int pre = 2;
-		 for(int num = 2; num &lt; 100; num++){
+		 for(int num = 2; num < 100; num++){
 			 boolean isPrime = true;
 			 for(int i = 2; i <= num / 2; i++){
 				if(num % i == 0){
@@ -2638,7 +2591,6 @@ class TwinPrimes {
 }
 ```
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### while循环
 语法格式：
@@ -2689,7 +2641,6 @@ while和for如何选择？
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### do while循环
 语法格式：
@@ -2715,7 +2666,6 @@ do while循环比较适合的场景是：先执行一次，后判断的场景。
 1. 求平均数：要求用户输入一组数字，用 -1 表示输入结束，使用 do-while 循环计算这些数字的平均数并输出。要使用一个计数器来记录输入的数字个数，遇到 -1 则终止输入并计算平均数。
 2. 翻转数字：要求用户输入一个正整数并使用 do-while 循环从最低位开始逐个输出每一位数字，实现数字的翻转。例如输入数字 123，则输出 321。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 跳转语句
 跳转语句包括三个：
@@ -2729,7 +2679,7 @@ do while循环比较适合的场景是：先执行一次，后判断的场景。
 
 ```java
 public static void main(String[] args){
-    for(int i = 0; i &lt; 10; i++){
+    for(int i = 0; i < 10; i++){
         if(i == 5){
             break;
         }
@@ -2745,8 +2695,8 @@ public static void main(String[] args){
 
 ```java
 public static void main(String[] args){
-    for(int k = 0; k &lt; 2; k++){
-        for(int i = 0; i &lt; 10; i++){
+    for(int k = 0; k < 2; k++){
+        for(int i = 0; i < 10; i++){
             if(i == 5){
                 break;
             }
@@ -2765,8 +2715,8 @@ public static void main(String[] args){
 
 ```java
 public static void main(String[] args){
-    for1:for(int k = 0; k &lt; 2; k++){
-        for2:for(int i = 0; i &lt; 10; i++){
+    for1:for(int k = 0; k < 2; k++){
+        for2:for(int i = 0; i < 10; i++){
             if(i == 5){
                 break for1;
             }
@@ -2779,14 +2729,13 @@ public static void main(String[] args){
 
 ![](/images/3bb62c0e998d2024.png)
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### continue
 可以通过continue和break的对比来学习continue语句。看以下两个程序：
 
 ```java
 public static void main(String[] args){
-    for(int i = 0; i &lt; 10; i++){
+    for(int i = 0; i < 10; i++){
         if(i == 5){
             break;
         }
@@ -2800,7 +2749,7 @@ public static void main(String[] args){
 
 ```java
 public static void main(String[] args){
-    for(int i = 0; i &lt; 10; i++){
+    for(int i = 0; i < 10; i++){
         if(i == 5){
             continue;
         }
@@ -2816,14 +2765,13 @@ public static void main(String[] args){
 
 continue语句也支持打标签的方式，例如：continue for1; 这里不再赘述，可以自行测试。
 
-![](/images/95f67f0f8154959b.jpeg)
 
 #### return
 return也可以通过与break语句的对比来进行学习。请看以下两段代码：
 
 ```java
 public static void main(String[] args){
-    for(int i = 0; i &lt; 10; i++){
+    for(int i = 0; i < 10; i++){
         if(i == 5){
             break;
         }
@@ -2837,7 +2785,7 @@ public static void main(String[] args){
 
 ```java
 public static void main(String[] args){
-    for(int i = 0; i &lt; 10; i++){
+    for(int i = 0; i < 10; i++){
         if(i == 5){
             return;
         }
@@ -2880,7 +2828,6 @@ public class HanxinPointSoldiersSimple {
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 方法(掌握)
 ### 方法的作用
@@ -2955,7 +2902,6 @@ Java中的方法具有以下作用：
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 方法的定义和调用
 语法格式：
@@ -2980,7 +2926,6 @@ Java中的方法具有以下作用：
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ### 方法执行时的内存变化
 方法只定义不调用是不会分配内存的，只是方法的字节码指令存储在元空间中。
@@ -3181,7 +3126,6 @@ public class RecursionTest02{
 
 
 
-![](/images/95f67f0f8154959b.jpeg)
 
 ## package 和 import
 ### package

@@ -296,61 +296,61 @@ Java系统架构的演变经历了从简单到复杂的过程，主要可以分�
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+    <modelVersion>4.0.0</modelVersion>
     
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
-        &lt;version&gt;3.5.0&lt;/version&gt;
-        &lt;relativePath/&gt; &lt;!-- lookup parent from repository --&gt;
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.0</version>
+        <relativePath/> <!-- lookup parent from repository -->
     
 
-    &lt;!--打包方式pom--&gt;
+    <!--打包方式pom-->
     pom
 
-    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
-    &lt;artifactId&gt;jike-cloud&lt;/artifactId&gt;
-    &lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
-    &lt;name&gt;jike-cloud&lt;/name&gt;
-    &lt;description&gt;jike-cloud&lt;/description&gt;
+    <groupId>com.jkweilai</groupId>
+    <artifactId>jike-cloud</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>jike-cloud</name>
+    <description>jike-cloud</description>
 
-    &lt;!--版本统一管理--&gt;
+    <!--版本统一管理-->
     
-        &lt;java.version&gt;21&lt;/java.version&gt;
+        <java.version>21</java.version>
         UTF-8
-        &lt;spring-cloud.version&gt;2025.0.0&lt;/spring-cloud.version&gt;
-        &lt;spring-cloud-alibaba.version&gt;2025.0.0.0&lt;/spring-cloud-alibaba.version&gt;
+        <spring-cloud.version>2025.0.0</spring-cloud.version>
+        <spring-cloud-alibaba.version>2025.0.0.0</spring-cloud-alibaba.version>
     
 
-    &lt;!--依赖统一管理：版本锁定--&gt;
-    &lt;dependencyManagement&gt;
-        &lt;dependencies&gt;
-            &lt;dependency&gt;
-                &lt;groupId&gt;org.springframework.cloud&lt;/groupId&gt;
-                &lt;artifactId&gt;spring-cloud-dependencies&lt;/artifactId&gt;
-                &lt;version&gt;${spring-cloud.version}&lt;/version&gt;
-                &lt;!-- 将spring-cloud-dependencies项目的dependencyManagement引入到当前项目中 --&gt;
-                &lt;type&gt;pom&lt;/type&gt;
-                &lt;scope&gt;import&lt;/scope&gt;
-            &lt;/dependency&gt;
-            &lt;dependency&gt;
-                &lt;groupId&gt;com.alibaba.cloud&lt;/groupId&gt;
-                &lt;artifactId&gt;spring-cloud-alibaba-dependencies&lt;/artifactId&gt;
-                &lt;version&gt;${spring-cloud-alibaba.version}&lt;/version&gt;
-                &lt;!-- 将spring-cloud-alibaba-dependencies项目的dependencyManagement引入到当前项目中 --&gt;
-                &lt;type&gt;pom&lt;/type&gt;
-                &lt;scope&gt;import&lt;/scope&gt;
-            &lt;/dependency&gt;
-        &lt;/dependencies&gt;
-    &lt;/dependencyManagement&gt;
+    <!--依赖统一管理：版本锁定-->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <!-- 将spring-cloud-dependencies项目的dependencyManagement引入到当前项目中 -->
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-alibaba-dependencies</artifactId>
+                <version>${spring-cloud-alibaba.version}</version>
+                <!-- 将spring-cloud-alibaba-dependencies项目的dependencyManagement引入到当前项目中 -->
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
-    &lt;build&gt;
+    <build>
         
             
-                &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-                &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
             
         
-    &lt;/build&gt;
+    </build>
 
 
 
@@ -374,21 +374,21 @@ Java系统架构的演变经历了从简单到复杂的过程，主要可以分�
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+    <modelVersion>4.0.0</modelVersion>
     
-        &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
-        &lt;artifactId&gt;jike-cloud&lt;/artifactId&gt;
-        &lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
+        <groupId>com.jkweilai</groupId>
+        <artifactId>jike-cloud</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
     
 
-    &lt;!--打包方式pom--&gt;
+    <!--打包方式pom-->
     pom
 
-    &lt;artifactId&gt;jike-services&lt;/artifactId&gt;
+    <artifactId>jike-services</artifactId>
 
     
-        &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
-        &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
         UTF-8
     
 
@@ -418,18 +418,18 @@ Maven 窗口的右上角有三个点，点击选择 Group Modules 以分组的�
 可以在 jike-services 模块中引入公共依赖，在 pom.xml 中添加以下配置：
 
 ```xml
-&lt;dependencies&gt;
-    &lt;!--注册中心/配置中心：服务注册与服务发现 Spring Cloud Alibaba Nacos--&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;com.alibaba.cloud&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-cloud-starter-alibaba-nacos-discovery&lt;/artifactId&gt;
-    &lt;/dependency&gt;
-    &lt;!--远程调用 Spring Cloud OpenFeign--&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;org.springframework.cloud&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-cloud-starter-openfeign&lt;/artifactId&gt;
-    &lt;/dependency&gt;
-&lt;/dependencies&gt;
+<dependencies>
+    <!--注册中心/配置中心：服务注册与服务发现 Spring Cloud Alibaba Nacos-->
+    <dependency>
+        <groupId>com.alibaba.cloud</groupId>
+        <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+    </dependency>
+    <!--远程调用 Spring Cloud OpenFeign-->
+    <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-openfeign</artifactId>
+    </dependency>
+</dependencies>
 ```
 
 

@@ -165,7 +165,7 @@ public class ArrayManager {
     
     public int getMax() {
         int max = data[0];
-        for(int i=1; i&lt;data.length; i++) {
+        for(int i=1; i<data.length; i++) {
             if(data[i] > max) max = data[i];
         }
         return max;
@@ -174,7 +174,7 @@ public class ArrayManager {
     /*
     public void printAverage() {
         int sum = 0;
-        for(int i=0; i&lt;this.data.length; i++) {
+        for(int i=0; i<this.data.length; i++) {
             sum += this.data[i];
         }
         double avg = (double)sum / this.data.length;
@@ -184,7 +184,7 @@ public class ArrayManager {
     
     public static void printAverage(ArrayManager am) {
         int sum = 0;
-        for(int i=0; i&lt;am.data.length; i++) {
+        for(int i=0; i<am.data.length; i++) {
             sum += am.data[i];
         }
         double avg = sum / am.data.length;
@@ -225,7 +225,7 @@ public class ArrayTest {
         // 随机生成一个长度为20的整数数组，元素范围[10, 99]（包含两端）
         Random r = new Random();
         int[] arr = new int[20];
-        for (int i = 0; i &lt; arr.length; i++) {
+        for (int i = 0; i < arr.length; i++) {
             int num = r.nextInt(90) + 10;
             arr[i] = num;
         }
@@ -245,7 +245,7 @@ public class ArrayTest {
             return;
         }
         // 数组不为null，并且长度也不是0，也不是1.
-        for (int i = 0; i &lt; arr.length / 2; i++) {
+        for (int i = 0; i < arr.length / 2; i++) {
             // 首尾交换位置
             // 首（arr[i]）
             // 尾（arr[arr.length - 1 - i]）
@@ -260,7 +260,7 @@ public class ArrayTest {
         // 从 arr 数组中获取质数
         int[] newArr = new int[arr.length];
         int index = 0;
-        for (int i = 0; i &lt; arr.length; i++) {
+        for (int i = 0; i < arr.length; i++) {
             if(isPrime(arr[i])){
                 newArr[index++] = arr[i];
             }
@@ -275,7 +275,7 @@ public class ArrayTest {
      * @return
      */
     public static boolean isPrime(int num){
-        if(num &lt; 2){
+        if(num < 2){
             return false;
         }
         // 程序执行到此处说明 num 是 >= 2
@@ -504,7 +504,7 @@ public class ShoppingCart {
      * @return 大于等于0则表示该商品存在，如果是-1表示该商品不存在。
      */
     private int hasProduct(Product p){
-        for (int i = 0; i &lt; items.length; i++) {
+        for (int i = 0; i < items.length; i++) {
             if(items[i] == null){
                 return -1;
             }
@@ -516,7 +516,7 @@ public class ShoppingCart {
     }
 
     private int hasProduct(int productId){
-        for (int i = 0; i &lt; items.length; i++) {
+        for (int i = 0; i < items.length; i++) {
             if(items[i] == null){
                 return -1;
             }
@@ -533,7 +533,7 @@ public class ShoppingCart {
      */
     public double getTotal(){
         double total = 0.0;
-        for (int i = 0; i &lt; itemCount; i++) {
+        for (int i = 0; i < itemCount; i++) {
             total += items[i].getTotalPrice();
         }
         return total;
@@ -545,7 +545,7 @@ public class ShoppingCart {
      */
     public void printCart(){
         System.out.println("购物车商品列表如下：");
-        for (int i = 0; i &lt; itemCount; i++) {
+        for (int i = 0; i < itemCount; i++) {
             System.out.println(items[i]);
         }
         System.out.println("总价：" + this.getTotal());
@@ -714,9 +714,9 @@ public class ArrayUtil {
     public static void sortByTotal(Student[] students){
         // 冒泡排序怎么写？
         /*int[] arr = {10, 20, 30, 50, 40, 9, 7};
-        for (int i = 0; i &lt; arr.length - 1; i++) {
-            for (int j = 0; j &lt; arr.length - i - 1; j++) {
-                if(arr[j] &lt; arr[j + 1]){
+        for (int i = 0; i < arr.length - 1; i++) {
+            for (int j = 0; j < arr.length - i - 1; j++) {
+                if(arr[j] < arr[j + 1]){
                     int temp = arr[j];
                     arr[j] = arr[j + 1];
                     arr[j + 1] = temp;
@@ -725,9 +725,9 @@ public class ArrayUtil {
         }
         System.out.println(Arrays.toString(arr));*/
 
-        for (int i = 0; i &lt; students.length - 1; i++) {
-            for (int j = 0; j &lt; students.length - i - 1; j++) {
-                if(students[j].compareTo(students[j + 1]) &lt; 0){
+        for (int i = 0; i < students.length - 1; i++) {
+            for (int j = 0; j < students.length - i - 1; j++) {
+                if(students[j].compareTo(students[j + 1]) < 0){
                     Student temp = students[j];
                     students[j] = students[j + 1];
                     students[j + 1] = temp;

@@ -324,13 +324,13 @@ GC Roots 是可达性分析的起点，主要包括以下几类：
 
 ```java
 public class Test {
-    private static List&lt;String&gt; staticList = new ArrayList<>();  // 静态变量引用 → GC Root
+    private static List<String> staticList = new ArrayList<>();  // 静态变量引用 → GC Root
 
     public static void main(String[] args) {
         String local1 = "hello";   // 局部变量引用 → GC Root
         String local2 = "world";   // 局部变量引用 → GC Root
 
-        List&lt;String&gt; localList = new ArrayList<>();  // 局部变量引用 → GC Root
+        List<String> localList = new ArrayList<>();  // 局部变量引用 → GC Root
 
         synchronized (localList) {
             // localList 被同步锁持有，它引用的对象也是 GC Root
@@ -595,7 +595,7 @@ import java.util.UUID;
 public class MemoryLeakDemo {
 
     // 静态集合，生命周期与JVM一致，持续持有对象引用
-    private static final List&lt;LeakObject&gt; LEAK_LIST = new ArrayList<>();
+    private static final List<LeakObject> LEAK_LIST = new ArrayList<>();
 
     public static void main(String[] args) {
         System.out.println("内存泄漏演示开始...");

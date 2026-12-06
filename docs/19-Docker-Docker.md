@@ -3,7 +3,6 @@ title: "Docker"
 ---
 
 # 初识Docker
-![](/images/95f67f0f8154959b.jpeg)
 
 ## Docker的出现背景
 在一个项目的开发过程中，我们通常会接触到不同的环境，例如：开发环境、测试环境、生产环境。
@@ -91,7 +90,6 @@ yum install -y docker-ce docker-ce-cli containerd.io
 ![](/images/4eb6aee1af5f7351.png)
 
 # Docker的架构
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 官方架构图
 ![](/images/5882b10d604b6eb7.png)
@@ -126,7 +124,6 @@ docker run -d mysql
 **第四步**：运行容器：启动容器内的 `mysql` 进程，对外提供服务。
 
 # 配置Docker镜像加速器
-![](/images/95f67f0f8154959b.jpeg)
 
 Docker默认从`Docker Hub`仓库上下载镜像，由于`Docker Hub`在国外，因此拉取镜像的速度较慢。怎么办？可以配置国内的镜像加速器。
 
@@ -134,7 +131,7 @@ Docker默认从`Docker Hub`仓库上下载镜像，由于`Docker Hub`在国外�
 ```shell
 sudo mkdir -p /etc/docker
 
-# <&lt; EOF 和 <<-'EOF' 的区别是：后者会去掉每一行开头的tab。
+# << EOF 和 <<-'EOF' 的区别是：后者会去掉每一行开头的tab。
 # 以下命令是将输入的内容写到daemon.json文件中：在这个文件中配置docker镜像加速器。
 sudo tee /etc/docker/daemon.json <<-'EOF'
 {
@@ -162,7 +159,6 @@ sudo systemctl restart docker
 目前来说这 **几个地址是可用的**。不可用的话，大家可以自行从网络上查找可用的镜像加速器。
 
 # Docker命令
-![](/images/95f67f0f8154959b.jpeg)
 
 ## Docker daemon相关命令
 ### 启动Docker服务
@@ -260,7 +256,7 @@ docker save -o redis_7.4.2.tar redis:7.4.2
 
 ### 将本地镜像导入到 docker 环境
 ```shell
-docker load &lt; redis_7.4.2.tar
+docker load < redis_7.4.2.tar
 
 # 万一load之后通过 docker images 显示不出来时，使用下面命令
 docker images -a
@@ -409,7 +405,6 @@ docker inspect 容器id或者容器名称
 ```
 
 # Docker容器的数据卷
-![](/images/95f67f0f8154959b.jpeg)
 
 数据卷可以理解为：**一个文件或者一个目录。**
 
@@ -558,7 +553,6 @@ docker run -it --name=c2 --volumes-from c3 centos:centos7.9.2009
 **注意：任何一个容器，只要该容器上挂载了数据卷，我们都可以称其为**`**数据卷容器**`**，只要是**`**数据卷容器**`**都可以被继承。**
 
 # Docker的应用部署
-![](/images/95f67f0f8154959b.jpeg)
 
 ## 创建一个自定义的 Docker 网络
 创建一个**自定义的Docker网络**，并为该网络指定IP地址范围。bridge类型。
@@ -821,7 +815,6 @@ docker logs 容器名字或者容器id
 ![](/images/3b3fd4a8e746f9e8.png)
 
 # Dockerfile
-![](/images/95f67f0f8154959b.jpeg)
 
 ## Docker镜像原理
 思考：
@@ -1055,7 +1048,7 @@ docker run -it --name=new_tomcat test_tomcat:1.0 /bin/bash
 
 ```shell
 FROM azul-zulu:21-jdk
-MAINTAINER laodu &lt;dujubin@126.com&gt;
+MAINTAINER laodu <dujubin@126.com>
 ADD hello-0.0.1-SNAPSHOT.jar app.jar
 CMD java -jar app.jar
 ```
@@ -1109,7 +1102,7 @@ docker run -id --name=app -p 8088:8080 app:latest
 
 ```shell
 FROM rockylinux:8
-MAINTAINER laodu &lt;dujubin@126.com&gt;
+MAINTAINER laodu <dujubin@126.com>
 
 RUN dnf install -y vim
 WORKDIR /root

@@ -537,13 +537,13 @@ POST /_analyze
 **在配置中引用：**
 
 ```xml
-&lt;entry key="ext_dict"&gt;my.dic&lt;/entry&gt;
+<entry key="ext_dict">my.dic</entry>
 ```
 
 **多个词典用分号隔开：**
 
 ```xml
-&lt;entry key="ext_dict"&gt;my.dic;other.dic&lt;/entry&gt;
+<entry key="ext_dict">my.dic;other.dic</entry>
 ```
 
 ****
@@ -557,7 +557,7 @@ POST /_analyze
 ```
 
 ```xml
-&lt;entry key="ext_stopwords"&gt;stopword.dic&lt;/entry&gt;
+<entry key="ext_stopwords">stopword.dic</entry>
 ```
 
 **然后重启 ES 服务，重新进行分词，看看拓展词典是否生效，拓展停用词词典是否生效。**
@@ -942,7 +942,7 @@ FROM
   (SELECT 0 AS N UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4
    UNION SELECT 5 UNION SELECT 6 UNION SELECT 7 UNION SELECT 8 UNION SELECT 9) b,
   (SELECT 0 AS N UNION SELECT 1 UNION SELECT 2) c
-WHERE a.N + b.N * 10 + c.N * 100 &lt; 230;
+WHERE a.N + b.N * 10 + c.N * 100 < 230;
 
 -- 4. 插入 230 条：每 3 条同一词根，后缀不同 => 组内相似、组间不重
 INSERT INTO `tb_house`
@@ -992,56 +992,56 @@ SELECT COUNT(*) AS total, COUNT(DISTINCT name) AS uniq_name FROM `tb_house`;
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+    <modelVersion>4.0.0</modelVersion>
     
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
-        &lt;version&gt;3.5.0&lt;/version&gt;
-        &lt;relativePath/&gt;
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.0</version>
+        <relativePath/>
     
-    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
-    &lt;artifactId&gt;house&lt;/artifactId&gt;
-    &lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
-    &lt;name&gt;house&lt;/name&gt;
-    &lt;description&gt;house&lt;/description&gt;
+    <groupId>com.jkweilai</groupId>
+    <artifactId>house</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>house</name>
+    <description>house</description>
     
-        &lt;java.version&gt;21&lt;/java.version&gt;
+        <java.version>21</java.version>
     
-    &lt;dependencies&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
-        &lt;/dependency&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;com.baomidou&lt;/groupId&gt;
-            &lt;artifactId&gt;mybatis-plus-spring-boot3-starter&lt;/artifactId&gt;
-            &lt;version&gt;3.5.11&lt;/version&gt;
-        &lt;/dependency&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;com.mysql&lt;/groupId&gt;
-            &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
-            &lt;scope&gt;runtime&lt;/scope&gt;
-        &lt;/dependency&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
-            &lt;artifactId&gt;lombok&lt;/artifactId&gt;
-            &lt;optional&gt;true&lt;/optional&gt;
-        &lt;/dependency&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
-            &lt;scope&gt;test&lt;/scope&gt;
-        &lt;/dependency&gt;
-    &lt;/dependencies&gt;
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+            <version>3.5.11</version>
+        </dependency>
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
 
-    &lt;build&gt;
+    <build>
         
             
-                &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-                &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
             
         
-    &lt;/build&gt;
+    </build>
 
 
 
@@ -1109,7 +1109,7 @@ package com.jkweilai.house.mapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.jkweilai.house.entity.House;
 
-public interface HouseMapper extends BaseMapper&lt;House&gt; {
+public interface HouseMapper extends BaseMapper<House> {
 }
 
 ```
@@ -1128,7 +1128,7 @@ package com.jkweilai.house.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.jkweilai.house.entity.House;
 
-public interface HouseService extends IService&lt;House&gt; {
+public interface HouseService extends IService<House> {
 }
 
 ```
@@ -1145,7 +1145,7 @@ import com.jkweilai.house.service.HouseService;
 import org.springframework.stereotype.Service;
 
 @Service
-public class HouseServiceImpl extends ServiceImpl&lt;HouseMapper, House&gt; implements HouseService {
+public class HouseServiceImpl extends ServiceImpl<HouseMapper, House> implements HouseService {
 }
 
 ```
@@ -1340,12 +1340,12 @@ PUT /houses
 **第一步：引入依赖**
 
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;co.elastic.clients&lt;/groupId&gt;
-    &lt;artifactId&gt;elasticsearch-java&lt;/artifactId&gt;
-    &lt;!--最后可以删除--&gt;
-    &lt;version&gt;8.19.21&lt;/version&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>co.elastic.clients</groupId>
+    <artifactId>elasticsearch-java</artifactId>
+    <!--最后可以删除-->
+    <version>8.19.21</version>
+</dependency>
 ```
 
 **第二步：覆盖默认的 ES 版本**
@@ -1610,7 +1610,7 @@ public class HouseDocumentTest {
 ```java
 @Test
 void getDoc() throws IOException {
-    GetResponse&lt;HouseDoc&gt; response = this.client
+    GetResponse<HouseDoc> response = this.client
             .get(g -> g.index("houses").id("1"), HouseDoc.class);
     HouseDoc houseDoc = response.source();
     System.out.println(houseDoc);
@@ -1623,8 +1623,8 @@ void getDoc() throws IOException {
 ```java
 @Test
 void updateDoc() throws IOException {
-    Map&lt;String, Object&gt; map = Map.of("name", "春天花园", "price", 600);
-    UpdateResponse&lt;HouseDoc&gt; response = this.client
+    Map<String, Object> map = Map.of("name", "春天花园", "price", 600);
+    UpdateResponse<HouseDoc> response = this.client
             .update(u -> u.index("houses").doc(map).id("1"), HouseDoc.class);
     System.out.println(response.result());
 }
@@ -1647,12 +1647,12 @@ void deleteDoc() throws IOException {
 ```java
 @Test
 void bulkDoc() throws IOException {
-    List&lt;House&gt; houseList = houseService.list();
+    List<House> houseList = houseService.list();
     int batchSize = 100;
 
-    for (int i = 0; i &lt; houseList.size(); i += batchSize) {
-        List&lt;House&gt; batch = houseList.subList(i, Math.min(i + batchSize, houseList.size()));
-        List&lt;BulkOperation&gt; bulkOperations = new ArrayList<>();
+    for (int i = 0; i < houseList.size(); i += batchSize) {
+        List<House> batch = houseList.subList(i, Math.min(i + batchSize, houseList.size()));
+        List<BulkOperation> bulkOperations = new ArrayList<>();
 
         for (House house : batch) {
             HouseDoc houseDoc = new HouseDoc(house);
@@ -2642,8 +2642,8 @@ GET /houses/_search
   "highlight": {
     "fields": {          // 指定要高亮的字段【可以指定多个，标题可以高亮、内容也可以高亮...】
       "FIELD": {         // 要执行高亮的字段名
-        "pre_tags": "&lt;em&gt;",   // 用来标记高亮字段的前置标签
-        "post_tags": "&lt;/em&gt;"  // 用来标记高亮字段的后置标签
+        "pre_tags": "<em>",   // 用来标记高亮字段的前置标签
+        "post_tags": "</em>"  // 用来标记高亮字段的后置标签
       }
     }
   }
@@ -2664,8 +2664,8 @@ GET /houses/_search
   "highlight": {
     "fields": {
       "name": {
-        "pre_tags": "&lt;em&gt;",
-        "post_tags": "&lt;/em&gt;"
+        "pre_tags": "<em>",
+        "post_tags": "</em>"
       }
     }
   }
@@ -2708,8 +2708,8 @@ GET /houses/_search
   "highlight": {
     "fields": {
       "name": {
-        "pre_tags": "&lt;em&gt;",
-        "post_tags": "&lt;/em&gt;"
+        "pre_tags": "<em>",
+        "post_tags": "</em>"
       }
     }
   }
@@ -2731,8 +2731,8 @@ GET /houses/_search
   "highlight": {
     "fields": {
       "name": {
-        "pre_tags": "&lt;em&gt;",
-        "post_tags": "&lt;/em&gt;"
+        "pre_tags": "<em>",
+        "post_tags": "</em>"
       }
     },
     "require_field_match": "false"
@@ -2768,8 +2768,8 @@ GET /houses/_search
   "highlight": {
     "fields": {
       "name": {
-        "pre_tags": "&lt;em&gt;",
-        "post_tags": "&lt;/em&gt;"
+        "pre_tags": "<em>",
+        "post_tags": "</em>"
       }
     }
   }
@@ -2788,15 +2788,15 @@ GET /houses/_search
 @Test
 void test01() throws Exception {
     // 查询
-    SearchResponse&lt;HouseDoc&gt; response = client.search(s -> s.index("houses")
+    SearchResponse<HouseDoc> response = client.search(s -> s.index("houses")
                                                       .query(q -> q.matchAll(m -> m)), 
                                                       HouseDoc.class);
     // 处理查询结果
-    HitsMetadata&lt;HouseDoc&gt; hitsMetadata = response.hits();
+    HitsMetadata<HouseDoc> hitsMetadata = response.hits();
     // 获取命中总条数
     System.out.println("命中总条数：" + hitsMetadata.total());
     // 获取命中的数据
-    List&lt;Hit&lt;HouseDoc&gt;> hits = hitsMetadata.hits();
+    List<Hit<HouseDoc>> hits = hitsMetadata.hits();
     hits.forEach(hit -> {
         HouseDoc houseDoc = hit.source();
         System.out.println(houseDoc);
@@ -2834,7 +2834,7 @@ GET /houses/_search
 新版 Java 客户端用 Builder 模式。每层 `{}` 就是一个 Builder，Lambda 参数就是这个 Builder。
 
 ```java
-SearchResponse&lt;HouseDoc&gt; response = client.search(
+SearchResponse<HouseDoc> response = client.search(
     s -> s.index("houses")           // s = 最外层 Builder
           .query(q -> q              // q = query 那层 Builder
               .matchAll(m -> m)),    // m = match_all 那层 Builder
@@ -2900,15 +2900,15 @@ GET /houses/_search
 ```java
 @Test
 void test02() throws Exception {
-    SearchResponse&lt;HouseDoc&gt; response = client.search(s -> s.index("houses")
+    SearchResponse<HouseDoc> response = client.search(s -> s.index("houses")
                                                       .query(q -> q.match(m -> m.field("name").query("阳光花园"))), 
                                                       HouseDoc.class);
     // 处理查询结果
-    HitsMetadata&lt;HouseDoc&gt; hitsMetadata = response.hits();
+    HitsMetadata<HouseDoc> hitsMetadata = response.hits();
     // 获取命中总条数
     System.out.println("命中总条数：" + hitsMetadata.total());
     // 获取命中的数据
-    List&lt;Hit&lt;HouseDoc&gt;> hits = hitsMetadata.hits();
+    List<Hit<HouseDoc>> hits = hitsMetadata.hits();
     hits.forEach(hit -> {
         HouseDoc houseDoc = hit.source();
         System.out.println(houseDoc);
@@ -2942,15 +2942,15 @@ GET /houses/_search
 ```java
 @Test
 void test03() throws Exception {
-    SearchResponse&lt;HouseDoc&gt; response = client.search(s -> s.index("houses")
+    SearchResponse<HouseDoc> response = client.search(s -> s.index("houses")
             .query(q -> q.multiMatch(m -> m.query("中粮城市之光").fields("brand", "name"))), 
             HouseDoc.class);
     // 处理查询结果
-    HitsMetadata&lt;HouseDoc&gt; hitsMetadata = response.hits();
+    HitsMetadata<HouseDoc> hitsMetadata = response.hits();
     // 获取命中总条数
     System.out.println("命中总条数：" + hitsMetadata.total());
     // 获取命中的数据
-    List&lt;Hit&lt;HouseDoc&gt;> hits = hitsMetadata.hits();
+    List<Hit<HouseDoc>> hits = hitsMetadata.hits();
     hits.forEach(hit -> {
         HouseDoc houseDoc = hit.source();
         System.out.println(houseDoc);
@@ -2977,15 +2977,15 @@ GET /houses/_search
 ```java
 @Test
 void test04() throws Exception {
-    SearchResponse&lt;HouseDoc&gt; response = client.search(s -> s.index("houses")
+    SearchResponse<HouseDoc> response = client.search(s -> s.index("houses")
             .query(q -> q.term(t -> t.field("city").value("杭州"))),
             HouseDoc.class);
     // 处理查询结果
-    HitsMetadata&lt;HouseDoc&gt; hitsMetadata = response.hits();
+    HitsMetadata<HouseDoc> hitsMetadata = response.hits();
     // 获取命中总条数
     System.out.println("命中总条数：" + hitsMetadata.total());
     // 获取命中的数据
-    List&lt;Hit&lt;HouseDoc&gt;> hits = hitsMetadata.hits();
+    List<Hit<HouseDoc>> hits = hitsMetadata.hits();
     hits.forEach(hit -> {
         HouseDoc houseDoc = hit.source();
         System.out.println(houseDoc);
@@ -3015,15 +3015,15 @@ GET /houses/_search
 ```java
 @Test
 void test05() throws Exception {
-    SearchResponse&lt;HouseDoc&gt; response = client.search(s -> s.index("houses")
+    SearchResponse<HouseDoc> response = client.search(s -> s.index("houses")
             .query(q -> q.range(r -> r.number(n -> n.field("price").gte(400.0).lte(410.0)))), 
             HouseDoc.class);
     // 处理查询结果
-    HitsMetadata&lt;HouseDoc&gt; hitsMetadata = response.hits();
+    HitsMetadata<HouseDoc> hitsMetadata = response.hits();
     // 获取命中总条数
     System.out.println("命中总条数：" + hitsMetadata.total());
     // 获取命中的数据
-    List&lt;Hit&lt;HouseDoc&gt;> hits = hitsMetadata.hits();
+    List<Hit<HouseDoc>> hits = hitsMetadata.hits();
     hits.forEach(hit -> {
         HouseDoc houseDoc = hit.source();
         System.out.println(houseDoc);
@@ -3067,16 +3067,16 @@ GET /houses/_search
 ```java
 @Test
 void test06() throws Exception {
-    SearchResponse&lt;HouseDoc&gt; response = client.search(s -> s.index("houses")
+    SearchResponse<HouseDoc> response = client.search(s -> s.index("houses")
             .query(q -> q.bool(b -> b.must(q1 -> q1.term(t -> t.field("city").value("杭州")))
                     .filter(q1 -> q1.range(r -> r.number(n -> n.field("price").lte(300.0)))))),
             HouseDoc.class);
     // 处理查询结果
-    HitsMetadata&lt;HouseDoc&gt; hitsMetadata = response.hits();
+    HitsMetadata<HouseDoc> hitsMetadata = response.hits();
     // 获取命中总条数
     System.out.println("命中总条数：" + hitsMetadata.total());
     // 获取命中的数据
-    List&lt;Hit&lt;HouseDoc&gt;> hits = hitsMetadata.hits();
+    List<Hit<HouseDoc>> hits = hitsMetadata.hits();
     hits.forEach(hit -> {
         HouseDoc houseDoc = hit.source();
         System.out.println(houseDoc);
@@ -3110,16 +3110,16 @@ GET /houses/_search
 ```java
 @Test
 void test07() throws Exception {
-    SearchResponse&lt;HouseDoc&gt; response = client.search(s -> s.index("houses")
+    SearchResponse<HouseDoc> response = client.search(s -> s.index("houses")
             .query(q -> q.matchAll(m -> m))
             .from(0).size(5)
             .sort(o -> o.field(f -> f.field("price").order(SortOrder.Asc))), HouseDoc.class);
     // 处理查询结果
-    HitsMetadata&lt;HouseDoc&gt; hitsMetadata = response.hits();
+    HitsMetadata<HouseDoc> hitsMetadata = response.hits();
     // 获取命中总条数
     System.out.println("命中总条数：" + hitsMetadata.total());
     // 获取命中的数据
-    List&lt;Hit&lt;HouseDoc&gt;> hits = hitsMetadata.hits();
+    List<Hit<HouseDoc>> hits = hitsMetadata.hits();
     hits.forEach(hit -> {
         HouseDoc houseDoc = hit.source();
         System.out.println(houseDoc);
@@ -3155,22 +3155,22 @@ GET /houses/_search
 ```java
 @Test
 void test08() throws Exception {
-    SearchResponse&lt;HouseDoc&gt; response = client.search(s -> s.index("houses")
+    SearchResponse<HouseDoc> response = client.search(s -> s.index("houses")
             .query(q -> q.match(m -> m.field("all").query("金色家园")))
             .highlight(h -> h.fields("name", hf -> hf.requireFieldMatch(false))), 
             HouseDoc.class);
     // 处理查询结果
-    HitsMetadata&lt;HouseDoc&gt; hitsMetadata = response.hits();
+    HitsMetadata<HouseDoc> hitsMetadata = response.hits();
     // 获取命中总条数
     System.out.println("命中总条数：" + hitsMetadata.total());
     // 获取命中的数据
-    List&lt;Hit&lt;HouseDoc&gt;> hits = hitsMetadata.hits();
+    List<Hit<HouseDoc>> hits = hitsMetadata.hits();
 
     hits.forEach(hit -> {
         HouseDoc houseDoc = hit.source();
-        Map&lt;String, List&lt;String&gt;> highlight = hit.highlight();
+        Map<String, List<String>> highlight = hit.highlight();
         if(CollectionUtils.isNotEmpty(highlight)) {
-            List&lt;String&gt; list = highlight.get("name");
+            List<String> list = highlight.get("name");
             if(CollectionUtils.isNotEmpty(list)) {
                 String name = list.getFirst();
                 if(houseDoc != null) {
@@ -3457,16 +3457,16 @@ GET /houses/_search
 ```java
 @Test
 void test09() throws Exception {
-    SearchResponse&lt;HouseDoc&gt; response = client.search(s -> s.index("houses")
+    SearchResponse<HouseDoc> response = client.search(s -> s.index("houses")
             .size(0)
             .aggregations("cityAgg", a -> a.terms(t -> t.field("city").size(3))),
             HouseDoc.class);
     // 处理查询结果
-    Map&lt;String, Aggregate&gt; aggregations = response.aggregations();
+    Map<String, Aggregate> aggregations = response.aggregations();
     Aggregate cityAgg = aggregations.get("cityAgg");
     StringTermsAggregate sterms = cityAgg.sterms();
-    Buckets&lt;StringTermsBucket&gt; buckets = sterms.buckets();
-    List&lt;StringTermsBucket&gt; array = buckets.array();
+    Buckets<StringTermsBucket> buckets = sterms.buckets();
+    List<StringTermsBucket> array = buckets.array();
     array.forEach(bucket -> {
         System.out.println("key: " + bucket.key().stringValue());
         System.out.println("doc_count:" + bucket.docCount());
@@ -3528,7 +3528,7 @@ GET /houses/_search
 ```java
 @Test
 void test10() throws Exception {
-    SearchResponse&lt;HouseDoc&gt; response = client.search(s -> s.index("houses")
+    SearchResponse<HouseDoc> response = client.search(s -> s.index("houses")
                     .size(0)
                     .aggregations("cityAgg",  a -> a.terms(t -> t.field("city").size(3)))
                     .aggregations("brandAgg", a -> a.terms(t -> t.field("brand").size(3)))
@@ -3536,12 +3536,12 @@ void test10() throws Exception {
             HouseDoc.class);
 
     // 处理查询结果
-    Map&lt;String, Aggregate&gt; aggregations = response.aggregations();
+    Map<String, Aggregate> aggregations = response.aggregations();
 
     // ---- 1. 城市聚合 ----
     Aggregate cityAgg = aggregations.get("cityAgg");
     StringTermsAggregate cityTerms = cityAgg.sterms();
-    List&lt;StringTermsBucket&gt; cityBuckets = cityTerms.buckets().array();
+    List<StringTermsBucket> cityBuckets = cityTerms.buckets().array();
     System.out.println("=== 城市 ===");
     cityBuckets.forEach(bucket -> {
         System.out.println("key: " + bucket.key().stringValue());
@@ -3551,7 +3551,7 @@ void test10() throws Exception {
     // ---- 2. 品牌聚合 ----
     Aggregate brandAgg = aggregations.get("brandAgg");
     StringTermsAggregate brandTerms = brandAgg.sterms();
-    List&lt;StringTermsBucket&gt; brandBuckets = brandTerms.buckets().array();
+    List<StringTermsBucket> brandBuckets = brandTerms.buckets().array();
     System.out.println("=== 品牌 ===");
     brandBuckets.forEach(bucket -> {
         System.out.println("key: " + bucket.key().stringValue());
@@ -3561,7 +3561,7 @@ void test10() throws Exception {
     // ---- 3. 星级聚合 ----
     Aggregate starAgg = aggregations.get("starAgg");
     StringTermsAggregate starTerms = starAgg.sterms();
-    List&lt;StringTermsBucket&gt; starBuckets = starTerms.buckets().array();
+    List<StringTermsBucket> starBuckets = starTerms.buckets().array();
     System.out.println("=== 星级 ===");
     starBuckets.forEach(bucket -> {
         System.out.println("key: " + bucket.key().stringValue());
@@ -4125,7 +4125,7 @@ public class HouseDoc {
     private String location;
     private String pic;
     // 添加的属性
-    private List&lt;String&gt; suggestion;
+    private List<String> suggestion;
 
     public HouseDoc(House house) {
         this.id = house.getId();
@@ -4178,16 +4178,16 @@ GET /houses/_search
 ```java
 @Test
 void test11() throws Exception {
-    SearchResponse&lt;HouseDoc&gt; response = client.search(s -> s.index("houses")
+    SearchResponse<HouseDoc> response = client.search(s -> s.index("houses")
             .suggest(suggest -> suggest.suggesters("title_suggest", fs -> fs.text("ljz")
                     .completion(cs -> cs.field("suggestion").skipDuplicates(true).size(10)))),
             HouseDoc.class);
 
-    Map&lt;String, List&lt;Suggestion&lt;HouseDoc&gt;>> suggest = response.suggest();
-    List&lt;Suggestion&lt;HouseDoc&gt;> titleSuggest = suggest.get("title_suggest");
+    Map<String, List<Suggestion<HouseDoc>>> suggest = response.suggest();
+    List<Suggestion<HouseDoc>> titleSuggest = suggest.get("title_suggest");
     titleSuggest.forEach(suggestion -> {
-        CompletionSuggest&lt;HouseDoc&gt; completion = suggestion.completion();
-        List&lt;CompletionSuggestOption&lt;HouseDoc&gt;> options = completion.options();
+        CompletionSuggest<HouseDoc> completion = suggestion.completion();
+        List<CompletionSuggestOption<HouseDoc>> options = completion.options();
         options.forEach(option -> {
             System.out.println(option.text());
         });
@@ -4268,60 +4268,60 @@ docker run -d --name mq \
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+    <modelVersion>4.0.0</modelVersion>
     
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
-        &lt;version&gt;3.5.0&lt;/version&gt;
-        &lt;relativePath/&gt;
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.0</version>
+        <relativePath/>
     
-    &lt;groupId&gt;com.example&lt;/groupId&gt;
-    &lt;artifactId&gt;house-admin&lt;/artifactId&gt;
-    &lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
-    &lt;name&gt;house-admin&lt;/name&gt;
-    &lt;description&gt;house-admin&lt;/description&gt;
+    <groupId>com.example</groupId>
+    <artifactId>house-admin</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>house-admin</name>
+    <description>house-admin</description>
     
-        &lt;java.version&gt;21&lt;/java.version&gt;
+        <java.version>21</java.version>
     
-    &lt;dependencies&gt;
-        &lt;!-- Web --&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
-        &lt;/dependency&gt;
-        &lt;!-- MyBatis-Plus --&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;com.baomidou&lt;/groupId&gt;
-            &lt;artifactId&gt;mybatis-plus-spring-boot3-starter&lt;/artifactId&gt;
-            &lt;version&gt;3.5.5&lt;/version&gt;
-        &lt;/dependency&gt;
-        &lt;!-- MySQL 驱动 --&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;com.mysql&lt;/groupId&gt;
-            &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
-            &lt;scope&gt;runtime&lt;/scope&gt;
-        &lt;/dependency&gt;
-        &lt;!-- RabbitMQ --&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-amqp&lt;/artifactId&gt;
-        &lt;/dependency&gt;
-        &lt;!-- Lombok --&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
-            &lt;artifactId&gt;lombok&lt;/artifactId&gt;
-            &lt;optional&gt;true&lt;/optional&gt;
-        &lt;/dependency&gt;
-    &lt;/dependencies&gt;
+    <dependencies>
+        <!-- Web -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <!-- MyBatis-Plus -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+            <version>3.5.5</version>
+        </dependency>
+        <!-- MySQL 驱动 -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- RabbitMQ -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-amqp</artifactId>
+        </dependency>
+        <!-- Lombok -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
 
-    &lt;build&gt;
+    <build>
         
             
-                &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-                &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
             
         
-    &lt;/build&gt;
+    </build>
 
 
 
@@ -4438,7 +4438,7 @@ package com.example.houseadmin.mapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.example.houseadmin.entity.House;
 
-public interface HouseMapper extends BaseMapper&lt;House&gt; {
+public interface HouseMapper extends BaseMapper<House> {
 }
 ```
 
@@ -4451,7 +4451,7 @@ package com.example.houseadmin.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.example.houseadmin.entity.House;
 
-public interface HouseService extends IService&lt;House&gt; {
+public interface HouseService extends IService<House> {
 
     boolean addHouse(House house);
 
@@ -4483,7 +4483,7 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 
 @Service
 @RequiredArgsConstructor
-public class HouseServiceImpl extends ServiceImpl&lt;HouseMapper, House&gt; implements HouseService {
+public class HouseServiceImpl extends ServiceImpl<HouseMapper, House> implements HouseService {
 
     private final RabbitTemplate rabbitTemplate;
 
@@ -4679,59 +4679,59 @@ GET http://localhost:8081/house/1
 ```xml
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+    <modelVersion>4.0.0</modelVersion>
     
-        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-        &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
-        &lt;version&gt;3.5.0&lt;/version&gt;
-        &lt;relativePath/&gt;
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.0</version>
+        <relativePath/>
     
-    &lt;groupId&gt;com.example&lt;/groupId&gt;
-    &lt;artifactId&gt;house-demo&lt;/artifactId&gt;
-    &lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
-    &lt;name&gt;house-demo&lt;/name&gt;
-    &lt;description&gt;house-demo&lt;/description&gt;
+    <groupId>com.example</groupId>
+    <artifactId>house-demo</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>house-demo</name>
+    <description>house-demo</description>
     
-        &lt;java.version&gt;21&lt;/java.version&gt;
+        <java.version>21</java.version>
     
-    &lt;dependencies&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
-        &lt;/dependency&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;com.baomidou&lt;/groupId&gt;
-            &lt;artifactId&gt;mybatis-plus-spring-boot3-starter&lt;/artifactId&gt;
-            &lt;version&gt;3.5.5&lt;/version&gt;
-        &lt;/dependency&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;com.mysql&lt;/groupId&gt;
-            &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
-            &lt;scope&gt;runtime&lt;/scope&gt;
-        &lt;/dependency&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-amqp&lt;/artifactId&gt;
-        &lt;/dependency&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-data-elasticsearch&lt;/artifactId&gt;
-        &lt;/dependency&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
-            &lt;artifactId&gt;lombok&lt;/artifactId&gt;
-            &lt;optional&gt;true&lt;/optional&gt;
-        &lt;/dependency&gt;
-    &lt;/dependencies&gt;
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+            <version>3.5.5</version>
+        </dependency>
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-amqp</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-elasticsearch</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
 
-    &lt;build&gt;
+    <build>
         
             
-                &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-                &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
             
         
-    &lt;/build&gt;
+    </build>
 
 
 
@@ -4952,7 +4952,7 @@ public class HouseDoc {
     private String location;
     private String pic;
     private String all;
-    private List&lt;String&gt; suggestion;
+    private List<String> suggestion;
 }
 ```
 
@@ -4967,7 +4967,7 @@ import com.example.housedemo.entity.House;
 import org.apache.ibatis.annotations.Mapper;
 
 @Mapper
-public interface HouseMapper extends BaseMapper&lt;House&gt; {
+public interface HouseMapper extends BaseMapper<House> {
 }
 ```
 
@@ -5090,7 +5090,7 @@ public interface HouseSearchService {
     /**
      * 根据关键字搜索房屋（匹配 name、brand、business）
      */
-    List&lt;HouseDoc&gt; searchByKeyword(String keyword);
+    List<HouseDoc> searchByKeyword(String keyword);
 }
 ```
 
@@ -5121,10 +5121,10 @@ public class HouseSearchServiceImpl implements HouseSearchService {
     private final ElasticsearchClient client;
 
     @Override
-    public List&lt;HouseDoc&gt; searchByKeyword(String keyword) {
-        List&lt;HouseDoc&gt; result = new ArrayList<>();
+    public List<HouseDoc> searchByKeyword(String keyword) {
+        List<HouseDoc> result = new ArrayList<>();
         try {
-            SearchResponse&lt;HouseDoc&gt; response = client.search(s -> s
+            SearchResponse<HouseDoc> response = client.search(s -> s
                             .index("houses")
                             .query(q -> q
                                     .multiMatch(m -> m
@@ -5135,7 +5135,7 @@ public class HouseSearchServiceImpl implements HouseSearchService {
                     HouseDoc.class
             );
 
-            for (Hit&lt;HouseDoc&gt; hit : response.hits().hits()) {
+            for (Hit<HouseDoc> hit : response.hits().hits()) {
                 result.add(hit.source());
             }
         } catch (IOException e) {
@@ -5174,7 +5174,7 @@ public class HouseSearchController {
      * GET /search?keyword=阳光
      */
     @GetMapping
-    public List&lt;HouseDoc&gt; search(@RequestParam("keyword") String keyword) {
+    public List<HouseDoc> search(@RequestParam("keyword") String keyword) {
         return houseSearchService.searchByKeyword(keyword);
     }
 }

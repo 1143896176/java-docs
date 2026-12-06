@@ -119,28 +119,28 @@ INSERT INTO student (student_no, name, gender, age, major, class_name, create_ti
 
 ### 3.2 页面布局参考
 ```vue
-&lt;template&gt;
+<template>
   
-    &lt;!-- 搜索框 --&gt;
+    <!-- 搜索框 -->
     
-      &lt;el-input v-model="queryParams.name" placeholder="请输入姓名" /&gt;
-      &lt;el-input v-model="queryParams.major" placeholder="请输入专业" /&gt;
-      &lt;el-button type="primary" @click="handleSearch"&gt;搜索&lt;/el-button&gt;
+      <el-input v-model="queryParams.name" placeholder="请输入姓名" />
+      <el-input v-model="queryParams.major" placeholder="请输入专业" />
+      <el-button type="primary" @click="handleSearch">搜索</el-button>
     
     
-    &lt;!-- 学生表格 --&gt;
-    &lt;el-table :data="studentList" border style="width: 100%"&gt;
-      &lt;el-table-column prop="studentNo" label="学号" width="120" /&gt;
-      &lt;el-table-column prop="name" label="姓名" width="100" /&gt;
-      &lt;el-table-column prop="gender" label="性别" width="80" /&gt;
-      &lt;el-table-column prop="age" label="年龄" width="80" /&gt;
-      &lt;el-table-column prop="major" label="专业" /&gt;
-      &lt;el-table-column prop="className" label="班级" /&gt;
-      &lt;el-table-column prop="createTime" label="创建时间" width="180" /&gt;
-    &lt;/el-table&gt;
+    <!-- 学生表格 -->
+    <el-table :data="studentList" border style="width: 100%">
+      <el-table-column prop="studentNo" label="学号" width="120" />
+      <el-table-column prop="name" label="姓名" width="100" />
+      <el-table-column prop="gender" label="性别" width="80" />
+      <el-table-column prop="age" label="年龄" width="80" />
+      <el-table-column prop="major" label="专业" />
+      <el-table-column prop="className" label="班级" />
+      <el-table-column prop="createTime" label="创建时间" width="180" />
+    </el-table>
     
-    &lt;!-- 分页 --&gt;
-    &lt;el-pagination
+    <!-- 分页 -->
+    <el-pagination
       v-model:current-page="queryParams.pageNum"
       v-model:page-size="queryParams.pageSize"
       :total="total"
@@ -149,7 +149,7 @@ INSERT INTO student (student_no, name, gender, age, major, class_name, create_ti
       layout="total, sizes, prev, pager, next, jumper"
     />
   
-&lt;/template&gt;
+</template>
 
 ```
 
