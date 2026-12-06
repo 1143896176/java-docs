@@ -3,6 +3,8 @@ title: "XML和JSON"
 ---
 
 # XML 概述
+![](/images/95f67f0f8154959b.jpeg)
+
 XML（eXtensible Markup Language，可扩展标记语言）是一种用于存储和传输数据的标记语言，由万维网联盟（W3C）于1998年推出。
 
 ## 基本概念
@@ -19,13 +21,13 @@ XML（eXtensible Markup Language，可扩展标记语言）是一种用于存储
 
 ## 基本语法规则
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<rootElement>
-  <childElement attribute="value">
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;rootElement&gt;
+  &lt;childElement attribute="value"&gt;
     Content text
-  </childElement>
-  <emptyElement/>
-</rootElement>
+  &lt;/childElement&gt;
+  &lt;emptyElement/&gt;
+&lt;/rootElement&gt;
 ```
 
 1. 必须有且只有一个根元素
@@ -38,7 +40,7 @@ XML（eXtensible Markup Language，可扩展标记语言）是一种用于存储
 以下是一个完整的声明：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+&lt;?xml version="1.0" encoding="UTF-8" standalone="yes"?&gt;
 ```
 
 | **属性** | **说明** | **是否可选** |
@@ -64,6 +66,8 @@ XML（eXtensible Markup Language，可扩展标记语言）是一种用于存储
 + 用作协议（如 SOAP 协议）
 
 # XML 约束
+![](/images/95f67f0f8154959b.jpeg)
+
 ## DTD
 DTD（Document Type Definition）是XML文档的一种模式定义方式，它定义了XML文档的结构和合法元素。DTD可以确保XML文档遵循预定义的结构和规则。
 
@@ -74,8 +78,8 @@ DTD（Document Type Definition）是XML文档的一种模式定义方式，它�
 
 ### 内嵌DTD的XML文档示例
 ```xml
-<?xml version="1.0"?>
-<!DOCTYPE 书店 [
+&lt;?xml version="1.0"?&gt;
+&lt;!DOCTYPE 书店 [
   <!ELEMENT 书店 (书+)>
   <!ELEMENT 书 (书名, 作者, 价格)>
   <!ELEMENT 书名 (#PCDATA)>
@@ -83,13 +87,13 @@ DTD（Document Type Definition）是XML文档的一种模式定义方式，它�
   <!ELEMENT 价格 (#PCDATA)>
   <!ATTLIST 书 类别 CDATA #REQUIRED>
 ]>
-<书店>
-  <书 类别="小说">
-    <书名>XML入门</书名>
-    <作者>张三</作者>
-    <价格>30.00</价格>
-  </书>
-</书店>
+&lt;书店&gt;
+  &lt;书 类别="小说"&gt;
+    &lt;书名&gt;XML入门&lt;/书名&gt;
+    &lt;作者&gt;张三&lt;/作者&gt;
+    &lt;价格&gt;30.00&lt;/价格&gt;
+  &lt;/书&gt;
+&lt;/书店&gt;
 ```
 
 
@@ -116,15 +120,15 @@ DTD（Document Type Definition）是XML文档的一种模式定义方式，它�
 **引用外部DTD的XML文件**：
 
 ```xml
-<?xml version="1.0"?>
-<!DOCTYPE 书店 SYSTEM "books.dtd">
-<书店>
-  <书 类别="科技" 库存="有">
-    <书名>XML高级编程</书名>
-    <作者>李四</作者>
-    <价格>45.00</价格>
-  </书>
-</书店>
+&lt;?xml version="1.0"?&gt;
+&lt;!DOCTYPE 书店 SYSTEM "books.dtd">
+&lt;书店&gt;
+  &lt;书 类别="科技" 库存="有"&gt;
+    &lt;书名&gt;XML高级编程&lt;/书名&gt;
+    &lt;作者&gt;李四&lt;/作者&gt;
+    &lt;价格&gt;45.00&lt;/价格&gt;
+  &lt;/书&gt;
+&lt;/书店&gt;
 ```
 
 DTD虽然简单易用，但在现代XML开发中，XML Schema (XSD)因其更强大的功能而更为常用。
@@ -141,76 +145,76 @@ XSD（XML Schema Definition）是比DTD更强大、更灵活的XML模式定义�
 
 ### 基础XSD示例（books.xsd）
 ```xml
-<?xml version="1.0"?>
+&lt;?xml version="1.0"?&gt;
 
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <!-- 定义根元素"书店" -->
-  <xs:element name="书店">
-    <xs:complexType>
-      <xs:sequence>
-        <!-- 书店包含一个或多个"书"元素 -->
-        <xs:element name="书" maxOccurs="unbounded">
-          <xs:complexType>
-            <xs:sequence>
-              <!-- 定义子元素及其类型 -->
-              <xs:element name="书名" type="xs:string"/>
-              <xs:element name="作者" type="xs:string"/>
-              <xs:element name="价格" type="xs:decimal"/>
-              <xs:element name="出版日期" type="xs:date" minOccurs="0"/>
-            </xs:sequence>
-            <!-- 定义属性 -->
-            <xs:attribute name="类别" use="required">
-              <xs:simpleType>
-                <!--从字符串类型派生出一个受限的子类型-->
-                <xs:restriction base="xs:string">
-                  <xs:enumeration value="小说"/>
-                  <xs:enumeration value="科技"/>
-                  <xs:enumeration value="历史"/>
-                </xs:restriction>
-              </xs:simpleType>
-            </xs:attribute>
-            <xs:attribute name="库存" type="xs:boolean" default="true"/>
-          </xs:complexType>
-        </xs:element>
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-</xs:schema>
+&lt;xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"&gt;
+  &lt;!-- 定义根元素"书店" --&gt;
+  &lt;xs:element name="书店"&gt;
+    &lt;xs:complexType&gt;
+      &lt;xs:sequence&gt;
+        &lt;!-- 书店包含一个或多个"书"元素 --&gt;
+        &lt;xs:element name="书" maxOccurs="unbounded"&gt;
+          &lt;xs:complexType&gt;
+            &lt;xs:sequence&gt;
+              &lt;!-- 定义子元素及其类型 --&gt;
+              &lt;xs:element name="书名" type="xs:string"/&gt;
+              &lt;xs:element name="作者" type="xs:string"/&gt;
+              &lt;xs:element name="价格" type="xs:decimal"/&gt;
+              &lt;xs:element name="出版日期" type="xs:date" minOccurs="0"/&gt;
+            &lt;/xs:sequence&gt;
+            &lt;!-- 定义属性 --&gt;
+            &lt;xs:attribute name="类别" use="required"&gt;
+              &lt;xs:simpleType&gt;
+                &lt;!--从字符串类型派生出一个受限的子类型--&gt;
+                &lt;xs:restriction base="xs:string"&gt;
+                  &lt;xs:enumeration value="小说"/&gt;
+                  &lt;xs:enumeration value="科技"/&gt;
+                  &lt;xs:enumeration value="历史"/&gt;
+                &lt;/xs:restriction&gt;
+              &lt;/xs:simpleType&gt;
+            &lt;/xs:attribute&gt;
+            &lt;xs:attribute name="库存" type="xs:boolean" default="true"/&gt;
+          &lt;/xs:complexType&gt;
+        &lt;/xs:element&gt;
+      &lt;/xs:sequence&gt;
+    &lt;/xs:complexType&gt;
+  &lt;/xs:element&gt;
+&lt;/xs:schema&gt;
 
 ```
 
 ### 引用XSD的XML示例
 ```xml
-<?xml version="1.0"?>
-<!-- noNamespaceSchemaLocation 告诉XML解析器去哪里找校验文件-->
+&lt;?xml version="1.0"?&gt;
+&lt;!-- noNamespaceSchemaLocation 告诉XML解析器去哪里找校验文件--&gt;
 <书店 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:noNamespaceSchemaLocation="books.xsd">
   
-  <书 类别="科技" 库存="true">
-    <书名>XML高级编程</书名>
-    <作者>李四</作者>
-    <价格>45.00</价格>
-    <出版日期>2023-05-15</出版日期>
-  </书>
+  &lt;书 类别="科技" 库存="true"&gt;
+    &lt;书名&gt;XML高级编程&lt;/书名&gt;
+    &lt;作者&gt;李四&lt;/作者&gt;
+    &lt;价格&gt;45.00&lt;/价格&gt;
+    &lt;出版日期&gt;2023-05-15&lt;/出版日期&gt;
+  &lt;/书&gt;
   
-  <书 类别="小说">
-    <书名>XML奇幻之旅</书名>
-    <作者>王五</作者>
-    <价格>32.50</价格>
-  </书>
-</书店>
+  &lt;书 类别="小说"&gt;
+    &lt;书名&gt;XML奇幻之旅&lt;/书名&gt;
+    &lt;作者&gt;王五&lt;/作者&gt;
+    &lt;价格&gt;32.50&lt;/价格&gt;
+  &lt;/书&gt;
+&lt;/书店&gt;
 ```
 
 ### xmlns: 指定命名空间
 没有命名空间时的冲突：
 
 ```xml
-<文档>
-    <标题>公司文件</标题>
-    <正文>
-        <标题>这是正文标题</标题> <!-- 两个"标题"元素含义不同 -->
-    </正文>
-</文档>
+&lt;文档&gt;
+    &lt;标题&gt;公司文件&lt;/标题&gt;
+    &lt;正文&gt;
+        &lt;标题&gt;这是正文标题&lt;/标题&gt; &lt;!-- 两个"标题"元素含义不同 --&gt;
+    &lt;/正文&gt;
+&lt;/文档&gt;
 ```
 
 使用命名空间解决冲突：
@@ -218,11 +222,11 @@ XSD（XML Schema Definition）是比DTD更强大、更灵活的XML模式定义�
 ```xml
 <文档 xmlns:doc="http://example.com/document"
       xmlns:body="http://example.com/body">
-    <doc:标题>公司文件</doc:标题>
-    <doc:正文>
-        <body:标题>这是正文标题</body:标题> <!-- 现在可以区分了 -->
-    </doc:正文>
-</文档>
+    &lt;doc:标题&gt;公司文件&lt;/doc:标题&gt;
+    &lt;doc:正文&gt;
+        &lt;body:标题&gt;这是正文标题&lt;/body:标题&gt; &lt;!-- 现在可以区分了 --&gt;
+    &lt;/doc:正文&gt;
+&lt;/文档&gt;
 ```
 
 ### XSD关键概念说明
@@ -242,6 +246,8 @@ XSD（XML Schema Definition）是比DTD更强大、更灵活的XML模式定义�
 XSD比DTD功能强大得多，是现代XML应用开发中首选的模式定义方式。
 
 # XSLT
+![](/images/95f67f0f8154959b.jpeg)
+
 XSLT（Extensible Stylesheet Language Transformations）是一种用于将 XML 文档转换为其他格式（如 HTML、XML 或纯文本）的语言。
 
 ## XSLT 主要用途
@@ -253,91 +259,93 @@ XSLT（Extensible Stylesheet Language Transformations）是一种用于将 XML �
 ## 简单 XSLT 示例
 ### 输入 XML (books.xml)
 ```xml
-<?xml version="1.0"?>
-<?xml-stylesheet type="text/xsl" href="transform.xsl"?>
-<books>
-    <book category="technology">
-        <title>XML Basics</title>
-        <author>John Doe</author>
+&lt;?xml version="1.0"?&gt;
+&lt;?xml-stylesheet type="text/xsl" href="transform.xsl"?&gt;
+&lt;books&gt;
+    &lt;book category="technology"&gt;
+        &lt;title&gt;XML Basics&lt;/title&gt;
+        &lt;author&gt;John Doe&lt;/author&gt;
         39.95
-    </book>
-    <book category="fiction">
-        <title>XML Adventures</title>
-        <author>Jane Smith</author>
+    &lt;/book&gt;
+    &lt;book category="fiction"&gt;
+        &lt;title&gt;XML Adventures&lt;/title&gt;
+        &lt;author&gt;Jane Smith&lt;/author&gt;
         29.99
-    </book>
-</books>
+    &lt;/book&gt;
+&lt;/books&gt;
 ```
 
 ### XSLT 样式表 (transform.xsl)
 ```xml
-<?xml version="1.0"?>
-<xsl:stylesheet version="1.0" 
+&lt;?xml version="1.0"?&gt;
+&lt;xsl:stylesheet version="1.0" 
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
-  <xsl:template match="/">
-    <html>
-      <head>
-        <title>Book List</title>
-      </head>
-      <body>
-        <h1>Book Collection</h1>
-        <table border="1">
-          <tr>
-            <th>Title</th>
-            <th>Author</th>
-            <th>Price</th>
-            <th>Category</th>
-          </tr>
-          <xsl:for-each select="books/book">
-            <tr>
-              <td><xsl:value-of select="title"/></td>
-              <td><xsl:value-of select="author"/></td>
-              <td>$<xsl:value-of select="price"/></td>
-              <td><xsl:value-of select="@category"/></td>
-            </tr>
-          </xsl:for-each>
-        </table>
-      </body>
-    </html>
-  </xsl:template>
-</xsl:stylesheet>
+  &lt;xsl:template match="/"&gt;
+    &lt;html&gt;
+      &lt;head&gt;
+        &lt;title&gt;Book List&lt;/title&gt;
+      &lt;/head&gt;
+      &lt;body&gt;
+        &lt;h1&gt;Book Collection&lt;/h1&gt;
+        &lt;table border="1"&gt;
+          &lt;tr&gt;
+            &lt;th&gt;Title&lt;/th&gt;
+            &lt;th&gt;Author&lt;/th&gt;
+            &lt;th&gt;Price&lt;/th&gt;
+            &lt;th&gt;Category&lt;/th&gt;
+          &lt;/tr&gt;
+          &lt;xsl:for-each select="books/book"&gt;
+            &lt;tr&gt;
+              &lt;td&gt;&lt;xsl:value-of select="title"/&gt;&lt;/td&gt;
+              &lt;td&gt;&lt;xsl:value-of select="author"/&gt;&lt;/td&gt;
+              &lt;td&gt;$&lt;xsl:value-of select="price"/&gt;&lt;/td&gt;
+              &lt;td&gt;&lt;xsl:value-of select="@category"/&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+          &lt;/xsl:for-each&gt;
+        &lt;/table&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
 ```
 
 ### 转换后的 HTML 输出
 ```html
-<html>
-  <head>
-    <title>Book List</title>
-  </head>
-  <body>
-    <h1>Book Collection</h1>
-    <table border="1">
-      <tr>
-        <th>Title</th>
-        <th>Author</th>
-        <th>Price</th>
-        <th>Category</th>
-      </tr>
-      <tr>
-        <td>XML Basics</td>
-        <td>John Doe</td>
-        <td>$39.95</td>
-        <td>technology</td>
-      </tr>
-      <tr>
-        <td>XML Adventures</td>
-        <td>Jane Smith</td>
-        <td>$29.99</td>
-        <td>fiction</td>
-      </tr>
-    </table>
-  </body>
-</html>
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;Book List&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Book Collection&lt;/h1&gt;
+    &lt;table border="1"&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Title&lt;/th&gt;
+        &lt;th&gt;Author&lt;/th&gt;
+        &lt;th&gt;Price&lt;/th&gt;
+        &lt;th&gt;Category&lt;/th&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;XML Basics&lt;/td&gt;
+        &lt;td&gt;John Doe&lt;/td&gt;
+        &lt;td&gt;$39.95&lt;/td&gt;
+        &lt;td&gt;technology&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;XML Adventures&lt;/td&gt;
+        &lt;td&gt;Jane Smith&lt;/td&gt;
+        &lt;td&gt;$29.99&lt;/td&gt;
+        &lt;td&gt;fiction&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/table&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
 
 ```
 
 # XML 解析
+![](/images/95f67f0f8154959b.jpeg)
+
 XML解析主要有以下三种方式：DOM 解析、SAX 解析、StAX 解析
 
 ## DOM解析（Document Object Model）
@@ -417,6 +425,8 @@ XML解析主要有以下三种方式：DOM 解析、SAX 解析、StAX 解析
 
 
 # Java 解析 XML
+![](/images/95f67f0f8154959b.jpeg)
+
 **Java 解析 XML 指的是：Java 读取 XML。**
 
 ## Java 解析 XML 的抽象规范
@@ -507,33 +517,33 @@ XPath（XML Path Language）是一种用于在XML文档中定位节点的查询�
 XML 文件：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<bookstore>
-    <book category="COOKING">
-        <title lang="en">Everyday Italian</title>
-        <author>Giada De Laurentiis</author>
-        <year>2005</year>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;bookstore&gt;
+    &lt;book category="COOKING"&gt;
+        &lt;title lang="en"&gt;Everyday Italian&lt;/title&gt;
+        &lt;author&gt;Giada De Laurentiis&lt;/author&gt;
+        &lt;year&gt;2005&lt;/year&gt;
         30.00
-    </book>
-    <book category="CHILDREN">
-        <title lang="en">Harry Potter</title>
-        <author>J.K. Rowling</author>
-        <year>2005</year>
+    &lt;/book&gt;
+    &lt;book category="CHILDREN"&gt;
+        &lt;title lang="en"&gt;Harry Potter&lt;/title&gt;
+        &lt;author&gt;J.K. Rowling&lt;/author&gt;
+        &lt;year&gt;2005&lt;/year&gt;
         29.99
-    </book>
-    <book category="WEB">
-        <title lang="en">Learning XML</title>
-        <author>Erik T. Ray</author>
-        <year>2003</year>
+    &lt;/book&gt;
+    &lt;book category="WEB"&gt;
+        &lt;title lang="en"&gt;Learning XML&lt;/title&gt;
+        &lt;author&gt;Erik T. Ray&lt;/author&gt;
+        &lt;year&gt;2003&lt;/year&gt;
         39.95
-    </book>
-    <book category="WEB">
-        <title lang="en">XQuery Kick Start</title>
-        <author>James McGovern</author>
-        <year>2003</year>
+    &lt;/book&gt;
+    &lt;book category="WEB"&gt;
+        &lt;title lang="en"&gt;XQuery Kick Start&lt;/title&gt;
+        &lt;author&gt;James McGovern&lt;/author&gt;
+        &lt;year&gt;2003&lt;/year&gt;
         49.99
-    </book>
-</bookstore>
+    &lt;/book&gt;
+&lt;/bookstore&gt;
 ```
 
 Java 代码：
@@ -560,14 +570,14 @@ public class Dom4jXpathExample {
             
             System.out.println("=== 所有书籍标题 ===");
             // 3. 使用XPath选择所有title元素
-            List<Node> titleNodes = document.selectNodes("//book/title");
+            List&lt;Node&gt; titleNodes = document.selectNodes("//book/title");
             for (Node node : titleNodes) {
                 System.out.println(node.getText());
             }
             
             System.out.println("\n=== 价格超过35的书籍 ===");
             // 4. 使用XPath选择价格>35的书籍
-            List<Node> expensiveBooks = document.selectNodes("//book[price>35]");
+            List&lt;Node&gt; expensiveBooks = document.selectNodes("//book[price>35]");
             for (Node book : expensiveBooks) {
                 String title = book.selectSingleNode("title").getText();
                 String price = book.selectSingleNode("price").getText();
@@ -576,7 +586,7 @@ public class Dom4jXpathExample {
             
             System.out.println("\n=== WEB类别的书籍 ===");
             // 5. 使用属性选择
-            List<Node> webBooks = document.selectNodes("//book[@category='WEB']");
+            List&lt;Node&gt; webBooks = document.selectNodes("//book[@category='WEB']");
             for (Node book : webBooks) {
                 String title = book.selectSingleNode("title").getText();
                 String author = book.selectSingleNode("author").getText();
@@ -602,27 +612,27 @@ public class Dom4jXpathExample {
 XML 文件：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<bookstore>
-    <book category="COOKING">
-        <title lang="en">Everyday Italian</title>
-        <author>Giada De Laurentiis</author>
-        <year>2005</year>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;bookstore&gt;
+    &lt;book category="COOKING"&gt;
+        &lt;title lang="en"&gt;Everyday Italian&lt;/title&gt;
+        &lt;author&gt;Giada De Laurentiis&lt;/author&gt;
+        &lt;year&gt;2005&lt;/year&gt;
         30.00
-    </book>
-    <book category="CHILDREN">
-        <title lang="en">Harry Potter</title>
-        <author>J.K. Rowling</author>
-        <year>2005</year>
+    &lt;/book&gt;
+    &lt;book category="CHILDREN"&gt;
+        &lt;title lang="en"&gt;Harry Potter&lt;/title&gt;
+        &lt;author&gt;J.K. Rowling&lt;/author&gt;
+        &lt;year&gt;2005&lt;/year&gt;
         29.99
-    </book>
-    <book category="WEB">
-        <title lang="en">Learning XML</title>
-        <author>Erik T. Ray</author>
-        <year>2003</year>
+    &lt;/book&gt;
+    &lt;book category="WEB"&gt;
+        &lt;title lang="en"&gt;Learning XML&lt;/title&gt;
+        &lt;author&gt;Erik T. Ray&lt;/author&gt;
+        &lt;year&gt;2003&lt;/year&gt;
         39.95
-    </book>
-</bookstore>
+    &lt;/book&gt;
+&lt;/bookstore&gt;
 ```
 
 
@@ -725,27 +735,27 @@ class BookHandler extends DefaultHandler {
 XML 文件：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<library>
-    <book id="101">
-        <title>Java Programming</title>
-        <author>James Gosling</author>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;library&gt;
+    &lt;book id="101"&gt;
+        &lt;title&gt;Java Programming&lt;/title&gt;
+        &lt;author&gt;James Gosling&lt;/author&gt;
         2020
         49.99
-    </book>
-    <book id="102">
-        <title>Effective Java</title>
-        <author>Joshua Bloch</author>
+    &lt;/book&gt;
+    &lt;book id="102"&gt;
+        &lt;title&gt;Effective Java&lt;/title&gt;
+        &lt;author&gt;Joshua Bloch&lt;/author&gt;
         2018
         39.95
-    </book>
-    <book id="103">
-        <title>Head First Design Patterns</title>
-        <author>Eric Freeman</author>
+    &lt;/book&gt;
+    &lt;book id="103"&gt;
+        &lt;title&gt;Head First Design Patterns&lt;/title&gt;
+        &lt;author&gt;Eric Freeman&lt;/author&gt;
         2021
         45.50
-    </book>
-</library>
+    &lt;/book&gt;
+&lt;/library&gt;
 ```
 
 
@@ -839,6 +849,8 @@ public class StAXParserExample {
 + 两者的本质差异就是 **“回调” vs “迭代器”**
 
 # Java 对象和 XML 互转
+![](/images/95f67f0f8154959b.jpeg)
+
 JAXB(Java Architecture for XML Binding)是最常用的XML绑定技术。
 
 使用 JAXB 需要引入以下 jar 包：
@@ -922,11 +934,11 @@ import java.io.StringReader;
 public class XMLToJavaObject {
     public static void main(String[] args) throws Exception {
         String xmlString = """
-                <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-                <user>
-                    <age>30</age>
-                    <name>admin</name>
-                </user>
+                &lt;?xml version="1.0" encoding="UTF-8" standalone="yes"?&gt;
+                &lt;user&gt;
+                    &lt;age&gt;30&lt;/age&gt;
+                    &lt;name&gt;admin&lt;/name&gt;
+                &lt;/user&gt;
                 """;
         
         // 创建JAXBContext上下文环境，指定要处理的类(User.class)
@@ -952,6 +964,8 @@ public class XMLToJavaObject {
 当然，Java 对象和 XML 互转，不仅仅有 JAXB 技术，还有其它的，例如：XStream、Jackson XML 等，感兴趣的可以自行研究。
 
 # JSON 概述
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 什么是JSON
 JSON（JavaScript Object Notation）是一种轻量级的数据交换格式，它基于ECMAScript的一个子集，采用完全独立于编程语言的文本格式来存储和表示数据。
 
@@ -1009,6 +1023,8 @@ JSON支持的数据类型：
 JSON由于其简洁性和易用性，已成为现代Web开发中最流行的数据交换格式之一。
 
 # XML 与 JSON 优缺点
+![](/images/95f67f0f8154959b.jpeg)
+
 ## XML的优点
 1. **格式统一，标准完善**：XML格式统一，符合W3C标准，被广泛接受和采用。
 2. **强大的数据描述能力**：XML具有极强的数据描述能力，易于理解和验证，特别适合描述复杂的数据结构。
@@ -1060,6 +1076,8 @@ JSON由于其简洁性和易用性，已成为现代Web开发中最流行的数�
 然而，XML在文档处理、企业级应用和某些特定行业（如金融、医疗）中仍占据重要地位。两者的关系更多是互补而非替代，开发者应根据具体需求选择合适的工具。
 
 # JavaScript 解析 JSON
+![](/images/95f67f0f8154959b.jpeg)
+
 ## JavaScript 对象转换为 JSON
 ```javascript
 const myObject = {
@@ -1087,6 +1105,8 @@ console.log(jsObject.age);  // 输出: 30
 ```
 
 # Java 解析 JSON
+![](/images/95f67f0f8154959b.jpeg)
+
 ## Java 解析 JSON 的常用库
 在Java语言中，常用的JSON解析库有以下几种，每种都有其特点和适用场景：
 
@@ -1166,7 +1186,7 @@ User user = jsonb.fromJson(jsonString, User.class);
 
 ```java
 Moshi moshi = new Moshi.Builder().build();
-JsonAdapter<User> adapter = moshi.adapter(User.class);
+JsonAdapter&lt;User&gt; adapter = moshi.adapter(User.class);
 User user = adapter.fromJson(jsonString);
 ```
 
@@ -1186,7 +1206,7 @@ public class Person {
     private int age;
     private String email;
     private Address address;
-    private List<String> hobbies;
+    private List&lt;String&gt; hobbies;
 
     // 必须有无参构造函数
     public Person() {}

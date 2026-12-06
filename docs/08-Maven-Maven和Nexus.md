@@ -3,6 +3,8 @@ title: "Maven和Nexus"
 ---
 
 # 什么是Maven
+![](/images/95f67f0f8154959b.jpeg)
+
 ## Maven的概念
 Maven 是自动化构建工具。
 
@@ -53,6 +55,8 @@ Maven 是目前最流行的自动化构建工具，对于生产环境下多框�
 ![](/images/f6915a71a262cfc2.png)
 
 # Maven的核心概念
+![](/images/95f67f0f8154959b.jpeg)
+
 ## POM
 POM(Project Object Model)项目对象模型，它是Maven的核心组件。它是Maven中的基本工作单元。它是一个xml文件，以pom.xml驻留在项目的根目录中。POM不仅包含**有关项目的信息**及Maven用于**构建项目的各种配置**的详细信息，还包含**目标和插件**。
 
@@ -61,93 +65,93 @@ POM(Project Object Model)项目对象模型，它是Maven的核心组件。它�
 pom.xml文件示例：
 
 ```xml
-<!--添加父工程的引用，当前pom.xml文件中有这个配置，说明当前项目是一个子模块。从父的pom中继承配置-->
+&lt;!--添加父工程的引用，当前pom.xml文件中有这个配置，说明当前项目是一个子模块。从父的pom中继承配置--&gt;
 
-  <groupId>com.jkweilai.bank</groupId>
-  <artifactId>bank-parent</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
+  &lt;groupId&gt;com.jkweilai.bank&lt;/groupId&gt;
+  &lt;artifactId&gt;bank-parent&lt;/artifactId&gt;
+  &lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
 
 
-<!--本项目的身份证号gav-->
-<groupId>com.jkweilai</groupId>
-<artifactId>maven_project</artifactId>	  
-<version>1.0.0</version>
-<!--打包方式-->
+&lt;!--本项目的身份证号gav--&gt;
+&lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+&lt;artifactId&gt;maven_project&lt;/artifactId&gt;	  
+&lt;version&gt;1.0.0&lt;/version&gt;
+&lt;!--打包方式--&gt;
 war
 
-<!--使用Properties集中化管理版本号-->
+&lt;!--使用Properties集中化管理版本号--&gt;
 
-  <!--mysql驱动的依赖-->
-  <mysql.version>5.1.32</mysql.version>
-  <spring-core-version>5.3.23</spring-core-version>
-
-
-<!-- 主要用于统一管理依赖的版本，它本身不会引入实际的依赖，所有子模块使用相同版本的依赖，避免冲突。 -->
-<!-- 子模块在引用这些依赖时，可以省略 <version> 标签 -->
-<!-- 只需要在这里修改一个版本号，所有子模块都会生效 -->
-<dependencyManagement>
-  <dependencies>
-    <!-- 声明 Spring 相关依赖 -->
-    <dependency>
-      <groupId>org.springframework</groupId>
-      <artifactId>spring-core</artifactId>
-      <version>${spring-core-version}</version>
-    </dependency>
-  </dependencies>
-</dependencyManagement>
+  &lt;!--mysql驱动的依赖--&gt;
+  &lt;mysql.version&gt;5.1.32&lt;/mysql.version&gt;
+  &lt;spring-core-version&gt;5.3.23&lt;/spring-core-version&gt;
 
 
-<!--添加依赖-->
-<dependencies>
-  <dependency>
-    <groupId>mysql</groupId>
-    <artifactId>mysql-connector-java</artifactId>
-    <version>${mysql.version}</version>
-  </dependency>	    
-</dependencies>
+&lt;!-- 主要用于统一管理依赖的版本，它本身不会引入实际的依赖，所有子模块使用相同版本的依赖，避免冲突。 --&gt;
+&lt;!-- 子模块在引用这些依赖时，可以省略 &lt;version&gt; 标签 --&gt;
+&lt;!-- 只需要在这里修改一个版本号，所有子模块都会生效 --&gt;
+&lt;dependencyManagement&gt;
+  &lt;dependencies&gt;
+    &lt;!-- 声明 Spring 相关依赖 --&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.springframework&lt;/groupId&gt;
+      &lt;artifactId&gt;spring-core&lt;/artifactId&gt;
+      &lt;version&gt;${spring-core-version}&lt;/version&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+&lt;/dependencyManagement&gt;
 
-<build>
+
+&lt;!--添加依赖--&gt;
+&lt;dependencies&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;mysql&lt;/groupId&gt;
+    &lt;artifactId&gt;mysql-connector-java&lt;/artifactId&gt;
+    &lt;version&gt;${mysql.version}&lt;/version&gt;
+  &lt;/dependency&gt;	    
+&lt;/dependencies&gt;
+
+&lt;build&gt;
   
-  <!--聚合工程-->
-  <!--当前项目如果作为一个父项目的话，可以有以下的配置，用于声明该项目包含哪些子模块-->
-  <modules>
-    <module>bank-manager-pojo</module>
-    <module>bank-manager-mapper</module>
-    <module>bank-manager-service</module>
-    <module>bank-manager-web</module>
-  </modules>
+  &lt;!--聚合工程--&gt;
+  &lt;!--当前项目如果作为一个父项目的话，可以有以下的配置，用于声明该项目包含哪些子模块--&gt;
+  &lt;modules&gt;
+    &lt;module&gt;bank-manager-pojo&lt;/module&gt;
+    &lt;module&gt;bank-manager-mapper&lt;/module&gt;
+    &lt;module&gt;bank-manager-service&lt;/module&gt;
+    &lt;module&gt;bank-manager-web&lt;/module&gt;
+  &lt;/modules&gt;
   
-  <!--插件配置-->
+  &lt;!--插件配置--&gt;
   
     
-      <groupId>org.apache.maven.plugins</groupId>
-      <artifactId>maven-compiler-plugin</artifactId>
-      <configuration>
-        <source>17</source>
-        <target>17</target>
-        <encoding>UTF-8</encoding>
-      </configuration>
+      &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+      &lt;artifactId&gt;maven-compiler-plugin&lt;/artifactId&gt;
+      &lt;configuration&gt;
+        &lt;source&gt;17&lt;/source&gt;
+        &lt;target&gt;17&lt;/target&gt;
+        &lt;encoding&gt;UTF-8&lt;/encoding&gt;
+      &lt;/configuration&gt;
     
   
   
-  <!--指定配置文件识别路径-->
-  <resources>
-    <resource>
-      <directory>src/main/java</directory>
-      <includes>
-        <include>**/*.properties</include>
-        <include>**/*.xml</include>
-      </includes>
-    </resource>
-    <resource>
-      <directory>src/main/resources</directory>
-      <includes>
-        <include>**/*.properties</include>
-        <include>**/*.xml</include>
-      </includes>
-    </resource>
-  </resources>
-</build>
+  &lt;!--指定配置文件识别路径--&gt;
+  &lt;resources&gt;
+    &lt;resource&gt;
+      &lt;directory&gt;src/main/java&lt;/directory&gt;
+      &lt;includes&gt;
+        &lt;include&gt;**/*.properties&lt;/include&gt;
+        &lt;include&gt;**/*.xml&lt;/include&gt;
+      &lt;/includes&gt;
+    &lt;/resource&gt;
+    &lt;resource&gt;
+      &lt;directory&gt;src/main/resources&lt;/directory&gt;
+      &lt;includes&gt;
+        &lt;include&gt;**/*.properties&lt;/include&gt;
+        &lt;include&gt;**/*.xml&lt;/include&gt;
+      &lt;/includes&gt;
+    &lt;/resource&gt;
+  &lt;/resources&gt;
+&lt;/build&gt;
 ```
 
 ## Maven工程约定的目录结构
@@ -179,9 +183,9 @@ maven中使用三个标签来唯一定位jar资源。项目的唯一名称，创
 定义项目
 
 ```xml
-<groupId>com.jkweilai</groupId>
-<artifactId>maven_project</artifactId>	  
-<version>1.0.0</version>
+&lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+&lt;artifactId&gt;maven_project&lt;/artifactId&gt;	  
+&lt;version&gt;1.0.0&lt;/version&gt;
 ```
 
 
@@ -189,11 +193,11 @@ maven中使用三个标签来唯一定位jar资源。项目的唯一名称，创
 引用项目
 
 ```xml
-<dependency>
-  <groupId>com.jkweilai</groupId>
-  <artifactId>maven_project</artifactId>	  
-  <version>1.0.0</version>
-</dependency>
+&lt;dependency&gt;
+  &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+  &lt;artifactId&gt;maven_project&lt;/artifactId&gt;	  
+  &lt;version&gt;1.0.0&lt;/version&gt;
+&lt;/dependency&gt;
 ```
 
 ## 仓库
@@ -235,13 +239,13 @@ Maven中央仓库中存储了各种构件（各种jar包），那么这些jar包
 （核心要素：**声明坐标** → **自动下载** → **项目使用**）
 
 ```xml
-<dependencies>
-  <dependency>
-    <groupId>org.mybatis</groupId>
-    <artifactId>mybatis</artifactId>
-    <version>3.5.11</version>
-  </dependency>
-</dependencies>
+&lt;dependencies&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;org.mybatis&lt;/groupId&gt;
+    &lt;artifactId&gt;mybatis&lt;/artifactId&gt;
+    &lt;version&gt;3.5.11&lt;/version&gt;
+  &lt;/dependency&gt;
+&lt;/dependencies&gt;
 ```
 
 ## 生命周期与插件
@@ -296,23 +300,23 @@ Maven 为核心阶段预绑定了常用插件。例如：
 用户可以在 `pom.xml` 中覆盖默认绑定或添加新插件。例如：
 
 ```xml
-<build>
+&lt;build&gt;
   
     
-      <groupId>org.apache.maven.plugins</groupId>
-      <artifactId>maven-compiler-plugin</artifactId> <!--负责编译的工具包-->
-      <version>3.11.0</version>
-      <executions>
-        <execution>
-          compile  <!-- 用这个标签来指定：当前的插件具体绑定到生命周期的哪个阶段。compile表示绑定到编译阶段。 -->
-          <goals>
-            <goal>compile</goal>   <!-- 用这个标签告诉Maven具体干什么：调用maven-compiler-plugin插件里的compile方法来编译源码 -->
-          </goals>
-        </execution>
-      </executions>
+      &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+      &lt;artifactId&gt;maven-compiler-plugin&lt;/artifactId&gt; &lt;!--负责编译的工具包--&gt;
+      &lt;version&gt;3.11.0&lt;/version&gt;
+      &lt;executions&gt;
+        &lt;execution&gt;
+          compile  &lt;!-- 用这个标签来指定：当前的插件具体绑定到生命周期的哪个阶段。compile表示绑定到编译阶段。 --&gt;
+          &lt;goals&gt;
+            &lt;goal&gt;compile&lt;/goal&gt;   &lt;!-- 用这个标签告诉Maven具体干什么：调用maven-compiler-plugin插件里的compile方法来编译源码 --&gt;
+          &lt;/goals&gt;
+        &lt;/execution&gt;
+      &lt;/executions&gt;
     
   
-</build>
+&lt;/build&gt;
 ```
 
 ### 总结生命周期和插件的关系
@@ -321,6 +325,8 @@ Maven 为核心阶段预绑定了常用插件。例如：
 + **无插件 = 空流程**：若阶段未绑定插件，Maven 会直接跳过它。
 
 # Maven命令
+![](/images/95f67f0f8154959b.jpeg)
+
 在 Maven的生命周期中，用户通过执行 **Maven 命令（即指定某个阶段）** 来触发构建流程。每个命令实际上对应生命周期中的一个或多个阶段，Maven 会按顺序执行**从初始阶段到目标阶段的所有步骤**。  
 
 ## 生命周期上的核心命令
@@ -415,6 +421,8 @@ mvn compiler:compile  # 不依赖生命周期，仅执行编译插件的compile�
 ![](/images/ce1ba80ed9e62046.png)
 
 # Maven的使用
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 下载Maven
 官网：[http://maven.apache.org/](http://maven.apache.org/)
 
@@ -450,13 +458,13 @@ Maven的核心命令是`mvn`，这个命令对应的文件是`MAVEN_HOME/bin/mvn
 找到&lt;/mirrors&gt;结束标签，将以下代码贴在其前面：
 
 ```xml
-<!--配置阿里远程仓库-->
-<mirror>
-    <id>aliyunmaven</id>
-    <mirrorOf>*</mirrorOf>
-    <name>阿里云公共仓库</name>
-    <url>https://maven.aliyun.com/repository/public</url>
-</mirror>
+&lt;!--配置阿里远程仓库--&gt;
+&lt;mirror&gt;
+    &lt;id&gt;aliyunmaven&lt;/id&gt;
+    &lt;mirrorOf&gt;*&lt;/mirrorOf&gt;
+    &lt;name&gt;阿里云公共仓库&lt;/name&gt;
+    &lt;url&gt;https://maven.aliyun.com/repository/public&lt;/url&gt;
+&lt;/mirror&gt;
 ```
 
 这段配置是 Maven 的镜像（Mirror）设置，用于将 Maven 中央仓库（repo.maven.apache.org）的请求自动重定向到阿里云的 Maven 镜像仓库，以加速依赖下载（尤其在国内访问更稳定、更快）。
@@ -466,14 +474,14 @@ Maven的核心命令是`mvn`，这个命令对应的文件是`MAVEN_HOME/bin/mvn
 
 ```xml
 
-  <id>jdk21</id>
-  <activation>
-    <activeByDefault>true</activeByDefault>
-  </activation>
+  &lt;id&gt;jdk21&lt;/id&gt;
+  &lt;activation&gt;
+    &lt;activeByDefault&gt;true&lt;/activeByDefault&gt;
+  &lt;/activation&gt;
   
     UTF-8
-    <maven.compiler.source>21</maven.compiler.source>
-    <maven.compiler.target>21</maven.compiler.target>
+    &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
+    &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
   
 
 ```
@@ -514,18 +522,18 @@ maven-001
 第二步：编写pom文件
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    <modelVersion>4.0.0</modelVersion>
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
 
-    <groupId>com.jkweilai</groupId>
-    <artifactId>maven-001</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+    &lt;artifactId&gt;maven-001&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
 
-    <!--如果配置了这个，那么之前配置的profile就不需要配置了。-->
+    &lt;!--如果配置了这个，那么之前配置的profile就不需要配置了。--&gt;
     
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
         UTF-8
     
 
@@ -595,12 +603,12 @@ mvn clean install
 
 ### 添加junit5依赖
 ```xml
-<dependency>
-    <groupId>org.junit.jupiter</groupId>
-    <artifactId>junit-jupiter-api</artifactId>
-    <version>5.12.2</version>
-    <scope>test</scope>
-</dependency>
+&lt;dependency&gt;
+    &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+    &lt;artifactId&gt;junit-jupiter-api&lt;/artifactId&gt;
+    &lt;version&gt;5.12.2&lt;/version&gt;
+    &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;
 ```
 
 记得点 M 刷新依赖哦。
@@ -666,13 +674,13 @@ public class HelloTest {
 
 #### 提供web.xml配置
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
                              https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
          version="6.0">
-</web-app>
+&lt;/web-app&gt;
 ```
 
 #### 添加打包方式和依赖
@@ -703,22 +711,22 @@ public class HelloTest {
 
 #### 修改web.xml（可选）
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
          version="6.0">
-</web-app>
+&lt;/web-app&gt;
 ```
 
 #### 添加servlet依赖
 ```xml
-<dependency>
-    <groupId>jakarta.servlet</groupId>
-    <artifactId>jakarta.servlet-api</artifactId>
-    <version>6.0.0</version>
-    <scope>provided</scope>
-</dependency>
+&lt;dependency&gt;
+    &lt;groupId&gt;jakarta.servlet&lt;/groupId&gt;
+    &lt;artifactId&gt;jakarta.servlet-api&lt;/artifactId&gt;
+    &lt;version&gt;6.0.0&lt;/version&gt;
+    &lt;scope&gt;provided&lt;/scope&gt;
+&lt;/dependency&gt;
 ```
 
 ### 编写Servlet并部署项目到Tomcat
@@ -754,6 +762,8 @@ public class HelloServlet extends HttpServlet {
 第四步：打开IDEA工具，在`pom.xml`文件上右键，然后点击`+ Add as Maven Project`。
 
 # Maven的依赖管理
+![](/images/95f67f0f8154959b.jpeg)
+
 在JAVA开发中,项目的依赖管理是一项重要任务。通过合理管理项目的依赖关系，我们可以有效的管理第三方库，模块的引用及版本控制。而Maven作为一个强大的构建工具和依赖管理工具，为我们提供了便捷的方式来管理项目的依赖。
 
 ## 什么是依赖范围
@@ -763,61 +773,61 @@ Maven的依赖构件包含一个依赖范围的属性。这个属性描述的是
 默认范围（不设置 scope 时，默认就是它），在编译、测试、运行时都需要，会打包。
 
 ```xml
-<dependency>
-  <groupId>org.springframework</groupId>
-  <artifactId>spring-context</artifactId>
-  <version>6.2.6</version>
-  <scope>compile</scope>
-</dependency>
+&lt;dependency&gt;
+  &lt;groupId&gt;org.springframework&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-context&lt;/artifactId&gt;
+  &lt;version&gt;6.2.6&lt;/version&gt;
+  &lt;scope&gt;compile&lt;/scope&gt;
+&lt;/dependency&gt;
 ```
 
 ### test
 仅用于测试，在编译和执行测试代码时可用，不会打包。
 
 ```xml
-<dependency>
-    <groupId>org.junit.jupiter</groupId>
-    <artifactId>junit-jupiter-api</artifactId>
-    <version>5.12.2</version>
-    <scope>test</scope>
-</dependency>
+&lt;dependency&gt;
+    &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+    &lt;artifactId&gt;junit-jupiter-api&lt;/artifactId&gt;
+    &lt;version&gt;5.12.2&lt;/version&gt;
+    &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;
 ```
 
 ### provided
 已由环境提供，编译和测试时需要，但运行时由 JDK 或容器提供，不会打包。
 
 ```xml
-<dependency>
-    <groupId>jakarta.servlet</groupId>
-    <artifactId>jakarta.servlet-api</artifactId>
-    <version>6.1.0</version>
-    <scope>provided</scope>
-</dependency>
+&lt;dependency&gt;
+    &lt;groupId&gt;jakarta.servlet&lt;/groupId&gt;
+    &lt;artifactId&gt;jakarta.servlet-api&lt;/artifactId&gt;
+    &lt;version&gt;6.1.0&lt;/version&gt;
+    &lt;scope&gt;provided&lt;/scope&gt;
+&lt;/dependency&gt;
 ```
 
 ### runtime
 测试和运行时需要，但编译时不需要（如 JDBC 驱动）。
 
 ```xml
-<dependency>
-    <groupId>com.mysql</groupId>
-    <artifactId>mysql-connector-j</artifactId>
-    <version>8.4.0</version>
-    <scope>runtime</scope>
-</dependency>
+&lt;dependency&gt;
+    &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+    &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+    &lt;version&gt;8.4.0&lt;/version&gt;
+    &lt;scope&gt;runtime&lt;/scope&gt;
+&lt;/dependency&gt;
 ```
 
 ### system
 与 provided 类似（**编译和测试时需要，运行阶段不需要，不会打包**），但你必须通过 systemPath 显式指定本地系统路径上的 JAR。（建议谨慎使用，因为别人机器上的 jar 包可能不在这个目录下。）
 
 ```xml
-<dependency>
-  <groupId>com.jkweilai</groupId>
-  <artifactId>maven_001</artifactId>
-  <version>1.0-SNAPSHOT</version>
-  <scope>system</scope>
-  <systemPath>D:/repository/com/jkweilai/maven_001/1.0-SNAPSHOT/maven_001-1.0-SNAPSHOT.jar</systemPath>
-</dependency>
+&lt;dependency&gt;
+  &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+  &lt;artifactId&gt;maven_001&lt;/artifactId&gt;
+  &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
+  &lt;scope&gt;system&lt;/scope&gt;
+  &lt;systemPath&gt;D:/repository/com/jkweilai/maven_001/1.0-SNAPSHOT/maven_001-1.0-SNAPSHOT.jar&lt;/systemPath&gt;
+&lt;/dependency&gt;
 ```
 
 ### import
@@ -826,31 +836,31 @@ Maven的依赖构件包含一个依赖范围的属性。这个属性描述的是
 以下配置的作用是：将 `spring-boot-dependencies` 这个 POM 文件中 `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);"><dependencyManagement></font>` 里的所有依赖配置**导入**到当前项目的 `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);"><dependencyManagement></font>` 中
 
 ```xml
-<dependencyManagement>
-    <dependencies>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-dependencies</artifactId>
-            <version>2.7.0</version>
-            <!--type配置必须写，表示导入的是一个pom，而不是jar包-->
-            <type>pom</type>
-            <!--这个scope也必须写，而且必须这样写-->
-            <scope>import</scope>
-        </dependency>
-    </dependencies>
-</dependencyManagement>
+&lt;dependencyManagement&gt;
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-boot-dependencies&lt;/artifactId&gt;
+            &lt;version&gt;2.7.0&lt;/version&gt;
+            &lt;!--type配置必须写，表示导入的是一个pom，而不是jar包--&gt;
+            &lt;type&gt;pom&lt;/type&gt;
+            &lt;!--这个scope也必须写，而且必须这样写--&gt;
+            &lt;scope&gt;import&lt;/scope&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
+&lt;/dependencyManagement&gt;
 ```
 
 然后你声明一个实际依赖（不写版本号）：
 
 ```xml
-<dependencies>
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-web</artifactId>
-        <!-- 版本由dependencyManagement决定 -->
-    </dependency>
-</dependencies>
+&lt;dependencies&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+        &lt;!-- 版本由dependencyManagement决定 --&gt;
+    &lt;/dependency&gt;
+&lt;/dependencies&gt;
 ```
 
 
@@ -893,49 +903,49 @@ Maven的依赖构件包含一个依赖范围的属性。这个属性描述的是
 `maven-003`工程的`pom.xml`：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    <modelVersion>4.0.0</modelVersion>
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
 
-    <groupId>com.jkweilai</groupId>
-    <artifactId>maven-003</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+    &lt;artifactId&gt;maven-003&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
     jar
 
-    <dependencies>
-        <!--compile:编译 测试 运行 都有效-->
-        <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-context</artifactId>
-            <version>6.2.7</version>
-            <scope>compile</scope>
-        </dependency>
-        <!--runtime：测试 运行 有效-->
-        <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
-            <version>8.3.0</version>
-            <scope>runtime</scope>
-        </dependency>
-        <!--test：测试 有效-->
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-api</artifactId>
-            <version>5.12.2</version>
-            <scope>test</scope>
-        </dependency>
-        <!--provided：编译 测试 有效-->
-        <dependency>
-            <groupId>jakarta.servlet</groupId>
-            <artifactId>jakarta.servlet-api</artifactId>
-            <version>6.0.0</version>
-            <scope>provided</scope>
-        </dependency>
-    </dependencies>
+    &lt;dependencies&gt;
+        &lt;!--compile:编译 测试 运行 都有效--&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.springframework&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-context&lt;/artifactId&gt;
+            &lt;version&gt;6.2.7&lt;/version&gt;
+            &lt;scope&gt;compile&lt;/scope&gt;
+        &lt;/dependency&gt;
+        &lt;!--runtime：测试 运行 有效--&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+            &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+            &lt;version&gt;8.3.0&lt;/version&gt;
+            &lt;scope&gt;runtime&lt;/scope&gt;
+        &lt;/dependency&gt;
+        &lt;!--test：测试 有效--&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+            &lt;artifactId&gt;junit-jupiter-api&lt;/artifactId&gt;
+            &lt;version&gt;5.12.2&lt;/version&gt;
+            &lt;scope&gt;test&lt;/scope&gt;
+        &lt;/dependency&gt;
+        &lt;!--provided：编译 测试 有效--&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;jakarta.servlet&lt;/groupId&gt;
+            &lt;artifactId&gt;jakarta.servlet-api&lt;/artifactId&gt;
+            &lt;version&gt;6.0.0&lt;/version&gt;
+            &lt;scope&gt;provided&lt;/scope&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
 
     
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
         UTF-8
     
 
@@ -947,26 +957,26 @@ Maven的依赖构件包含一个依赖范围的属性。这个属性描述的是
 `maven-004`工程的`pom.xml`文件：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    <modelVersion>4.0.0</modelVersion>
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
 
-    <groupId>com.jkweilai</groupId>
-    <artifactId>maven-004</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+    &lt;artifactId&gt;maven-004&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
     jar
 
-    <dependencies>
-        <dependency>
-            <groupId>com.jkweilai</groupId>
-            <artifactId>maven-003</artifactId>
-            <version>1.0-SNAPSHOT</version>
-        </dependency>
-    </dependencies>
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+            &lt;artifactId&gt;maven-003&lt;/artifactId&gt;
+            &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
 
     
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
         UTF-8
     
 
@@ -1003,39 +1013,39 @@ Maven可以通过以下途径解决依赖冲突。
 `maven-parent`工程中的`pom.xml`文件：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    <modelVersion>4.0.0</modelVersion>
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
 
-    <groupId>com.jkweilai</groupId>
-    <artifactId>maven-parent</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+    &lt;artifactId&gt;maven-parent&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
     pom
 
-    <modules>
-        <module>maven-son</module>
-    </modules>
+    &lt;modules&gt;
+        &lt;module&gt;maven-son&lt;/module&gt;
+    &lt;/modules&gt;
 
     
-        <!--统一版本号-->
-        <mysql.version>8.3.0</mysql.version>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        &lt;!--统一版本号--&gt;
+        &lt;mysql.version&gt;8.3.0&lt;/mysql.version&gt;
+        &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
         UTF-8
     
 
-    <!--依赖管理：只声明依赖，但不会将依赖实际的引入项目中。-->
-    <dependencyManagement>
-        <dependencies>
-            <dependency>
-                <groupId>com.mysql</groupId>
-                <artifactId>mysql-connector-j</artifactId>
-                <!--使用之前统一声明的版本号-->
-                <version>${mysql.version}</version>
-                <scope>runtime</scope>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
+    &lt;!--依赖管理：只声明依赖，但不会将依赖实际的引入项目中。--&gt;
+    &lt;dependencyManagement&gt;
+        &lt;dependencies&gt;
+            &lt;dependency&gt;
+                &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+                &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+                &lt;!--使用之前统一声明的版本号--&gt;
+                &lt;version&gt;${mysql.version}&lt;/version&gt;
+                &lt;scope&gt;runtime&lt;/scope&gt;
+            &lt;/dependency&gt;
+        &lt;/dependencies&gt;
+    &lt;/dependencyManagement&gt;
 
 
 ```
@@ -1043,29 +1053,29 @@ Maven可以通过以下途径解决依赖冲突。
 `maven-son`工程的`pom.xml`文件：（**注意：maven-son 工程需要创建到 maven-parent 工程内**）
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    <modelVersion>4.0.0</modelVersion>
-    <!--继承父工程-->
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+    &lt;!--继承父工程--&gt;
     
-        <groupId>com.jkweilai</groupId>
-        <artifactId>maven-parent</artifactId>
-        <version>1.0-SNAPSHOT</version>
+        &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+        &lt;artifactId&gt;maven-parent&lt;/artifactId&gt;
+        &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
     
 
-    <artifactId>maven-son</artifactId>
+    &lt;artifactId&gt;maven-son&lt;/artifactId&gt;
 
-    <dependencies>
-        <!--实际引入依赖时，不需要声明版本号，版本号由父工程统一管理-->
-        <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
-        </dependency>
-    </dependencies>
+    &lt;dependencies&gt;
+        &lt;!--实际引入依赖时，不需要声明版本号，版本号由父工程统一管理--&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+            &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
 
     
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
         UTF-8
     
 
@@ -1085,30 +1095,30 @@ Maven可以通过以下途径解决依赖冲突。
 在`maven-son`子工程的`pom.xml`文件中指定版本号：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    <modelVersion>4.0.0</modelVersion>
-    <!--继承父工程-->
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+    &lt;!--继承父工程--&gt;
     
-        <groupId>com.jkweilai</groupId>
-        <artifactId>maven-parent</artifactId>
-        <version>1.0-SNAPSHOT</version>
+        &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+        &lt;artifactId&gt;maven-parent&lt;/artifactId&gt;
+        &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
     
 
-    <artifactId>maven-son</artifactId>
+    &lt;artifactId&gt;maven-son&lt;/artifactId&gt;
 
-    <dependencies>
-        <!--子工程定义了具体的版本号，则不再使用父工程中锁定的版本号。-->
-        <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
-            <version>8.4.0</version>
-        </dependency>
-    </dependencies>
+    &lt;dependencies&gt;
+        &lt;!--子工程定义了具体的版本号，则不再使用父工程中锁定的版本号。--&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+            &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+            &lt;version&gt;8.4.0&lt;/version&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
 
     
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
         UTF-8
     
 
@@ -1128,36 +1138,36 @@ Maven可以通过以下途径解决依赖冲突。
 `maven-parent`父工程中不再使用`<dependencyManagement>`：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    <modelVersion>4.0.0</modelVersion>
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
 
-    <groupId>com.jkweilai</groupId>
-    <artifactId>maven-parent</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+    &lt;artifactId&gt;maven-parent&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
     pom
 
-    <modules>
-        <module>maven-son</module>
-    </modules>
+    &lt;modules&gt;
+        &lt;module&gt;maven-son&lt;/module&gt;
+    &lt;/modules&gt;
 
     
-        <!--统一版本号-->
-        <mysql.version>8.3.0</mysql.version>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        &lt;!--统一版本号--&gt;
+        &lt;mysql.version&gt;8.3.0&lt;/mysql.version&gt;
+        &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
         UTF-8
     
 
-    <dependencies>
-        <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
-            <!--使用之前统一声明的版本号-->
-            <version>${mysql.version}</version>
-            <scope>runtime</scope>
-        </dependency>
-    </dependencies>
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+            &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+            &lt;!--使用之前统一声明的版本号--&gt;
+            &lt;version&gt;${mysql.version}&lt;/version&gt;
+            &lt;scope&gt;runtime&lt;/scope&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
 
 
 ```
@@ -1167,21 +1177,21 @@ Maven可以通过以下途径解决依赖冲突。
 `maven-son`子工程不做任何引入，只是继承父工程：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    <modelVersion>4.0.0</modelVersion>
-    <!--继承父工程-->
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+    &lt;!--继承父工程--&gt;
     
-        <groupId>com.jkweilai</groupId>
-        <artifactId>maven-parent</artifactId>
-        <version>1.0-SNAPSHOT</version>
+        &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+        &lt;artifactId&gt;maven-parent&lt;/artifactId&gt;
+        &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
     
 
-    <artifactId>maven-son</artifactId>
+    &lt;artifactId&gt;maven-son&lt;/artifactId&gt;
 
     
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
         UTF-8
     
 
@@ -1206,26 +1216,26 @@ Maven可以通过以下途径解决依赖冲突。
 `maven-005`的`pom.xml`：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    <modelVersion>4.0.0</modelVersion>
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
 
-    <groupId>com.jkweilai</groupId>
-    <artifactId>maven-005</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+    &lt;artifactId&gt;maven-005&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
 
-    <dependencies>
-        <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
-            <version>8.3.0</version>
-            <scope>runtime</scope>
-        </dependency>
-    </dependencies>
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+            &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+            &lt;version&gt;8.3.0&lt;/version&gt;
+            &lt;scope&gt;runtime&lt;/scope&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
 
     
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
         UTF-8
     
 
@@ -1235,31 +1245,31 @@ Maven可以通过以下途径解决依赖冲突。
 `maven-006`的`pom.xml`：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    <modelVersion>4.0.0</modelVersion>
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
 
-    <groupId>com.jkweilai</groupId>
-    <artifactId>maven-006</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+    &lt;artifactId&gt;maven-006&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
 
-    <dependencies>
-        <dependency>
-            <groupId>com.jkweilai</groupId>
-            <artifactId>maven-005</artifactId>
-            <version>1.0-SNAPSHOT</version>
-        </dependency>
-        <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
-            <version>8.4.0</version>
-            <scope>runtime</scope>
-        </dependency>
-    </dependencies>
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+            &lt;artifactId&gt;maven-005&lt;/artifactId&gt;
+            &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+            &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+            &lt;version&gt;8.4.0&lt;/version&gt;
+            &lt;scope&gt;runtime&lt;/scope&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
 
     
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
         UTF-8
     
 
@@ -1284,26 +1294,26 @@ Maven可以通过以下途径解决依赖冲突。
 `maven-007`的`pom.xml`文件：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    <modelVersion>4.0.0</modelVersion>
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
 
-    <groupId>com.jkweilai</groupId>
-    <artifactId>maven-007</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+    &lt;artifactId&gt;maven-007&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
 
-    <dependencies>
-        <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
-            <version>8.4.0</version>
-            <scope>runtime</scope>
-        </dependency>
-    </dependencies>
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+            &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+            &lt;version&gt;8.4.0&lt;/version&gt;
+            &lt;scope&gt;runtime&lt;/scope&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
 
     
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
         UTF-8
     
 
@@ -1313,26 +1323,26 @@ Maven可以通过以下途径解决依赖冲突。
 `maven-008`的`pom.xml`文件：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    <modelVersion>4.0.0</modelVersion>
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
 
-    <groupId>com.jkweilai</groupId>
-    <artifactId>maven-008</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+    &lt;artifactId&gt;maven-008&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
 
-    <dependencies>
-        <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
-            <version>8.3.0</version>
-            <scope>runtime</scope>
-        </dependency>
-    </dependencies>
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+            &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+            &lt;version&gt;8.3.0&lt;/version&gt;
+            &lt;scope&gt;runtime&lt;/scope&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
 
     
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
         UTF-8
     
 
@@ -1342,30 +1352,30 @@ Maven可以通过以下途径解决依赖冲突。
 `maven-009`的`pom.xml`文件：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    <modelVersion>4.0.0</modelVersion>
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
 
-    <groupId>com.jkweilai</groupId>
-    <artifactId>maven-009</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+    &lt;artifactId&gt;maven-009&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
 
-    <dependencies>
-        <dependency>
-            <groupId>com.jkweilai</groupId>
-            <artifactId>maven-007</artifactId>
-            <version>1.0-SNAPSHOT</version>
-        </dependency>
-        <dependency>
-            <groupId>com.jkweilai</groupId>
-            <artifactId>maven-008</artifactId>
-            <version>1.0-SNAPSHOT</version>
-        </dependency>
-    </dependencies>
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+            &lt;artifactId&gt;maven-007&lt;/artifactId&gt;
+            &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+            &lt;artifactId&gt;maven-008&lt;/artifactId&gt;
+            &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
 
     
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
         UTF-8
     
 
@@ -1384,32 +1394,32 @@ Maven可以通过以下途径解决依赖冲突。
 `maven-010`的`pom.xml`：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    <modelVersion>4.0.0</modelVersion>
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
 
-    <groupId>com.jkweilai</groupId>
-    <artifactId>maven-010</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+    &lt;artifactId&gt;maven-010&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
 
-    <dependencies>
-        <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
-            <version>8.3.0</version>
-            <scope>runtime</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
-            <version>8.4.0</version>
-            <scope>runtime</scope>
-        </dependency>
-    </dependencies>
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+            &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+            &lt;version&gt;8.3.0&lt;/version&gt;
+            &lt;scope&gt;runtime&lt;/scope&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+            &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+            &lt;version&gt;8.4.0&lt;/version&gt;
+            &lt;scope&gt;runtime&lt;/scope&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
 
     
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
         UTF-8
     
 
@@ -1426,7 +1436,7 @@ Maven可以通过以下途径解决依赖冲突。
 maven项目有权利决定自己的直接依赖或者间接依赖是否继续传递给其它的maven项目。如果不想传递，添加以下配置：
 
 ```xml
-<optional>true</optional>
+&lt;optional&gt;true&lt;/optional&gt;
 ```
 
 
@@ -1434,28 +1444,28 @@ maven项目有权利决定自己的直接依赖或者间接依赖是否继续传
 `maven-011`项目的`pom.xml`:
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    <modelVersion>4.0.0</modelVersion>
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
 
-    <groupId>com.jkweilai</groupId>
-    <artifactId>maven-011</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+    &lt;artifactId&gt;maven-011&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
 
-    <dependencies>
-        <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
-            <version>8.4.0</version>
-            <scope>runtime</scope>
-            <!--设置mysql驱动不再继续传递给其它项目-->
-            <optional>true</optional>
-        </dependency>
-    </dependencies>
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+            &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+            &lt;version&gt;8.4.0&lt;/version&gt;
+            &lt;scope&gt;runtime&lt;/scope&gt;
+            &lt;!--设置mysql驱动不再继续传递给其它项目--&gt;
+            &lt;optional&gt;true&lt;/optional&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
 
     
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
         UTF-8
     
 
@@ -1467,25 +1477,25 @@ maven项目有权利决定自己的直接依赖或者间接依赖是否继续传
 `maven-012`项目的`pom.xml`文件：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    <modelVersion>4.0.0</modelVersion>
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
 
-    <groupId>com.jkweilai</groupId>
-    <artifactId>maven-012</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+    &lt;artifactId&gt;maven-012&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
 
-    <dependencies>
-        <dependency>
-            <groupId>com.jkweilai</groupId>
-            <artifactId>maven-011</artifactId>
-            <version>1.0-SNAPSHOT</version>
-        </dependency>
-    </dependencies>
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+            &lt;artifactId&gt;maven-011&lt;/artifactId&gt;
+            &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
 
     
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
         UTF-8
     
 
@@ -1506,26 +1516,26 @@ maven项目有权利决定自己的直接依赖或者间接依赖是否继续传
 `maven-013`项目的`pom.xml`：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    <modelVersion>4.0.0</modelVersion>
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
 
-    <groupId>com.jkweilai</groupId>
-    <artifactId>maven-013</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+    &lt;artifactId&gt;maven-013&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
 
-    <dependencies>
-        <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
-            <version>8.4.0</version>
-            <scope>runtime</scope>
-        </dependency>
-    </dependencies>
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+            &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+            &lt;version&gt;8.4.0&lt;/version&gt;
+            &lt;scope&gt;runtime&lt;/scope&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
 
     
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
         UTF-8
     
 
@@ -1537,31 +1547,31 @@ maven项目有权利决定自己的直接依赖或者间接依赖是否继续传
 `maven-014`项目的`pom.xml`文件：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    <modelVersion>4.0.0</modelVersion>
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
 
-    <groupId>com.jkweilai</groupId>
-    <artifactId>maven-014</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+    &lt;artifactId&gt;maven-014&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
 
-    <dependencies>
-        <dependency>
-            <groupId>com.jkweilai</groupId>
-            <artifactId>maven-013</artifactId>
-            <version>1.0-SNAPSHOT</version>
-            <exclusions>
-                <exclusion>
-                    <groupId>com.mysql</groupId>
-                    <artifactId>mysql-connector-j</artifactId>
-                </exclusion>
-            </exclusions>
-        </dependency>
-    </dependencies>
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+            &lt;artifactId&gt;maven-013&lt;/artifactId&gt;
+            &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
+            &lt;exclusions&gt;
+                &lt;exclusion&gt;
+                    &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+                    &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+                &lt;/exclusion&gt;
+            &lt;/exclusions&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
 
     
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
         UTF-8
     
 
@@ -1596,29 +1606,31 @@ maven项目有权利决定自己的直接依赖或者间接依赖是否继续传
 默认放在`java`目录下的 `.properties`文件以及 `.xml`文件，编译的时候不会自动放到 target 目录下，需要进行以下配置。
 
 ```xml
-<build>
-    <resources>
-        <resource>
-            <!--指定java目录下的所有路径下的所有文件-->
-            <directory>src/main/java</directory>
-            <includes>
-                <include>**/*.xml</include>
-                <include>**/*.properties</include>
-            </includes>
-        </resource>
-        <resource>
-            <!--指定resources目录下的所有路径下的所有文件-->
-            <directory>src/main/resources</directory>
-            <includes>
-                <include>**/*.xml</include>
-                <include>**/*.properties</include>
-            </includes>
-        </resource>
-    </resources>
-</build>
+&lt;build&gt;
+    &lt;resources&gt;
+        &lt;resource&gt;
+            &lt;!--指定java目录下的所有路径下的所有文件--&gt;
+            &lt;directory&gt;src/main/java&lt;/directory&gt;
+            &lt;includes&gt;
+                &lt;include&gt;**/*.xml&lt;/include&gt;
+                &lt;include&gt;**/*.properties&lt;/include&gt;
+            &lt;/includes&gt;
+        &lt;/resource&gt;
+        &lt;resource&gt;
+            &lt;!--指定resources目录下的所有路径下的所有文件--&gt;
+            &lt;directory&gt;src/main/resources&lt;/directory&gt;
+            &lt;includes&gt;
+                &lt;include&gt;**/*.xml&lt;/include&gt;
+                &lt;include&gt;**/*.properties&lt;/include&gt;
+            &lt;/includes&gt;
+        &lt;/resource&gt;
+    &lt;/resources&gt;
+&lt;/build&gt;
 ```
 
 # Maven的继承和聚合
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 什么是Maven的继承
 当一个项目的多个模块**都依赖于相同版本的 jar 包**，且这些**模块之间不存在依赖关系**，这就导致同**一个依赖需要在多个模块中重复声明**
 
@@ -1678,121 +1690,121 @@ Maven 在设计时，借鉴了 Java 面向对象中的继承思想，提出了 P
 
 ## 父工程示例
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    <modelVersion>4.0.0</modelVersion>
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
 
-    <groupId>com.jkweilai</groupId>
-    <artifactId>maven-parent</artifactId>
-    <version>1.0-SNAPSHOT</version>
-    <!--父工程的打包方式必须是pom-->
+    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+    &lt;artifactId&gt;maven-parent&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
+    &lt;!--父工程的打包方式必须是pom--&gt;
     pom
 
-    <!--声明该父项目包含哪些 子模块（子项目）：聚合子项目-->
-    <modules>
-        <module>maven_web</module>
-        <module>maven_son</module>
-    </modules>
+    &lt;!--声明该父项目包含哪些 子模块（子项目）：聚合子项目--&gt;
+    &lt;modules&gt;
+        &lt;module&gt;maven_web&lt;/module&gt;
+        &lt;module&gt;maven_son&lt;/module&gt;
+    &lt;/modules&gt;
 
     
-        <!--定义属性，集中管理版本号。便于维护。-->
-        <spring.version>6.2.7</spring.version>
-        <servlet.version>6.0.0</servlet.version>
+        &lt;!--定义属性，集中管理版本号。便于维护。--&gt;
+        &lt;spring.version&gt;6.2.7&lt;/spring.version&gt;
+        &lt;servlet.version&gt;6.0.0&lt;/servlet.version&gt;
 
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        &lt;maven.compiler.source&gt;21&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;21&lt;/maven.compiler.target&gt;
         UTF-8
     
 
-    <!--只是定义，并没有真正的添加依赖，子工程根据需要有选择的添加依赖-->
-    <dependencyManagement>
-        <dependencies>
-            <dependency>
-                <groupId>org.springframework</groupId>
-                <artifactId>spring-context</artifactId>
-                <!--使用定义好的属性-->
-                <version>${spring.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>jakarta.servlet</groupId>
-                <artifactId>jakarta.servlet-api</artifactId>
-                <version>${servlet.version}</version>
-                <scope>provided</scope>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
+    &lt;!--只是定义，并没有真正的添加依赖，子工程根据需要有选择的添加依赖--&gt;
+    &lt;dependencyManagement&gt;
+        &lt;dependencies&gt;
+            &lt;dependency&gt;
+                &lt;groupId&gt;org.springframework&lt;/groupId&gt;
+                &lt;artifactId&gt;spring-context&lt;/artifactId&gt;
+                &lt;!--使用定义好的属性--&gt;
+                &lt;version&gt;${spring.version}&lt;/version&gt;
+            &lt;/dependency&gt;
+            &lt;dependency&gt;
+                &lt;groupId&gt;jakarta.servlet&lt;/groupId&gt;
+                &lt;artifactId&gt;jakarta.servlet-api&lt;/artifactId&gt;
+                &lt;version&gt;${servlet.version}&lt;/version&gt;
+                &lt;scope&gt;provided&lt;/scope&gt;
+            &lt;/dependency&gt;
+        &lt;/dependencies&gt;
+    &lt;/dependencyManagement&gt;
 
-    <build>
-        <!--只用于声明插件配置，不会实际执行插件-->
+    &lt;build&gt;
+        &lt;!--只用于声明插件配置，不会实际执行插件--&gt;
         
             
                 
-                    <groupId>org.eclipse.jetty</groupId>
-                    <artifactId>jetty-maven-plugin</artifactId>
-                    <version>11.0.25</version>
-                    <configuration>
-                        <httpConnector>
+                    &lt;groupId&gt;org.eclipse.jetty&lt;/groupId&gt;
+                    &lt;artifactId&gt;jetty-maven-plugin&lt;/artifactId&gt;
+                    &lt;version&gt;11.0.25&lt;/version&gt;
+                    &lt;configuration&gt;
+                        &lt;httpConnector&gt;
                             8080
-                        </httpConnector>
-                        <webApp>
-                            <contextPath>/</contextPath>
-                        </webApp>
-                    </configuration>
+                        &lt;/httpConnector&gt;
+                        &lt;webApp&gt;
+                            &lt;contextPath&gt;/&lt;/contextPath&gt;
+                        &lt;/webApp&gt;
+                    &lt;/configuration&gt;
                 
             
         
-    </build>
+    &lt;/build&gt;
 
 
 ```
 
 ## 子工程示例
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    <modelVersion>4.0.0</modelVersion>
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
     
-        <groupId>com.jkweilai</groupId>
-        <artifactId>maven-parent</artifactId>
-        <version>1.0-SNAPSHOT</version>
+        &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+        &lt;artifactId&gt;maven-parent&lt;/artifactId&gt;
+        &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
     
 
-    <!--可以省略groupId和version，与父工程保持一致-->
-    <artifactId>maven_web</artifactId>
+    &lt;!--可以省略groupId和version，与父工程保持一致--&gt;
+    &lt;artifactId&gt;maven_web&lt;/artifactId&gt;
 
     war
 
-    <!--需要什么依赖添加什么依赖，可以省略版本号，版本由父工程统一管理-->
-    <dependencies>
-        <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-context</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>jakarta.servlet</groupId>
-            <artifactId>jakarta.servlet-api</artifactId>
-        </dependency>
-    </dependencies>
+    &lt;!--需要什么依赖添加什么依赖，可以省略版本号，版本由父工程统一管理--&gt;
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.springframework&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-context&lt;/artifactId&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;jakarta.servlet&lt;/groupId&gt;
+            &lt;artifactId&gt;jakarta.servlet-api&lt;/artifactId&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
 
-    <!--使用jetty插件-->
-    <build>
+    &lt;!--使用jetty插件--&gt;
+    &lt;build&gt;
         
             
-                <groupId>org.eclipse.jetty</groupId>
-                <artifactId>jetty-maven-plugin</artifactId>
-                <version>11.0.25</version>
-                <configuration>
-                    <!--子工程可以自定义端口号，不写就使用父工程的-->
-                    <httpConnector>
+                &lt;groupId&gt;org.eclipse.jetty&lt;/groupId&gt;
+                &lt;artifactId&gt;jetty-maven-plugin&lt;/artifactId&gt;
+                &lt;version&gt;11.0.25&lt;/version&gt;
+                &lt;configuration&gt;
+                    &lt;!--子工程可以自定义端口号，不写就使用父工程的--&gt;
+                    &lt;httpConnector&gt;
                         8081
-                    </httpConnector>
-                    <webApp>
-                        <contextPath>/</contextPath>
-                    </webApp>
-                </configuration>
+                    &lt;/httpConnector&gt;
+                    &lt;webApp&gt;
+                        &lt;contextPath&gt;/&lt;/contextPath&gt;
+                    &lt;/webApp&gt;
+                &lt;/configuration&gt;
             
         
-    </build>
+    &lt;/build&gt;
 
 
 ```
@@ -1807,18 +1819,18 @@ Maven 在设计时，借鉴了 Java 面向对象中的继承思想，提出了 P
 使用 Maven 聚合功能对项目进行构建时，需要在该项目中额外创建一个的聚合模块，然后通过这个模块构建整个项目的所有模块。聚合模块仅仅是帮助聚合其他模块的工具，其本身并无任何实质内容，对于一个`**纯聚合模块**`中只有一个 POM 文件，不包含 src 等目录。聚合模块的打包方式`packaging`也是 `pom`，可以在其 POM 中通过 `modules` 下的 `module` 子元素来添加需要聚合的模块的目录路径，以下是一个`**纯聚合模块**`的`pom`：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    <modelVersion>4.0.0</modelVersion>
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
 
-    <groupId>com.jkweilai</groupId>
-    <artifactId>maven_aggregation</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    &lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+    &lt;artifactId&gt;maven_aggregation&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
     pom
 
-    <modules>
-        <module>../maven-parent</module>
-    </modules>
+    &lt;modules&gt;
+        &lt;module&gt;../maven-parent&lt;/module&gt;
+    &lt;/modules&gt;
 
 
 ```
@@ -1872,6 +1884,8 @@ Maven 在设计时，借鉴了 Java 面向对象中的继承思想，提出了 P
 ![](/images/342367b4606d03db.png)
 
 # Maven私服
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 什么是私服
 **Maven 私服是一种特殊的远程仓库，它是架设在局域网内的仓库服务**，用来代理位于外部的远程仓库（中央仓库、其他远程公共仓库）。一些无法从外部仓库下载到的构件，也能从本地上传到私服供其他人使用。
 
@@ -2012,17 +2026,17 @@ Nexus默认内置了许多仓库，这些仓库被分为三大类，每种类型
 修改`MAVEN_HOME/conf/settings.xml`文件：
 
 ```xml
-<localRepository>D:\repository-nexus</localRepository>
+&lt;localRepository&gt;D:\repository-nexus&lt;/localRepository&gt;
 ```
 
 #### 设置`<mirror>`标签
 ```xml
-<mirror>
-  <id>nexus-jkweilai</id>
-  <mirrorOf>central</mirrorOf>
-  <name>nexusjkweilai</name>
-  <url>http://localhost:8081/repository/maven-public-jk/</url>
-</mirror>
+&lt;mirror&gt;
+  &lt;id&gt;nexus-jkweilai&lt;/id&gt;
+  &lt;mirrorOf&gt;central&lt;/mirrorOf&gt;
+  &lt;name&gt;nexusjkweilai&lt;/name&gt;
+  &lt;url&gt;http://localhost:8081/repository/maven-public-jk/&lt;/url&gt;
+&lt;/mirror&gt;
 ```
 
 url从这里获取：
@@ -2033,11 +2047,11 @@ url从这里获取：
 找到 `settings.xml`文件的 `servers`标签，添加以下配置：
 
 ```xml
-<server>
-  <id>nexus-jkweilai</id>
-  <username>admin</username>
+&lt;server&gt;
+  &lt;id&gt;nexus-jkweilai&lt;/id&gt;
+  &lt;username&gt;admin&lt;/username&gt;
   12345678
-</server>
+&lt;/server&gt;
 ```
 
 注意：`<id>`必须和`<mirror>`中的`<id>`保持一致。
@@ -2067,16 +2081,16 @@ url从这里获取：
 打开要部署的项目的pom.xml文件，设置上传路径
 
 ```xml
-<distributionManagement>
-    <repository>
-        <id>nexus-jkweilai</id>
-        <url>http://localhost:8081/repository/maven-releases-jk/</url>
-    </repository>
-    <snapshotRepository>
-        <id>nexus-jkweilai</id>
-        <url>http://localhost:8081/repository/maven-snapshots-jk/</url>
-    </snapshotRepository>
-</distributionManagement>
+&lt;distributionManagement&gt;
+    &lt;repository&gt;
+        &lt;id&gt;nexus-jkweilai&lt;/id&gt;
+        &lt;url&gt;http://localhost:8081/repository/maven-releases-jk/&lt;/url&gt;
+    &lt;/repository&gt;
+    &lt;snapshotRepository&gt;
+        &lt;id&gt;nexus-jkweilai&lt;/id&gt;
+        &lt;url&gt;http://localhost:8081/repository/maven-snapshots-jk/&lt;/url&gt;
+    &lt;/snapshotRepository&gt;
+&lt;/distributionManagement&gt;
 ```
 
 

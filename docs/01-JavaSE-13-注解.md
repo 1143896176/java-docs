@@ -2,6 +2,8 @@
 title: "13-注解"
 ---
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # 注解（Annotion）
 ## 什么是注解
 从JDK1.5开始，Java增加对元数据的支持，也就是注解（Annotation）。注解可以理解为代码里的特殊标记，这些标记可以在源代码，加载类，运行时被读取，并执行相应的处理。通过注解开发人员可以在不改变原有代码和逻辑的情况下在源代码中嵌入补充信息。
@@ -48,6 +50,8 @@ public class Tiger {
 可以看到，Tiger类、构造方法、name变量和show()方法上面被一条直线划了一条，这其实就是编译器识别后的提醒效果。
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## @Override
 使用@Override注解修饰的成员方法，则该方法必须是个重写方法，否则就会编译失败。
@@ -106,6 +110,8 @@ int num = 10;
 ArrayList arrayList = new ArrayList();
 ```
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## @FunctionalInterface
 @FunctionalInterface属于"函数式接口"的注解，这个是 JDK1.8 版本引入的新特性。使用@FunctionalInterface标注的接口，则该接口就有且只能存在一个抽象方法，否则就会发生编译错误。
 
@@ -161,6 +167,8 @@ public class Tiger {
     }
 }
 ```
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 注解的属性
 ### 属性的定义
@@ -246,6 +254,8 @@ public class Tiger {
 }
 ```
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # Java的元注解
 元注解我们可以理解为注解的注解，它是作用在注解中，方便我们使用注解实现想要的功能。元注解分别有@Retention、 @Target、 @Documented、 @Inherited和@Repeatable（JDK1.8加入）五种。
 
@@ -330,6 +340,8 @@ public class Tiger {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## @Inherited
 Inherited的英文意思是继承，但是这个继承和我们平时理解的继承大同小异，一个被@Inherited注解了的注解修饰了一个父类，则它的子类也继承了父类的注解。
 
@@ -382,7 +394,7 @@ public class User { }
 public class Test01 {
     public static void main(String[] args) {
         // 获得User类的Class对象
-        Class<User> clazz = User.class;
+        Class&lt;User&gt; clazz = User.class;
         // 获得User类的所有注解
         Annotation[] annotations = clazz.getAnnotations();
         // 遍历annotations数组，获得类中的所有注解
@@ -420,7 +432,7 @@ public class User { }
 public class Test01 {
     public static void main(String[] args) {
         // 获得User类的Class对象
-        Class<User> clazz = User.class;
+        Class&lt;User&gt; clazz = User.class;
         // 判断User类中是否存在AnnotationTest01注解
         // 如果User类中存在该注解，则返回true，否则就返回false
         if (clazz.isAnnotationPresent(AnnotationTest01.class)) {
@@ -464,7 +476,7 @@ public class Test01 {
     public static void main(String[] args) {
         try {
             // 获得User类的Class对象
-            Class<User> clazz = User.class;
+            Class&lt;User&gt; clazz = User.class;
             // 获得User类中私有的name属性
             Field field = clazz.getDeclaredField("name");
             // 获得name属性中的所有注解
@@ -510,7 +522,7 @@ public class Test01 {
     public static void main(String[] args) {
         try {
             // 获得User类的Class对象
-            Class<User> clazz = User.class;
+            Class&lt;User&gt; clazz = User.class;
             // 获得User类中的私有name属性
             Field field = clazz.getDeclaredField("name");
             // 判断name属性中是否存在AnnotationTest02注解
@@ -532,6 +544,8 @@ public class Test01 {
 以上代码执行完毕，则输出的结果如下：
 
 ![](/images/6273a22a8b2c4937.png)
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 获得方法的注解
 通过反射获得方法的注解，则该注解必须设置为@Retention(RetentionPolicy.RUNTIME) 模式，并设置该注解可以用于修饰方法（@Target(ElementType.METHOD)），这样在运行时期才能通过反射来获得方法的注解。
@@ -562,7 +576,7 @@ public class Test01 {
     public static void main(String[] args) {
         try {
             // 获得User类的Class对象
-            Class<User> clazz = User.class;
+            Class&lt;User&gt; clazz = User.class;
             // 获得User类的show(String)方法
             Method method = clazz.getDeclaredMethod("show", String.class);
             // 获得show()方法的所有注解
@@ -608,7 +622,7 @@ public class Test01 {
     public static void main(String[] args) {
         try {
             // 获得User类的Class对象
-            Class<User> clazz = User.class;
+            Class&lt;User&gt; clazz = User.class;
             // 获得User类的show(String)方法
             Method method = clazz.getDeclaredMethod("show", String.class);
             // 判断show()方法中是否存在AnnotationTest02注解

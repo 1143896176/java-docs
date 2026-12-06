@@ -10,3 +10,5 @@ tools/__pycache__
 .idea
 docs/.vitepress/.temp
 docs/.vitepress/dist-check
+.env.local
+.env.*.local

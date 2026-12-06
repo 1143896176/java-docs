@@ -3,6 +3,8 @@ title: "SpringMVC"
 ---
 
 # 初识 SpringMVC 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 回顾MVC 架构模式
 MVC是一种软件架构模式（是一种软件架构设计思想，不止Java开发中用到，其它语言也需要用到），它将应用分为三块：
 
@@ -38,6 +40,8 @@ MVC架构模式的描述：前端浏览器发送请求给web服务器，web服�
 ![](/images/14bb1d167dffee22.png)
 
 ## SpringMVC概述
+![](/images/95f67f0f8154959b.jpeg)
+
 SpringMVC是一个实现了MVC架构模式的Web框架，底层基于Servlet实现。全称：`Spring Web MVC`，是 `Spring`框架的七大模块之一。
 
 SpringMVC已经将MVC架构模式实现了，因此只要我们是基于SpringMVC框架写代码，编写的程序就是符合MVC架构模式的。（**MVC的架子搭好了，我们只需要添添补补**）
@@ -58,6 +62,8 @@ SpringMVC框架帮我们做了什么，与纯粹的Servlet开发有什么区别�
 
 
 ## SpringMVC框架的特点
+![](/images/95f67f0f8154959b.jpeg)
+
 1.  轻量级：相对于其他Web框架，Spring MVC框架比较小巧轻便。（只有几个几百KB左右的Jar包文件） 
 2.  模块化：请求处理过程被分成多个模块，以模块化的方式进行处理。 
     1. 控制器模块：Controller
@@ -85,41 +91,41 @@ SpringMVC框架帮我们做了什么，与纯粹的Servlet开发有什么区别�
 第五步：将pom.xml文件中的打包方式修改为war
 
 ```xml
-<!-- 打包方式设置为war方式 -->
+&lt;!-- 打包方式设置为war方式 --&gt;
 war
 ```
 
 第六步：添加以下依赖
 
 ```xml
-<dependencies>
-    <!--Spring MVC依赖-->
-    <dependency>
-        <groupId>org.springframework</groupId>
-        <artifactId>spring-webmvc</artifactId>
-        <version>6.2.13</version>
-    </dependency>
-    <!--logback日志框架依赖-->
-    <dependency>
-        <groupId>ch.qos.logback</groupId>
-        <artifactId>logback-classic</artifactId>
-        <version>1.5.21</version>
-        <scope>compile</scope>
-    </dependency>
-    <!--servlet规范依赖-->
-    <dependency>
-        <groupId>jakarta.servlet</groupId>
-        <artifactId>jakarta.servlet-api</artifactId>
-        <version>6.1.0</version>
-        <scope>provided</scope>
-    </dependency>
-    <!--thymeleaf与spring6整合依赖-->
-    <dependency>
-        <groupId>org.thymeleaf</groupId>
-        <artifactId>thymeleaf-spring6</artifactId>
-        <version>3.1.2.RELEASE</version>
-    </dependency>
-</dependencies>
+&lt;dependencies&gt;
+    &lt;!--Spring MVC依赖--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.springframework&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-webmvc&lt;/artifactId&gt;
+        &lt;version&gt;6.2.13&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;!--logback日志框架依赖--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;ch.qos.logback&lt;/groupId&gt;
+        &lt;artifactId&gt;logback-classic&lt;/artifactId&gt;
+        &lt;version&gt;1.5.21&lt;/version&gt;
+        &lt;scope&gt;compile&lt;/scope&gt;
+    &lt;/dependency&gt;
+    &lt;!--servlet规范依赖--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;jakarta.servlet&lt;/groupId&gt;
+        &lt;artifactId&gt;jakarta.servlet-api&lt;/artifactId&gt;
+        &lt;version&gt;6.1.0&lt;/version&gt;
+        &lt;scope&gt;provided&lt;/scope&gt;
+    &lt;/dependency&gt;
+    &lt;!--thymeleaf与spring6整合依赖--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.thymeleaf&lt;/groupId&gt;
+        &lt;artifactId&gt;thymeleaf-spring6&lt;/artifactId&gt;
+        &lt;version&gt;3.1.2.RELEASE&lt;/version&gt;
+    &lt;/dependency&gt;
+&lt;/dependencies&gt;
 ```
 
 ### 添加web支持
@@ -135,26 +141,28 @@ war
 ![](/images/e6ffdfc6f581415d.png)
 
 ### 配置web.xml文件
+![](/images/95f67f0f8154959b.jpeg)
+
 Spring MVC是一个web框架，在javaweb中谁来负责接收请求，处理请求，以及响应呢？当然是Servlet。
 
 在SpringMVC框架中已经为我们写好了一个Servlet，它的名字叫做：DispatcherServlet，我们称其为前端控制器。既然是Servlet，那么它就需要在web.xml文件中进行配置：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
          version="6.0">
 
-    <!--前端控制器-->
-    <servlet>
-        <servlet-name>springmvc</servlet-name>
-        <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
-    </servlet>
+    &lt;!--前端控制器--&gt;
+    &lt;servlet&gt;
+        &lt;servlet-name&gt;springmvc&lt;/servlet-name&gt;
+        &lt;servlet-class&gt;org.springframework.web.servlet.DispatcherServlet&lt;/servlet-class&gt;
+    &lt;/servlet&gt;
 
-    <servlet-mapping>
-        <servlet-name>springmvc</servlet-name>
-        <!--
+    &lt;servlet-mapping&gt;
+        &lt;servlet-name&gt;springmvc&lt;/servlet-name&gt;
+        &lt;!--
             1. / 是 Spring MVC 官方推荐写法。
             2. /* 会拦截所有路径，包括 xx.jsp，jsp应该交由Web容器内置的JspServlet自动处理，Spring MVC不应该拦截。因此不建议写 /*
             3. / 在Servlet中我们详解学习过，它拦截的所有静态资源路径、所有找不到精确Servlet的路径，默认情况下 / 在web服务器中都
@@ -166,11 +174,11 @@ Spring MVC是一个web框架，在javaweb中谁来负责接收请求，处理请
                 第二：放行 JSP 给容器
                 第三：促使使用更优的静态资源方案（web容器自带Servlet处理静态资源效率低。
                 Spring框架处理静态资源效率高：例如spring提供了缓存控制等高级功能）
-        -->
-        <url-pattern>/</url-pattern>
-    </servlet-mapping>
+        --&gt;
+        &lt;url-pattern&gt;/&lt;/url-pattern&gt;
+    &lt;/servlet-mapping&gt;
 
-</web-app>
+&lt;/web-app&gt;
 ```
 
 
@@ -199,44 +207,46 @@ public class FirstController {
 ```
 
 ### 配置springmvc-servlet.xml文件
+![](/images/95f67f0f8154959b.jpeg)
+
 SpringMVC框架有它自己的配置文件，该配置文件的名字默认为：&lt;servlet-name&gt;-servlet.xml，**默认存放的位置是WEB-INF 目录下**：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<beans xmlns="http://www.springframework.org/schema/beans"
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd">
-    <!--组件扫描-->
-    <context:component-scan base-package="com.jkweilai.springmvc.controller"/>
+    &lt;!--组件扫描--&gt;
+    &lt;context:component-scan base-package="com.jkweilai.springmvc.controller"/&gt;
   
-    <!--三个bean：视图解析器、模板引擎、模板解析器。三个bean之间是委托关系。-->
-    <!--视图解析器:它负责将  逻辑视图名  转换成  视图对象“ThymeleafView”-->
-    <bean id="thymeleafViewResolver" class="org.thymeleaf.spring6.view.ThymeleafViewResolver">
-        <!--写响应结果（把拼好的 HTML 输出给浏览器）时用的编码-->
+    &lt;!--三个bean：视图解析器、模板引擎、模板解析器。三个bean之间是委托关系。--&gt;
+    &lt;!--视图解析器:它负责将  逻辑视图名  转换成  视图对象“ThymeleafView”--&gt;
+    &lt;bean id="thymeleafViewResolver" class="org.thymeleaf.spring6.view.ThymeleafViewResolver"&gt;
+        &lt;!--写响应结果（把拼好的 HTML 输出给浏览器）时用的编码--&gt;
         
-        <!--如果配置多个视图解析器，它来决定优先使用哪个视图解析器，它的值越小优先级越高-->
+        &lt;!--如果配置多个视图解析器，它来决定优先使用哪个视图解析器，它的值越小优先级越高--&gt;
         
-        <!--模板引擎：视图对象渲染时需要使用模板引擎。它负责将模板和数据合并，生成 HTML-->
+        &lt;!--模板引擎：视图对象渲染时需要使用模板引擎。它负责将模板和数据合并，生成 HTML--&gt;
         
-            <bean class="org.thymeleaf.spring6.SpringTemplateEngine">
-                <!--模板解析器：它负责告诉模板引擎去哪里找模板文件-->
+            &lt;bean class="org.thymeleaf.spring6.SpringTemplateEngine"&gt;
+                &lt;!--模板解析器：它负责告诉模板引擎去哪里找模板文件--&gt;
                 
-                    <bean class="org.thymeleaf.spring6.templateresolver.SpringResourceTemplateResolver">
-                        <!--设置模板文件的位置（前缀）-->
+                    &lt;bean class="org.thymeleaf.spring6.templateresolver.SpringResourceTemplateResolver"&gt;
+                        &lt;!--设置模板文件的位置（前缀）--&gt;
                         
-                        <!--设置模板文件后缀（后缀），Thymeleaf文件扩展名不一定是html，也可以是其他，例如txt，大部分都是html-->
+                        &lt;!--设置模板文件后缀（后缀），Thymeleaf文件扩展名不一定是html，也可以是其他，例如txt，大部分都是html--&gt;
                         
-                        <!--设置模板类型，例如：HTML,TEXT,JAVASCRIPT,CSS等-->
+                        &lt;!--设置模板类型，例如：HTML,TEXT,JAVASCRIPT,CSS等--&gt;
                         
-                        <!--读模板文件（如 .html）时用的编码-->
+                        &lt;!--读模板文件（如 .html）时用的编码--&gt;
                         
-                    </bean>
+                    &lt;/bean&gt;
                 
-            </bean>
+            &lt;/bean&gt;
         
-    </bean>
-</beans>
+    &lt;/bean&gt;
+&lt;/beans&gt;
 ```
 
 在WEB-INF目录下新建springmvc-servlet.xml文件，并且提供以上配置信息。
@@ -258,17 +268,17 @@ SpringMVC框架有它自己的配置文件，该配置文件的名字默认为�
 在WEB-INF目录下新建templates目录，在templates目录中新建html文件，例如：first.html，并提供以下代码：
 
 ```html
-<!DOCTYPE html>
-<!--指定 th 命名空间，让 Thymeleaf 标准表达式可以被解析和执行-->
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>first springmvc</title>
-</head>
-<body>
-<h1>我的第一个Spring MVC程序</h1>
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;!--指定 th 命名空间，让 Thymeleaf 标准表达式可以被解析和执行--&gt;
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;first springmvc&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;我的第一个Spring MVC程序&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 对于每一个Thymeleaf文件来说 xmlns:th="[http://www.thymeleaf.org"](http://www.thymeleaf.org") 是必须要写的，为了方便后续开发，可以将其添加到html模板文件中：
@@ -276,6 +286,8 @@ SpringMVC框架有它自己的配置文件，该配置文件的名字默认为�
 ![](/images/d6c8a0761eca285d.png)
 
 ### 控制器FirstController处理请求返回逻辑视图名称
+![](/images/95f67f0f8154959b.jpeg)
+
 ```java
 package com.jkweilai.springmvc.controller;
 
@@ -319,6 +331,8 @@ public class FirstController {
 8. `DispatcherServlet`调用 View 对象的 `render()`方法进行渲染（拼接 HTML）【渲染的前提是先找到文件：底层会通过模板解析器找到物理路径：`/WEB-INF/templates/first.html`】
 
 ### 一个Controller可以编写多个方法
+![](/images/95f67f0f8154959b.jpeg)
+
 一个Controller可以提供多个方法，每个方法通常是处理对应的请求，例如：
 
 ```java
@@ -342,32 +356,32 @@ public class FirstController {
 提供 other.html 文件
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>other</title>
-</head>
-<body>
-<h1>other ...</h1>
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;other&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;other ...&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 在 first.html 文件中，添加超链接，用超链接发送 /other 请求：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>first springmvc</title>
-</head>
-<body>
-<h1>我的第一个Spring MVC程序</h1>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;first springmvc&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;我的第一个Spring MVC程序&lt;/h1&gt;
 [other请求](@{/other})
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 启动Tomcat，打开浏览器，输入请求路径：http://localhost:8080/springmvc/haha
@@ -383,34 +397,36 @@ public class FirstController {
 + thymeleaf 的 HTML 资源不是静态资源，放在 WEB-INF 目录之内，受保护的，不能在浏览器地址栏输入 URL 进行访问。访问它是通过 `Controller`的。
 
 ## 访问首页面效果
+![](/images/95f67f0f8154959b.jpeg)
+
 模块名称：`springmvc-002`
 
 ### 配置web.xml文件
 重点：SpringMVC配置文件的名字和路径是可以手动设置的，如下：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
          version="4.0">
-    <!--配置前端控制器-->
-    <servlet>
-        <servlet-name>springmvc</servlet-name>
-        <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
-        <!--手动设置springmvc配置文件的路径及名字-->
-        <init-param>
+    &lt;!--配置前端控制器--&gt;
+    &lt;servlet&gt;
+        &lt;servlet-name&gt;springmvc&lt;/servlet-name&gt;
+        &lt;servlet-class&gt;org.springframework.web.servlet.DispatcherServlet&lt;/servlet-class&gt;
+        &lt;!--手动设置springmvc配置文件的路径及名字--&gt;
+        &lt;init-param&gt;
             contextConfigLocation
             classpath:springmvc.xml
-        </init-param>
-        <!--为了提高用户的第一次访问效率，建议在web服务器启动时初始化前端控制器-->
-        <load-on-startup>1</load-on-startup>
-    </servlet>
-    <servlet-mapping>
-        <servlet-name>springmvc</servlet-name>
-        <url-pattern>/</url-pattern>
-    </servlet-mapping>
-</web-app>
+        &lt;/init-param&gt;
+        &lt;!--为了提高用户的第一次访问效率，建议在web服务器启动时初始化前端控制器--&gt;
+        &lt;load-on-startup&gt;1&lt;/load-on-startup&gt;
+    &lt;/servlet&gt;
+    &lt;servlet-mapping&gt;
+        &lt;servlet-name&gt;springmvc&lt;/servlet-name&gt;
+        &lt;url-pattern&gt;/&lt;/url-pattern&gt;
+    &lt;/servlet-mapping&gt;
+&lt;/web-app&gt;
 ```
 
 **&lt;font style="color:#DF2A3F;"&gt;通过&lt;init-param&gt;来设置SpringMVC配置文件的路径和名字。在DispatcherServlet的init方法执行时设置的。&lt;/font&gt;**
@@ -438,6 +454,8 @@ public class IndexController {
 **这就是项目的首页效果！！！！！**
 
 ### 编写 springmvc.xml 配置
+![](/images/95f67f0f8154959b.jpeg)
+
 注意位置：在 `resources` 目录下配置 `springmvc.xml`文件
 
 配置内容和之前一样，一个是视图解析器，一个是组件扫描。
@@ -446,16 +464,16 @@ public class IndexController {
 ![](/images/fd4f87dd8d49d043.png)
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>index page</title>
-</head>
-<body>
-<h1>index page</h1>
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;index page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;index page&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ### 测试
@@ -464,6 +482,8 @@ public class IndexController {
 ![](/images/4861708974dba7bd.png)
 
 # RequestMapping 注解
+![](/images/95f67f0f8154959b.jpeg)
+
 ## RequestMapping的作用
 `@RequestMapping` 注解是 Spring MVC 框架中的一个控制器映射注解，用于将请求映射到相应的处理方法上。具体来说，它可以将指定 URL 的请求绑定到一个特定的方法或类上，从而实现对请求的处理和响应。
 
@@ -473,6 +493,8 @@ public class IndexController {
 通过RequestMapping的源码可以看到RequestMapping注解只能出现在**类上**或者**方法上**。
 
 ## 类上与方法上结合使用
+![](/images/95f67f0f8154959b.jpeg)
+
 我们先来看，在同一个web应用中，是否可以有两个完全一样的RequestMapping。测试一下：假设两个RequestMapping，其中一个是展示用户详细信息，另一个是展示商品详细信息。提供两个Controller，一个是UserController，另一个是ProductController。如下：
 
 ```java
@@ -542,48 +564,48 @@ public String toDetail(){
 ![](/images/5ea86aa616fa9776.png)
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>商品详情页面</title>
-</head>
-<body>
-<h1>商品详情</h1>
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;商品详情页面&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;商品详情&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>用户详情页面</title>
-</head>
-<body>
-<h1>用户详情</h1>
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;用户详情页面&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;用户详情&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 在首页面添加两个超链接：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>index page</title>
-</head>
-<body>
-<h1>index page</h1>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;index page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;index page&lt;/h1&gt;
 [用户详情](@{/user/detail})
 
 [商品详情](@{/product/detail})
 
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 启动Tomcat服务器，并测试：http://localhost:8080/springmvc/
@@ -675,42 +697,42 @@ public class RequestMappingTestController {
 提供视图页面：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>test Value</title>
-</head>
-<body>
-<h1>Test RequestMapping's Value</h1>
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;test Value&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Test RequestMapping's Value&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 在index.html文件中添加两个超链接：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>index page</title>
-</head>
-<body>
-<h1>index page</h1>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;index page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;index page&lt;/h1&gt;
 [用户详情](@{/user/detail})
 
 [商品详情](@{/product/detail})
 
 
-<!--测试RequestMapping的value属性-->
+&lt;!--测试RequestMapping的value属性--&gt;
 [testValue1](@{/testValue1})
 
 [testValue2](@{/testValue2})
 
 
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 启动服务器，测试，点击以下的两个超链接，发送请求，都可以正常访问到同一个控制器上的同一个方法：
@@ -745,22 +767,22 @@ public String testValueAnt(){
 提供视图页面：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>test Value Ant</title>
-</head>
-<body>
-<h1>测试RequestMapping注解的value属性支持模糊匹配</h1>
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;test Value Ant&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;测试RequestMapping注解的value属性支持模糊匹配&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 在index.html页面中编写超链接：
 
 ```html
-<!--测试RequestMapping注解的value属性支持模糊匹配-->
+&lt;!--测试RequestMapping注解的value属性支持模糊匹配--&gt;
 [测试value属性的模糊匹配](@{/xyz/testValueAnt})
 
 ```
@@ -896,22 +918,22 @@ public String testRESTful(
 提供视图页面：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>test RESTful</title>
-</head>
-<body>
-<h1>测试value属性使用占位符</h1>
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;test RESTful&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;测试value属性使用占位符&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 在 index.html 页面中添加超链接：
 
 ```html
-<!--测试RequestMapping注解的value属性支持占位符-->
+&lt;!--测试RequestMapping注解的value属性支持占位符--&gt;
 [测试value属性使用占位符](@{/testRESTful/1/zhangsan/20})
 ```
 
@@ -926,6 +948,8 @@ public String testRESTful(
 ![](/images/8e926f3f032e4896.png)
 
 ## RequestMapping注解的method属性
+![](/images/95f67f0f8154959b.jpeg)
+
 ### method属性的作用
 在Servlet当中，如果后端要求前端必须发送一个post请求，后端可以通过重写doPost方法来实现。后端要求前端必须发送一个get请求，后端可以通过重写doGet方法来实现。当重写的方法是doPost时，前端就必须发送post请求，当重写doGet方法时，前端就必须发送get请求。如果前端发送请求的方式和后端的处理方式不一致时，会出现405错误。
 
@@ -976,16 +1000,16 @@ public String testMethod(){
 提供视图页面：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>test Method</title>
-</head>
-<body>
-<h1>Login Success!!!</h1>
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;test Method&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Login Success!!!&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
@@ -993,14 +1017,14 @@ public String testMethod(){
 在index.html页面中提供一个登录的form表单，后端要求发送post请求，则form表单的method属性应设置为post：
 
 ```html
-<!--测试RequestMapping的method属性-->
-<form th:action="@{/login}" method="post">
-    用户名：<input type="text" name="username"/>
+&lt;!--测试RequestMapping的method属性--&gt;
+&lt;form th:action="@{/login}" method="post"&gt;
+    用户名：&lt;input type="text" name="username"/&gt;
 
-    密码：<input type="password" name="password"/>
+    密码：&lt;input type="password" name="password"/&gt;
 
-    <input type="submit" value="登录">
-</form>
+    &lt;input type="submit" value="登录"&gt;
+&lt;/form&gt;
 ```
 
 启动服务器，测试：
@@ -1016,14 +1040,14 @@ public String testMethod(){
 当然，如果后端要求前端必须发送post请求，而前端发送了get请求，则会出现405错误，将index.html中form表单提交方式修改为get：
 
 ```html
-<!--测试RequestMapping的method属性-->
-<form th:action="@{/login}" method="get">
-    用户名：<input type="text" name="username"/>
+&lt;!--测试RequestMapping的method属性--&gt;
+&lt;form th:action="@{/login}" method="get"&gt;
+    用户名：&lt;input type="text" name="username"/&gt;
 
-    密码：<input type="password" name="password"/>
+    密码：&lt;input type="password" name="password"/&gt;
 
-    <input type="submit" value="登录">
-</form>
+    &lt;input type="submit" value="登录"&gt;
+&lt;/form&gt;
 ```
 
 再次测试：
@@ -1091,14 +1115,14 @@ public String testMethod(){
 将index.html中登录表单的提交方式method设置为put：
 
 ```html
-<!--测试RequestMapping的method属性-->
-<form th:action="@{/login}" method="put">
-    用户名：<input type="text" name="username"/>
+&lt;!--测试RequestMapping的method属性--&gt;
+&lt;form th:action="@{/login}" method="put"&gt;
+    用户名：&lt;input type="text" name="username"/&gt;
 
-    密码：<input type="password" name="password"/>
+    密码：&lt;input type="password" name="password"/&gt;
 
-    <input type="submit" value="登录">
-</form>
+    &lt;input type="submit" value="登录"&gt;
+&lt;/form&gt;
 ```
 
 修改RequestMappingTestController类的代码：
@@ -1132,6 +1156,8 @@ public String testMethod(){
 ![](/images/e07b32763a51dd53.png)
 
 ## RequestMapping注解的params属性
+![](/images/95f67f0f8154959b.jpeg)
+
 ### params属性的理解
 params属性用来设置通过请求参数来映射请求。
 
@@ -1173,22 +1199,22 @@ public String testParams(){
 提供视图页面：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>testParams</title>
-</head>
-<body>
-<h1>测试RequestMapping注解的Params属性</h1>
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;testParams&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;测试RequestMapping注解的Params属性&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 在index.html文件中添加超链接：
 
 ```html
-<!--测试RequestMapping的params属性-->
+&lt;!--测试RequestMapping的params属性--&gt;
 [测试params属性](@{/testParams(username='admin',password='123')})
 ```
 
@@ -1225,6 +1251,8 @@ public String testParams(){
 params属性剩下的三种情况，自行测试！！！！
 
 ## RequestMapping注解的headers属性
+![](/images/95f67f0f8154959b.jpeg)
+
 ### 认识headers属性
 headers和params原理相同，用法也相同。
 
@@ -1253,6 +1281,8 @@ headers和params原理相同，用法也相同。
 注意：如果前端提交的请求头信息，和后端要求的请求头信息不一致，则出现404错误！！！
 
 ### 测试headers属性
+![](/images/95f67f0f8154959b.jpeg)
+
 在 RequestMappingTestController 类中添加以下方法：
 
 ```java
@@ -1265,22 +1295,22 @@ public String testHeaders(){
 提供视图页面：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>test Headers</title>
-</head>
-<body>
-<h1>测试RequestMapping注解的headers属性</h1>
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;test Headers&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;测试RequestMapping注解的headers属性&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 在index.html页面中添加超链接：
 
 ```html
-<!--测试RequestMapping的headers属性-->
+&lt;!--测试RequestMapping的headers属性--&gt;
 [测试headers属性](@{/testHeaders})
 
 ```
@@ -1309,6 +1339,8 @@ public String testHeaders(){
 
 
 # 获取请求数据
+![](/images/95f67f0f8154959b.jpeg)
+
 假设有这样一个请求：http://localhost:8080/springmvc/register?name=zhangsan&password=123&email=zhangsan@jkweilai.com
 
 在SpringMVC中应该如何获取请求提交的数据呢？
@@ -1340,37 +1372,37 @@ public class UserController {
 
 ### 提供一个注册页面
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>用户注册</title>
-</head>
-<body>
-<h3>用户注册</h3>
-<hr>
-<form th:action="@{/register}" method="post">
-    用户名：<input type="text" name="username">
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;用户注册&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;用户注册&lt;/h3&gt;
+&lt;hr&gt;
+&lt;form th:action="@{/register}" method="post"&gt;
+    用户名：&lt;input type="text" name="username"&gt;
 
-    密码：<input type="password" name="password">
+    密码：&lt;input type="password" name="password"&gt;
 
     性别：
-        男 <input type="radio" name="sex" value="1">
-        女 <input type="radio" name="sex" value="0">
+        男 &lt;input type="radio" name="sex" value="1"&gt;
+        女 &lt;input type="radio" name="sex" value="0"&gt;
         
 
     爱好：
-        跑步 <input type="checkbox" name="hobby" value="1">
-        唱歌 <input type="checkbox" name="hobby" value="2">
-        跳舞 <input type="checkbox" name="hobby" value="3">
+        跑步 &lt;input type="checkbox" name="hobby" value="1"&gt;
+        唱歌 &lt;input type="checkbox" name="hobby" value="2"&gt;
+        跳舞 &lt;input type="checkbox" name="hobby" value="3"&gt;
         
 
-    简介：<textarea rows="10" cols="60" name="intro"></textarea>
+    简介：&lt;textarea rows="10" cols="60" name="intro"&gt;&lt;/textarea&gt;
 
-    <input type="submit" value="注册">
-</form>
-</body>
-</html>
+    &lt;input type="submit" value="注册"&gt;
+&lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ## 使用原生的Servlet API进行获取
@@ -1433,6 +1465,8 @@ public void downloadJpg(HttpServletRequest request, HttpServletResponse response
 ```
 
 ## 使用RequestParam注解标注
+![](/images/95f67f0f8154959b.jpeg)
+
 **知识点列表：**
 
 1. **RequestParam注解作用：将**`**请求参数**`**与方法上的**`**形参**`**映射。**
@@ -1604,22 +1638,22 @@ defaultValue属性用来设置形参的默认值，当`没有提供对应的请�
 **配置如下：添加这个后，建议先执行 **`**clean**`**，再重新 **`**compile**`
 
 ```xml
-<build>
+&lt;build&gt;
     
         
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-compiler-plugin</artifactId>
-            <version>3.12.1</version>
-            <configuration>
-                <source>21</source>
-                <target>21</target>
-                <compilerArgs>
-                    <arg>-parameters</arg>
-                </compilerArgs>
-            </configuration>
+            &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+            &lt;artifactId&gt;maven-compiler-plugin&lt;/artifactId&gt;
+            &lt;version&gt;3.12.1&lt;/version&gt;
+            &lt;configuration&gt;
+                &lt;source&gt;21&lt;/source&gt;
+                &lt;target&gt;21&lt;/target&gt;
+                &lt;compilerArgs&gt;
+                    &lt;arg&gt;-parameters&lt;/arg&gt;
+                &lt;/compilerArgs&gt;
+            &lt;/configuration&gt;
         
     
-</build>
+&lt;/build&gt;
 ```
 
 
@@ -1659,6 +1693,8 @@ public String register(String username, String password, String sex, String hobb
 根据输出结果可以看到多个hobby是采用“,”进行连接的。
 
 ## 使用 JavaBean 接收请求参数
+![](/images/95f67f0f8154959b.jpeg)
+
 **知识点列表：**
 
 1. **使用 JavaBean 接收数据更方便。**
@@ -1838,6 +1874,8 @@ public class User {
 **通过测试可以看到：username属性没有赋上值。可见请求参数是否可以赋值到JavaBean对应的属性上，不是取决于属性名，而是setter方法名**。
 
 ## RequestHeader注解
+![](/images/95f67f0f8154959b.jpeg)
+
 **知识点列表：**
 
 1. **该注解的作用是：将**`**请求头信息**`**映射到**`**方法的形参上**`**。**
@@ -1866,6 +1904,8 @@ public String register(User user,
 ![](/images/0c8a28bca7c3483b.png)
 
 ## CookieValue注解
+![](/images/95f67f0f8154959b.jpeg)
+
 **知识点列表：**
 
 1. **该注解的作用：将**`**请求提交的Cookie数据**`**映射到**`**方法形参**`**上**
@@ -1876,13 +1916,13 @@ public String register(User user,
 前端页面中编写发送cookie的代码：
 
 ```html
-<script type="text/javascript">
+&lt;script type="text/javascript"&gt;
     function sendCookie(){
         document.cookie = "id=123456789; expires=Thu, 18 Dec 2025 12:00:00 UTC; path=/";
         document.location = "/springmvc/register";
     }
-</script>
-<button onclick="sendCookie()">向服务器端发送Cookie</button>
+&lt;/script&gt;
+&lt;button onclick="sendCookie()"&gt;向服务器端发送Cookie&lt;/button&gt;
 ```
 
 
@@ -1910,6 +1950,8 @@ public String register(User user,
 ![](/images/ed247cde38565fe9.png)
 
 ## 请求的中文乱码问题
+![](/images/95f67f0f8154959b.jpeg)
+
 **知识点列表：**
 
 1. **get 请求乱码如何解决？**
@@ -1939,26 +1981,26 @@ public String register(User user,
 也就是说以上代码如果放在Controller的相关方法中执行是无效的，因为Controller的方法在执行之前 DispatcherServlet已经调用了 `request.getParameter("username")`方法。因此在Controller方法中使用`request.setCharacterEncoding("UTF-8");`无效我们来测试一下：
 
 ```html
-<form th:action="@{/register}" method="post">
-    用户名：<input type="text" name="username">
+&lt;form th:action="@{/register}" method="post"&gt;
+    用户名：&lt;input type="text" name="username"&gt;
 
-    密码：<input type="password" name="password">
+    密码：&lt;input type="password" name="password"&gt;
 
     性别：
-        男 <input type="radio" name="sex" value="1">
-        女 <input type="radio" name="sex" value="0">
+        男 &lt;input type="radio" name="sex" value="1"&gt;
+        女 &lt;input type="radio" name="sex" value="0"&gt;
         
 
     爱好：
-        抽烟 <input type="checkbox" name="hobby" value="smoke">
-        喝酒 <input type="checkbox" name="hobby" value="drink">
-        烫头 <input type="checkbox" name="hobby" value="perm">
+        抽烟 &lt;input type="checkbox" name="hobby" value="smoke"&gt;
+        喝酒 &lt;input type="checkbox" name="hobby" value="drink"&gt;
+        烫头 &lt;input type="checkbox" name="hobby" value="perm"&gt;
         
 
-    简介：<textarea rows="10" cols="60" name="intro"></textarea>
+    简介：&lt;textarea rows="10" cols="60" name="intro"&gt;&lt;/textarea&gt;
 
-    <input type="submit" value="注册">
-</form>
+    &lt;input type="submit" value="注册"&gt;
+&lt;/form&gt;
 ```
 
 注意：以上表单已经修改为post请求
@@ -2225,27 +2267,27 @@ protected void doFilterInternal(
 根据以上代码，可以得出以下配置信息，在web.xml文件中对过滤器进行如下配置：
 
 ```xml
-<!--字符编码过滤器-->
-<filter>
-    <filter-name>characterEncodingFilter</filter-name>
-    <filter-class>org.springframework.web.filter.CharacterEncodingFilter</filter-class>
-    <init-param>
+&lt;!--字符编码过滤器--&gt;
+&lt;filter&gt;
+    &lt;filter-name&gt;characterEncodingFilter&lt;/filter-name&gt;
+    &lt;filter-class&gt;org.springframework.web.filter.CharacterEncodingFilter&lt;/filter-class&gt;
+    &lt;init-param&gt;
         encoding
         UTF-8
-    </init-param>
-    <init-param>
+    &lt;/init-param&gt;
+    &lt;init-param&gt;
         forceRequestEncoding
         true
-    </init-param>
-    <init-param>
+    &lt;/init-param&gt;
+    &lt;init-param&gt;
         forceResponseEncoding
         true
-    </init-param>
-</filter>
-<filter-mapping>
-    <filter-name>characterEncodingFilter</filter-name>
-    <url-pattern>/*</url-pattern>
-</filter-mapping>
+    &lt;/init-param&gt;
+&lt;/filter&gt;
+&lt;filter-mapping&gt;
+    &lt;filter-name&gt;characterEncodingFilter&lt;/filter-name&gt;
+    &lt;url-pattern&gt;/*&lt;/url-pattern&gt;
+&lt;/filter-mapping&gt;
 ```
 
 
@@ -2259,15 +2301,17 @@ protected void doFilterInternal(
 注意：针对于我们当前的Tomcat10的配置来说，它有默认的字符集ISO-8859-1，因此以下在web.xml文件中的配置是不能缺少的：
 
 ```xml
-<init-param>
+&lt;init-param&gt;
     forceRequestEncoding
     true
-</init-param>
+&lt;/init-param&gt;
 ```
 
 如果缺少它，仍然是会存在乱码问题的。自行测试一下！！！！
 
 # Servlet中的三个域对象
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 回顾域对象
 请求域：request
 
@@ -2332,6 +2376,8 @@ application对象代表了整个web应用，服务器启动时创建，服务器
 使用应用域的业务场景：记录网站的在线人数。
 
 ## request域对象
+![](/images/95f67f0f8154959b.jpeg)
+
 在SpringMVC中，在request域中共享数据有以下几种方式：
 
 1. 使用原生Servlet API方式。
@@ -2362,16 +2408,16 @@ public class RequestScopeTestController {
 页面：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>view</title>
-</head>
-<body>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;view&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
 
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
@@ -2379,18 +2425,18 @@ public class RequestScopeTestController {
 超链接：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>index</title>
-</head>
-<body>
-<h1>Index Page</h1>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;index&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Index Page&lt;/h1&gt;
 [在SpringMVC中使用原生Servlet API实现request域数据共享](@{/testServletAPI})
 
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 测试结果：
@@ -2414,7 +2460,7 @@ public String testModel(Model model){
 ### 使用Map接口
 ```java
 @RequestMapping("/testMap")
-public String testMap(Map<String, Object> map){
+public String testMap(Map&lt;String, Object&gt; map){
     // 向request域中存储数据
     map.put("testRequestScope", "在SpringMVC中使用Map接口实现request域数据共享");
     return "view";
@@ -2518,6 +2564,8 @@ public ModelAndView testModelAndView(){
 ![](/images/5cbf4482ff29a02b.png)
 
 ## session域对象
+![](/images/95f67f0f8154959b.jpeg)
+
 在SpringMVC中使用session域共享数据，实现方式有多种，其中比较常见的两种方式：
 
 1. 使用原生Servlet API
@@ -2579,6 +2627,8 @@ public class SessionScopeTestController {
 注意：SessionAttributes注解使用在Controller类上。标注了当key是 x 或者 y 时，数据将被存储到会话session中。如果没有 SessionAttributes注解，默认存储到request域中。
 
 ## application域对象
+![](/images/95f67f0f8154959b.jpeg)
+
 在SpringMVC实现application域数据共享，最常见的方案就是直接使用Servlet API了：
 
 ```java
@@ -2618,37 +2668,39 @@ public class ApplicationScopeTestController {
 ```
 
 # SpringMVC 中的视图技术
+![](/images/95f67f0f8154959b.jpeg)
+
 ## SpringMVC中视图的实现原理
 ### Spring MVC视图支持可配置
 在Spring MVC中，视图**View是支持定制**的，例如我们之前在 springmvc.xml 文件中进行了如下的配置：
 
 ```xml
-<!--三个bean：视图解析器、模板引擎、模板解析器。三个bean之间是委托关系。-->
-<!--视图解析器:它负责将  逻辑视图名  转换成  视图对象“ThymeleafView”-->
-<bean id="thymeleafViewResolver" class="org.thymeleaf.spring6.view.ThymeleafViewResolver">
-    <!--写响应结果（把拼好的 HTML 输出给浏览器）时用的编码-->
+&lt;!--三个bean：视图解析器、模板引擎、模板解析器。三个bean之间是委托关系。--&gt;
+&lt;!--视图解析器:它负责将  逻辑视图名  转换成  视图对象“ThymeleafView”--&gt;
+&lt;bean id="thymeleafViewResolver" class="org.thymeleaf.spring6.view.ThymeleafViewResolver"&gt;
+    &lt;!--写响应结果（把拼好的 HTML 输出给浏览器）时用的编码--&gt;
     
-    <!--如果配置多个视图解析器，它来决定优先使用哪个视图解析器，它的值越小优先级越高-->
+    &lt;!--如果配置多个视图解析器，它来决定优先使用哪个视图解析器，它的值越小优先级越高--&gt;
     
-    <!--模板引擎：视图对象渲染时需要使用模板引擎。它负责将模板和数据合并，生成 HTML-->
+    &lt;!--模板引擎：视图对象渲染时需要使用模板引擎。它负责将模板和数据合并，生成 HTML--&gt;
     
-        <bean class="org.thymeleaf.spring6.SpringTemplateEngine">
-            <!--模板解析器：它负责告诉模板引擎去哪里找模板文件-->
+        &lt;bean class="org.thymeleaf.spring6.SpringTemplateEngine"&gt;
+            &lt;!--模板解析器：它负责告诉模板引擎去哪里找模板文件--&gt;
             
-                <bean class="org.thymeleaf.spring6.templateresolver.SpringResourceTemplateResolver">
-                    <!--设置模板文件的位置（前缀）-->
+                &lt;bean class="org.thymeleaf.spring6.templateresolver.SpringResourceTemplateResolver"&gt;
+                    &lt;!--设置模板文件的位置（前缀）--&gt;
                     
-                    <!--设置模板文件后缀（后缀），Thymeleaf文件扩展名不一定是html，也可以是其他，例如txt，大部分都是html-->
+                    &lt;!--设置模板文件后缀（后缀），Thymeleaf文件扩展名不一定是html，也可以是其他，例如txt，大部分都是html--&gt;
                     
-                    <!--设置模板类型，例如：HTML,TEXT,JAVASCRIPT,CSS等-->
+                    &lt;!--设置模板类型，例如：HTML,TEXT,JAVASCRIPT,CSS等--&gt;
                     
-                    <!--读模板文件（如 .html）时用的编码-->
+                    &lt;!--读模板文件（如 .html）时用的编码--&gt;
                     
-                </bean>
+                &lt;/bean&gt;
             
-        </bean>
+        &lt;/bean&gt;
     
-</bean>
+&lt;/bean&gt;
 ```
 
 以上的配置表明当前SpringMVC框架使用的视图View是Thymeleaf的。
@@ -2751,22 +2803,22 @@ Spring MVC支持的常见视图包括：
 假如视图解析器配置的是ThymeleafViewResolver，如下：
 
 ```xml
-<bean id="thymeleafViewResolver" class="org.thymeleaf.spring6.view.ThymeleafViewResolver">
+&lt;bean id="thymeleafViewResolver" class="org.thymeleaf.spring6.view.ThymeleafViewResolver"&gt;
     
     
     
-        <bean class="org.thymeleaf.spring6.SpringTemplateEngine">
+        &lt;bean class="org.thymeleaf.spring6.SpringTemplateEngine"&gt;
             
-                <bean class="org.thymeleaf.spring6.templateresolver.SpringResourceTemplateResolver">
+                &lt;bean class="org.thymeleaf.spring6.templateresolver.SpringResourceTemplateResolver"&gt;
                     
                     
                     
                     
-                </bean>
+                &lt;/bean&gt;
             
-        </bean>
+        &lt;/bean&gt;
     
-</bean>
+&lt;/bean&gt;
 ```
 
 以下程序返回逻辑视图名：index
@@ -2785,10 +2837,10 @@ public String toIndex(){
 假如视图解析器配置的是InternalResourceViewResolver，如下：
 
 ```xml
-<bean id="viewResolver" class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+&lt;bean id="viewResolver" class="org.springframework.web.servlet.view.InternalResourceViewResolver"&gt;
   
   
-</bean>
+&lt;/bean&gt;
 ```
 
 以下程序返回逻辑视图名：index
@@ -2803,38 +2855,40 @@ public String toIndex(){
 最终逻辑视图名"index" 转换为物理视图名：/WEB-INF/templates/index.jsp
 
 ## Thymeleaf视图
+![](/images/95f67f0f8154959b.jpeg)
+
 我们在学习前面内容的时候，采用的都是Thymeleaf视图。我们再来测试一下，看看底层创建的视图对象是不是`ThymeleafView`
 
 springmvc.xml配置内容如下：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<beans xmlns="http://www.springframework.org/schema/beans"
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd">
 
-    <!--组件扫描-->
-    <context:component-scan base-package="com.jkweilai.springmvc.controller"/>
+    &lt;!--组件扫描--&gt;
+    &lt;context:component-scan base-package="com.jkweilai.springmvc.controller"/&gt;
 
-    <!--视图解析器-->
-    <bean id="thymeleafViewResolver" class="org.thymeleaf.spring6.view.ThymeleafViewResolver">
+    &lt;!--视图解析器--&gt;
+    &lt;bean id="thymeleafViewResolver" class="org.thymeleaf.spring6.view.ThymeleafViewResolver"&gt;
         
         
         
-            <bean class="org.thymeleaf.spring6.SpringTemplateEngine">
+            &lt;bean class="org.thymeleaf.spring6.SpringTemplateEngine"&gt;
                 
-                    <bean class="org.thymeleaf.spring6.templateresolver.SpringResourceTemplateResolver">
+                    &lt;bean class="org.thymeleaf.spring6.templateresolver.SpringResourceTemplateResolver"&gt;
                         
                         
                         
                         
-                    </bean>
+                    &lt;/bean&gt;
                 
-            </bean>
+            &lt;/bean&gt;
         
-    </bean>
-</beans>
+    &lt;/bean&gt;
+&lt;/beans&gt;
 ```
 
 Controller代码如下：
@@ -2858,16 +2912,16 @@ public class IndexController {
 视图页面：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>index page</title>
-</head>
-<body>
-<h1>index page</h1>
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;index page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;index page&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
@@ -2906,21 +2960,21 @@ public class IndexController {
 springmvc.xml配置如下：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<beans xmlns="http://www.springframework.org/schema/beans"
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd">
 
-    <!--组件扫描-->
-    <context:component-scan base-package="com.jkweilai.springmvc.controller"/>
+    &lt;!--组件扫描--&gt;
+    &lt;context:component-scan base-package="com.jkweilai.springmvc.controller"/&gt;
 
-    <!--视图解析器-->
-    <bean id="viewResolver" class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+    &lt;!--视图解析器--&gt;
+    &lt;bean id="viewResolver" class="org.springframework.web.servlet.view.InternalResourceViewResolver"&gt;
         
         
-    </bean>
-</beans>
+    &lt;/bean&gt;
+&lt;/beans&gt;
 ```
 
 Controller代码如下：
@@ -2944,14 +2998,14 @@ public class IndexController {
 
 ```html
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<html>
-  <head>
-    <title>index jsp</title>
-  </head>
-  <body>
-    <h1>index jsp!</h1>
-  </body>
-</html>
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;index jsp&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;index jsp!&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
@@ -2963,6 +3017,8 @@ public class IndexController {
 通过测试得知：对于JSP视图来说，底层创建的视图对象是InternalResourceView。
 
 ## 转发与重定向
+![](/images/95f67f0f8154959b.jpeg)
+
 ### 回顾转发和重定向区别
 1. 转发是一次请求。因此浏览器地址栏上的地址不会发生变化。
 2. 重定向是两次请求。因此浏览器地址栏上的地址会发生变化。
@@ -3007,7 +3063,7 @@ public class IndexController {
     public String toA(){
         // 检测到 forward: 前缀，Spring MVC 强制创建 InternalResourceView，路径为 /b
         // 调用 InternalResourceView.render()，执行 forward 转发到 /b
-        // /b路径与web.xml文件中的<url-pattern>/</url-pattern>匹配成功，再执行一次Dispatcher的doDispatch方法。
+        // /b路径与web.xml文件中的&lt;url-pattern&gt;/&lt;/url-pattern&gt;匹配成功，再执行一次Dispatcher的doDispatch方法。
         return "forward:/b";
     }
 
@@ -3021,16 +3077,16 @@ public class IndexController {
 视图页面：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>b</title>
-</head>
-<body>
-<h1>Page B!!!</h1>
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;b&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Page B!!!&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 启动服务器，浏览器地址栏上输入：http://localhost:8080/springmvc/a
@@ -3084,16 +3140,16 @@ public class IndexController {
 视图页面：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>b</title>
-</head>
-<body>
-<h1>Page B!!!</h1>
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;b&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Page B!!!&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 启动服务器，浏览器地址栏上输入：http://localhost:8080/springmvc/a
@@ -3128,6 +3184,8 @@ public String a(){
 可以自行测试一下！！！
 
 ## &lt;mvc:view-controller&gt;
+![](/images/95f67f0f8154959b.jpeg)
+
 `<mvc:view-controller>` 配置用于将某个请求映射到特定的视图上，即指定某一个 URL 请求到一个视图资源的映射，使得这个视图资源可以被访问。它相当于是一个独立的处理程序，不需要编写任何 Controller，只需要指定 URL 和对应的视图名称就可以了。
 
 一般情况下，`<mvc:view-controller>` 配置可以替代一些没有业务逻辑的 Controller，例如首页、错误页面等。当用户访问配置的 URL 时，框架将直接匹配到对应的视图，而无需再经过其他控制器的处理。
@@ -3135,7 +3193,7 @@ public String a(){
 `<mvc:view-controller>` 配置的格式如下： 
 
 ```xml
-<mvc:view-controller path="/如何访问该页面" view-name="对应的逻辑视图名称" />
+&lt;mvc:view-controller path="/如何访问该页面" view-name="对应的逻辑视图名称" /&gt;
 ```
 
 其中：
@@ -3146,16 +3204,18 @@ public String a(){
 例如，配置首页的映射：
 
 ```xml
-<mvc:view-controller path="/" view-name="index" />
+&lt;mvc:view-controller path="/" view-name="index" /&gt;
 ```
 
 上述配置将会匹配上访问应用程序的根路径，如：http://localhost:8080/。当用户在浏览器中访问该根路径时，就会直接渲染名为 `index` 的视图。
 
 ## &lt;font style="color:#080808;background-color:#ffffff;"&gt;&lt;mvc:annotation-driven/&gt;&lt;/font&gt;
+![](/images/95f67f0f8154959b.jpeg)
+
 在SpringMVC中，如果在springmvc.xml文件中配置了 `<font style="color:#080808;background-color:#ffffff;"><mvc:view-controller></font>`，就需要同时在springmvc.xml文件中添加如下配置：
 
 ```xml
-<mvc:annotation-driven/>
+&lt;mvc:annotation-driven/&gt;
 ```
 
 该配置的作用是：启用Spring MVC的注解。
@@ -3174,11 +3234,11 @@ public String a(){
 在springmvc.xml文件中添加以下配置，开启 `默认Servlet处理静态资源` 功能：
 
 ```xml
-<!-- 开启注解驱动 -->
-<mvc:annotation-driven />
+&lt;!-- 开启注解驱动 --&gt;
+&lt;mvc:annotation-driven /&gt;
 
-<!--开启默认Servlet处理-->
-<mvc:default-servlet-handler>
+&lt;!--开启默认Servlet处理--&gt;
+&lt;mvc:default-servlet-handler&gt;
 ```
 
 不建议使用这种方式，因为 web 容器对静态资源的默认处理方式效率较低。
@@ -3187,11 +3247,11 @@ public String a(){
 访问静态资源，也可以在springmvc.xml文件中添加如下的配置：
 
 ```xml
-<!-- 开启注解驱动 -->
-<mvc:annotation-driven />
+&lt;!-- 开启注解驱动 --&gt;
+&lt;mvc:annotation-driven /&gt;
 
-<!-- 配置静态资源处理 -->
-<mvc:resources mapping="/static/**" location="/static/" />
+&lt;!-- 配置静态资源处理 --&gt;
+&lt;mvc:resources mapping="/static/**" location="/static/" /&gt;
 ```
 
 表示凡是请求路径是"/static/"开始的，都会去"/static/"目录下找该资源。
@@ -3199,13 +3259,15 @@ public String a(){
 
 
 ```xml
-<!--也可以这样配置：访问静态资源时，都去static目录下找静态资源。-->
-<mvc:resources mapping="/**" location="/static/" />
+&lt;!--也可以这样配置：访问静态资源时，都去static目录下找静态资源。--&gt;
+&lt;mvc:resources mapping="/**" location="/static/" /&gt;
 ```
 
 注意：要想使用 `<mvc:resources>` 配置，必须开启注解驱动 `<mvc:annotation-driven />`
 
 # RESTful编程风格
+![](/images/95f67f0f8154959b.jpeg)
+
 ## RESTful是什么
 RESTful是`WEB服务接口`的一种设计风格。
 
@@ -3271,40 +3333,40 @@ RESTful规范中规定，如果要查询数据，需要发送GET请求。
 
 ### 根据id查询(GET /api/user/1)
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<beans xmlns="http://www.springframework.org/schema/beans"
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
        xmlns:mvc="http://www.springframework.org/schema/mvc"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd http://www.springframework.org/schema/mvc https://www.springframework.org/schema/mvc/spring-mvc.xsd">
 
-    <!--组件扫描-->
-    <context:component-scan base-package="com.jkweilai.springmvc.controller"/>
+    &lt;!--组件扫描--&gt;
+    &lt;context:component-scan base-package="com.jkweilai.springmvc.controller"/&gt;
 
-    <!--视图解析器-->
-    <bean id="thymeleafViewResolver" class="org.thymeleaf.spring6.view.ThymeleafViewResolver">
+    &lt;!--视图解析器--&gt;
+    &lt;bean id="thymeleafViewResolver" class="org.thymeleaf.spring6.view.ThymeleafViewResolver"&gt;
         
         
         
-            <bean class="org.thymeleaf.spring6.SpringTemplateEngine">
+            &lt;bean class="org.thymeleaf.spring6.SpringTemplateEngine"&gt;
                 
-                    <bean class="org.thymeleaf.spring6.templateresolver.SpringResourceTemplateResolver">
+                    &lt;bean class="org.thymeleaf.spring6.templateresolver.SpringResourceTemplateResolver"&gt;
                         
                         
                         
                         
-                    </bean>
+                    &lt;/bean&gt;
                 
-            </bean>
+            &lt;/bean&gt;
         
-    </bean>
+    &lt;/bean&gt;
 
-    <!--启用注解-->
-    <mvc:annotation-driven/>
+    &lt;!--启用注解--&gt;
+    &lt;mvc:annotation-driven/&gt;
 
-    <!--视图控制器映射-->
-    <mvc:view-controller path="/" view-name="index"/>
-</beans>
+    &lt;!--视图控制器映射--&gt;
+    &lt;mvc:view-controller path="/" view-name="index"/&gt;
+&lt;/beans&gt;
 ```
 
 
@@ -3312,21 +3374,21 @@ RESTful规范中规定，如果要查询数据，需要发送GET请求。
 首页index.html
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>index</title>
-</head>
-<body>
-<h1>index page</h1>
-<hr>
-<!--根据id查询：GET /api/user/1 -->
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;index&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;index page&lt;/h1&gt;
+&lt;hr&gt;
+&lt;!--根据id查询：GET /api/user/1 --&gt;
 [根据id查询用户信息](@{/api/user/1})
 
 
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
@@ -3359,16 +3421,16 @@ public class UserController {
 视图页面：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>ok</title>
-</head>
-<body>
-<h1>ok</h1>
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;ok&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;ok&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
@@ -3377,7 +3439,7 @@ public class UserController {
 
 ### 查询所有(GET /api/user)
 ```html
-<!--查询所有-->
+&lt;!--查询所有--&gt;
 [查询所有](@{/api/user})
 
 ```
@@ -3396,10 +3458,10 @@ public String getAll(){
 RESTful规范中规定，如果要进行保存操作，需要发送POST请求。
 
 ```html
-<!--保存用户-->
-<form th:action="@{/api/user}" method="post">
-    <input type="submit" th:value="保存">
-</form>
+&lt;!--保存用户--&gt;
+&lt;form th:action="@{/api/user}" method="post"&gt;
+    &lt;input type="submit" th:value="保存"&gt;
+&lt;/form&gt;
 ```
 
 
@@ -3428,27 +3490,27 @@ RESTful规范中规定，如果要进行保存操作，需要发送PUT请求。
 实践一下：
 
 ```html
-<!--修改用户-->
-<hr>
-<form th:action="@{/api/user}" method="post">
-    <!--隐藏域的方式提交 _method=put -->
-    <input type="hidden" name="_method" value="put">
-    用户名：<input type="text" name="username">
+&lt;!--修改用户--&gt;
+&lt;hr&gt;
+&lt;form th:action="@{/api/user}" method="post"&gt;
+    &lt;!--隐藏域的方式提交 _method=put --&gt;
+    &lt;input type="hidden" name="_method" value="put"&gt;
+    用户名：&lt;input type="text" name="username"&gt;
 
-    <input type="submit" th:value="修改">
-</form>
+    &lt;input type="submit" th:value="修改"&gt;
+&lt;/form&gt;
 ```
 
 ```xml
-<!--隐藏的HTTP请求方式过滤器-->
-<filter>
-    <filter-name>hiddenHttpMethodFilter</filter-name>
-    <filter-class>org.springframework.web.filter.HiddenHttpMethodFilter</filter-class>
-</filter>
-<filter-mapping>
-    <filter-name>hiddenHttpMethodFilter</filter-name>
-    <url-pattern>/*</url-pattern>
-</filter-mapping>
+&lt;!--隐藏的HTTP请求方式过滤器--&gt;
+&lt;filter&gt;
+    &lt;filter-name&gt;hiddenHttpMethodFilter&lt;/filter-name&gt;
+    &lt;filter-class&gt;org.springframework.web.filter.HiddenHttpMethodFilter&lt;/filter-class&gt;
+&lt;/filter&gt;
+&lt;filter-mapping&gt;
+    &lt;filter-name&gt;hiddenHttpMethodFilter&lt;/filter-name&gt;
+    &lt;url-pattern&gt;/*&lt;/url-pattern&gt;
+&lt;/filter-mapping&gt;
 ```
 
 ```java
@@ -3489,6 +3551,8 @@ HiddenHttpMethodFilter是Spring MVC框架提供的，专门用于RESTful编程�
 
 
 # 使用RESTful实现用户管理系统
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 静态页面准备
 文件包括：user.css、user_index.html、user_list.html、user_add.html、user_edit.html。代码如下：
 
@@ -3613,143 +3677,143 @@ a {
 
 ### user_index.html
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>用户管理系统</title>
-  <link rel="stylesheet" href="user.css" type="text/css"></link>
-</head>
-<body>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;用户管理系统&lt;/title&gt;
+  &lt;link rel="stylesheet" href="user.css" type="text/css"&gt;&lt;/link&gt;
+&lt;/head&gt;
+&lt;body&gt;
   
-    <h1>用户管理系统</h1>
+    &lt;h1&gt;用户管理系统&lt;/h1&gt;
   
-  <ul>
-    <li>[用户列表](user_list.html)</li>
-  </ul>
-</body>
-</html>
+  &lt;ul&gt;
+    &lt;li&gt;[用户列表](user_list.html)&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
 
 ### user_list.html
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>用户列表</title>
-  <link rel="stylesheet" href="user.css" type="text/css"></link>
-</head>
-<body>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;用户列表&lt;/title&gt;
+  &lt;link rel="stylesheet" href="user.css" type="text/css"&gt;&lt;/link&gt;
+&lt;/head&gt;
+&lt;body&gt;
   
-    <h1>用户列表</h1>
+    &lt;h1&gt;用户列表&lt;/h1&gt;
   
   
     [新增用户](user_add.html)
   
-  <table>
-    <thead>
-      <tr>
-        <th>编号</th>
-        <th>用户名</th>
-        <th>性别</th>
-        <th>邮箱</th>
-        <th>操作</th>
-      </tr>
-    </thead>
-	<tbody>
-      <tr>
-        <td>1</td>
-        <td>张三</td>
-        <td>男</td>
-        <td>zhangsan@jkweilai.com</td>
-        <td>
+  &lt;table&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;编号&lt;/th&gt;
+        &lt;th&gt;用户名&lt;/th&gt;
+        &lt;th&gt;性别&lt;/th&gt;
+        &lt;th&gt;邮箱&lt;/th&gt;
+        &lt;th&gt;操作&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+	&lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td&gt;1&lt;/td&gt;
+        &lt;td&gt;张三&lt;/td&gt;
+        &lt;td&gt;男&lt;/td&gt;
+        &lt;td&gt;zhangsan@jkweilai.com&lt;/td&gt;
+        &lt;td&gt;
           修改
           删除
-        </td>
-      </tr>
-      <tr>
-        <td>2</td>
-        <td>李四</td>
-        <td>女</td>
-        <td>lisi@jkweilai.com</td>
-        <td>
+        &lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;2&lt;/td&gt;
+        &lt;td&gt;李四&lt;/td&gt;
+        &lt;td&gt;女&lt;/td&gt;
+        &lt;td&gt;lisi@jkweilai.com&lt;/td&gt;
+        &lt;td&gt;
           修改
           删除
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</body>
-</html>
+        &lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
 
 ### user_add.html
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>新增用户</title>
-  <link rel="stylesheet" href="user.css" type="text/css"></link>
-</head>
-<body>
-  <h1>新增用户</h1>
-  <form>
-    <label>用户名:</label>
-    <input type="text" name="username" required>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;新增用户&lt;/title&gt;
+  &lt;link rel="stylesheet" href="user.css" type="text/css"&gt;&lt;/link&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;新增用户&lt;/h1&gt;
+  &lt;form&gt;
+    &lt;label&gt;用户名:&lt;/label&gt;
+    &lt;input type="text" name="username" required&gt;
 
-    <label>性别:</label>
-    <select name="gender" required>
-      <option value="">-- 请选择 --</option>
-      <option value="1">男</option>
-      <option value="0">女</option>
-    </select>
+    &lt;label&gt;性别:&lt;/label&gt;
+    &lt;select name="gender" required&gt;
+      &lt;option value=""&gt;-- 请选择 --&lt;/option&gt;
+      &lt;option value="1"&gt;男&lt;/option&gt;
+      &lt;option value="0"&gt;女&lt;/option&gt;
+    &lt;/select&gt;
 
-    <label>邮箱:</label>
-    <input type="email" name="email" required>
+    &lt;label&gt;邮箱:&lt;/label&gt;
+    &lt;input type="email" name="email" required&gt;
 
-	<button type="submit">保存</button>
-  </form>
-</body>
-</html>
+	&lt;button type="submit"&gt;保存&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
 
 ### user_edit.html
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>修改用户</title>
-  <link rel="stylesheet" href="user.css" type="text/css"></link>
-</head>
-<body>
-  <h1>修改用户</h1>
-  <form>
-    <label>用户名:</label>
-    <input type="text" name="username" value="张三" required>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;修改用户&lt;/title&gt;
+  &lt;link rel="stylesheet" href="user.css" type="text/css"&gt;&lt;/link&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;修改用户&lt;/h1&gt;
+  &lt;form&gt;
+    &lt;label&gt;用户名:&lt;/label&gt;
+    &lt;input type="text" name="username" value="张三" required&gt;
 
-    <label>性别:</label>
-    <select name="gender" required>
-      <option value="">-- 请选择 --</option>
-      <option value="1" selected>男</option>
-      <option value="0">女</option>
-    </select>
+    &lt;label&gt;性别:&lt;/label&gt;
+    &lt;select name="gender" required&gt;
+      &lt;option value=""&gt;-- 请选择 --&lt;/option&gt;
+      &lt;option value="1" selected&gt;男&lt;/option&gt;
+      &lt;option value="0"&gt;女&lt;/option&gt;
+    &lt;/select&gt;
 
-    <label>邮箱:</label>
-    <input type="email" name="email" value="zhangsan@jkweilai.com" required>
+    &lt;label&gt;邮箱:&lt;/label&gt;
+    &lt;input type="email" name="email" value="zhangsan@jkweilai.com" required&gt;
 
-    <button type="submit">修改</button>
-  </form>
-</body>
-</html>
+    &lt;button type="submit"&gt;修改&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
@@ -3760,98 +3824,98 @@ a {
 
 ### 引入相关依赖
 ```xml
-<dependencies>
-    <!--Spring MVC依赖-->
-    <dependency>
-        <groupId>org.springframework</groupId>
-        <artifactId>spring-webmvc</artifactId>
-        <version>6.2.13</version>
-    </dependency>
-    <!--logback日志框架依赖-->
-    <dependency>
-        <groupId>ch.qos.logback</groupId>
-        <artifactId>logback-classic</artifactId>
-        <version>1.5.21</version>
-        <scope>compile</scope>
-    </dependency>
-    <!--servlet规范依赖-->
-    <dependency>
-        <groupId>jakarta.servlet</groupId>
-        <artifactId>jakarta.servlet-api</artifactId>
-        <version>6.1.0</version>
-        <scope>provided</scope>
-    </dependency>
-    <!--thymeleaf与spring6整合依赖-->
-    <dependency>
-        <groupId>org.thymeleaf</groupId>
-        <artifactId>thymeleaf-spring6</artifactId>
-        <version>3.1.2.RELEASE</version>
-    </dependency>
-    <!--lombok-->
-    <dependency>
-        <groupId>org.projectlombok</groupId>
-        <artifactId>lombok</artifactId>
-        <version>1.18.42</version>
-    </dependency>
-</dependencies>
+&lt;dependencies&gt;
+    &lt;!--Spring MVC依赖--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.springframework&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-webmvc&lt;/artifactId&gt;
+        &lt;version&gt;6.2.13&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;!--logback日志框架依赖--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;ch.qos.logback&lt;/groupId&gt;
+        &lt;artifactId&gt;logback-classic&lt;/artifactId&gt;
+        &lt;version&gt;1.5.21&lt;/version&gt;
+        &lt;scope&gt;compile&lt;/scope&gt;
+    &lt;/dependency&gt;
+    &lt;!--servlet规范依赖--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;jakarta.servlet&lt;/groupId&gt;
+        &lt;artifactId&gt;jakarta.servlet-api&lt;/artifactId&gt;
+        &lt;version&gt;6.1.0&lt;/version&gt;
+        &lt;scope&gt;provided&lt;/scope&gt;
+    &lt;/dependency&gt;
+    &lt;!--thymeleaf与spring6整合依赖--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.thymeleaf&lt;/groupId&gt;
+        &lt;artifactId&gt;thymeleaf-spring6&lt;/artifactId&gt;
+        &lt;version&gt;3.1.2.RELEASE&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;!--lombok--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
+        &lt;artifactId&gt;lombok&lt;/artifactId&gt;
+        &lt;version&gt;1.18.42&lt;/version&gt;
+    &lt;/dependency&gt;
+&lt;/dependencies&gt;
 ```
 
 ### 添加web支持，配置web.xml文件
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
          version="6.0">
 
-    <!--字符编码过滤器-->
-    <filter>
-        <filter-name>characterEncodingFilter</filter-name>
-        <filter-class>org.springframework.web.filter.CharacterEncodingFilter</filter-class>
-        <init-param>
+    &lt;!--字符编码过滤器--&gt;
+    &lt;filter&gt;
+        &lt;filter-name&gt;characterEncodingFilter&lt;/filter-name&gt;
+        &lt;filter-class&gt;org.springframework.web.filter.CharacterEncodingFilter&lt;/filter-class&gt;
+        &lt;init-param&gt;
             encoding
             UTF-8
-        </init-param>
-        <init-param>
+        &lt;/init-param&gt;
+        &lt;init-param&gt;
             forceRequestEncoding
             true
-        </init-param>
-        <init-param>
+        &lt;/init-param&gt;
+        &lt;init-param&gt;
             forceResponseEncoding
             true
-        </init-param>
-    </filter>
-    <filter-mapping>
-        <filter-name>characterEncodingFilter</filter-name>
-        <url-pattern>/*</url-pattern>
-    </filter-mapping>
+        &lt;/init-param&gt;
+    &lt;/filter&gt;
+    &lt;filter-mapping&gt;
+        &lt;filter-name&gt;characterEncodingFilter&lt;/filter-name&gt;
+        &lt;url-pattern&gt;/*&lt;/url-pattern&gt;
+    &lt;/filter-mapping&gt;
     
-    <!--HTTP请求方式过滤器-->
-    <filter>
-        <filter-name>hiddenHttpMethodFilter</filter-name>
-        <filter-class>org.springframework.web.filter.HiddenHttpMethodFilter</filter-class>
-    </filter>
-    <filter-mapping>
-        <filter-name>hiddenHttpMethodFilter</filter-name>
-        <url-pattern>/*</url-pattern>
-    </filter-mapping>
+    &lt;!--HTTP请求方式过滤器--&gt;
+    &lt;filter&gt;
+        &lt;filter-name&gt;hiddenHttpMethodFilter&lt;/filter-name&gt;
+        &lt;filter-class&gt;org.springframework.web.filter.HiddenHttpMethodFilter&lt;/filter-class&gt;
+    &lt;/filter&gt;
+    &lt;filter-mapping&gt;
+        &lt;filter-name&gt;hiddenHttpMethodFilter&lt;/filter-name&gt;
+        &lt;url-pattern&gt;/*&lt;/url-pattern&gt;
+    &lt;/filter-mapping&gt;
     
-    <!--前端控制器-->
-    <servlet>
-        <servlet-name>springmvc</servlet-name>
-        <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
-        <init-param>
+    &lt;!--前端控制器--&gt;
+    &lt;servlet&gt;
+        &lt;servlet-name&gt;springmvc&lt;/servlet-name&gt;
+        &lt;servlet-class&gt;org.springframework.web.servlet.DispatcherServlet&lt;/servlet-class&gt;
+        &lt;init-param&gt;
             contextConfigLocation
             classpath:springmvc.xml
-        </init-param>
-        <load-on-startup>1</load-on-startup>
-    </servlet>
-    <servlet-mapping>
-        <servlet-name>springmvc</servlet-name>
-        <url-pattern>/</url-pattern>
-    </servlet-mapping>
+        &lt;/init-param&gt;
+        &lt;load-on-startup&gt;1&lt;/load-on-startup&gt;
+    &lt;/servlet&gt;
+    &lt;servlet-mapping&gt;
+        &lt;servlet-name&gt;springmvc&lt;/servlet-name&gt;
+        &lt;url-pattern&gt;/&lt;/url-pattern&gt;
+    &lt;/servlet-mapping&gt;
 
-</web-app>
+&lt;/web-app&gt;
 ```
 
 注意两个过滤器Filter的配置顺序：
@@ -3863,45 +3927,45 @@ a {
 
 ### 配置springmvc.xml文件
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<beans xmlns="http://www.springframework.org/schema/beans"
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:mvc="http://www.springframework.org/schema/mvc"
        xmlns:context="http://www.springframework.org/schema/context"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/mvc https://www.springframework.org/schema/mvc/spring-mvc.xsd http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd">
 
-    <!--组件扫描-->
-    <context:component-scan base-package="com.jkweilai.usermgt.controller,com.jkweilai.usermgt.dao"/>
+    &lt;!--组件扫描--&gt;
+    &lt;context:component-scan base-package="com.jkweilai.usermgt.controller,com.jkweilai.usermgt.dao"/&gt;
 
-    <!--视图解析器-->
-    <bean id="thymeleafViewResolver" class="org.thymeleaf.spring6.view.ThymeleafViewResolver">
+    &lt;!--视图解析器--&gt;
+    &lt;bean id="thymeleafViewResolver" class="org.thymeleaf.spring6.view.ThymeleafViewResolver"&gt;
         
         
         
-            <bean class="org.thymeleaf.spring6.SpringTemplateEngine">
+            &lt;bean class="org.thymeleaf.spring6.SpringTemplateEngine"&gt;
                 
-                    <bean class="org.thymeleaf.spring6.templateresolver.SpringResourceTemplateResolver">
+                    &lt;bean class="org.thymeleaf.spring6.templateresolver.SpringResourceTemplateResolver"&gt;
                         
                         
                         
                         
-                    </bean>
+                    &lt;/bean&gt;
                 
-            </bean>
+            &lt;/bean&gt;
         
-    </bean>
+    &lt;/bean&gt;
 
-    <!--开启注解-->
-    <mvc:annotation-driven/>
+    &lt;!--开启注解--&gt;
+    &lt;mvc:annotation-driven/&gt;
 
-    <!--静态资源处理-->
-    <!--告诉 Spring MVC 对于匹配特定 URL 模式的请求，直接从文件系统提供静态文件，而不需要经过控制器处理-->
-    <mvc:resources mapping="/static/**" location="/static/" />
+    &lt;!--静态资源处理--&gt;
+    &lt;!--告诉 Spring MVC 对于匹配特定 URL 模式的请求，直接从文件系统提供静态文件，而不需要经过控制器处理--&gt;
+    &lt;mvc:resources mapping="/static/**" location="/static/" /&gt;
 
-    <!--静态资源处理-->
-    <!--Spring MVC 会将所有未匹配到 Controller 的请求，转发给 Web 容器（Tomcat）的默认 Servlet 处理，性能较低。-->
-    <!--<mvc:default-servlet-handler/>-->
+    &lt;!--静态资源处理--&gt;
+    &lt;!--Spring MVC 会将所有未匹配到 Controller 的请求，转发给 Web 容器（Tomcat）的默认 Servlet 处理，性能较低。--&gt;
+    &lt;!--&lt;mvc:default-servlet-handler/&gt;--&gt;
 
-</beans>
+&lt;/beans&gt;
 ```
 
 在WEB-INF目录下新建：thymeleaf目录
@@ -3926,8 +3990,8 @@ a {
 重要：在springmvc.xml文件中配置视图控制器映射：
 
 ```xml
-<!--视图控制器映射-->
-<mvc:view-controller path="/" view-name="user_index"/>
+&lt;!--视图控制器映射--&gt;
+&lt;mvc:view-controller path="/" view-name="user_index"/&gt;
 ```
 
 
@@ -3942,22 +4006,22 @@ a {
 修改user_index.html中的超链接：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <title>用户管理系统</title>
-  <link rel="stylesheet" th:href="@{/static/user.css}" type="text/css"></link>
-</head>
-<body>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;用户管理系统&lt;/title&gt;
+  &lt;link rel="stylesheet" th:href="@{/static/user.css}" type="text/css"&gt;&lt;/link&gt;
+&lt;/head&gt;
+&lt;body&gt;
   
-    <h1>用户管理系统</h1>
+    &lt;h1&gt;用户管理系统&lt;/h1&gt;
   
-  <ul>
-    <li>[用户列表](@{/user})</li>
-  </ul>
-</body>
-</html>
+  &lt;ul&gt;
+    &lt;li&gt;[用户列表](@{/user})&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 编写 entity：User
@@ -3996,7 +4060,7 @@ import java.util.List;
 
 @Repository
 public class UserDao {
-    private static List<User> users = new ArrayList<>();
+    private static List&lt;User&gt; users = new ArrayList<>();
     static {
         User user1 = new User(10001L, "张三", "zhangsan@jkweilai.com", 1);
         User user2 = new User(10002L, "李四", "lisi@jkweilai.com", 1);
@@ -4010,7 +4074,7 @@ public class UserDao {
         users.add(user5);
     }
 
-    public List<User> selectAll(){
+    public List&lt;User&gt; selectAll(){
         return users;
     }
 }
@@ -4040,7 +4104,7 @@ public class UserController {
     @GetMapping("/user")
     public String list(Model model){
         // 获取所有的用户
-        List<User> users = userDao.selectAll();
+        List&lt;User&gt; users = userDao.selectAll();
         // 存储到request域
         model.addAttribute("users", users);
         // 跳转视图
@@ -4055,47 +4119,47 @@ public class UserController {
 将user_list.html拷贝到thymeleaf目录下，并进行代码修改，显示用户列表：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <title>用户列表</title>
-  <link rel="stylesheet" th:href="@{/static/user.css}" type="text/css"></link>
-</head>
-<body>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;用户列表&lt;/title&gt;
+  &lt;link rel="stylesheet" th:href="@{/static/user.css}" type="text/css"&gt;&lt;/link&gt;
+&lt;/head&gt;
+&lt;body&gt;
   
-    <h1>用户列表</h1>
+    &lt;h1&gt;用户列表&lt;/h1&gt;
   
   
     [新增用户](user_add.html)
   
-  <table>
-    <thead>
-      <tr>
-        <th>编号</th>
-        <th>用户名</th>
-        <th>性别</th>
-        <th>邮箱</th>
-        <th>操作</th>
-      </tr>
-    </thead>
-	<tbody>
+  &lt;table&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;编号&lt;/th&gt;
+        &lt;th&gt;用户名&lt;/th&gt;
+        &lt;th&gt;性别&lt;/th&gt;
+        &lt;th&gt;邮箱&lt;/th&gt;
+        &lt;th&gt;操作&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+	&lt;tbody&gt;
 
-      <tr th:each="user : ${users}">
-        <td th:text="${user.id}"></td>
-        <td th:text="${user.name}"></td>
-        <td th:text="${user.gender == 1 ? '男' : '女'}"></td>
-        <td th:text="${user.email}"></td>
-        <td>
-          <a href="">修改</a>
-          <a href="">删除</a>
-        </td>
-      </tr>
+      &lt;tr th:each="user : ${users}"&gt;
+        &lt;td th:text="${user.id}"&gt;&lt;/td&gt;
+        &lt;td th:text="${user.name}"&gt;&lt;/td&gt;
+        &lt;td th:text="${user.gender == 1 ? '男' : '女'}"&gt;&lt;/td&gt;
+        &lt;td th:text="${user.email}"&gt;&lt;/td&gt;
+        &lt;td&gt;
+          &lt;a href=""&gt;修改&lt;/a&gt;
+          &lt;a href=""&gt;删除&lt;/a&gt;
+        &lt;/td&gt;
+      &lt;/tr&gt;
 
-    </tbody>
-  </table>
-</body>
-</html>
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
@@ -4109,33 +4173,33 @@ public class UserController {
 将user_add.html拷贝到thymeleaf目录下，并进行代码修改如下：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http:www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <title>新增用户</title>
-  <link rel="stylesheet" th:href="@{/static/user.css}" type="text/css"></link>
-</head>
-<body>
-  <h1>新增用户</h1>
-  <form>
-    <label>用户名:</label>
-    <input type="text" name="username" required>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http:www.thymeleaf.org"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;新增用户&lt;/title&gt;
+  &lt;link rel="stylesheet" th:href="@{/static/user.css}" type="text/css"&gt;&lt;/link&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;新增用户&lt;/h1&gt;
+  &lt;form&gt;
+    &lt;label&gt;用户名:&lt;/label&gt;
+    &lt;input type="text" name="username" required&gt;
 
-    <label>性别:</label>
-    <select name="gender" required>
-      <option value="">-- 请选择 --</option>
-      <option value="1">男</option>
-      <option value="0">女</option>
-    </select>
+    &lt;label&gt;性别:&lt;/label&gt;
+    &lt;select name="gender" required&gt;
+      &lt;option value=""&gt;-- 请选择 --&lt;/option&gt;
+      &lt;option value="1"&gt;男&lt;/option&gt;
+      &lt;option value="0"&gt;女&lt;/option&gt;
+    &lt;/select&gt;
 
-    <label>邮箱:</label>
-    <input type="email" name="email" required>
+    &lt;label&gt;邮箱:&lt;/label&gt;
+    &lt;input type="email" name="email" required&gt;
 
-	<button type="submit">保存</button>
-  </form>
-</body>
-</html>
+	&lt;button type="submit"&gt;保存&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
@@ -4143,7 +4207,7 @@ public class UserController {
 在springmvc.xml文件中配置`视图控制器映射`：
 
 ```xml
-<mvc:view-controller path="/toSave" view-name="user_add"/>
+&lt;mvc:view-controller path="/toSave" view-name="user_add"/&gt;
 ```
 
 启动服务器测试：
@@ -4156,33 +4220,33 @@ public class UserController {
 前端页面发送POST请求，提交表单，user_add.html代码如下：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http:www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <title>新增用户</title>
-  <link rel="stylesheet" th:href="@{/static/user.css}" type="text/css"></link>
-</head>
-<body>
-  <h1>新增用户</h1>
-  <form th:action="@{/user}" method="post">
-    <label>用户名:</label>
-    <input type="text" name="name" required>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http:www.thymeleaf.org"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;新增用户&lt;/title&gt;
+  &lt;link rel="stylesheet" th:href="@{/static/user.css}" type="text/css"&gt;&lt;/link&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;新增用户&lt;/h1&gt;
+  &lt;form th:action="@{/user}" method="post"&gt;
+    &lt;label&gt;用户名:&lt;/label&gt;
+    &lt;input type="text" name="name" required&gt;
 
-    <label>性别:</label>
-    <select name="gender" required>
-      <option value="">-- 请选择 --</option>
-      <option value="1">男</option>
-      <option value="0">女</option>
-    </select>
+    &lt;label&gt;性别:&lt;/label&gt;
+    &lt;select name="gender" required&gt;
+      &lt;option value=""&gt;-- 请选择 --&lt;/option&gt;
+      &lt;option value="1"&gt;男&lt;/option&gt;
+      &lt;option value="0"&gt;女&lt;/option&gt;
+    &lt;/select&gt;
 
-    <label>邮箱:</label>
-    <input type="email" name="email" required>
+    &lt;label&gt;邮箱:&lt;/label&gt;
+    &lt;input type="email" name="email" required&gt;
 
-	<button type="submit">保存</button>
-  </form>
-</body>
-</html>
+	&lt;button type="submit"&gt;保存&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 编写控制器UserController：
@@ -4254,34 +4318,34 @@ public User selectById(Long id){
 将user_edit.html拷贝thymeleaf目录下，并修改代码如下：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>修改用户</title>
-    <link rel="stylesheet" th:href="@{/static/user.css}" type="text/css"></link>
-</head>
-<body>
-<h1>修改用户</h1>
-<form th:object="${user}">
-    <label>用户名:</label>
-    <input type="text" name="username" th:value="*{name}" required>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;修改用户&lt;/title&gt;
+    &lt;link rel="stylesheet" th:href="@{/static/user.css}" type="text/css"&gt;&lt;/link&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;修改用户&lt;/h1&gt;
+&lt;form th:object="${user}"&gt;
+    &lt;label&gt;用户名:&lt;/label&gt;
+    &lt;input type="text" name="username" th:value="*{name}" required&gt;
 
-    <label>性别:</label>
-    <!--th:field会自动选中下拉列表的选项-->
-    <select name="gender" th:field="*{gender}" required>
-        <option value="">-- 请选择 --</option>
-        <option value="1">男</option>
-        <option value="0">女</option>
-    </select>
+    &lt;label&gt;性别:&lt;/label&gt;
+    &lt;!--th:field会自动选中下拉列表的选项--&gt;
+    &lt;select name="gender" th:field="*{gender}" required&gt;
+        &lt;option value=""&gt;-- 请选择 --&lt;/option&gt;
+        &lt;option value="1"&gt;男&lt;/option&gt;
+        &lt;option value="0"&gt;女&lt;/option&gt;
+    &lt;/select&gt;
 
-    <label>邮箱:</label>
-    <input type="email" name="email" th:value="*{email}" required>
+    &lt;label&gt;邮箱:&lt;/label&gt;
+    &lt;input type="email" name="email" th:value="*{email}" required&gt;
 
-    <button type="submit">修改</button>
-</form>
-</body>
-</html>
+    &lt;button type="submit"&gt;修改&lt;/button&gt;
+&lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
@@ -4290,27 +4354,27 @@ public User selectById(Long id){
 将user_edit.html页面中的form表单修改一下，添加action，添加method，隐藏域的方式提交请求方式put，隐藏域的方式提交id：
 
 ```html
-<form th:action="@{/user}" method="post"  th:object="${user}">
-  <!--隐藏域的方式设置请求方式为put请求-->
-  <input type="hidden" name="_method" value="put">
-  <!--隐藏域的方式提交id-->
-  <input type="hidden" name="id" th:value="*{id}">
+&lt;form th:action="@{/user}" method="post"  th:object="${user}"&gt;
+  &lt;!--隐藏域的方式设置请求方式为put请求--&gt;
+  &lt;input type="hidden" name="_method" value="put"&gt;
+  &lt;!--隐藏域的方式提交id--&gt;
+  &lt;input type="hidden" name="id" th:value="*{id}"&gt;
 
-  <label>用户名:</label>
-  <input type="text" name="name" th:value="*{name}" required>
+  &lt;label&gt;用户名:&lt;/label&gt;
+  &lt;input type="text" name="name" th:value="*{name}" required&gt;
 
-  <label>性别:</label>
-  <select name="gender" th:field="*{gender}" required>
-    <option value="">-- 请选择 --</option>
-    <option value="1">男</option>
-    <option value="0">女</option>
-  </select>
+  &lt;label&gt;性别:&lt;/label&gt;
+  &lt;select name="gender" th:field="*{gender}" required&gt;
+    &lt;option value=""&gt;-- 请选择 --&lt;/option&gt;
+    &lt;option value="1"&gt;男&lt;/option&gt;
+    &lt;option value="0"&gt;女&lt;/option&gt;
+  &lt;/select&gt;
 
-  <label>邮箱:</label>
-  <input type="email" name="email" th:value="*{email}" required>
+  &lt;label&gt;邮箱:&lt;/label&gt;
+  &lt;input type="email" name="email" th:value="*{email}" required&gt;
 
-  <button type="submit">修改</button>
-</form>
+  &lt;button type="submit"&gt;修改&lt;/button&gt;
+&lt;/form&gt;
 ```
 
 编写Controller：
@@ -4329,7 +4393,7 @@ public String modify(User user){
 
 ```java
 public void update(User user){
-    for (int i = 0; i < users.size(); i++) {
+    for (int i = 0; i &lt; users.size(); i++) {
         if(user.getId().equals(users.get(i).getId())){
             users.set(i, user);
             break;
@@ -4346,55 +4410,55 @@ public void update(User user){
 在user_list.html页面添加form表单，并且点击超链接时应该提交表单，代码如下：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <title>用户列表</title>
-  <link rel="stylesheet" th:href="@{/static/user.css}" type="text/css"></link>
-</head>
-<body>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;用户列表&lt;/title&gt;
+  &lt;link rel="stylesheet" th:href="@{/static/user.css}" type="text/css"&gt;&lt;/link&gt;
+&lt;/head&gt;
+&lt;body&gt;
   
-    <h1>用户列表</h1>
+    &lt;h1&gt;用户列表&lt;/h1&gt;
   
   
     [新增用户](@{/toSave})
   
-  <table>
-    <thead>
-      <tr>
-        <th>编号</th>
-        <th>用户名</th>
-        <th>性别</th>
-        <th>邮箱</th>
-        <th>操作</th>
-      </tr>
-    </thead>
-	<tbody>
+  &lt;table&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;编号&lt;/th&gt;
+        &lt;th&gt;用户名&lt;/th&gt;
+        &lt;th&gt;性别&lt;/th&gt;
+        &lt;th&gt;邮箱&lt;/th&gt;
+        &lt;th&gt;操作&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+	&lt;tbody&gt;
 
-      <tr th:each="user : ${users}">
-        <td th:text="${user.id}"></td>
-        <td th:text="${user.name}"></td>
-        <td th:text="${user.gender == 1 ? '男' : '女'}"></td>
-        <td th:text="${user.email}"></td>
-        <td>
+      &lt;tr th:each="user : ${users}"&gt;
+        &lt;td th:text="${user.id}"&gt;&lt;/td&gt;
+        &lt;td th:text="${user.name}"&gt;&lt;/td&gt;
+        &lt;td th:text="${user.gender == 1 ? '男' : '女'}"&gt;&lt;/td&gt;
+        &lt;td th:text="${user.email}"&gt;&lt;/td&gt;
+        &lt;td&gt;
           [修改](@{'/user/' + ${user.id}})
-          <!--为删除提供一个鼠标单击事件-->
+          &lt;!--为删除提供一个鼠标单击事件--&gt;
           [删除](@{'/user/' + ${user.id}})
-        </td>
-      </tr>
+        &lt;/td&gt;
+      &lt;/tr&gt;
 
-    </tbody>
-  </table>
+    &lt;/tbody&gt;
+  &lt;/table&gt;
 
-  <!--为删除操作准备一个form表单，点击删除时提交form表单-->
+  &lt;!--为删除操作准备一个form表单，点击删除时提交form表单--&gt;
   
-  <form method="post" id="delForm">
-    <input type="hidden" name="_method" value="delete"/>
-  </form>
+  &lt;form method="post" id="delForm"&gt;
+    &lt;input type="hidden" name="_method" value="delete"/&gt;
+  &lt;/form&gt;
   
 
-  <script>
+  &lt;script&gt;
     function del(event){
       // 获取表单
       let delForm = document.getElementById("delForm");
@@ -4407,9 +4471,9 @@ public void update(User user){
       // 阻止超链接默认行为
       event.preventDefault();
     }
-  </script>
-</body>
-</html>
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
@@ -4430,7 +4494,7 @@ public String del(@PathVariable("id") Long id){
 
 ```java
 public void deleteById(Long id){
-    for (int i = 0; i < users.size(); i++) {
+    for (int i = 0; i &lt; users.size(); i++) {
         if(id.equals(users.get(i).getId())){
             users.remove(i);
             break;
@@ -4440,6 +4504,8 @@ public void deleteById(Long id){
 ```
 
 # Http 消息转换器
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 什么是 HTTP 消息转换器
 1. **HTTP 消息**指的是**请求协议的内容**和**响应协议的内容**。
 2. HTTP 消息转换器**将HTTP请求和响应中的原始数据（如JSON/XML/String）与Java对象之间进行智能双向转换**，让开发者能够直接处理业务对象，不需要手动解析和组装数据格式。
@@ -4504,17 +4570,17 @@ public void deleteById(Long id){
 **第一步：前端 axios 发送 ajax post 请求**
 
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>test</title>
-</head>
-<body>
-<button id="loadMsgBtn">获取消息</button>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;test&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;button id="loadMsgBtn"&gt;获取消息&lt;/button&gt;
 
-<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
-<script>
+&lt;script src="https://unpkg.com/axios/dist/axios.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
     document.addEventListener("DOMContentLoaded", function(){
         let loadMsgBtn = document.querySelector("#loadMsgBtn");
         let msgDiv = document.querySelector("#msg");
@@ -4528,9 +4594,9 @@ public void deleteById(Long id){
             }
         });
     });
-</script>
-</body>
-</html>
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 **第二步：编写 Controller，使用@ResponseBody注解，响应普通字符串**
@@ -4568,11 +4634,11 @@ public class ResponseBodyController {
 **第一步：引入解析 JSON 的库：**`**jackson**`**的依赖**
 
 ```xml
-<dependency>
-  <groupId>com.fasterxml.jackson.core</groupId>
-  <artifactId>jackson-databind</artifactId>
-  <version>2.17.0</version>
-</dependency>
+&lt;dependency&gt;
+  &lt;groupId&gt;com.fasterxml.jackson.core&lt;/groupId&gt;
+  &lt;artifactId&gt;jackson-databind&lt;/artifactId&gt;
+  &lt;version&gt;2.17.0&lt;/version&gt;
+&lt;/dependency&gt;
 ```
 
 **第二步：编写实体类**
@@ -4622,17 +4688,17 @@ public class ResponseBodyController {
 **第四步：编写 axios 发送 ajax post 请求**
 
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>test</title>
-</head>
-<body>
-<button id="loadMsgBtn">获取消息</button>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;test&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;button id="loadMsgBtn"&gt;获取消息&lt;/button&gt;
 
-<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
-<script>
+&lt;script src="https://unpkg.com/axios/dist/axios.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
     document.addEventListener("DOMContentLoaded", function(){
         let loadMsgBtn = document.querySelector("#loadMsgBtn");
         let msgDiv = document.querySelector("#msg");
@@ -4646,9 +4712,9 @@ public class ResponseBodyController {
             }
         });
     });
-</script>
-</body>
-</html>
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 **第五步：测试**
@@ -4729,17 +4795,17 @@ public class ResponseBodyController {
 **第四步：编写 axios 发送 ajax post 请求**
 
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>test</title>
-</head>
-<body>
-<button id="loadMsgBtn">获取消息</button>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;test&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;button id="loadMsgBtn"&gt;获取消息&lt;/button&gt;
 
-<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
-<script>
+&lt;script src="https://unpkg.com/axios/dist/axios.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
     document.addEventListener("DOMContentLoaded", function(){
         let loadMsgBtn = document.querySelector("#loadMsgBtn");
         let msgDiv = document.querySelector("#msg");
@@ -4760,9 +4826,9 @@ public class ResponseBodyController {
             }
         });
     });
-</script>
-</body>
-</html>
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 **第五步：测试**
@@ -4774,17 +4840,17 @@ public class ResponseBodyController {
 **思考：如果前端发送 ajax 请求时，提交的 **`**name1=value1&name2=value2**`**格式的数据，后端使用的是哪个消息转换器？答案是：不走任何消息转换器。**
 
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>test</title>
-</head>
-<body>
-<button id="loadMsgBtn">获取消息</button>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;test&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;button id="loadMsgBtn"&gt;获取消息&lt;/button&gt;
 
-<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
-<script>
+&lt;script src="https://unpkg.com/axios/dist/axios.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
     document.addEventListener("DOMContentLoaded", function(){
         let loadMsgBtn = document.querySelector("#loadMsgBtn");
         let msgDiv = document.querySelector("#msg");
@@ -4805,9 +4871,9 @@ public class ResponseBodyController {
             }
         });
     });
-</script>
-</body>
-</html>
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 **后端 Controller 的代码如下：**
@@ -4833,7 +4899,7 @@ RequestEntity不是一个注解，是一个普通的类。这个类的实例封�
 ```java
 @RequestMapping("/send")
 @ResponseBody
-public String send(RequestEntity<User> requestEntity){
+public String send(RequestEntity&lt;User&gt; requestEntity){
     System.out.println("请求方式：" + requestEntity.getMethod());
     System.out.println("请求URL：" + requestEntity.getUrl());
     HttpHeaders headers = requestEntity.getHeaders();
@@ -4862,7 +4928,7 @@ ResponseEntity不是注解，是一个类。用该类的实例可以封装响应
 public class UserController {
      
     @GetMapping("/users/{id}")
-    public ResponseEntity<User> getUserById(@PathVariable Long id) {
+    public ResponseEntity&lt;User&gt; getUserById(@PathVariable Long id) {
         User user = userService.getUserById(id);
         if (user == null) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null); // 404
@@ -4912,27 +4978,29 @@ axios.delete('/api/users', {
 ```
 
 # 文件上传和下载
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 文件上传
 前端页面：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>文件上传</title>
-</head>
-<body>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;文件上传&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
 
-<!--文件上传表单-->
-<form th:action="@{/file/up}" method="post" enctype="multipart/form-data">
-    文件：<input type="file" name="fileName"/>
+&lt;!--文件上传表单--&gt;
+&lt;form th:action="@{/file/up}" method="post" enctype="multipart/form-data"&gt;
+    文件：&lt;input type="file" name="fileName"/&gt;
 
-    <input type="submit" value="上传">
-</form>
+    &lt;input type="submit" value="上传"&gt;
+&lt;/form&gt;
 
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 重点是：form表单采用post请求，enctype是multipart/form-data，并且上传组件是：type="file"
@@ -4942,28 +5010,28 @@ axios.delete('/api/users', {
 web.xml文件：
 
 ```xml
-<!--前端控制器-->
-<servlet>
-    <servlet-name>dispatcherServlet</servlet-name>
-    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
-    <init-param>
+&lt;!--前端控制器--&gt;
+&lt;servlet&gt;
+    &lt;servlet-name&gt;dispatcherServlet&lt;/servlet-name&gt;
+    &lt;servlet-class&gt;org.springframework.web.servlet.DispatcherServlet&lt;/servlet-class&gt;
+    &lt;init-param&gt;
         contextConfigLocation
         classpath:springmvc.xml
-    </init-param>
-    <load-on-startup>1</load-on-startup>
-    <multipart-config>
-        <!--设置单个支持最大文件的大小-->
-        <max-file-size>102400</max-file-size>
-        <!--设置整个表单所有文件上传的最大值-->
-        <max-request-size>102400</max-request-size>
-        <!--设置最小上传文件大小-->
-        <file-size-threshold>0</file-size-threshold>
-    </multipart-config>
-</servlet>
-<servlet-mapping>
-    <servlet-name>dispatcherServlet</servlet-name>
-    <url-pattern>/</url-pattern>
-</servlet-mapping>
+    &lt;/init-param&gt;
+    &lt;load-on-startup&gt;1&lt;/load-on-startup&gt;
+    &lt;multipart-config&gt;
+        &lt;!--设置单个支持最大文件的大小--&gt;
+        &lt;max-file-size&gt;102400&lt;/max-file-size&gt;
+        &lt;!--设置整个表单所有文件上传的最大值--&gt;
+        &lt;max-request-size&gt;102400&lt;/max-request-size&gt;
+        &lt;!--设置最小上传文件大小--&gt;
+        &lt;file-size-threshold&gt;0&lt;/file-size-threshold&gt;
+    &lt;/multipart-config&gt;
+&lt;/servlet&gt;
+&lt;servlet-mapping&gt;
+    &lt;servlet-name&gt;dispatcherServlet&lt;/servlet-name&gt;
+    &lt;url-pattern&gt;/&lt;/url-pattern&gt;
+&lt;/servlet-mapping&gt;
 ```
 
 **重点：在DispatcherServlet配置时，添加 multipart-config 配置信息。**
@@ -5042,7 +5110,7 @@ public class FileController {
 
 ## 文件下载
 ```html
-<!--文件下载-->
+&lt;!--文件下载--&gt;
 [文件下载](@{/download})
 ```
 
@@ -5052,7 +5120,7 @@ public class FileController {
 
 ```java
 @GetMapping("/download")
-public ResponseEntity<byte[]> downloadFile(HttpServletResponse response, HttpServletRequest request) throws IOException {
+public ResponseEntity&lt;byte[]&gt; downloadFile(HttpServletResponse response, HttpServletRequest request) throws IOException {
     File file = new File(request.getServletContext().getRealPath("/upload") + "/1.jpeg");
     // 创建响应头对象
     HttpHeaders headers = new HttpHeaders();
@@ -5062,7 +5130,7 @@ public ResponseEntity<byte[]> downloadFile(HttpServletResponse response, HttpSer
     headers.setContentDispositionFormData("attachment", file.getName());
 
     // 下载文件
-    ResponseEntity<byte[]> entity = new ResponseEntity<byte[]>(Files.readAllBytes(file.toPath()), headers, HttpStatus.OK);
+    ResponseEntity&lt;byte[]&gt; entity = new ResponseEntity&lt;byte[]&gt;(Files.readAllBytes(file.toPath()), headers, HttpStatus.OK);
     return entity;
 }
 ```
@@ -5080,6 +5148,8 @@ public ResponseEntity<byte[]> downloadFile(HttpServletResponse response, HttpSer
 ![](/images/89e36233d1e0daf3.png)
 
 # 异常处理器
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 什么是异常处理器
 Spring MVC在`处理器方法`执行过程中出现了异常，可以采用`异常处理器`进行应对。
 
@@ -5127,34 +5197,34 @@ DefaultHandlerExceptionResolver 是默认的异常处理器。
 
 ### 配置文件方式
 ```xml
-<bean class="org.springframework.web.servlet.handler.SimpleMappingExceptionResolver">
-    <!--配置优先级，确保走自定义的异常处理器，不走默认的异常处理器-->
+&lt;bean class="org.springframework.web.servlet.handler.SimpleMappingExceptionResolver"&gt;
+    &lt;!--配置优先级，确保走自定义的异常处理器，不走默认的异常处理器--&gt;
     
     
         
-            <!--用来指定出现异常后，跳转的视图-->
+            &lt;!--用来指定出现异常后，跳转的视图--&gt;
             tip
         
     
-    <!--将异常信息存储到request域，value属性用来指定存储时的key。-->
+    &lt;!--将异常信息存储到request域，value属性用来指定存储时的key。--&gt;
     
-</bean>
+&lt;/bean&gt;
 ```
 
 在视图页面上展示异常信息：
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>出错了</title>
-</head>
-<body>
-<h1>出错了，请联系管理员！</h1>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;出错了&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;出错了，请联系管理员！&lt;/h1&gt;
 
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ![](/images/440328bcbea996f5.png)
@@ -5302,11 +5372,11 @@ public class GlobalExceptionHandler {
     // 处理业务异常
     @ExceptionHandler(BusinessException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)  // 返回400状态码（将HTTP响应协议层的状态码设置一下，不设置的话在HTTP响应协议层状态码是200）
-    public Map<String, Object> handleBusinessException(BusinessException e, HttpServletRequest request) {
+    public Map&lt;String, Object&gt; handleBusinessException(BusinessException e, HttpServletRequest request) {
         System.err.println("业务异常: code=" + e.getCode() + ", message=" + e.getMessage());
         e.printStackTrace();
 
-        Map<String, Object> result = new HashMap<>();
+        Map&lt;String, Object&gt; result = new HashMap<>();
         result.put("success", false);
         result.put("code", e.getCode());
         result.put("message", e.getMessage());
@@ -5318,11 +5388,11 @@ public class GlobalExceptionHandler {
     // 处理空指针异常
     @ExceptionHandler(NullPointerException.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)  // 返回500状态码（将HTTP响应协议层的状态码设置一下，不设置的话在HTTP响应协议层状态码是200）
-    public Map<String, Object> handleNullPointer(NullPointerException e, HttpServletRequest request) {
+    public Map&lt;String, Object&gt; handleNullPointer(NullPointerException e, HttpServletRequest request) {
         System.err.println("空指针异常:");
         e.printStackTrace();
 
-        Map<String, Object> result = new HashMap<>();
+        Map&lt;String, Object&gt; result = new HashMap<>();
         result.put("success", false);
         result.put("code", 500);
         result.put("message", "系统内部错误，请联系管理员");
@@ -5334,11 +5404,11 @@ public class GlobalExceptionHandler {
     // 处理所有其他异常（兜底）
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public Map<String, Object> handleAllExceptions(Exception e, HttpServletRequest request) {
+    public Map&lt;String, Object&gt; handleAllExceptions(Exception e, HttpServletRequest request) {
         System.err.println("未捕获异常: URI=" + request.getRequestURI());
         e.printStackTrace();
 
-        Map<String, Object> result = new HashMap<>();
+        Map&lt;String, Object&gt; result = new HashMap<>();
         result.put("success", false);
         result.put("code", 500);
         result.put("message", "系统繁忙，请稍后重试");
@@ -5350,10 +5420,10 @@ public class GlobalExceptionHandler {
     // 处理404异常（需要配置 spring.mvc.throw-exception-if-no-handler-found=true）
     @ExceptionHandler(NoHandlerFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)  // 返回404状态码（将HTTP响应协议层的状态码设置一下，不设置的话在HTTP响应协议层状态码是200）
-    public Map<String, Object> handleNotFound(NoHandlerFoundException e, HttpServletRequest request) {
+    public Map&lt;String, Object&gt; handleNotFound(NoHandlerFoundException e, HttpServletRequest request) {
         System.err.println("404 - 页面未找到: " + e.getRequestURL());
 
-        Map<String, Object> result = new HashMap<>();
+        Map&lt;String, Object&gt; result = new HashMap<>();
         result.put("success", false);
         result.put("code", 404);
         result.put("message", "请求的资源不存在");
@@ -5365,6 +5435,8 @@ public class GlobalExceptionHandler {
 ```
 
 # 拦截器 Interceptor
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 拦截器概述
 **拦截器（Interceptor）类似于过滤器（Filter）**
 
@@ -5409,9 +5481,9 @@ Spring MVC的拦截器作用是在请求到达控制器之前或之后进行拦�
 **第一种方式：**
 
 ```xml
-<mvc:interceptors>
-    <bean class="com.jkweilai.springmvc.interceptors.Interceptor1"/>
-</mvc:interceptors>
+&lt;mvc:interceptors&gt;
+    &lt;bean class="com.jkweilai.springmvc.interceptors.Interceptor1"/&gt;
+&lt;/mvc:interceptors&gt;
 ```
 
 
@@ -5419,9 +5491,9 @@ Spring MVC的拦截器作用是在请求到达控制器之前或之后进行拦�
 **第二种方式：**
 
 ```xml
-<mvc:interceptors>
-    <ref bean="interceptor1"/>
-</mvc:interceptors>
+&lt;mvc:interceptors&gt;
+    &lt;ref bean="interceptor1"/&gt;
+&lt;/mvc:interceptors&gt;
 ```
 
 **第二种方式的前提：**
@@ -5479,7 +5551,7 @@ public class DispatcherServlet extends FrameworkServlet {
 ```java
 public class HandlerExecutionChain {
     boolean applyPreHandle(HttpServletRequest request, HttpServletResponse response) throws Exception {
-		for (int i = 0; i < this.interceptorList.size(); i++) {
+		for (int i = 0; i &lt; this.interceptorList.size(); i++) {
 			HandlerInterceptor interceptor = this.interceptorList.get(i);
 			if (!interceptor.preHandle(request, response, this.handler)) {
 				triggerAfterCompletion(request, response, null);
@@ -5497,21 +5569,21 @@ public class HandlerExecutionChain {
 采用以上基本配置方式，拦截器是拦截所有请求路径的。如果要针对某些路径进行拦截，某些路径不拦截，可以采用高级配置：
 
 ```xml
-<mvc:interceptors>
-    <mvc:interceptor>
-        <!--拦截所有路径-->
-        <mvc:mapping path="/**"/>
-        <!--除 /test 路径之外-->
-        <mvc:exclude-mapping path="/test"/>
-        <!--拦截器：一个拦截器内只能配置一个拦截器Bean-->
-        <ref bean="interceptor1"/>
-    </mvc:interceptor>
-    <mvc:interceptor>
-        <mvc:mapping path="/**"/>
-        <mvc:exclude-mapping path="/test"/>
-        <ref bean="interceptor2"/>
-    </mvc:interceptor>
-</mvc:interceptors>
+&lt;mvc:interceptors&gt;
+    &lt;mvc:interceptor&gt;
+        &lt;!--拦截所有路径--&gt;
+        &lt;mvc:mapping path="/**"/&gt;
+        &lt;!--除 /test 路径之外--&gt;
+        &lt;mvc:exclude-mapping path="/test"/&gt;
+        &lt;!--拦截器：一个拦截器内只能配置一个拦截器Bean--&gt;
+        &lt;ref bean="interceptor1"/&gt;
+    &lt;/mvc:interceptor&gt;
+    &lt;mvc:interceptor&gt;
+        &lt;mvc:mapping path="/**"/&gt;
+        &lt;mvc:exclude-mapping path="/test"/&gt;
+        &lt;ref bean="interceptor2"/&gt;
+    &lt;/mvc:interceptor&gt;
+&lt;/mvc:interceptors&gt;
 ```
 
 以上的配置表示，除 /test 请求路径之外，剩下的路径全部拦截。
@@ -5522,10 +5594,10 @@ public class HandlerExecutionChain {
 按照springmvc.xml文件中配置的顺序，自上而下调用 preHandle：
 
 ```xml
-<mvc:interceptors>
-    <ref bean="interceptor1"/>
-    <ref bean="interceptor2"/>
-</mvc:interceptors>
+&lt;mvc:interceptors&gt;
+    &lt;ref bean="interceptor1"/&gt;
+    &lt;ref bean="interceptor2"/&gt;
+&lt;/mvc:interceptors&gt;
 ```
 
 执行顺序：
@@ -5534,10 +5606,10 @@ public class HandlerExecutionChain {
 
 #### 如果其中一个拦截器preHandle返回false
 ```xml
-<mvc:interceptors>
-    <ref bean="interceptor1"/>
-    <ref bean="interceptor2"/>
-</mvc:interceptors>
+&lt;mvc:interceptors&gt;
+    &lt;ref bean="interceptor1"/&gt;
+    &lt;ref bean="interceptor2"/&gt;
+&lt;/mvc:interceptors&gt;
 ```
 
 如果`interceptor2`的preHandle返回false，执行顺序：
@@ -5579,7 +5651,7 @@ public class DispatcherServlet extends FrameworkServlet {
 public class HandlerExecutionChain {
     // 顺序执行 preHandle
     boolean applyPreHandle(HttpServletRequest request, HttpServletResponse response) throws Exception {
-        for (int i = 0; i < this.interceptorList.size(); i++) {
+        for (int i = 0; i &lt; this.interceptorList.size(); i++) {
             HandlerInterceptor interceptor = this.interceptorList.get(i);
             if (!interceptor.preHandle(request, response, this.handler)) {
                 // 如果其中一个拦截器preHandle返回false
@@ -5614,6 +5686,8 @@ public class HandlerExecutionChain {
 ```
 
 # SpringMVC 执行流程
+![](/images/95f67f0f8154959b.jpeg)
+
 ## SpringMVC 九大核心角色
 **前端控制器（DispatcherServlet）**
 
@@ -5728,7 +5802,7 @@ public class DispatcherServlet extends FrameworkServlet {
         view.render(mv.getModelInternal(), request, response);
     }
 
-    protected View resolveViewName(String viewName, @Nullable Map<String, Object> model,
+    protected View resolveViewName(String viewName, @Nullable Map&lt;String, Object&gt; model,
 			Locale locale, HttpServletRequest request) throws Exception {
         // 通过视图解析器返回视图对象
         View view = viewResolver.resolveViewName(viewName, locale);
@@ -5744,7 +5818,7 @@ public interface ViewResolver {
 
 ```java
 public interface View {
-    void render(@Nullable Map<String, ?> model, HttpServletRequest request, HttpServletResponse response)
+    void render(@Nullable Map&lt;String, ?&gt; model, HttpServletRequest request, HttpServletResponse response)
 			throws Exception;
 }
 ```
@@ -5856,6 +5930,8 @@ preHandle在处理器前，postHandle在处理器后但视图渲染前，afterCo
 
 
 # SpringMVC 全注解开发
+![](/images/95f67f0f8154959b.jpeg)
+
 ## web.xml文件的替代
 Servlet3.0+之后提供了自动发现机制（SPI），使用这种机制可以代替 `web.xml`文件的编写。
 
@@ -5924,13 +6000,13 @@ public class WebConfig extends AbstractAnnotationConfigDispatcherServletInitiali
 
     // 指定Spring的配置
     @Override
-    protected Class<?>[] getRootConfigClasses() {
+    protected Class<?&gt;[] getRootConfigClasses() {
         return new Class[]{SpringConfig.class};
     }
 
     // 指定SpringMVC的配置
     @Override
-    protected Class<?>[] getServletConfigClasses() {
+    protected Class<?&gt;[] getServletConfigClasses() {
         return new Class[]{SpringMvcConfig.class};
     }
 
@@ -6011,7 +6087,7 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
-@EnableWebMvc // 代替：<mvc:annotation-driven/>
+@EnableWebMvc // 代替：&lt;mvc:annotation-driven/&gt;
 // SpringMVC容器和Spring容器是两个独立的容器
 // Spring是父容器（Root容器），SpringMVC是子容器。
 // Spring扫描和SpringMVC不要重复扫描。
@@ -6140,17 +6216,17 @@ public void addInterceptors(InterceptorRegistry registry) {
 `**index.html**`
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>index page</title>
-</head>
-<body>
-<h1>测试SpringMVC全注解开发</h1>
-<h3><a th:href="@{/test}"><img width="100px" th:src="@{/static/1.jpg}"/></a></h3>
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;index page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;测试SpringMVC全注解开发&lt;/h1&gt;
+&lt;h3&gt;&lt;a th:href="@{/test}"&gt;&lt;img width="100px" th:src="@{/static/1.jpg}"/&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ****
@@ -6158,16 +6234,16 @@ public void addInterceptors(InterceptorRegistry registry) {
 `**success.html**`
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>index page</title>
-</head>
-<body>
-<h1>success</h1>
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;index page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;success&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
@@ -6216,64 +6292,64 @@ public class TestController {
 
 ## 第一步：引入 SSM 依赖
 ```xml
-<dependencies>
-    <!--springmvc依赖-->
-    <dependency>
-        <groupId>org.springframework</groupId>
-        <artifactId>spring-webmvc</artifactId>
-        <version>6.2.13</version>
-    </dependency>
-    <!--servlet依赖-->
-    <dependency>
-        <groupId>jakarta.servlet</groupId>
-        <artifactId>jakarta.servlet-api</artifactId>
-        <version>6.0.0</version>
-        <scope>provided</scope>
-    </dependency>
-    <!--lombok：可选-->
-    <dependency>
-        <groupId>org.projectlombok</groupId>
-        <artifactId>lombok</artifactId>
-        <version>1.18.42</version>
-        <scope>compile</scope>
-    </dependency>
-    <!--thymeleaf与spring整合依赖-->
-    <dependency>
-        <groupId>org.thymeleaf</groupId>
-        <artifactId>thymeleaf-spring6</artifactId>
-        <version>3.1.3.RELEASE</version>
-    </dependency>
-    <!--spring jdbc-->
-    <dependency>
-        <groupId>org.springframework</groupId>
-        <artifactId>spring-jdbc</artifactId>
-        <version>6.2.13</version>
-    </dependency>
-    <!--mysql驱动-->
-    <dependency>
-        <groupId>com.mysql</groupId>
-        <artifactId>mysql-connector-j</artifactId>
-        <version>8.4.0</version>
-    </dependency>
-    <!--mybatis依赖-->
-    <dependency>
-        <groupId>org.mybatis</groupId>
-        <artifactId>mybatis</artifactId>
-        <version>3.5.16</version>
-    </dependency>
-    <!--mybatis和spring集成的依赖-->
-    <dependency>
-        <groupId>org.mybatis</groupId>
-        <artifactId>mybatis-spring</artifactId>
-        <version>3.0.4</version>
-    </dependency>
-    <!--HikariCP连接池的依赖-->
-    <dependency>
-        <groupId>com.zaxxer</groupId>
-        <artifactId>HikariCP</artifactId>
-        <version>7.0.2</version>
-    </dependency>
-</dependencies>
+&lt;dependencies&gt;
+    &lt;!--springmvc依赖--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.springframework&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-webmvc&lt;/artifactId&gt;
+        &lt;version&gt;6.2.13&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;!--servlet依赖--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;jakarta.servlet&lt;/groupId&gt;
+        &lt;artifactId&gt;jakarta.servlet-api&lt;/artifactId&gt;
+        &lt;version&gt;6.0.0&lt;/version&gt;
+        &lt;scope&gt;provided&lt;/scope&gt;
+    &lt;/dependency&gt;
+    &lt;!--lombok：可选--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
+        &lt;artifactId&gt;lombok&lt;/artifactId&gt;
+        &lt;version&gt;1.18.42&lt;/version&gt;
+        &lt;scope&gt;compile&lt;/scope&gt;
+    &lt;/dependency&gt;
+    &lt;!--thymeleaf与spring整合依赖--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.thymeleaf&lt;/groupId&gt;
+        &lt;artifactId&gt;thymeleaf-spring6&lt;/artifactId&gt;
+        &lt;version&gt;3.1.3.RELEASE&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;!--spring jdbc--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.springframework&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-jdbc&lt;/artifactId&gt;
+        &lt;version&gt;6.2.13&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;!--mysql驱动--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+        &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+        &lt;version&gt;8.4.0&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;!--mybatis依赖--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.mybatis&lt;/groupId&gt;
+        &lt;artifactId&gt;mybatis&lt;/artifactId&gt;
+        &lt;version&gt;3.5.16&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;!--mybatis和spring集成的依赖--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.mybatis&lt;/groupId&gt;
+        &lt;artifactId&gt;mybatis-spring&lt;/artifactId&gt;
+        &lt;version&gt;3.0.4&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;!--HikariCP连接池的依赖--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;com.zaxxer&lt;/groupId&gt;
+        &lt;artifactId&gt;HikariCP&lt;/artifactId&gt;
+        &lt;version&gt;7.0.2&lt;/version&gt;
+    &lt;/dependency&gt;
+&lt;/dependencies&gt;
 ```
 
 ## 第二步：编写 application.properties 文件
@@ -6396,15 +6472,15 @@ public class User {
 在 `resources`目录下创建目录：`com/jkweilai/ssm/dao`，并创建 `UserDao.xml`配置文件：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.jkweilai.ssm.dao.UserDao">
-    <insert id="insert">
+&lt;mapper namespace="com.jkweilai.ssm.dao.UserDao"&gt;
+    &lt;insert id="insert"&gt;
         insert into t_user(username,password) values(#{username}, #{password})
-    </insert>
-</mapper>
+    &lt;/insert&gt;
+&lt;/mapper&gt;
 ```
 
 4. **编写 Mapper 接口**
@@ -6485,38 +6561,38 @@ public class UserController {
 7. **编写页面**
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>index page</title>
-</head>
-<body>
-<h1>SSM整合（全注解开发）</h1>
-<form th:action="@{/save}" method="post">
-    用户名：<input type="text" name="username">
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;index page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;SSM整合（全注解开发）&lt;/h1&gt;
+&lt;form th:action="@{/save}" method="post"&gt;
+    用户名：&lt;input type="text" name="username"&gt;
     
 
-    密码：<input type="password" name="password">
+    密码：&lt;input type="password" name="password"&gt;
     
 
-    <button>保存</button>
-</form>
-</body>
-</html>
+    &lt;button&gt;保存&lt;/button&gt;
+&lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>success</title>
-</head>
-<body>
-<h1>保存成功</h1>
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;success&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;保存成功&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 

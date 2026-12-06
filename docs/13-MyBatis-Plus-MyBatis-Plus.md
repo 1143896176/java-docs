@@ -3,6 +3,8 @@ title: "MyBatis-Plus"
 ---
 
 # MyBatis-Plus概述
+![](/images/95f67f0f8154959b.jpeg)
+
 MyBatis-Plus不是用来替代MyBatis的，是对MyBatis的一种增强。注意：只做增强不做改变。
 
 MyBatis-Plus为简化开发而生，为提高效率而生。
@@ -28,6 +30,8 @@ MyBatis-Plus 项目托管在中国的代码平台 [**Gitee**](https://gitee.com/
 ![](/images/fe5547f0e63a1eae.png)
 
 # 第一个MyBatis-Plus
+![](/images/95f67f0f8154959b.jpeg)
+
 提示：MyBatis-Plus是基于SpringBoot框架的。
 
 
@@ -35,11 +39,11 @@ MyBatis-Plus 项目托管在中国的代码平台 [**Gitee**](https://gitee.com/
 第一步：引入 `MyBatis-Plus`依赖（注意：以下引入的是适合于`Spring Boot 3`的依赖）
 
 ```xml
-<dependency>
-  <groupId>com.baomidou</groupId>
-  <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
-  <version>3.5.11</version>
-</dependency>
+&lt;dependency&gt;
+  &lt;groupId&gt;com.baomidou&lt;/groupId&gt;
+  &lt;artifactId&gt;mybatis-plus-spring-boot3-starter&lt;/artifactId&gt;
+  &lt;version&gt;3.5.11&lt;/version&gt;
+&lt;/dependency&gt;
 ```
 
 
@@ -52,7 +56,7 @@ package com.jkweilai.mp.mapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.jkweilai.mp.model.Car;
 
-public interface CarMapper extends BaseMapper<Car> {
+public interface CarMapper extends BaseMapper&lt;Car&gt; {
 }
 ```
 
@@ -63,37 +67,37 @@ public interface CarMapper extends BaseMapper<Car> {
 第一步：依赖
 
 ```xml
-<dependencies>
-  <!--spring boot核心启动器-->
-  <dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter</artifactId>
-  </dependency>
-  <!--MyBatis-Plus的Spring Boot 3的启动器-->
-  <dependency>
-    <groupId>com.baomidou</groupId>
-    <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
-    <version>3.5.11</version>
-  </dependency>
-  <!--mysql驱动-->
-  <dependency>
-    <groupId>com.mysql</groupId>
-    <artifactId>mysql-connector-j</artifactId>
-    <scope>runtime</scope>
-  </dependency>
-  <!--lombok依赖-->
-  <dependency>
-    <groupId>org.projectlombok</groupId>
-    <artifactId>lombok</artifactId>
-    <optional>true</optional>
-  </dependency>
-  <!--Spring Boot 3测试启动器-->
-  <dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-test</artifactId>
-    <scope>test</scope>
-  </dependency>
-</dependencies>
+&lt;dependencies&gt;
+  &lt;!--spring boot核心启动器--&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter&lt;/artifactId&gt;
+  &lt;/dependency&gt;
+  &lt;!--MyBatis-Plus的Spring Boot 3的启动器--&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;com.baomidou&lt;/groupId&gt;
+    &lt;artifactId&gt;mybatis-plus-spring-boot3-starter&lt;/artifactId&gt;
+    &lt;version&gt;3.5.11&lt;/version&gt;
+  &lt;/dependency&gt;
+  &lt;!--mysql驱动--&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+    &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+    &lt;scope&gt;runtime&lt;/scope&gt;
+  &lt;/dependency&gt;
+  &lt;!--lombok依赖--&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
+    &lt;artifactId&gt;lombok&lt;/artifactId&gt;
+    &lt;optional&gt;true&lt;/optional&gt;
+  &lt;/dependency&gt;
+  &lt;!--Spring Boot 3测试启动器--&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
+    &lt;scope&gt;test&lt;/scope&gt;
+  &lt;/dependency&gt;
+&lt;/dependencies&gt;
 ```
 
 
@@ -143,7 +147,7 @@ package com.jkweilai.mp.mapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.jkweilai.mp.model.Car;
 
-public interface CarMapper extends BaseMapper<Car> {
+public interface CarMapper extends BaseMapper&lt;Car&gt; {
 }
 ```
 
@@ -227,7 +231,7 @@ class Mp01ApplicationTests {
 
 	@Test
 	void testSelectAll(){
-		List<Car> cars = carMapper.selectList(null);
+		List&lt;Car&gt; cars = carMapper.selectList(null);
 		cars.forEach(System.out::println);
 	}
 
@@ -235,6 +239,8 @@ class Mp01ApplicationTests {
 ```
 
 # MyBatis-Plus常用注解
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 实体类和表是如何对应的
 在第一个`MyBatis-Plus`程序中可以看到，没有编写`Mapper xml`文件，仅仅只编写了`CarMapper`继承`BaseMapper`。那`MyBatis-Plus`底层是怎么让`实体类`和`表`对应起来的呢？原理如下：
 
@@ -323,6 +329,8 @@ create table t_customer(
 ![](/images/f348df6ca0dba3a3.png)
 
 # MyBatis-Plus常用配置
+![](/images/95f67f0f8154959b.jpeg)
+
 mp的配置可以参考官方文档：
 
 ![](/images/d60f6c283122c545.png)
@@ -366,6 +374,8 @@ mybatis-plus:
 classpath*: 的星号表示跨模块/跨 JAR 加载资源，确保不会遗漏分散在不同位置的 XML 文件。但是要注意，这种方式效率较低，不要滥用。
 
 # MyBatis-Plus条件构造器
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 初识条件构造器
 mp默认生成的CRUD的SQL语句，都是基于主键id的，例如：deleteById、updateById、selectById等。
 
@@ -401,13 +411,13 @@ select id,car_num,brand,guide_price from t_car where brand like '%宝%' and guid
 @Test
 void testQueryWrapper(){
     // 1. 创建条件构造器
-    QueryWrapper<Car> wrapper = new QueryWrapper<>();
+    QueryWrapper&lt;Car&gt; wrapper = new QueryWrapper<>();
     // 2. 链式追加条件
     wrapper.select("id","car_num","brand","guide_price")
             .like("brand", "宝")
             .gt("guide_price", 20.0);
     // 3. 查询
-    List<Car> cars = carMapper.selectList(wrapper);
+    List&lt;Car&gt; cars = carMapper.selectList(wrapper);
     cars.forEach(System.out::println);
 }
 ```
@@ -420,13 +430,13 @@ void testQueryWrapper(){
 @Test
 void testLambdaQueryWrapper(){
     // 1.创建条件构造器
-    LambdaQueryWrapper<Car> wrapper = new LambdaQueryWrapper<>();
+    LambdaQueryWrapper&lt;Car&gt; wrapper = new LambdaQueryWrapper<>();
     // 2.链式追加条件
     wrapper.select(Car::getId,Car::getCarNum,Car::getBrand,Car::getGuidePrice)
             .like(Car::getBrand, "宝")
             .gt(Car::getGuidePrice, 20.0);
     // 3.查询
-    List<Car> cars = carMapper.selectList(wrapper);
+    List&lt;Car&gt; cars = carMapper.selectList(wrapper);
     cars.forEach(System.out::println);
 }
 ```
@@ -490,7 +500,7 @@ void testQueryWrapper2(){
     Car car = new Car();
     car.setGuidePrice(10.0);
     // 2.创建条件构造器，并链式追加条件
-    QueryWrapper<Car> wrapper = new QueryWrapper<Car>()
+    QueryWrapper&lt;Car&gt; wrapper = new QueryWrapper&lt;Car&gt;()
             .eq("brand", "宝马535");
     // 3.更新
     carMapper.update(car, wrapper);
@@ -506,7 +516,7 @@ void testLambdaQueryWrapper2(){
     Car car = new Car();
     car.setGuidePrice(10.0);
     // 2.创建条件构造器，并链式追加条件
-    LambdaQueryWrapper<Car> wrapper = new LambdaQueryWrapper<Car>()
+    LambdaQueryWrapper&lt;Car&gt; wrapper = new LambdaQueryWrapper&lt;Car&gt;()
             .eq(Car::getBrand, "宝马535");
     // 3.更新
     carMapper.update(car, wrapper);
@@ -530,7 +540,7 @@ update t_car set guide_price = guide_price + 5 where brand = '宝马535';
 @Test
 void testUpdateWrapper(){
     // 创建条件构造器
-    UpdateWrapper<Car> wrapper = new UpdateWrapper<>();
+    UpdateWrapper&lt;Car&gt; wrapper = new UpdateWrapper<>();
     // 设置set语句并链式追加条件
     wrapper.setSql("guide_price = guide_price + 5")
             .eq("brand", "宝马535");
@@ -545,7 +555,7 @@ void testUpdateWrapper(){
 @Test
 void testLambdaUpdateWrapper(){
     // 创建条件构造器
-    LambdaUpdateWrapper<Car> wrapper = new LambdaUpdateWrapper<>();
+    LambdaUpdateWrapper&lt;Car&gt; wrapper = new LambdaUpdateWrapper<>();
     // 设置set语句并链式追加条件
     wrapper.setSql("guide_price = guide_price + 5")
             .eq(Car::getBrand, "宝马535");
@@ -562,6 +572,8 @@ void testLambdaUpdateWrapper(){
 3. 尽量使用`LambdaQueryWrapper`和`LambdaUpdateWrapper`，避免硬编码。
 
 # 自定义SQL
+![](/images/95f67f0f8154959b.jpeg)
+
 ![](/images/f957d888eef55875.png)
 
 在Java程序中直接编写SQL这是不建议的，怎么解决这个问题？自定义SQL可以解决。
@@ -576,7 +588,7 @@ void testLambdaUpdateWrapper(){
 @Test
 void testCustomSql(){
     // 创建条件构造器
-    UpdateWrapper<Car> wrapper = new UpdateWrapper<>();
+    UpdateWrapper&lt;Car&gt; wrapper = new UpdateWrapper<>();
     // 设置set语句并链式追加条件
     wrapper.eq("brand", "宝马535");
     // 更新
@@ -589,8 +601,8 @@ void testCustomSql(){
 第二步：在Mapper接口中自定义方法
 
 ```java
-public interface CarMapper extends BaseMapper<Car> {
-    void updateByCustomSql(@Param("ew") UpdateWrapper<Car> wrapper, @Param("amount") Double amount);
+public interface CarMapper extends BaseMapper&lt;Car&gt; {
+    void updateByCustomSql(@Param("ew") UpdateWrapper&lt;Car&gt; wrapper, @Param("amount") Double amount);
 }
 ```
 
@@ -601,11 +613,11 @@ public interface CarMapper extends BaseMapper<Car> {
 第三步：编写`Mapper xml`的配置
 
 ```xml
-<mapper namespace="com.jkweilai.mp.mapper.CarMapper">
-    <update id="updateByCustomSql">
+&lt;mapper namespace="com.jkweilai.mp.mapper.CarMapper"&gt;
+    &lt;update id="updateByCustomSql"&gt;
         update t_car set guide_price = guide_price + #{amount} ${ew.customSqlSegment}
-    </update>
-</mapper>
+    &lt;/update&gt;
+&lt;/mapper&gt;
 ```
 
 注意：`${ew.customSqlSegment}`是固定写法。
@@ -613,6 +625,8 @@ public interface CarMapper extends BaseMapper<Car> {
 
 
 # IService接口
+![](/images/95f67f0f8154959b.jpeg)
+
 mp不仅提供了持久层的代码，还提供了service层的代码。
 
 ## 自己写的service层代码
@@ -633,7 +647,7 @@ public interface CarService{
     // 查一个
     Car getById(Long id);
     // 查所有
-    List<Car> list();
+    List&lt;Car&gt; list();
 }
 ```
 
@@ -674,7 +688,7 @@ public class CarServiceImpl implements CarService {
     }
 
     @Override
-    public List<Car> list() {
+    public List&lt;Car&gt; list() {
         return carMapper.selectList(null);
     }
 }
@@ -693,7 +707,7 @@ package com.jkweilai.mp.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.jkweilai.mp.model.Car;
 
-public interface CarService extends IService<Car> {
+public interface CarService extends IService&lt;Car&gt; {
 }
 
 ```
@@ -714,7 +728,7 @@ import com.jkweilai.mp.service.CarService;
 import org.springframework.stereotype.Service;
 
 @Service
-public class CarServiceImpl extends ServiceImpl<CarMapper, Car> implements CarService {
+public class CarServiceImpl extends ServiceImpl&lt;CarMapper, Car&gt; implements CarService {
 }
 
 ```
@@ -739,8 +753,8 @@ public class CarServiceImpl extends ServiceImpl<CarMapper, Car> implements CarSe
 ![](/images/f50998c42dcb2ec5.png)
 
 + removeById(Serializable) 根据主键删除
-+ removeByIds(Collection<?>) 根据多个主键删除多条记录，底层用 `in(id1, id2, id3)`
-+ removeBatchByIds(Collection<?>) 根据多个主键删除多条记录，底层会启动JDBC的批处理操作（调用JDBC的addBatch方法来批量删除，大数量时效率较高。）
++ removeByIds(Collection<?&gt;) 根据多个主键删除多条记录，底层用 `in(id1, id2, id3)`
++ removeBatchByIds(Collection<?&gt;) 根据多个主键删除多条记录，底层会启动JDBC的批处理操作（调用JDBC的addBatch方法来批量删除，大数量时效率较高。）
 
 ### 负责修改的方法
 ![](/images/2209012272aa525f.png)
@@ -807,24 +821,24 @@ public class CarServiceImpl extends ServiceImpl<CarMapper, Car> implements CarSe
 4. 引入依赖：MyBatis-Plus、Swagger、Hutool
 
 ```xml
-<!--swagger依赖-->
-<dependency>
-  <groupId>com.github.xiaoymin</groupId>
-  <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
-  <version>4.5.0</version>
-</dependency>
-<!--MyBatis-Plus依赖-->
-<dependency>
-  <groupId>com.baomidou</groupId>
-  <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
-  <version>3.5.11</version>
-</dependency>
-<!-- hutool依赖，一个java工具库 -->
-<dependency>
-  <groupId>cn.hutool</groupId>
-  <artifactId>hutool-all</artifactId>
-  <version>5.8.37</version>
-</dependency>
+&lt;!--swagger依赖--&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;com.github.xiaoymin&lt;/groupId&gt;
+  &lt;artifactId&gt;knife4j-openapi3-jakarta-spring-boot-starter&lt;/artifactId&gt;
+  &lt;version&gt;4.5.0&lt;/version&gt;
+&lt;/dependency&gt;
+&lt;!--MyBatis-Plus依赖--&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;com.baomidou&lt;/groupId&gt;
+  &lt;artifactId&gt;mybatis-plus-spring-boot3-starter&lt;/artifactId&gt;
+  &lt;version&gt;3.5.11&lt;/version&gt;
+&lt;/dependency&gt;
+&lt;!-- hutool依赖，一个java工具库 --&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;cn.hutool&lt;/groupId&gt;
+  &lt;artifactId&gt;hutool-all&lt;/artifactId&gt;
+  &lt;version&gt;5.8.37&lt;/version&gt;
+&lt;/dependency&gt;
 ```
 
 5. 编写`application.yml`配置文件
@@ -873,8 +887,8 @@ public class Knife4jConfig {
                         .description("汽车信息管理接口文档")
                         .version("1.0.0")
                         .contact(new Contact()
-                                .name("示例作者")
-                                .email("example@example.com")
+                                .name("老杜")
+                                .email("dujubin@126.com")
                                 .url("http://localhost:8080")));
     }
 }
@@ -933,7 +947,7 @@ import com.jkweilai.mp.entity.Car;
 
 import java.math.BigDecimal;
 
-public interface CarDao extends BaseMapper<Car> {
+public interface CarDao extends BaseMapper&lt;Car&gt; {
 }
 
 ```
@@ -954,7 +968,7 @@ import com.jkweilai.mp.entity.Car;
 
 import java.math.BigDecimal;
 
-public interface CarService extends IService<Car> {
+public interface CarService extends IService&lt;Car&gt; {
 }
 
 ```
@@ -976,7 +990,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 
 @Service("carService")
-public class CarServiceImpl extends ServiceImpl<CarDao, Car> implements CarService {
+public class CarServiceImpl extends ServiceImpl&lt;CarDao, Car&gt; implements CarService {
 }
 
 ```
@@ -1125,8 +1139,8 @@ public class CarController {
     @ApiResponse(responseCode = "400", description = "请求参数错误")
     // Spring Boot 默认支持将多个同名参数或逗号分隔的参数自动绑定到 List 集合上
     // ?id=1,2,3  和  ?id=1&id=2&id=3  都支持。不支持：[1,2,3]
-    public List<CarVO> getCars(@RequestParam("id") @Parameter(description = "汽车ID列表，多个用逗号分隔", example = "1,2,3", required = true) List<Long> ids) {
-        List<Car> carList = carService.listByIds(ids);
+    public List&lt;CarVO&gt; getCars(@RequestParam("id") @Parameter(description = "汽车ID列表，多个用逗号分隔", example = "1,2,3", required = true) List&lt;Long&gt; ids) {
+        List&lt;Car&gt; carList = carService.listByIds(ids);
         return BeanUtil.copyToList(carList, CarVO.class);
     }
 
@@ -1151,7 +1165,7 @@ public void reduction(@PathVariable @Parameter(description = "汽车id", example
 CarService接口添加方法：
 
 ```java
-public interface CarService extends IService<Car> {
+public interface CarService extends IService&lt;Car&gt; {
     void reduction(Long id, BigDecimal price);
 }
 ```
@@ -1171,7 +1185,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 
 @Service("carService")
-public class CarServiceImpl extends ServiceImpl<CarDao, Car> implements CarService {
+public class CarServiceImpl extends ServiceImpl&lt;CarDao, Car&gt; implements CarService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -1206,7 +1220,7 @@ import org.apache.ibatis.annotations.Update;
 
 import java.math.BigDecimal;
 
-public interface CarDao extends BaseMapper<Car> {
+public interface CarDao extends BaseMapper&lt;Car&gt; {
     @Update("update t_car set guide_price = guide_price - #{price} where id = #{id}")
     void reduction(@Param("id") Long id, @Param("price") BigDecimal price);
 }
@@ -1277,8 +1291,8 @@ public class CarQuery {
 // 加上 @ParameterObject 后，Swagger 会把 CarQuery 的字段展开成独立的 Query 参数。
 // @ParameterObject是swagger中的注解，有了它，swagger的doc中接口测试时，参数能够正确显示。
 // 没有它不影响我们项目的执行，只是为了在swagger中测试方便。
-public List<CarVO> queryByMultiCondition(@ParameterObject CarQuery carQuery) {
-    List<Car> carList = carService.queryByMultiCondition(carQuery);
+public List&lt;CarVO&gt; queryByMultiCondition(@ParameterObject CarQuery carQuery) {
+    List&lt;Car&gt; carList = carService.queryByMultiCondition(carQuery);
     return BeanUtil.copyToList(carList, CarVO.class);
 }
 ```
@@ -1289,7 +1303,7 @@ public List<CarVO> queryByMultiCondition(@ParameterObject CarQuery carQuery) {
 
 ```java
 @Override
-public List<Car> queryByMultiCondition(CarQuery carQuery) {
+public List&lt;Car&gt; queryByMultiCondition(CarQuery carQuery) {
 
     String brand = carQuery.getBrand();
     String carType = carQuery.getCarType();
@@ -1336,7 +1350,7 @@ public void reduction(Long id, BigDecimal price) {
     BigDecimal currentPrice = car.getGuidePrice().subtract(price);
     lambdaUpdate()
             .set(Car::getGuidePrice, currentPrice)
-            .set(currentPrice.compareTo(new BigDecimal(10)) < 0, Car::getCarType, "低端车")
+            .set(currentPrice.compareTo(new BigDecimal(10)) &lt; 0, Car::getCarType, "低端车")
             .eq(Car::getId, id)
             .eq(Car::getGuidePrice, car.getGuidePrice()) // 乐观锁机制，更新时看看有没有被别人更新。
             .update();
@@ -1383,7 +1397,7 @@ void testSave() {
 @Test
 void testSaveBatch() {
     long begin = System.currentTimeMillis();
-    List<Car> cars = new ArrayList<>();
+    List&lt;Car&gt; cars = new ArrayList<>();
     for (long i = 1; i <= 10000; i++) {
         // 每循环一次创建一个Car对象
         Car car = new Car();
@@ -1426,6 +1440,8 @@ void testSaveBatch() {
 这是mysql驱动实现的，不是mp的功能。
 
 # 代码生成器/逆向工程
+![](/images/95f67f0f8154959b.jpeg)
+
 
 
 `MyBatis-Plus`官方为我们推荐了两种方式：
@@ -1456,6 +1472,8 @@ void testSaveBatch() {
 就这样，代码就轻松的生成了。
 
 # 静态工具类Db
+![](/images/95f67f0f8154959b.jpeg)
+
 静态工具类`Db`的功能和`IService接口`功能一样。
 
 ## Db中的方法
@@ -1524,7 +1542,7 @@ select * from t_wx;
 我们有两张表，那应该是两个Service，分别是：CarService、WeiXiuService，要实现上面的需求，代码应该会是这样的结构：
 
 ```java
-public class CarServiceImpl extends ServiceImpl<CarMapper, Car> implements CarService{
+public class CarServiceImpl extends ServiceImpl&lt;CarMapper, Car&gt; implements CarService{
     @Autowire
     private WeiXiuService weiXiuService;
 
@@ -1538,7 +1556,7 @@ public class CarServiceImpl extends ServiceImpl<CarMapper, Car> implements CarSe
 假设我们还有另一个需求：给定维修的id，查询维修记录的同时，再将关联的汽车信息查出来。代码应该是这样的结构：
 
 ```java
-public class WeiXiuServiceImpl extends ServiceImpl<WeiXiuMapper, WeiXiu> implements WeiXiuService{
+public class WeiXiuServiceImpl extends ServiceImpl&lt;WeiXiuMapper, WeiXiu&gt; implements WeiXiuService{
     @Autowire
     private CarService carService;
 
@@ -1584,7 +1602,7 @@ package com.jkweilai.carmgtsys.mapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.jkweilai.carmgtsys.model.po.WeiXiu;
 
-public interface WeiXiuMapper extends BaseMapper<WeiXiu> {
+public interface WeiXiuMapper extends BaseMapper&lt;WeiXiu&gt; {
 }
 ```
 
@@ -1634,7 +1652,7 @@ public CarVO queryCarAndWeiXiuById(Long id) {
         throw new RuntimeException("车辆信息异常！");
     }
     // 3. 车辆信息存在的情况下继续查询维修记录
-    List<WeiXiu> weiXiuList = Db.lambdaQuery(WeiXiu.class)
+    List&lt;WeiXiu&gt; weiXiuList = Db.lambdaQuery(WeiXiu.class)
             .eq(WeiXiu::getCarId, car.getId())
             .list();
     // 4. Car转CarVO
@@ -1655,6 +1673,8 @@ public CarVO queryCarAndWeiXiuById(Long id) {
 **课后练习：给定多个车辆的id，查询这些车辆的信息以及每个车辆关联的维修记录信息。**
 
 # 逻辑删除
+![](/images/95f67f0f8154959b.jpeg)
+
 逻辑删除指的不是真正的删除数据，执行逻辑删除时，表中的数据仍然存在，只是这条记录被标记为`已删除`。怎么标记的？可以添加一个标记字段，例如：deleted，当deleted=1表示已删除，deleted=0表示未删除。
 
 
@@ -1710,7 +1730,7 @@ package com.jkweilai.carmgtsys.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.jkweilai.carmgtsys.model.po.WeiXiu;
 
-public interface WeiXiuService extends IService<WeiXiu> {
+public interface WeiXiuService extends IService&lt;WeiXiu&gt; {
 }
 ```
 
@@ -1723,7 +1743,7 @@ import com.jkweilai.carmgtsys.model.po.WeiXiu;
 import com.jkweilai.carmgtsys.service.WeiXiuService;
 
 @Service
-public class WeiXiuServiceImpl extends ServiceImpl<WeiXiuMapper, WeiXiu> implements WeiXiuService {
+public class WeiXiuServiceImpl extends ServiceImpl&lt;WeiXiuMapper, WeiXiu&gt; implements WeiXiuService {
 }
 ```
 
@@ -1758,6 +1778,8 @@ public void logicDelete(){
 **注意：保存数据时，可以不用指定 deleted 字段的值，设计数据库表的时候，将 deleted 字段设置默认值为 0 即可。**
 
 # 枚举处理器
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 使用枚举增强可读性
 假设汽车有一个状态属性，状态包括：在售(1)、已售(2)、维修中(3)、报废(4)，在数据库表中对应的字段为`status`，数据库中字段的类型为`int`，如下：
 
@@ -1871,6 +1893,8 @@ mybatis-plus:
 **重点注意事项****：当添加了 **`**@JsonValue**`**注解之后，前端系统提交 JSON 给 DTO 对象时，JSON 字符串中的 **`**status**`**需要使用中文：**`**"status":"在售"**`**，这样才能解决新增时的报错问题。**
 
 # json 处理器
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 为什么需要 json 处理器
 假设汽车表中有一个字段是 json 类型，存储了车主的信息。如下：
 
@@ -1976,17 +2000,19 @@ public void testSave(){
 ![](/images/41f74b9b248777e7.png)
 
 # MP 分页插件的使用
+![](/images/95f67f0f8154959b.jpeg)
+
 MyBatis-Plus的分页插件能自动将Page对象参数转换为数据库分页SQL，无需手写LIMIT语句。
 
 ## 第一步：引入额外的依赖
 使用分页插件需要引入以下的依赖。
 
 ```xml
-<dependency>
-  <groupId>com.baomidou</groupId>
-  <artifactId>mybatis-plus-jsqlparser</artifactId>
-  <version>3.5.11</version>
-</dependency>
+&lt;dependency&gt;
+  &lt;groupId&gt;com.baomidou&lt;/groupId&gt;
+  &lt;artifactId&gt;mybatis-plus-jsqlparser&lt;/artifactId&gt;
+  &lt;version&gt;3.5.11&lt;/version&gt;
+&lt;/dependency&gt;
 ```
 
 ## 第二步：通过配置类添加插件
@@ -2037,12 +2063,12 @@ void testPage(){
     // 创建分页对象（指定pageNo和pageSize）
     int pageNo = 1;
     int pageSize = 2;
-    Page<Car> page = Page.of(pageNo, pageSize);
+    Page&lt;Car&gt; page = Page.of(pageNo, pageSize);
     // 指定排序规则，以下表示：先按照guide_price升序，如果guide_price相同则按照id降序
     page.addOrder(OrderItem.asc("guide_price"));
     page.addOrder(OrderItem.desc("id"));
     // 指定查询条件，执行查询
-    //QueryWrapper<Car> queryWrapper = new QueryWrapper<>();
+    //QueryWrapper&lt;Car&gt; queryWrapper = new QueryWrapper<>();
     //carService.page(page, queryWrapper);
     carService.page(page);
     // 获取总记录条数
@@ -2052,7 +2078,7 @@ void testPage(){
     long pages = page.getPages();
     System.out.println("总页数：" + pages);
     // 获取数据
-    List<Car> records = page.getRecords();
+    List&lt;Car&gt; records = page.getRecords();
     records.forEach(System.out::println);
 }
 ```

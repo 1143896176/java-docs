@@ -3,6 +3,8 @@ title: "Servlet和Thymeleaf"
 ---
 
 # BS与CS系统结构解析
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 什么是BS结构
 BS（Browser/Server，浏览器/服务器）结构是一种基于Web的应用程序架构模式。在这种模式下，用户通过浏览器（如Chrome、Firefox等）访问应用程序，而业务逻辑和数据存储则集中在服务器端。
 
@@ -59,6 +61,8 @@ CS（Client/Server，客户端/服务器）结构是一种传统的应用程序�
 **Web3 就是"可读可写+可拥有"的互联网**——你的数据、数字资产归你自己所有，不依赖任何中心化平台（比如微信、淘宝）。
 
 # BS 结构通信原理
+![](/images/95f67f0f8154959b.jpeg)
+
 ## URL
 一个标准的 **URL（统一资源定位符）** 由多个部分组成，用于精确标识网络上的资源位置。
 
@@ -143,6 +147,8 @@ CS（Client/Server，客户端/服务器）结构是一种传统的应用程序�
 
 
 # JavaEE 概述
+![](/images/95f67f0f8154959b.jpeg)
+
 JavaEE（Java Platform, Enterprise Edition）是Sun Microsystems（后被Oracle收购）推出的企业级Java平台，现演变为**Jakarta EE**。
 
 ## 什么是JavaEE
@@ -197,6 +203,8 @@ JavaEE包含以下关键规范（不同版本略有增减）：
 ![](/images/af4d42e9a009230b.png)
 
 # Tomcat 服务器
+![](/images/95f67f0f8154959b.jpeg)
+
 ## Web 服务器&应用服务器
 ### Web Server
 **Web服务器**是专门用于处理HTTP请求的软件，主要功能是存储、处理和传递网页给客户端（通常是浏览器）。
@@ -430,6 +438,8 @@ windows 环境中执行 shutdown.bat 来关闭 Tomcat：
 提醒：`127.0.0.1` 和 `localhost` 都表示本机。
 
 # 开发静态网站
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 创建项目
 在任意位置创建目录 `dept`。
 
@@ -444,13 +454,13 @@ windows 环境中执行 shutdown.bat 来关闭 Tomcat：
 
 ### index.html
 ```html
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>部门管理系统 - 登录</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;部门管理系统 - 登录&lt;/title&gt;
+    &lt;style&gt;
         * {
             margin: 0;
             padding: 0;
@@ -521,44 +531,44 @@ windows 环境中执行 shutdown.bat 来关闭 Tomcat：
             color: #888;
             font-size: 14px;
         }
-    </style>
-</head>
-<body>
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
     
         
-            <h1>部门管理系统</h1>
+            &lt;h1&gt;部门管理系统&lt;/h1&gt;
             请输入您的凭据以继续
         
-        <form action="#" method="post">
+        &lt;form action="#" method="post"&gt;
             
-                <label for="username">用户名</label>
-                <input type="text" id="username" name="username" placeholder="请输入用户名" required>
+                &lt;label for="username"&gt;用户名&lt;/label&gt;
+                &lt;input type="text" id="username" name="username" placeholder="请输入用户名" required&gt;
             
             
-                <label for="password">密码</label>
-                <input type="password" id="password" name="password" placeholder="请输入密码" required>
+                &lt;label for="password"&gt;密码&lt;/label&gt;
+                &lt;input type="password" id="password" name="password" placeholder="请输入密码" required&gt;
             
-            <button type="submit" class="login-btn">登录</button>
-        </form>
+            &lt;button type="submit" class="login-btn"&gt;登录&lt;/button&gt;
+        &lt;/form&gt;
         
             © 2025 部门管理系统 - 版权所有
         
     
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ![](/images/d97f833208aaeddd.png)
 
 ### list.html
 ```html
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>部门管理系统 - 部门列表</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;部门管理系统 - 部门列表&lt;/title&gt;
+    &lt;style&gt;
         * {
             margin: 0;
             padding: 0;
@@ -662,77 +672,77 @@ windows 环境中执行 shutdown.bat 来关闭 Tomcat：
         .logout a:hover {
             color: #333;
         }
-    </style>
-</head>
-<body>
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
     
         
-            <h1>部门列表</h1>
-            <a href="" class="add-btn">添加部门</a>
+            &lt;h1&gt;部门列表&lt;/h1&gt;
+            &lt;a href="" class="add-btn"&gt;添加部门&lt;/a&gt;
         
         
-        <table class="department-table">
-            <thead>
-                <tr>
-                    <th>部门编号</th>
-                    <th>部门名称</th>
-                    <th>部门地理位置</th>
-                    <th>操作</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>D001</td>
-                    <td>技术部</td>
-                    <td>北京总部A座3层</td>
-                    <td>
-                        <a href="" class="action-btn view-btn">查看</a>
-                        <a href="" class="action-btn edit-btn">修改</a>
+        &lt;table class="department-table"&gt;
+            &lt;thead&gt;
+                &lt;tr&gt;
+                    &lt;th&gt;部门编号&lt;/th&gt;
+                    &lt;th&gt;部门名称&lt;/th&gt;
+                    &lt;th&gt;部门地理位置&lt;/th&gt;
+                    &lt;th&gt;操作&lt;/th&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;D001&lt;/td&gt;
+                    &lt;td&gt;技术部&lt;/td&gt;
+                    &lt;td&gt;北京总部A座3层&lt;/td&gt;
+                    &lt;td&gt;
+                        &lt;a href="" class="action-btn view-btn"&gt;查看&lt;/a&gt;
+                        &lt;a href="" class="action-btn edit-btn"&gt;修改&lt;/a&gt;
                         [删除](#)
-                    </td>
-                </tr>
-                <tr>
-                    <td>D002</td>
-                    <td>市场部</td>
-                    <td>北京总部A座2层</td>
-                    <td>
-                        <a href="" class="action-btn view-btn">查看</a>
-                        <a href="" class="action-btn edit-btn">修改</a>
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;D002&lt;/td&gt;
+                    &lt;td&gt;市场部&lt;/td&gt;
+                    &lt;td&gt;北京总部A座2层&lt;/td&gt;
+                    &lt;td&gt;
+                        &lt;a href="" class="action-btn view-btn"&gt;查看&lt;/a&gt;
+                        &lt;a href="" class="action-btn edit-btn"&gt;修改&lt;/a&gt;
                         [删除](#)
-                    </td>
-                </tr>
-                <tr>
-                    <td>D003</td>
-                    <td>人力资源部</td>
-                    <td>北京总部B座1层</td>
-                    <td>
-                        <a href="" class="action-btn view-btn">查看</a>
-                        <a href="" class="action-btn edit-btn">修改</a>
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;D003&lt;/td&gt;
+                    &lt;td&gt;人力资源部&lt;/td&gt;
+                    &lt;td&gt;北京总部B座1层&lt;/td&gt;
+                    &lt;td&gt;
+                        &lt;a href="" class="action-btn view-btn"&gt;查看&lt;/a&gt;
+                        &lt;a href="" class="action-btn edit-btn"&gt;修改&lt;/a&gt;
                         [删除](#)
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+            &lt;/tbody&gt;
+        &lt;/table&gt;
         
         
-            <a href="">退出登录</a>
+            &lt;a href=""&gt;退出登录&lt;/a&gt;
         
     
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ![](/images/b765184eee2b36b9.png)
 
 ### add.html
 ```html
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>部门管理系统 - 添加部门</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;部门管理系统 - 添加部门&lt;/title&gt;
+    &lt;style&gt;
         * {
             margin: 0;
             padding: 0;
@@ -816,49 +826,49 @@ windows 环境中执行 shutdown.bat 来关闭 Tomcat：
             padding-top: 15px;
             border-top: 1px solid #eee;
         }
-    </style>
-</head>
-<body>
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
     
         
-            <h1>添加新部门</h1>
-            <a href="" class="back-btn">返回列表</a>
+            &lt;h1&gt;添加新部门&lt;/h1&gt;
+            &lt;a href="" class="back-btn"&gt;返回列表&lt;/a&gt;
         
         
-        <form action="#" method="post">
+        &lt;form action="#" method="post"&gt;
             
-                <label for="deptId">部门编号</label>
-                <input type="text" id="deptId" name="deptId" placeholder="请输入部门编号" required>
-            
-            
-                <label for="deptName">部门名称</label>
-                <input type="text" id="deptName" name="deptName" placeholder="请输入部门名称" required>
+                &lt;label for="deptId"&gt;部门编号&lt;/label&gt;
+                &lt;input type="text" id="deptId" name="deptId" placeholder="请输入部门编号" required&gt;
             
             
-                <label for="location">部门地理位置</label>
-                <input type="text" id="location" name="location" placeholder="请输入部门地理位置" required>
+                &lt;label for="deptName"&gt;部门名称&lt;/label&gt;
+                &lt;input type="text" id="deptName" name="deptName" placeholder="请输入部门名称" required&gt;
+            
+            
+                &lt;label for="location"&gt;部门地理位置&lt;/label&gt;
+                &lt;input type="text" id="location" name="location" placeholder="请输入部门地理位置" required&gt;
             
             
             
-                <button type="submit" class="submit-btn">保存</button>
+                &lt;button type="submit" class="submit-btn"&gt;保存&lt;/button&gt;
             
-        </form>
+        &lt;/form&gt;
     
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ![](/images/17ec7e4d49eacd4e.png)
 
 ### edit.html
 ```html
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>部门管理系统 - 修改部门</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;部门管理系统 - 修改部门&lt;/title&gt;
+    &lt;style&gt;
         * {
             margin: 0;
             padding: 0;
@@ -961,50 +971,50 @@ windows 环境中执行 shutdown.bat 来关闭 Tomcat：
         .cancel-btn:hover {
             background-color: #5a6268;
         }
-    </style>
-</head>
-<body>
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
     
         
-            <h1>修改部门信息</h1>
-            <a href="" class="back-btn">返回列表</a>
+            &lt;h1&gt;修改部门信息&lt;/h1&gt;
+            &lt;a href="" class="back-btn"&gt;返回列表&lt;/a&gt;
         
         
-        <form action="#" method="post">
+        &lt;form action="#" method="post"&gt;
             
-                <label for="deptId">部门编号</label>
-                <input type="text" id="deptId" name="deptId" value="D001" readonly>
-            
-            
-                <label for="deptName">部门名称</label>
-                <input type="text" id="deptName" name="deptName" value="技术部" required>
+                &lt;label for="deptId"&gt;部门编号&lt;/label&gt;
+                &lt;input type="text" id="deptId" name="deptId" value="D001" readonly&gt;
             
             
-                <label for="location">部门地理位置</label>
-                <input type="text" id="location" name="location" value="北京总部A座3层" required>
+                &lt;label for="deptName"&gt;部门名称&lt;/label&gt;
+                &lt;input type="text" id="deptName" name="deptName" value="技术部" required&gt;
+            
+            
+                &lt;label for="location"&gt;部门地理位置&lt;/label&gt;
+                &lt;input type="text" id="location" name="location" value="北京总部A座3层" required&gt;
             
             
             
-                <a href="" class="cancel-btn">取消</a>
-                <button type="submit" class="submit-btn">保存更改</button>
+                &lt;a href="" class="cancel-btn"&gt;取消&lt;/a&gt;
+                &lt;button type="submit" class="submit-btn"&gt;保存更改&lt;/button&gt;
             
-        </form>
+        &lt;/form&gt;
     
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ![](/images/8e59866332f379a5.png)
 
 ### detail.html
 ```html
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>部门管理系统 - 部门详情</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;部门管理系统 - 部门详情&lt;/title&gt;
+    &lt;style&gt;
         * {
             margin: 0;
             padding: 0;
@@ -1091,13 +1101,13 @@ windows 环境中执行 shutdown.bat 来关闭 Tomcat：
         .edit-btn:hover {
             background-color: #eea236;
         }
-    </style>
-</head>
-<body>
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
     
         
-            <h1>部门详细信息</h1>
-            <a href="" class="back-btn">返回列表</a>
+            &lt;h1&gt;部门详细信息&lt;/h1&gt;
+            &lt;a href="" class="back-btn"&gt;返回列表&lt;/a&gt;
         
         
         
@@ -1116,11 +1126,11 @@ windows 环境中执行 shutdown.bat 来关闭 Tomcat：
         
         
         
-            <a href="" class="edit-btn">编辑部门信息</a>
+            &lt;a href="" class="edit-btn"&gt;编辑部门信息&lt;/a&gt;
         
     
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ![](/images/c94a4bf819c10f4f.png)
@@ -1150,13 +1160,13 @@ windows 环境中执行 shutdown.bat 来关闭 Tomcat：
 4. 我以 list.html 为例添加超链接，其它页面自己完成：
 
 ```html
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>部门管理系统 - 部门列表</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;部门管理系统 - 部门列表&lt;/title&gt;
+    &lt;style&gt;
         * {
             margin: 0;
             padding: 0;
@@ -1260,64 +1270,64 @@ windows 环境中执行 shutdown.bat 来关闭 Tomcat：
         .logout a:hover {
             color: #333;
         }
-    </style>
-</head>
-<body>
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
     
         
-            <h1>部门列表</h1>
+            &lt;h1&gt;部门列表&lt;/h1&gt;
             [添加部门](/dept/add.html)
         
         
-        <table class="department-table">
-            <thead>
-                <tr>
-                    <th>部门编号</th>
-                    <th>部门名称</th>
-                    <th>部门地理位置</th>
-                    <th>操作</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>D001</td>
-                    <td>技术部</td>
-                    <td>北京总部A座3层</td>
-                    <td>
+        &lt;table class="department-table"&gt;
+            &lt;thead&gt;
+                &lt;tr&gt;
+                    &lt;th&gt;部门编号&lt;/th&gt;
+                    &lt;th&gt;部门名称&lt;/th&gt;
+                    &lt;th&gt;部门地理位置&lt;/th&gt;
+                    &lt;th&gt;操作&lt;/th&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;D001&lt;/td&gt;
+                    &lt;td&gt;技术部&lt;/td&gt;
+                    &lt;td&gt;北京总部A座3层&lt;/td&gt;
+                    &lt;td&gt;
                         [查看](/dept/detail.html)
                         [修改](/dept/edit.html)
                         [删除](#)
-                    </td>
-                </tr>
-                <tr>
-                    <td>D002</td>
-                    <td>市场部</td>
-                    <td>北京总部A座2层</td>
-                    <td>
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;D002&lt;/td&gt;
+                    &lt;td&gt;市场部&lt;/td&gt;
+                    &lt;td&gt;北京总部A座2层&lt;/td&gt;
+                    &lt;td&gt;
                         [查看](/dept/detail.html)
                         [修改](/dept/edit.html)
                         [删除](#)
-                    </td>
-                </tr>
-                <tr>
-                    <td>D003</td>
-                    <td>人力资源部</td>
-                    <td>北京总部B座1层</td>
-                    <td>
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;D003&lt;/td&gt;
+                    &lt;td&gt;人力资源部&lt;/td&gt;
+                    &lt;td&gt;北京总部B座1层&lt;/td&gt;
+                    &lt;td&gt;
                         [查看](/dept/detail.html)
                         [修改](/dept/edit.html)
                         [删除](#)
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+            &lt;/tbody&gt;
+        &lt;/table&gt;
         
         
             [退出登录](/dept/index.html)
         
     
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
@@ -1329,6 +1339,8 @@ windows 环境中执行 shutdown.bat 来关闭 Tomcat：
 + **第二个问题**：这些页面目前都是静态的，我们怎么能让页面变成动态网页，这里所说的动态网页不是说页面中有 flash 动画，指的是页面中的数据是动态的，假设数据库表中有 10 条记录，则部门列表页面显示 10 个部门信息。如果有 100 条则页面也显示 100 条。这就需要编写 Java 程序了，让 Java 程序去连接数据库，动态查询数据就搞定了，那么这个服务器端的 Java 程序通常被我们称为 Servlet。（Servlet：Server Applet 表示服务器端的 Java 小程序。）
 
 # 深入理解 Servlet
+![](/images/95f67f0f8154959b.jpeg)
+
 ## BS 系统涉及的角色与协议
 **详细图：**
 
@@ -1552,26 +1564,28 @@ Servlet 规范中规定了 web 应用的配置文件不能随意编写，因为 
 3. web.xml 文件中的具体配置信息也不能随便写，例如要配置一个请求路径和 Servlet 全限定类名之间的映射关系，必须按照以下配置进行：
 
 ```xml
-<!--servlet配置信息-->
-<servlet>
-  <!--servlet的名字随便写一个，但是要保证和servlet mapping中的servlet名字一致。-->
-  <servlet-name>loginServlet</servlet-name>
-  <!--这里必须填写Servlet类的全限定类名-->
-  <servlet-class>com.jkweilai.servlet.LoginServlet</servlet-class>
-</servlet>
-<!--servlet映射信息-->
-<servlet-mapping>
-  <servlet-name>loginServlet</servlet-name>
-  <!--请求路径必须以 / 开始，不要添加项目名。-->
-  <url-pattern>/login</url-pattern>
-  <!--支持编写多个-->
-  <url-pattern>/a/b/c</url-pattern>
-</servlet-mapping>
+&lt;!--servlet配置信息--&gt;
+&lt;servlet&gt;
+  &lt;!--servlet的名字随便写一个，但是要保证和servlet mapping中的servlet名字一致。--&gt;
+  &lt;servlet-name&gt;loginServlet&lt;/servlet-name&gt;
+  &lt;!--这里必须填写Servlet类的全限定类名--&gt;
+  &lt;servlet-class&gt;com.jkweilai.servlet.LoginServlet&lt;/servlet-class&gt;
+&lt;/servlet&gt;
+&lt;!--servlet映射信息--&gt;
+&lt;servlet-mapping&gt;
+  &lt;servlet-name&gt;loginServlet&lt;/servlet-name&gt;
+  &lt;!--请求路径必须以 / 开始，不要添加项目名。--&gt;
+  &lt;url-pattern&gt;/login&lt;/url-pattern&gt;
+  &lt;!--支持编写多个--&gt;
+  &lt;url-pattern&gt;/a/b/c&lt;/url-pattern&gt;
+&lt;/servlet-mapping&gt;
 ```
 
 
 
 # 开发第一个 Servlet
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 创建项目的标准目录
 在任意位置创建一个目录 `web01`，作为项目的根目录。然后在该目录下按照以下目录结构创建：
 
@@ -1619,7 +1633,7 @@ public class HelloServlet implements Servlet{
 		System.out.println("Hello Servlet!");
 		// 向浏览器上响应HTML
 		PrintWriter out = response.getWriter();
-		out.print("<h1>Hello Servlet!</h1>");
+		out.print("&lt;h1&gt;Hello Servlet!&lt;/h1&gt;");
 	}
 
 	public void destroy(){}
@@ -1667,24 +1681,24 @@ Tomcat 服务器 webapps 目录下自带了几个项目，这些项目当中都�
 在 `web01\WEB-INF\`目录下新建 `web.xml`文件，进行以下的配置：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
                       https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
   version="6.0"
   metadata-complete="true">
 
-  <servlet>
-  	<servlet-name>firstServlet</servlet-name>
-  	<servlet-class>com.jkweilai.servlet.HelloServlet</servlet-class>
-  </servlet>
-  <servlet-mapping>
-  	<servlet-name>firstServlet</servlet-name>
-  	<url-pattern>/hello</url-pattern>
-  </servlet-mapping>
+  &lt;servlet&gt;
+  	&lt;servlet-name&gt;firstServlet&lt;/servlet-name&gt;
+  	&lt;servlet-class&gt;com.jkweilai.servlet.HelloServlet&lt;/servlet-class&gt;
+  &lt;/servlet&gt;
+  &lt;servlet-mapping&gt;
+  	&lt;servlet-name&gt;firstServlet&lt;/servlet-name&gt;
+  	&lt;url-pattern&gt;/hello&lt;/url-pattern&gt;
+  &lt;/servlet-mapping&gt;
   
-</web-app>
+&lt;/web-app&gt;
 ```
 
 **需要引起注意：**
@@ -1713,19 +1727,19 @@ Tomcat 服务器 webapps 目录下自带了几个项目，这些项目当中都�
 在上面测试时，浏览器地址栏上直接输入的地址是：`http://localhost:8080/web01/hello`，也可以采用用户点击超链接的方式发送请求。在 `web01`目录下新建 `index.html`。然后编写如下代码：
 
 ```html
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>首页</title>
-</head>
-<body>
+&lt;!DOCTYPE html>
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;首页&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
   [hello1](http://localhost:8080/web01/hello)
-  <!--http://ip:port 可以省略。前端编写的路径目前都以 / 开头，并且一定要添加项目名。-->
+  &lt;!--http://ip:port 可以省略。前端编写的路径目前都以 / 开头，并且一定要添加项目名。--&gt;
   [hello1](/web01/hello)
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
@@ -1768,8 +1782,8 @@ public void service(ServletRequest request,ServletResponse response)
     System.out.println("Hello Servlet!");
     // 向浏览器上响应HTML
     PrintWriter out = response.getWriter();
-    out.print("<h1>Hello Servlet!</h1>");
-    out.print("<h1>你好，服务器端的小程序！</h1>");
+    out.print("&lt;h1&gt;Hello Servlet!&lt;/h1&gt;");
+    out.print("&lt;h1&gt;你好，服务器端的小程序！&lt;/h1&gt;");
 }
 ```
 
@@ -1794,8 +1808,8 @@ public void service(ServletRequest request,ServletResponse response)
     response.setCharacterEncoding("UTF-8"); // 设置响应时采用的字符编码方式。这个是解决响应时中文乱码问题的关键。
     
     PrintWriter out = response.getWriter();
-    out.print("<h1>Hello Servlet!</h1>");
-    out.print("<h1>你好，服务器端的小程序！</h1>");
+    out.print("&lt;h1&gt;Hello Servlet!&lt;/h1&gt;");
+    out.print("&lt;h1&gt;你好，服务器端的小程序！&lt;/h1&gt;");
 }
 ```
 
@@ -1832,6 +1846,8 @@ response.setContentType("text/html;charset=UTF-8");
 
 
 # Servlet 连接数据库
+![](/images/95f67f0f8154959b.jpeg)
+
 继续在 `web01`项目中实现连接数据库的效果。实现功能：以列表形式显示部门名称。
 
 ## 添加 mysql 驱动
@@ -1929,21 +1945,21 @@ public class DeptListServlet implements Servlet{
 
 ## 编写 web.xml
 ```xml
-<servlet>
-  <servlet-name>dListServlet</servlet-name>
-  <servlet-class>com.jkweilai.servlet.DeptListServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-  <servlet-name>dListServlet</servlet-name>
-  <url-pattern>/list</url-pattern>
-</servlet-mapping>
+&lt;servlet&gt;
+  &lt;servlet-name&gt;dListServlet&lt;/servlet-name&gt;
+  &lt;servlet-class&gt;com.jkweilai.servlet.DeptListServlet&lt;/servlet-class&gt;
+&lt;/servlet&gt;
+&lt;servlet-mapping&gt;
+  &lt;servlet-name&gt;dListServlet&lt;/servlet-name&gt;
+  &lt;url-pattern&gt;/list&lt;/url-pattern&gt;
+&lt;/servlet-mapping&gt;
 ```
 
 ## 提供超链接
 在 `index.html`文件中添加超链接：
 
 ```html
-<!--对于前端请求路径目前以 / 开始，带项目名。web.xml文件中的路径不带项目名。-->
+&lt;!--对于前端请求路径目前以 / 开始，带项目名。web.xml文件中的路径不带项目名。--&gt;
 [部门列表](/web01/list)
 ```
 
@@ -1959,6 +1975,8 @@ public class DeptListServlet implements Servlet{
 ![](/images/43db6674272edc86.png)
 
 # IDEA 开发 Servlet
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 创建空项目
 ![](/images/17604c8587527b00.png)
 
@@ -2012,20 +2030,20 @@ Artifact 是构件的意思，通常指代** 可部署的输出文件**。
 
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
          version="6.0">
-    <servlet>
-        <servlet-name>listServlet</servlet-name>
-        <servlet-class>com.jkweilai.servlet.DeptListServlet</servlet-class>
-    </servlet>
-    <servlet-mapping>
-        <servlet-name>listServlet</servlet-name>
-        <url-pattern>/list</url-pattern>
-    </servlet-mapping>
-</web-app>
+    &lt;servlet&gt;
+        &lt;servlet-name&gt;listServlet&lt;/servlet-name&gt;
+        &lt;servlet-class&gt;com.jkweilai.servlet.DeptListServlet&lt;/servlet-class&gt;
+    &lt;/servlet&gt;
+    &lt;servlet-mapping&gt;
+        &lt;servlet-name&gt;listServlet&lt;/servlet-name&gt;
+        &lt;url-pattern&gt;/list&lt;/url-pattern&gt;
+    &lt;/servlet-mapping&gt;
+&lt;/web-app&gt;
 ```
 
 ## IDEA 配置 Tomcat
@@ -2084,6 +2102,8 @@ Artifact 是构件的意思，通常指代** 可部署的输出文件**。
 ![](/images/fa5558aa3dbdfcfd.png)
 
 # HTTP协议
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 什么是HTTP协议
 **HTTP（HyperText Transfer Protocol，超文本传输协议）** 是一种用于分布式、协作式超媒体信息系统的应用层协议。它是万维网（WWW）数据通信的基础，基于**客户端-服务器模型**，通过请求-响应模式工作。  
 
@@ -2104,16 +2124,16 @@ Artifact 是构件的意思，通常指代** 可部署的输出文件**。
 + 例如有这样一个网页：在 HTTP/1.1 时代，浏览器通常为每个域名开启 **6** 个左右的并行连接，以下页面在加载的时候就会有连接复用的情况。（底层弄了个 TCP 连接池，连接池最高支持 6 个 TCP 连接并发，下面这个 HTML 页面需要 9 个 TCP 连接，1 个加载 HTML，8 个加载图片。因此有连接复用的情况）
 
 ```html
-<body>
-  <img src="http://localhost:8080/app/1.jpg">
-  <img src="http://localhost:8080/app/2.jpg">
-  <img src="http://localhost:8080/app/3.jpg">
-  <img src="http://localhost:8080/app/4.jpg">
-  <img src="http://localhost:8080/app/5.jpg">
-  <img src="http://localhost:8080/app/6.jpg">
-  <img src="http://localhost:8080/app/7.jpg">
-  <img src="http://localhost:8080/app/8.jpg">
-</body>
+&lt;body&gt;
+  &lt;img src="http://localhost:8080/app/1.jpg"&gt;
+  &lt;img src="http://localhost:8080/app/2.jpg"&gt;
+  &lt;img src="http://localhost:8080/app/3.jpg"&gt;
+  &lt;img src="http://localhost:8080/app/4.jpg"&gt;
+  &lt;img src="http://localhost:8080/app/5.jpg"&gt;
+  &lt;img src="http://localhost:8080/app/6.jpg"&gt;
+  &lt;img src="http://localhost:8080/app/7.jpg"&gt;
+  &lt;img src="http://localhost:8080/app/8.jpg"&gt;
+&lt;/body&gt;
 ```
 
 
@@ -2163,8 +2183,8 @@ Content-Length: 1234
 Connection: keep-alive          
 Set-Cookie: session_id=abc123; HttpOnly; SameSite=Strict
                                  # 空行
-<!DOCTYPE html>                  # 响应体（实际数据）
-<html>...</html>
+&lt;!DOCTYPE html>                  # 响应体（实际数据）
+&lt;html&gt;...&lt;/html&gt;
 ```
 
 **关键字段说明**：  
@@ -2290,6 +2310,8 @@ System.out.println(decoded);
 ```
 
 # Servlet 对象生命周期
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 生命周期及管理者
 Servlet 生命周期指的是：Servlet 对象从创建到最终被销毁的整个过程。
 
@@ -2347,14 +2369,14 @@ public class LifecycleServlet implements Servlet {
 配置 web.xml：
 
 ```xml
-<servlet>
-    <servlet-name>lifeServlet</servlet-name>
-    <servlet-class>com.jkweilai.servlet.LifecycleServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-    <servlet-name>lifeServlet</servlet-name>
-    <url-pattern>/life</url-pattern>
-</servlet-mapping>
+&lt;servlet&gt;
+    &lt;servlet-name&gt;lifeServlet&lt;/servlet-name&gt;
+    &lt;servlet-class&gt;com.jkweilai.servlet.LifecycleServlet&lt;/servlet-class&gt;
+&lt;/servlet&gt;
+&lt;servlet-mapping&gt;
+    &lt;servlet-name&gt;lifeServlet&lt;/servlet-name&gt;
+    &lt;url-pattern&gt;/life&lt;/url-pattern&gt;
+&lt;/servlet-mapping&gt;
 ```
 
 
@@ -2439,16 +2461,16 @@ destroy 方法只会被调用一次，该方法没有任何参数。该方法被
 默认情况下，Web 服务器启动时，并不会去实例化 Servlet 对象，这样可以减少内存的开销。如果想在服务器启动阶段就实例化 Servlet，可以给 Servlet 添加 `<load-on-startup>`配置，值越小，实例化的优先级越高。例如：
 
 ```xml
-<servlet>
-    <servlet-name>lifeServlet</servlet-name>
-    <servlet-class>com.jkweilai.servlet.LifecycleServlet</servlet-class>
-    <!--值越小优先级越高-->
-    <load-on-startup>1</load-on-startup>
-</servlet>
-<servlet-mapping>
-    <servlet-name>lifeServlet</servlet-name>
-    <url-pattern>/life</url-pattern>
-</servlet-mapping>
+&lt;servlet&gt;
+    &lt;servlet-name&gt;lifeServlet&lt;/servlet-name&gt;
+    &lt;servlet-class&gt;com.jkweilai.servlet.LifecycleServlet&lt;/servlet-class&gt;
+    &lt;!--值越小优先级越高--&gt;
+    &lt;load-on-startup&gt;1&lt;/load-on-startup&gt;
+&lt;/servlet&gt;
+&lt;servlet-mapping&gt;
+    &lt;servlet-name&gt;lifeServlet&lt;/servlet-name&gt;
+    &lt;url-pattern&gt;/life&lt;/url-pattern&gt;
+&lt;/servlet-mapping&gt;
 ```
 
 
@@ -2460,6 +2482,8 @@ destroy 方法只会被调用一次，该方法没有任何参数。该方法被
 可以看到，服务器启动的时候会调用 `LifecycleServlet`的无参数构造方法，完成 Servlet 对象的实例化。
 
 # GenericServlet
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 适配器设计模式
 在GoF（Gang of Four）提出的23种经典设计模式中，**适配器模式(Adapter Pattern)**是**结构型模式**的一种。
 
@@ -2673,7 +2697,7 @@ public abstract class GenericServlet implements Servlet, ServletConfig, java.io.
 
     // 额外扩展的方法
     @Override
-    public Enumeration<String> getInitParameterNames() {
+    public Enumeration&lt;String&gt; getInitParameterNames() {
         return getServletConfig().getInitParameterNames();
     }
 
@@ -2683,7 +2707,7 @@ public abstract class GenericServlet implements Servlet, ServletConfig, java.io.
         return getServletConfig().getServletContext();
     }
 
-    // 额外扩展的方法：获取当前servlet实例的名字。也就是<servlet-name>的配置。
+    // 额外扩展的方法：获取当前servlet实例的名字。也就是&lt;servlet-name&gt;的配置。
     @Override
     public String getServletName() {
         return config.getServletName();
@@ -2721,7 +2745,7 @@ public class WelcomeServlet extends GenericServlet {
     @Override
     public void service(ServletRequest request, ServletResponse response) throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
-        response.getWriter().print("<h1>欢迎学习 GenericServlet</h1>");
+        response.getWriter().print("&lt;h1&gt;欢迎学习 GenericServlet&lt;/h1&gt;");
     }
 }
 
@@ -2732,14 +2756,14 @@ public class WelcomeServlet extends GenericServlet {
 编写 `web.xml`配置：
 
 ```xml
-<servlet>
-    <servlet-name>welServlet</servlet-name>
-    <servlet-class>com.jkweilai.servlet.WelcomeServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-    <servlet-name>welServlet</servlet-name>
-    <url-pattern>/wel</url-pattern>
-</servlet-mapping>
+&lt;servlet&gt;
+    &lt;servlet-name&gt;welServlet&lt;/servlet-name&gt;
+    &lt;servlet-class&gt;com.jkweilai.servlet.WelcomeServlet&lt;/servlet-class&gt;
+&lt;/servlet&gt;
+&lt;servlet-mapping&gt;
+    &lt;servlet-name&gt;welServlet&lt;/servlet-name&gt;
+    &lt;url-pattern&gt;/wel&lt;/url-pattern&gt;
+&lt;/servlet-mapping&gt;
 ```
 
 
@@ -2753,6 +2777,8 @@ public class WelcomeServlet extends GenericServlet {
 可以看到，编写 Servlet 类更加的方便了。只需要继承 `GenericServlet`，重写 `service`方法即可。
 
 # ServletConfig
+![](/images/95f67f0f8154959b.jpeg)
+
 ## ServletConfig 对象的实例化
 我们在学习 `GenericServlet`的时候，有两个 init 方法，一个是 `init(ServletConfig)`，另一个是 `init()`。
 
@@ -2797,19 +2823,19 @@ ServletConfig 对象在 init 方法执行之前被创建。
 ServletConfig 对象被称为 Servlet 配置信息对象。Servlet 在 web.xml 文件中的配置信息会被 Web 服务器封装到 ServletConfig 对象中，例如以下配置信息：
 
 ```xml
-<servlet>
-    <servlet-name>uploadServlet</servlet-name>
-    <servlet-class>com.jkweilai.servlet.FileUploadServlet</servlet-class>
-    <!-- Servlet专属的上传路径配置 -->
-    <init-param>
+&lt;servlet&gt;
+    &lt;servlet-name&gt;uploadServlet&lt;/servlet-name&gt;
+    &lt;servlet-class&gt;com.jkweilai.servlet.FileUploadServlet&lt;/servlet-class&gt;
+    &lt;!-- Servlet专属的上传路径配置 --&gt;
+    &lt;init-param&gt;
         upload
         /uploads
-    </init-param>
-    <init-param>
+    &lt;/init-param&gt;
+    &lt;init-param&gt;
         maxFileSize
-        10485760 <!-- 10MB -->
-    </init-param>
-</servlet>
+        10485760 &lt;!-- 10MB --&gt;
+    &lt;/init-param&gt;
+&lt;/servlet&gt;
 ```
 
 因此，我们通过 `**FileUploadServlet**`对象关联的** **`**ServletConfig**`对象，可以获取以上文件上传路径的配置，以及支持上传最大文件的配置。
@@ -2854,7 +2880,7 @@ public class GenericServlet {
 String getInitParameter(String name);
 
 // 获取所有初始化参数的name
-Enumeration<String> getInitParameterNames();
+Enumeration&lt;String&gt; getInitParameterNames();
 ```
 
 
@@ -2862,23 +2888,23 @@ Enumeration<String> getInitParameterNames();
 假设在 web.xml 中有这样的配置：
 
 ```xml
-<servlet>
-    <servlet-name>uploadServlet</servlet-name>
-    <servlet-class>com.jkweilai.servlet.FileUploadServlet</servlet-class>
-    <!--这就是Servlet初始化参数，这些配置信息会被Web服务器自动封装到ServletConfig对象中-->
-    <init-param>
+&lt;servlet&gt;
+    &lt;servlet-name&gt;uploadServlet&lt;/servlet-name&gt;
+    &lt;servlet-class&gt;com.jkweilai.servlet.FileUploadServlet&lt;/servlet-class&gt;
+    &lt;!--这就是Servlet初始化参数，这些配置信息会被Web服务器自动封装到ServletConfig对象中--&gt;
+    &lt;init-param&gt;
         uploadDir
         /uploads
-    </init-param>
-    <init-param>
+    &lt;/init-param&gt;
+    &lt;init-param&gt;
         maxFileSize
-        10485760<!--最大10MB-->
-    </init-param>
-</servlet>
-<servlet-mapping>
-    <servlet-name>uploadServlet</servlet-name>
-    <url-pattern>/upload</url-pattern>
-</servlet-mapping>
+        10485760&lt;!--最大10MB--&gt;
+    &lt;/init-param&gt;
+&lt;/servlet&gt;
+&lt;servlet-mapping&gt;
+    &lt;servlet-name&gt;uploadServlet&lt;/servlet-name&gt;
+    &lt;url-pattern&gt;/upload&lt;/url-pattern&gt;
+&lt;/servlet-mapping&gt;
 ```
 
 
@@ -2904,11 +2930,11 @@ public class FileUploadServlet extends GenericServlet {
         // 获取ServletConfig对象
         ServletConfig servletConfig = this.getServletConfig();
         // 获取初始化参数配置信息
-        Enumeration<String> initParameterNames = servletConfig.getInitParameterNames();
+        Enumeration&lt;String&gt; initParameterNames = servletConfig.getInitParameterNames();
         while (initParameterNames.hasMoreElements()) {
             String initParameterName = initParameterNames.nextElement();
             String initParameterValue = servletConfig.getInitParameter(initParameterName);
-            out.print("<h1>" + initParameterName + "=" + initParameterValue + "</h1>");
+            out.print("&lt;h1&gt;" + initParameterName + "=" + initParameterValue + "&lt;/h1&gt;");
         }
     }
 }
@@ -2945,7 +2971,7 @@ public class GenericServlet {
 
     // 额外扩展的方法
     @Override
-    public Enumeration<String> getInitParameterNames() {
+    public Enumeration&lt;String&gt; getInitParameterNames() {
         return getServletConfig().getInitParameterNames();
     }
 
@@ -2972,11 +2998,11 @@ public class FileUploadServlet extends GenericServlet {
         PrintWriter out = response.getWriter();
         
         // 获取初始化参数配置信息
-        Enumeration<String> initParameterNames = this.getInitParameterNames();
+        Enumeration&lt;String&gt; initParameterNames = this.getInitParameterNames();
         while (initParameterNames.hasMoreElements()) {
             String initParameterName = initParameterNames.nextElement();
             String initParameterValue = this.getInitParameter(initParameterName);
-            out.print("<h1>" + initParameterName + "=" + initParameterValue + "</h1>");
+            out.print("&lt;h1&gt;" + initParameterName + "=" + initParameterValue + "&lt;/h1&gt;");
         }
     }
 }
@@ -2995,7 +3021,7 @@ String getServletName();
 // 获取ServletName
 ServletConfig servletConfig = this.getServletConfig();
 String servletName = servletConfig.getServletName();
-out.println("<h1>" + servletName + "</h1>");
+out.println("&lt;h1&gt;" + servletName + "&lt;/h1&gt;");
 ```
 
 运行结果如下：
@@ -3009,7 +3035,7 @@ out.println("<h1>" + servletName + "</h1>");
 ```java
 // 获取ServletName
 String servletName = this.getServletName();
-out.println("<h1>" + servletName + "</h1>");
+out.println("&lt;h1&gt;" + servletName + "&lt;/h1&gt;");
 ```
 
 运行效果和之前相同。
@@ -3027,7 +3053,7 @@ ServletContext getServletContext();
 // 获取ServletContext对象
 ServletConfig servletConfig = this.getServletConfig();
 ServletContext application = servletConfig.getServletContext();
-out.print("<h1>ServletContext = " + application + "</h1>");
+out.print("&lt;h1&gt;ServletContext = " + application + "&lt;/h1&gt;");
 ```
 
 执行结果如下：
@@ -3040,12 +3066,14 @@ out.print("<h1>ServletContext = " + application + "</h1>");
 
 ```java
 ServletContext application = this.getServletContext();
-out.print("<h1>ServletContext = " + application + "</h1>");
+out.print("&lt;h1&gt;ServletContext = " + application + "&lt;/h1&gt;");
 ```
 
 运行结果和之前一样。
 
 # ServletContext
+![](/images/95f67f0f8154959b.jpeg)
+
 ## ServletContext 是什么
 1. ServletContext 是 Servlet 规范中的一员。全接口名为：jakarta.servlet.ServletContext。
 2. ServletContext 被称为 Servlet 上下文对象。所有 Servlet 共享的一个对象。ServletContext 类型的变量名一般叫做：application
@@ -3088,7 +3116,7 @@ void removeAttribute(String name);
 // 通过上下文初始化参数的name获取value。
 String getInitParameter(String name);
 // 获取所有上下文初始化参数的name
-Enumeration<String> getInitParameterNames();
+Enumeration&lt;String&gt; getInitParameterNames();
 
 
 // 获取应用的根路径
@@ -3152,30 +3180,30 @@ public class GetDataServlet extends GenericServlet {
     public void service(ServletRequest req, ServletResponse res) throws ServletException, IOException {
         ServletContext application = this.getServletContext();
         Object applicationData = application.getAttribute("applicationData");
-        res.getWriter().print("<h1>" + applicationData + "</h1>");
+        res.getWriter().print("&lt;h1&gt;" + applicationData + "&lt;/h1&gt;");
     }
 }
 
 ```
 
 ```xml
-<servlet>
-    <servlet-name>setData</servlet-name>
-    <servlet-class>com.jkweilai.servlet.SetDataServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-    <servlet-name>setData</servlet-name>
-    <url-pattern>/set</url-pattern>
-</servlet-mapping>
+&lt;servlet&gt;
+    &lt;servlet-name&gt;setData&lt;/servlet-name&gt;
+    &lt;servlet-class&gt;com.jkweilai.servlet.SetDataServlet&lt;/servlet-class&gt;
+&lt;/servlet&gt;
+&lt;servlet-mapping&gt;
+    &lt;servlet-name&gt;setData&lt;/servlet-name&gt;
+    &lt;url-pattern&gt;/set&lt;/url-pattern&gt;
+&lt;/servlet-mapping&gt;
 
-<servlet>
-    <servlet-name>getData</servlet-name>
-    <servlet-class>com.jkweilai.servlet.GetDataServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-    <servlet-name>getData</servlet-name>
-    <url-pattern>/get</url-pattern>
-</servlet-mapping>
+&lt;servlet&gt;
+    &lt;servlet-name&gt;getData&lt;/servlet-name&gt;
+    &lt;servlet-class&gt;com.jkweilai.servlet.GetDataServlet&lt;/servlet-class&gt;
+&lt;/servlet&gt;
+&lt;servlet-mapping&gt;
+    &lt;servlet-name&gt;getData&lt;/servlet-name&gt;
+    &lt;url-pattern&gt;/get&lt;/url-pattern&gt;
+&lt;/servlet-mapping&gt;
 ```
 
 
@@ -3197,23 +3225,23 @@ public class GetDataServlet extends GenericServlet {
 上下文初始化参数在 web.xml 文件中配置如下：
 
 ```xml
-<context-param>
+&lt;context-param&gt;
     pagination.defaultPageSize
     10
-</context-param>
-<context-param>
+&lt;/context-param&gt;
+&lt;context-param&gt;
     application.name
     新闻发布系统
-</context-param>
+&lt;/context-param&gt;
 
-<servlet>
-    <servlet-name>contextParam</servlet-name>
-    <servlet-class>com.jkweilai.servlet.ContextParamServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-    <servlet-name>contextParam</servlet-name>
-    <url-pattern>/contextParam</url-pattern>
-</servlet-mapping>
+&lt;servlet&gt;
+    &lt;servlet-name&gt;contextParam&lt;/servlet-name&gt;
+    &lt;servlet-class&gt;com.jkweilai.servlet.ContextParamServlet&lt;/servlet-class&gt;
+&lt;/servlet&gt;
+&lt;servlet-mapping&gt;
+    &lt;servlet-name&gt;contextParam&lt;/servlet-name&gt;
+    &lt;url-pattern&gt;/contextParam&lt;/url-pattern&gt;
+&lt;/servlet-mapping&gt;
 ```
 
 
@@ -3235,11 +3263,11 @@ public class ContextParamServlet extends GenericServlet {
         res.setContentType("text/html;charset=UTF-8");
         PrintWriter out = res.getWriter();
         ServletContext application = this.getServletContext();
-        Enumeration<String> initParameterNames = application.getInitParameterNames();
+        Enumeration&lt;String&gt; initParameterNames = application.getInitParameterNames();
         while (initParameterNames.hasMoreElements()) {
             String paramName = initParameterNames.nextElement();
             String paramValue = application.getInitParameter(paramName);
-            out.print("<h3>" + paramName + "=" + paramValue + "</h3>");
+            out.print("&lt;h3&gt;" + paramName + "=" + paramValue + "&lt;/h3&gt;");
         }
     }
 }
@@ -3288,15 +3316,15 @@ public class AccessAppResourceServlet extends GenericServlet {
 
         // 获取应用根路径
         String contextPath = application.getContextPath();
-        out.print("<h3>应用根路径：" + contextPath + "</h3>");
+        out.print("&lt;h3&gt;应用根路径：" + contextPath + "&lt;/h3&gt;");
 
         // 获取绝对路径（路径参数编写时要注意：以"/"开始，从应用的根路径下开始找。）
         String realPath = application.getRealPath("/WEB-INF/web.xml");
-        out.print("<h3>绝对路径：" + realPath + "</h3>");
+        out.print("&lt;h3&gt;绝对路径：" + realPath + "&lt;/h3&gt;");
 
         // 以流的形式获取资源（路径参数编写时要注意：以"/"开始，从应用的根路径下开始找。）
         InputStream in = application.getResourceAsStream("/WEB-INF/web.xml");
-        out.print("<h3>以流的形式获取资源：" + in + "</h3>");
+        out.print("&lt;h3&gt;以流的形式获取资源：" + in + "&lt;/h3&gt;");
     }
 }
 
@@ -3305,14 +3333,14 @@ public class AccessAppResourceServlet extends GenericServlet {
 
 
 ```xml
-<servlet>
-    <servlet-name>accessAppResourceServlet</servlet-name>
-    <servlet-class>com.jkweilai.servlet.AccessAppResourceServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-    <servlet-name>accessAppResourceServlet</servlet-name>
-    <url-pattern>/accessAppResource</url-pattern>
-</servlet-mapping>
+&lt;servlet&gt;
+    &lt;servlet-name&gt;accessAppResourceServlet&lt;/servlet-name&gt;
+    &lt;servlet-class&gt;com.jkweilai.servlet.AccessAppResourceServlet&lt;/servlet-class&gt;
+&lt;/servlet&gt;
+&lt;servlet-mapping&gt;
+    &lt;servlet-name&gt;accessAppResourceServlet&lt;/servlet-name&gt;
+    &lt;url-pattern&gt;/accessAppResource&lt;/url-pattern&gt;
+&lt;/servlet-mapping&gt;
 ```
 
 
@@ -3381,14 +3409,14 @@ public class LogServlet extends GenericServlet {
 ```
 
 ```xml
-<servlet>
-    <servlet-name>logServlet</servlet-name>
-    <servlet-class>com.jkweilai.servlet.LogServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-    <servlet-name>logServlet</servlet-name>
-    <url-pattern>/log</url-pattern>
-</servlet-mapping>
+&lt;servlet&gt;
+    &lt;servlet-name&gt;logServlet&lt;/servlet-name&gt;
+    &lt;servlet-class&gt;com.jkweilai.servlet.LogServlet&lt;/servlet-class&gt;
+&lt;/servlet&gt;
+&lt;servlet-mapping&gt;
+    &lt;servlet-name&gt;logServlet&lt;/servlet-name&gt;
+    &lt;url-pattern&gt;/log&lt;/url-pattern&gt;
+&lt;/servlet-mapping&gt;
 ```
 
 
@@ -3405,6 +3433,8 @@ public class LogServlet extends GenericServlet {
 3. `Servlet`本身是处理请求的核心组件，它能通过`ServletConfig`获取`ServletContext`。
 
 # HttpServlet
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 模板方法设计模式
 模板方法模式（Template Method Pattern）是GoF 23种设计模式中的一种** 行为型 **设计模式，它定义了一个操作中的算法骨架，而将一些步骤延迟到子类中实现。
 
@@ -3581,7 +3611,7 @@ public abstract class HttpServlet extends GenericServlet {
                     // Invalid date header - proceed as if none was set
                     ifModifiedSince = -1;
                 }
-                if (ifModifiedSince < (lastModified / 1000 * 1000)) {
+                if (ifModifiedSince &lt; (lastModified / 1000 * 1000)) {
                     // If the servlet mod time is later, call doGet()
                     // Round down to the nearest second for a proper compare
                     // A ifModifiedSince of -1 will always be less
@@ -3643,7 +3673,7 @@ public abstract class HttpServlet extends GenericServlet {
 HttpServlet 核心源码大概 90 来行，大家可以认真读一下。假设你编写一个类 `MyServlet`直接继承了 `HttpServlet`，然后重写了 `doGet`方法。 当用户发送第一次请求的时候（**发送 get 请求**），底层的执行过程是怎样的呢？
 
 ```java
-@WebServlet("/myservlet") // servlet3.0版本中引入的注解。代替<url-pattern>。
+@WebServlet("/myservlet") // servlet3.0版本中引入的注解。代替&lt;url-pattern&gt;。
 public class MyServlet extends HttpServlet{
     public void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         System.out.println("MyServlet's doGet execute!");
@@ -3735,6 +3765,8 @@ public class MyHttpServlet extends HttpServlet {
 3. 前端发送 post 请求，则重写 doPost 方法。
 
 # 实现部门管理
+![](/images/95f67f0f8154959b.jpeg)
+
 在项目的开发过程中会融入新知识点的讲解，请务必注意新知识点的吸收。（**以项目驱动教学。**）
 
 ## 环境搭建
@@ -3842,13 +3874,13 @@ public class DeptListServlet extends HttpServlet {
         response.setContentType("text/html;charset=UTF-8");
         PrintWriter out = response.getWriter();
         out.print("""
-                <!DOCTYPE html>
-                <html lang="zh-CN">
-                <head>
-                    <meta charset="UTF-8">
-                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                    <title>部门管理系统 - 部门列表</title>
-                    <style>
+                &lt;!DOCTYPE html>
+                &lt;html lang="zh-CN"&gt;
+                &lt;head&gt;
+                    &lt;meta charset="UTF-8"&gt;
+                    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+                    &lt;title&gt;部门管理系统 - 部门列表&lt;/title&gt;
+                    &lt;style&gt;
                         * {
                             margin: 0;
                             padding: 0;
@@ -3952,24 +3984,24 @@ public class DeptListServlet extends HttpServlet {
                         .logout a:hover {
                             color: #333;
                         }
-                    </style>
-                </head>
-                <body>
+                    &lt;/style&gt;
+                &lt;/head&gt;
+                &lt;body&gt;
                     
                         
-                            <h1>部门列表</h1>
-                            <a href="" class="add-btn">添加部门</a>
+                            &lt;h1&gt;部门列表&lt;/h1&gt;
+                            &lt;a href="" class="add-btn"&gt;添加部门&lt;/a&gt;
                         
-                        <table class="department-table">
-                            <thead>
-                                <tr>
-                                    <th>部门编号</th>
-                                    <th>部门名称</th>
-                                    <th>部门地理位置</th>
-                                    <th>操作</th>
-                                </tr>
-                            </thead>
-                            <tbody>
+                        &lt;table class="department-table"&gt;
+                            &lt;thead&gt;
+                                &lt;tr&gt;
+                                    &lt;th&gt;部门编号&lt;/th&gt;
+                                    &lt;th&gt;部门名称&lt;/th&gt;
+                                    &lt;th&gt;部门地理位置&lt;/th&gt;
+                                    &lt;th&gt;操作&lt;/th&gt;
+                                &lt;/tr&gt;
+                            &lt;/thead&gt;
+                            &lt;tbody&gt;
                 """);
         // 连接数据库，动态打印表格的行tr
         Connection conn = null;
@@ -3984,16 +4016,16 @@ public class DeptListServlet extends HttpServlet {
                 String deptno = rs.getString("deptno");
                 String dname = rs.getString("dname");
                 String loc = rs.getString("loc");
-                out.print("<tr>");
-                out.print("    <td>" + deptno + "</td>");
-                out.print("    <td>" + dname + "</td>");
-                out.print("    <td>" + loc + "</td>");
-                out.print("    <td>");
-                out.print("        <a href='' class='action-btn view-btn'>查看</a>");
-                out.print("        <a href='' class='action-btn edit-btn'>修改</a>");
-                out.print("        <a href='' class='action-btn delete-btn' onclick=''>删除</a>");
-                out.print("    </td>");
-                out.print("</tr>");
+                out.print("&lt;tr&gt;");
+                out.print("    &lt;td&gt;" + deptno + "&lt;/td&gt;");
+                out.print("    &lt;td&gt;" + dname + "&lt;/td&gt;");
+                out.print("    &lt;td&gt;" + loc + "&lt;/td&gt;");
+                out.print("    &lt;td&gt;");
+                out.print("        &lt;a href='' class='action-btn view-btn'&gt;查看&lt;/a&gt;");
+                out.print("        &lt;a href='' class='action-btn edit-btn'&gt;修改&lt;/a&gt;");
+                out.print("        &lt;a href='' class='action-btn delete-btn' onclick=''&gt;删除&lt;/a&gt;");
+                out.print("    &lt;/td&gt;");
+                out.print("&lt;/tr&gt;");
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -4001,14 +4033,14 @@ public class DeptListServlet extends HttpServlet {
             DbUtils.close(conn, pst, rs);
         }
         out.print("""
-                </tbody>
-                        </table>
+                &lt;/tbody&gt;
+                        &lt;/table&gt;
                         
-                            <a href="">退出登录</a>
+                            &lt;a href=""&gt;退出登录&lt;/a&gt;
                         
                     
-                </body>
-                </html>
+                &lt;/body&gt;
+                &lt;/html&gt;
                 """);
     }
 }
@@ -4048,7 +4080,7 @@ String json = """
 在 href 属性上添加请求路径，并且携带部门编号，代码修改为：
 
 ```java
-out.print("        <a href='" + contextPath + "/detail?deptno=" + deptno + "' class='action-btn view-btn'>查看</a>");
+out.print("        &lt;a href='" + contextPath + "/detail?deptno=" + deptno + "' class='action-btn view-btn'&gt;查看&lt;/a&gt;");
 ```
 
 **说明：**`**contextPath**`** 是通过 **`**String contextPath = request.getContextPath();**`**获取的。前端发送请求时以 **`**/**`**开头，添加项目名，项目名不要写死 **`**/dept**`**，应该通过这行代码动态获取。**
@@ -4090,13 +4122,13 @@ public class DeptDetailServlet extends HttpServlet {
         String deptno = request.getParameter("deptno");
 
         out.print("""
-                <!DOCTYPE html>
-                <html lang='zh-CN'>
-                <head>
-                    <meta charset='UTF-8'>
-                    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-                    <title>部门管理系统 - 部门详情</title>
-                    <style>
+                &lt;!DOCTYPE html>
+                &lt;html lang='zh-CN'&gt;
+                &lt;head&gt;
+                    &lt;meta charset='UTF-8'&gt;
+                    &lt;meta name='viewport' content='width=device-width, initial-scale=1.0'&gt;
+                    &lt;title&gt;部门管理系统 - 部门详情&lt;/title&gt;
+                    &lt;style&gt;
                         * {
                             margin: 0;
                             padding: 0;
@@ -4183,9 +4215,9 @@ public class DeptDetailServlet extends HttpServlet {
                         .edit-btn:hover {
                             background-color: #eea236;
                         }
-                    </style>
-                </head>
-                <body>
+                    &lt;/style&gt;
+                &lt;/head&gt;
+                &lt;body&gt;
                 """);
 
         Connection conn = null;
@@ -4202,8 +4234,8 @@ public class DeptDetailServlet extends HttpServlet {
                 String loc = rs.getString("loc");
                 out.print("");
                 out.print("    ");
-                out.print("        <h1>部门详细信息</h1>");
-                out.print("        <a href='' class='back-btn'>返回列表</a>");
+                out.print("        &lt;h1&gt;部门详细信息&lt;/h1&gt;");
+                out.print("        &lt;a href='' class='back-btn'&gt;返回列表&lt;/a&gt;");
                 out.print("    ");
                 out.print("    ");
                 out.print("        ");
@@ -4220,7 +4252,7 @@ public class DeptDetailServlet extends HttpServlet {
                 out.print("        ");
                 out.print("    ");
                 out.print("    ");
-                out.print("        <a href='' class='edit-btn'>编辑部门信息</a>");
+                out.print("        &lt;a href='' class='edit-btn'&gt;编辑部门信息&lt;/a&gt;");
                 out.print("    ");
                 out.print("");
             }
@@ -4230,8 +4262,8 @@ public class DeptDetailServlet extends HttpServlet {
             DbUtils.close(conn, ps, rs);
         }
         out.print("""        
-                </body>
-                </html>
+                &lt;/body&gt;
+                &lt;/html&gt;
                 """);
     }
 }
@@ -4273,7 +4305,7 @@ DeptListServlet 中找到删除按钮：
 添加删除的请求路径：
 
 ```java
-out.print("        <a href='javascript:void(0)' class='action-btn delete-btn' onclick='if(window.confirm(\"您确定删除吗？\"))document.location.href=\"" + contextPath + "/delete?deptno=" + deptno + "\"'>删除</a>");
+out.print("        &lt;a href='javascript:void(0)' class='action-btn delete-btn' onclick='if(window.confirm(\"您确定删除吗？\"))document.location.href=\"" + contextPath + "/delete?deptno=" + deptno + "\"'&gt;删除&lt;/a&gt;");
 ```
 
 ### 实现删除
@@ -4341,7 +4373,7 @@ response.sendRedirect(request.getContextPath() + "/list");
 找到 DeptListServlet 中的修改按钮，添加请求路径 `/dept/edit?deptno=10`，代码如下：
 
 ```java
-out.print("        <a href='" + contextPath + "/edit?deptno=" + deptno + "' class='action-btn edit-btn'>修改</a>");
+out.print("        &lt;a href='" + contextPath + "/edit?deptno=" + deptno + "' class='action-btn edit-btn'&gt;修改&lt;/a&gt;");
 ```
 
 ### 展示修改页面
@@ -4374,13 +4406,13 @@ public class DeptEditServlet extends HttpServlet {
         String deptno = request.getParameter("deptno");
 
         out.print("""
-                <!DOCTYPE html>
-                <html lang="zh-CN">
-                <head>
-                    <meta charset="UTF-8">
-                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                    <title>部门管理系统 - 修改部门</title>
-                    <style>
+                &lt;!DOCTYPE html>
+                &lt;html lang="zh-CN"&gt;
+                &lt;head&gt;
+                    &lt;meta charset="UTF-8"&gt;
+                    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+                    &lt;title&gt;部门管理系统 - 修改部门&lt;/title&gt;
+                    &lt;style&gt;
                         * {
                             margin: 0;
                             padding: 0;
@@ -4483,9 +4515,9 @@ public class DeptEditServlet extends HttpServlet {
                         .cancel-btn:hover {
                             background-color: #5a6268;
                         }
-                    </style>
-                </head>
-                <body>
+                    &lt;/style&gt;
+                &lt;/head&gt;
+                &lt;body&gt;
                 """);
 
         Connection conn = null;
@@ -4502,27 +4534,27 @@ public class DeptEditServlet extends HttpServlet {
                 String loc = rs.getString("loc");
                 out.print("");
                 out.print("    ");
-                out.print("    <h1>修改部门信息</h1>");
-                out.print("    <a href='' class='back-btn'>返回列表</a>");
+                out.print("    &lt;h1&gt;修改部门信息&lt;/h1&gt;");
+                out.print("    &lt;a href='' class='back-btn'&gt;返回列表&lt;/a&gt;");
                 out.print("    ");
-                out.print("    <form action='#' method='post'>");
+                out.print("    &lt;form action='#' method='post'&gt;");
                 out.print("    ");
-                out.print("        <label for='deptId'>部门编号</label>");
-                out.print("        <input type='text' id='deptId' name='deptId' value='" + deptno + "' readonly>");
-                out.print("    ");
-                out.print("    ");
-                out.print("        <label for='deptName'>部门名称</label>");
-                out.print("        <input type='text' id='deptName' name='deptName' value='" + dname + "' required>");
+                out.print("        &lt;label for='deptId'&gt;部门编号&lt;/label&gt;");
+                out.print("        &lt;input type='text' id='deptId' name='deptId' value='" + deptno + "' readonly&gt;");
                 out.print("    ");
                 out.print("    ");
-                out.print("        <label for='location'>部门地理位置</label>");
-                out.print("        <input type='text' id='location' name='location' value='" + loc + "' required>");
+                out.print("        &lt;label for='deptName'&gt;部门名称&lt;/label&gt;");
+                out.print("        &lt;input type='text' id='deptName' name='deptName' value='" + dname + "' required&gt;");
                 out.print("    ");
                 out.print("    ");
-                out.print("        <a href='' class='cancel-btn'>取消</a>");
-                out.print("        <button type='submit' class='submit-btn'>保存更改</button>");
+                out.print("        &lt;label for='location'&gt;部门地理位置&lt;/label&gt;");
+                out.print("        &lt;input type='text' id='location' name='location' value='" + loc + "' required&gt;");
                 out.print("    ");
-                out.print("    </form>");
+                out.print("    ");
+                out.print("        &lt;a href='' class='cancel-btn'&gt;取消&lt;/a&gt;");
+                out.print("        &lt;button type='submit' class='submit-btn'&gt;保存更改&lt;/button&gt;");
+                out.print("    ");
+                out.print("    &lt;/form&gt;");
                 out.print("");
             }
         } catch (Exception e) {
@@ -4532,8 +4564,8 @@ public class DeptEditServlet extends HttpServlet {
         }
 
         out.print("""        
-                </body>
-                </html>
+                &lt;/body&gt;
+                &lt;/html&gt;
                 """);
     }
 }
@@ -4559,27 +4591,27 @@ public class DeptEditServlet extends HttpServlet {
 ```java
 out.print("");
 out.print("    ");
-out.print("    <h1>修改部门信息</h1>");
-out.print("    <a href='" + request.getContextPath() + "/list' class='back-btn'>返回列表</a>");
+out.print("    &lt;h1&gt;修改部门信息&lt;/h1&gt;");
+out.print("    &lt;a href='" + request.getContextPath() + "/list' class='back-btn'&gt;返回列表&lt;/a&gt;");
 out.print("    ");
-out.print("    <form action='" + request.getContextPath() + "/update' method='post'>");
+out.print("    &lt;form action='" + request.getContextPath() + "/update' method='post'&gt;");
 out.print("    ");
-out.print("        <label for='deptId'>部门编号</label>");
-out.print("        <input type='text' id='deptId' name='deptno' value='" + deptno + "' readonly>");
-out.print("    ");
-out.print("    ");
-out.print("        <label for='deptName'>部门名称</label>");
-out.print("        <input type='text' id='deptName' name='dname' value='" + dname + "' required>");
+out.print("        &lt;label for='deptId'&gt;部门编号&lt;/label&gt;");
+out.print("        &lt;input type='text' id='deptId' name='deptno' value='" + deptno + "' readonly&gt;");
 out.print("    ");
 out.print("    ");
-out.print("        <label for='location'>部门地理位置</label>");
-out.print("        <input type='text' id='location' name='loc' value='" + loc + "' required>");
+out.print("        &lt;label for='deptName'&gt;部门名称&lt;/label&gt;");
+out.print("        &lt;input type='text' id='deptName' name='dname' value='" + dname + "' required&gt;");
 out.print("    ");
 out.print("    ");
-out.print("        <a href='" + request.getContextPath() + "/list' class='cancel-btn'>取消</a>");
-out.print("        <button type='submit' class='submit-btn'>保存更改</button>");
+out.print("        &lt;label for='location'&gt;部门地理位置&lt;/label&gt;");
+out.print("        &lt;input type='text' id='location' name='loc' value='" + loc + "' required&gt;");
 out.print("    ");
-out.print("    </form>");
+out.print("    ");
+out.print("        &lt;a href='" + request.getContextPath() + "/list' class='cancel-btn'&gt;取消&lt;/a&gt;");
+out.print("        &lt;button type='submit' class='submit-btn'&gt;保存更改&lt;/button&gt;");
+out.print("    ");
+out.print("    &lt;/form&gt;");
 out.print("");
 ```
 
@@ -4701,19 +4733,19 @@ Tomcat8 之后的版本中 `URIEncoding`属性的默认值就是 UTF-8，因此 
 表单的 action 属性设置，method 设置，表单项的 name 设置等。
 
 ```html
-<form action="/dept/save" method="post">
+&lt;form action="/dept/save" method="post"&gt;
   
-    <label for="deptName">部门名称</label>
-    <input type="text" id="deptName" name="dname" placeholder="请输入部门名称" required>
-  
-  
-    <label for="location">部门地理位置</label>
-    <input type="text" id="location" name="loc" placeholder="请输入部门地理位置" required>
+    &lt;label for="deptName"&gt;部门名称&lt;/label&gt;
+    &lt;input type="text" id="deptName" name="dname" placeholder="请输入部门名称" required&gt;
   
   
-    <button type="submit" class="submit-btn">保存</button>
+    &lt;label for="location"&gt;部门地理位置&lt;/label&gt;
+    &lt;input type="text" id="location" name="loc" placeholder="请输入部门地理位置" required&gt;
   
-</form>
+  
+    &lt;button type="submit" class="submit-btn"&gt;保存&lt;/button&gt;
+  
+&lt;/form&gt;
 ```
 
 ### 保存部门
@@ -4784,6 +4816,8 @@ public class DeptSaveServlet extends HttpServlet {
 到此为止，我们已经完成了基本的 CRUD 操作。
 
 # 转发与重定向
+![](/images/95f67f0f8154959b.jpeg)
+
 **转发**和**重定向**是 Servlet 中完成资源跳转的重要手段。
 
 ## 关于 request 域
@@ -4872,7 +4906,7 @@ public class BServlet extends HttpServlet {
         Object message = request.getAttribute("message");
         // 响应到浏览器
         response.setContentType("text/html;charset=UTF-8");
-        response.getWriter().print("<h2>message = " + message + "</h2>");
+        response.getWriter().print("&lt;h2&gt;message = " + message + "&lt;/h2&gt;");
     }
 }
 
@@ -4948,7 +4982,7 @@ public class BServlet extends HttpServlet {
         Object message = request.getAttribute("message");
         // 响应到浏览器
         response.setContentType("text/html;charset=UTF-8");
-        response.getWriter().print("<h2>message = " + message + "</h2>");
+        response.getWriter().print("&lt;h2&gt;message = " + message + "&lt;/h2&gt;");
     }
 }
 
@@ -4980,23 +5014,23 @@ JavaWeb 开发中，任何一个 Web 服务器都会内置一个默认的 Servle
 它被配置在服务器的 web.xml 文件中：`%CATALINA_HOME%/conf/web.xml`
 
 ```xml
-<servlet>
-    <servlet-name>default</servlet-name>
-    <servlet-class>org.apache.catalina.servlets.DefaultServlet</servlet-class>
-    <init-param>
+&lt;servlet&gt;
+    &lt;servlet-name&gt;default&lt;/servlet-name&gt;
+    &lt;servlet-class&gt;org.apache.catalina.servlets.DefaultServlet&lt;/servlet-class&gt;
+    &lt;init-param&gt;
         debug
         0
-    </init-param>
-    <init-param>
+    &lt;/init-param&gt;
+    &lt;init-param&gt;
         listings
         false
-    </init-param>
-    <load-on-startup>1</load-on-startup>
-</servlet>
-<servlet-mapping>
-    <servlet-name>default</servlet-name>
-    <url-pattern>/</url-pattern>
-</servlet-mapping>
+    &lt;/init-param&gt;
+    &lt;load-on-startup&gt;1&lt;/load-on-startup&gt;
+&lt;/servlet&gt;
+&lt;servlet-mapping&gt;
+    &lt;servlet-name&gt;default&lt;/servlet-name&gt;
+    &lt;url-pattern&gt;/&lt;/url-pattern&gt;
+&lt;/servlet-mapping&gt;
 ```
 
 通过配置可以看到，默认 Servlet 的映射路径是 `/`
@@ -5012,14 +5046,14 @@ JavaWeb 开发中，任何一个 Web 服务器都会内置一个默认的 Servle
 如果自定义默认 Servlet，如下：
 
 ```xml
-<servlet>
-    <servlet-name>defaultServlet</servlet-name>
-    <servlet-class>com.jkweilai.servlet.DefaultServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-    <servlet-name>defaultServlet</servlet-name>
-    <url-pattern>/</url-pattern>
-</servlet-mapping>
+&lt;servlet&gt;
+    &lt;servlet-name&gt;defaultServlet&lt;/servlet-name&gt;
+    &lt;servlet-class&gt;com.jkweilai.servlet.DefaultServlet&lt;/servlet-class&gt;
+&lt;/servlet&gt;
+&lt;servlet-mapping&gt;
+    &lt;servlet-name&gt;defaultServlet&lt;/servlet-name&gt;
+    &lt;url-pattern&gt;/&lt;/url-pattern&gt;
+&lt;/servlet-mapping&gt;
 ```
 
 如果你的 `com.jkweilai.servlet.DefaultServlet`中什么也没写，就会导致无法正常访问静态资源，以及就算访问的资源不存在，也不会报 404 的提示信息了。
@@ -5027,6 +5061,8 @@ JavaWeb 开发中，任何一个 Web 服务器都会内置一个默认的 Servle
 **结论：尽量不要自定义默认 Servlet，也就是说定义资源时不要占用 **`**<url-pattern>/</url-pattern>**`**请求路径。**
 
 # 监听器 Listener
+![](/images/95f67f0f8154959b.jpeg)
+
 Servlet 监听器是 Servlet 规范中的一部分，主要用于监听 Web 应用中的特定事件，当这些事件发生时执行预定义的操作。监听器提供了一种事件驱动的编程模型，允许开发者在应用生命周期的关键点插入自定义逻辑。
 
 ## 主要监听器类型
@@ -5064,9 +5100,9 @@ public class MyListener implements ServletContextListener {...}
 2. **web.xml 配置**：
 
 ```xml
-<listener>
-    <listener-class>com.example.MyListener</listener-class>
-</listener>
+&lt;listener&gt;
+    &lt;listener-class&gt;com.example.MyListener&lt;/listener-class&gt;
+&lt;/listener&gt;
 ```
 
 ## 以 ServletContextListener 为例
@@ -5111,6 +5147,8 @@ public class MyServletContextListener implements ServletContextListener {
 ![](/images/e6a1f47ab76e3d1e.png)
 
 # 过滤器 Filter
+![](/images/95f67f0f8154959b.jpeg)
+
 在Servlet中，**Filter（过滤器）是一种****可重用****的组件，用于在请求到达Servlet或响应返回客户端之前拦截并处理**HTTP请求和响应。它允许开发者在不修改核心业务逻辑的情况下，对Web应用的请求/响应流程进行统一处理。
 
 ## Filter的核心作用
@@ -5239,14 +5277,14 @@ public class CommonCodeFilter implements Filter {
 `web.xml`中配置过滤器，或者也可以使用注解 `**@WebFilter**` 标注：
 
 ```xml
-<filter>
-    <filter-name>commonCodeFilter</filter-name>
-    <filter-class>com.jkweilai.filter.CommonCodeFilter</filter-class>
-</filter>
-<filter-mapping>
-    <filter-name>commonCodeFilter</filter-name>
-    <url-pattern>/filter/*</url-pattern>
-</filter-mapping>
+&lt;filter&gt;
+    &lt;filter-name&gt;commonCodeFilter&lt;/filter-name&gt;
+    &lt;filter-class&gt;com.jkweilai.filter.CommonCodeFilter&lt;/filter-class&gt;
+&lt;/filter&gt;
+&lt;filter-mapping&gt;
+    &lt;filter-name&gt;commonCodeFilter&lt;/filter-name&gt;
+    &lt;url-pattern&gt;/filter/*&lt;/url-pattern&gt;
+&lt;/filter-mapping&gt;
 ```
 
 
@@ -5284,11 +5322,11 @@ public class CommonCodeFilter implements Filter {
 + **示例（XML）**：  
 
 ```xml
-<filter-mapping>
-    <filter-name>myFilter</filter-name>
-    <url-pattern>/api/*</url-pattern>
-    <url-pattern>*.do</url-pattern>
-</filter-mapping>
+&lt;filter-mapping&gt;
+    &lt;filter-name&gt;myFilter&lt;/filter-name&gt;
+    &lt;url-pattern&gt;/api/*&lt;/url-pattern&gt;
+    &lt;url-pattern&gt;*.do&lt;/url-pattern&gt;
+&lt;/filter-mapping&gt;
 
 ```
 
@@ -5393,6 +5431,8 @@ public class Client {
     - **双向处理**：支持请求前/后的拦截（经典模式通常单向）。
 
 # Thymeleaf
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 当前项目弊端
 1. **代码耦合性高，难以维护**
 
@@ -5422,13 +5462,13 @@ out.println("Welcome, " + userName + "!");
 如果用户输入的是：
 
 ```java
-<script>alert('XSS Attack!');</script>
+&lt;script&gt;alert('XSS Attack!');&lt;/script&gt;
 ```
 
 最终生成的HTML会是：
 
 ```java
-Welcome, <script>alert('XSS Attack!');</script>!
+Welcome, &lt;script&gt;alert('XSS Attack!');&lt;/script&gt;!
 ```
 
 浏览器会执行这段脚本，弹出一个警告框（实际攻击可能是窃取Cookie或跳转到恶意网站）。如何解决这个问题，可以手动转义。
@@ -5471,12 +5511,12 @@ Thymeleaf 是一个用于 Web 和独立环境的**现代 Java 模板引擎**，�
 
 ## Thymeleaf 处理流程
 ```html
-<!-- 模板文件 index.html -->
-<html>
-  <body>
+&lt;!-- 模板文件 index.html --&gt;
+&lt;html&gt;
+  &lt;body&gt;
     Hello, Guest
-  </body>
-</html>
+  &lt;/body&gt;
+&lt;/html&gt;
 ```
 
 Thymeleaf 的处理步骤：
@@ -5605,20 +5645,20 @@ public class HelloServlet extends HttpServlet {
 在`WEB-INF/templates/`下创建`hello.html`:
 
 ```html
-<!DOCTYPE html>
-<!--必须添加 th 命名空间-->
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>first thymeleaf</title>
-</head>
-<body>
-    <!-- 直接从request域获取数据 -->
-    <h1 th:text="${message}">Default Message</h1>
+&lt;!DOCTYPE html>
+&lt;!--必须添加 th 命名空间--&gt;
+&lt;html xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;first thymeleaf&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- 直接从request域获取数据 --&gt;
+    &lt;h1 th:text="${message}"&gt;Default Message&lt;/h1&gt;
     Current time: 
     Request URI: 
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ### 部署和测试
@@ -5641,39 +5681,39 @@ thymeleaf 添加日志框架 `logback`。这样 thymeleaf 运行出错时会自�
 在类的根路径下新建 `logback.xml`，然后将配置以下内容：
 
 ```xml
-<configuration>
-    <!-- 只输出 ERROR 级别及以上的日志 -->
-    <logger name="org.thymeleaf" level="ERROR"/>
+&lt;configuration&gt;
+    &lt;!-- 只输出 ERROR 级别及以上的日志 --&gt;
+    &lt;logger name="org.thymeleaf" level="ERROR"/&gt;
 
-    <!-- 关闭 Thymeleaf 初始化 DEBUG 日志 -->
-    <logger name="org.thymeleaf.TemplateEngine" level="INFO"/>
+    &lt;!-- 关闭 Thymeleaf 初始化 DEBUG 日志 --&gt;
+    &lt;logger name="org.thymeleaf.TemplateEngine" level="INFO"/&gt;
 
-    <!-- 控制台输出格式简化 -->
-    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
-        <encoder>
+    &lt;!-- 控制台输出格式简化 --&gt;
+    &lt;appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender"&gt;
+        &lt;encoder&gt;
             %d{HH:mm:ss} [%thread] %-5level - %msg%n
-        </encoder>
-    </appender>
+        &lt;/encoder&gt;
+    &lt;/appender&gt;
 
-    <!-- 全局日志级别设为 WARN -->
-    <root level="WARN">
-        <appender-ref ref="CONSOLE"/>
-    </root>
-</configuration>
+    &lt;!-- 全局日志级别设为 WARN --&gt;
+    &lt;root level="WARN"&gt;
+        &lt;appender-ref ref="CONSOLE"/&gt;
+    &lt;/root&gt;
+&lt;/configuration&gt;
 ```
 
 ## Thymeleaf 的必要语法
 ### **基础模板结构（必须掌握）**
 ```html
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">  <!-- 启用Thymeleaf命名空间 -->
-<head>
-    <title th:text="${pageTitle}">默认标题</title>  <!-- 静态默认值会被动态替换 -->
-</head>
-<body>
-    <!-- 所有Thymeleaf属性以 th: 开头 -->
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;html xmlns:th="http://www.thymeleaf.org"&gt;  &lt;!-- 启用Thymeleaf命名空间 --&gt;
+&lt;head&gt;
+    &lt;title th:text="${pageTitle}"&gt;默认标题&lt;/title&gt;  &lt;!-- 静态默认值会被动态替换 --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- 所有Thymeleaf属性以 th: 开头 --&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 **关键点**：  
@@ -5683,8 +5723,8 @@ thymeleaf 添加日志框架 `logback`。这样 thymeleaf 运行出错时会自�
 
 ### **变量表达式（90%场景使用）**
 ```html
-用户名默认值  <!-- 即使是一段HTML代码，也只是当做普通文本处理，转义，防止XSS攻击 -->
-HTML内容  <!-- 对HTML代码解释执行，不转义，存在XSS攻击风险，谨慎使用 -->
+用户名默认值  &lt;!-- 即使是一段HTML代码，也只是当做普通文本处理，转义，防止XSS攻击 --&gt;
+HTML内容  &lt;!-- 对HTML代码解释执行，不转义，存在XSS攻击风险，谨慎使用 --&gt;
 ```
 
 ### **条件判断（if/unless）**
@@ -5769,9 +5809,9 @@ thymeleaf 的模板文件中是这样写的：
 
 ### **循环遍历（列表渲染）**
 ```html
-<ul>
-    <li th:each="item : ${items}" th:text="${item.name}">商品示例</li>
-</ul>
+&lt;ul&gt;
+    &lt;li th:each="item : ${items}" th:text="${item.name}"&gt;商品示例&lt;/li&gt;
+&lt;/ul&gt;
 ```
 
 **关键点**：  
@@ -5780,7 +5820,7 @@ thymeleaf 的模板文件中是这样写的：
 + 循环状态变量：  
 
 ```html
-<li th:each="item,status : ${items}" th:text="|${status.index} ======== ${item.name}|"></li>
+&lt;li th:each="item,status : ${items}" th:text="|${status.index} ======== ${item.name}|"&gt;&lt;/li&gt;
 ```
 
 **双竖线 |...| 的作用是定义 文本字面量表达式（Literal Expressions），它是一种简化字符串拼接的语法。**
@@ -5799,10 +5839,10 @@ thymeleaf 的模板文件中是这样写的：
 
 ### **表单绑定（重点！）**
 ```html
-<form th:action="@{/save}" th:object="${user}" method="post">
-    <input type="text" id="username" name="username" th:value="*{username}" placeholder="用户名">
-    <input type="submit" value="保存">
-</form>
+&lt;form th:action="@{/save}" th:object="${user}" method="post"&gt;
+    &lt;input type="text" id="username" name="username" th:value="*{username}" placeholder="用户名"&gt;
+    &lt;input type="submit" value="保存"&gt;
+&lt;/form&gt;
 ```
 
 **关键点**：  
@@ -5812,15 +5852,15 @@ thymeleaf 的模板文件中是这样写的：
 
 ### **片段复用（布局优化）**
 ```html
-<!-- 定义片段 -->
+&lt;!-- 定义片段 --&gt;
 
-    <h1>公共头部</h1>
+    &lt;h1&gt;公共头部&lt;/h1&gt;
 
 
-<!-- 引用片段 -->
-  <!-- header片段的定义如果在当前文件中的话，使用这种语法。 -->
+&lt;!-- 引用片段 --&gt;
+  &lt;!-- header片段的定义如果在当前文件中的话，使用这种语法。 --&gt;
 
-  <!-- 这种语法表示引入commons.html中定义的header片段。 -->
+  &lt;!-- 这种语法表示引入commons.html中定义的header片段。 --&gt;
 ```
 
 **关键点**：  
@@ -5830,8 +5870,8 @@ thymeleaf 的模板文件中是这样写的：
 
 ### **实用工具函数（选学）**
 ```html
-  <!-- 字符串大写 -->
-  <!-- 日期格式化 -->
+  &lt;!-- 字符串大写 --&gt;
+  &lt;!-- 日期格式化 --&gt;
 ```
 
 **工具类**：  
@@ -5880,14 +5920,14 @@ thymeleaf 的模板文件中是这样写的：
 
 ```html
 
-     <!-- 输出 "Local Message" -->
+     &lt;!-- 输出 "Local Message" --&gt;
 
 ```
 
 ## Thymeleaf 的内联 JavaScript 语法
 ```html
-<!-- script脚本中使用Thymeleaf语法需要在script标签上添加 th:inline="javascript" -->
-<script th:inline="javascript">
+&lt;!-- script脚本中使用Thymeleaf语法需要在script标签上添加 th:inline="javascript" --&gt;
+&lt;script th:inline="javascript"&gt;
   // Thymeleaf的内联JavaScript语法
   // 也就是说：/*[[这里可以编写thymeleaf的语法]]*/
   let contextPath = /*[[@{/}]]*/ "";
@@ -5897,10 +5937,12 @@ thymeleaf 的模板文件中是这样写的：
       document.location.href = contextPath + "deleteByNo?deptno=" + deptno;
     }
   }
-</script>
+&lt;/script&gt;
 ```
 
 # 改造部门管理
+![](/images/95f67f0f8154959b.jpeg)
+
 Servlet + Thymeleaf 改造之前的部门管理系统。
 
 Servlet 负责核心业务的处理，将处理完成的数据收集起来。交给 Thymeleaf 来负责数据的展示。各司其职，分工协作。
@@ -5968,25 +6010,25 @@ public class ThymeleafInitializer implements ServletContextListener {
 类的根路径下新建 `logback.xml`文件，提供以下配置：
 
 ```xml
-<configuration>
-    <!-- 只输出 ERROR 级别及以上的日志 -->
-    <logger name="org.thymeleaf" level="ERROR"/>
+&lt;configuration&gt;
+    &lt;!-- 只输出 ERROR 级别及以上的日志 --&gt;
+    &lt;logger name="org.thymeleaf" level="ERROR"/&gt;
 
-    <!-- 关闭 Thymeleaf 初始化 DEBUG 日志 -->
-    <logger name="org.thymeleaf.TemplateEngine" level="INFO"/>
+    &lt;!-- 关闭 Thymeleaf 初始化 DEBUG 日志 --&gt;
+    &lt;logger name="org.thymeleaf.TemplateEngine" level="INFO"/&gt;
 
-    <!-- 控制台输出格式简化 -->
-    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
-        <encoder>
+    &lt;!-- 控制台输出格式简化 --&gt;
+    &lt;appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender"&gt;
+        &lt;encoder&gt;
             %d{HH:mm:ss} [%thread] %-5level - %msg%n
-        </encoder>
-    </appender>
+        &lt;/encoder&gt;
+    &lt;/appender&gt;
 
-    <!-- 全局日志级别设为 WARN -->
-    <root level="WARN">
-        <appender-ref ref="CONSOLE"/>
-    </root>
-</configuration>
+    &lt;!-- 全局日志级别设为 WARN --&gt;
+    &lt;root level="WARN"&gt;
+        &lt;appender-ref ref="CONSOLE"/&gt;
+    &lt;/root&gt;
+&lt;/configuration&gt;
 ```
 
 ## 字符编码过滤器
@@ -6128,7 +6170,7 @@ import java.util.List;
 public class DeptListServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        List<Dept> deptList = new ArrayList<>();
+        List&lt;Dept&gt; deptList = new ArrayList<>();
         // 连接数据库
         Connection conn = null;
         PreparedStatement pst = null;
@@ -6168,52 +6210,52 @@ public class DeptListServlet extends HttpServlet {
 Thymeleaf 的模板页面`**WEB-INF/templates/list.html**`来负责数据展示：
 
 ```html
-<!DOCTYPE html>
-<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>部门管理系统 - 部门列表</title>
-  <link rel="stylesheet" th:href="@{/css/list.css}">
-</head>
-<body>
+&lt;!DOCTYPE html>
+&lt;html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;部门管理系统 - 部门列表&lt;/title&gt;
+  &lt;link rel="stylesheet" th:href="@{/css/list.css}"&gt;
+&lt;/head&gt;
+&lt;body&gt;
 
   
-    <h1>部门列表</h1>
-    <a href="" class="add-btn">添加部门</a>
+    &lt;h1&gt;部门列表&lt;/h1&gt;
+    &lt;a href="" class="add-btn"&gt;添加部门&lt;/a&gt;
   
 
-  <table class="department-table">
-    <thead>
-    <tr>
-      <th>部门编号</th>
-      <th>部门名称</th>
-      <th>部门地理位置</th>
-      <th>操作</th>
-    </tr>
-    </thead>
-    <tbody>
+  &lt;table class="department-table"&gt;
+    &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;部门编号&lt;/th&gt;
+      &lt;th&gt;部门名称&lt;/th&gt;
+      &lt;th&gt;部门地理位置&lt;/th&gt;
+      &lt;th&gt;操作&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
 
-    <tr th:each="dept : ${depts}">
-      <td th:text="${dept.deptno}"></td>
-      <td th:text="${dept.dname}"></td>
-      <td th:text="${dept.loc}"></td>
-      <td>
+    &lt;tr th:each="dept : ${depts}"&gt;
+      &lt;td th:text="${dept.deptno}"&gt;&lt;/td&gt;
+      &lt;td th:text="${dept.dname}"&gt;&lt;/td&gt;
+      &lt;td th:text="${dept.loc}"&gt;&lt;/td&gt;
+      &lt;td&gt;
         [查看](@{/detail(deptno=${dept.deptno})})
         [修改](@{/edit(deptno=${dept.deptno})})
         [删除](@{/delete(deptno=${dept.deptno})})
-      </td>
-    </tr>
+      &lt;/td&gt;
+    &lt;/tr&gt;
 
-    </tbody>
-  </table>
+    &lt;/tbody&gt;
+  &lt;/table&gt;
 
   
-    <a href="">退出登录</a>
+    &lt;a href=""&gt;退出登录&lt;/a&gt;
   
 
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 注意：
@@ -6240,36 +6282,36 @@ Thymeleaf 的模板页面`**WEB-INF/templates/list.html**`来负责数据展示�
 添加部门页面 `add.html`代码如下：（记得把 css 单独提取出来）
 
 ```html
-<!DOCTYPE html>
-<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>部门管理系统 - 添加部门</title>
-  <link th:href="@{/css/add.css}" rel="stylesheet">
-</head>
-<body>
+&lt;!DOCTYPE html>
+&lt;html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;部门管理系统 - 添加部门&lt;/title&gt;
+  &lt;link th:href="@{/css/add.css}" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
 
   
-    <h1>添加新部门</h1>
+    &lt;h1&gt;添加新部门&lt;/h1&gt;
     [返回列表](@{/list})
   
-  <form th:action="@{/save}" method="post">
+  &lt;form th:action="@{/save}" method="post"&gt;
     
-      <label for="deptName">部门名称</label>
-      <input type="text" id="deptName" name="dname" placeholder="请输入部门名称" required>
-    
-    
-      <label for="location">部门地理位置</label>
-      <input type="text" id="location" name="loc" placeholder="请输入部门地理位置" required>
+      &lt;label for="deptName"&gt;部门名称&lt;/label&gt;
+      &lt;input type="text" id="deptName" name="dname" placeholder="请输入部门名称" required&gt;
     
     
-      <button type="submit" class="submit-btn">保存</button>
+      &lt;label for="location"&gt;部门地理位置&lt;/label&gt;
+      &lt;input type="text" id="location" name="loc" placeholder="请输入部门地理位置" required&gt;
     
-  </form>
+    
+      &lt;button type="submit" class="submit-btn"&gt;保存&lt;/button&gt;
+    
+  &lt;/form&gt;
 
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 注意：表单 form 的 `th:action`属性，设置表单提交的请求路径。
@@ -6393,18 +6435,18 @@ public class DeptDetailServlet extends HttpServlet {
 编写 `WEB-INF/templates/detail.html`：（记得将 css 单独提取出来）
 
 ```html
-<!DOCTYPE html>
-<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>部门管理系统 - 部门详情</title>
-    <link rel="stylesheet" th:href="@{/css/detail.css}">
-</head>
-<body>
+&lt;!DOCTYPE html>
+&lt;html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;部门管理系统 - 部门详情&lt;/title&gt;
+    &lt;link rel="stylesheet" th:href="@{/css/detail.css}"&gt;
+&lt;/head&gt;
+&lt;body&gt;
 
     
-        <h1>部门详细信息</h1>
+        &lt;h1&gt;部门详细信息&lt;/h1&gt;
         [返回列表](@{/list})
     
     
@@ -6425,8 +6467,8 @@ public class DeptDetailServlet extends HttpServlet {
         [编辑部门信息](@{/edit(deptno=${dept.deptno})})
     
 
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ## 删除部门
@@ -6494,42 +6536,42 @@ public class DeptEditServlet extends HttpServlet {
 编写 `WEB-INF/templates/edit.html`，代码如下：（记得把 css 单独提取出来）
 
 ```html
-<!DOCTYPE html>
-<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>部门管理系统 - 修改部门</title>
-    <link th:href="@{/css/edit.css}" rel="stylesheet">
-</head>
-<body>
+&lt;!DOCTYPE html>
+&lt;html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;部门管理系统 - 修改部门&lt;/title&gt;
+    &lt;link th:href="@{/css/edit.css}" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
 
     
-        <h1>修改部门信息</h1>
+        &lt;h1&gt;修改部门信息&lt;/h1&gt;
         [返回列表](@{/list})
     
-    <form th:action="@{/update}" th:object="${dept}" method="post">
+    &lt;form th:action="@{/update}" th:object="${dept}" method="post"&gt;
         
-            <label for="deptId">部门编号</label>
-            <input type="text" id="deptId" name="deptno" th:value="*{deptno}" readonly>
-        
-        
-            <label for="deptName">部门名称</label>
-            <input type="text" id="deptName" name="dname" th:value="*{dname}" required>
+            &lt;label for="deptId"&gt;部门编号&lt;/label&gt;
+            &lt;input type="text" id="deptId" name="deptno" th:value="*{deptno}" readonly&gt;
         
         
-            <label for="location">部门地理位置</label>
-            <input type="text" id="location" name="loc" th:value="*{loc}" required>
+            &lt;label for="deptName"&gt;部门名称&lt;/label&gt;
+            &lt;input type="text" id="deptName" name="dname" th:value="*{dname}" required&gt;
+        
+        
+            &lt;label for="location"&gt;部门地理位置&lt;/label&gt;
+            &lt;input type="text" id="location" name="loc" th:value="*{loc}" required&gt;
         
 
         
             [取消](javascript:void(0))
-            <button type="submit" class="submit-btn">保存更改</button>
+            &lt;button type="submit" class="submit-btn"&gt;保存更改&lt;/button&gt;
         
-    </form>
+    &lt;/form&gt;
 
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ## 修改部门
@@ -6582,6 +6624,8 @@ public class DeptUpdateServlet extends HttpServlet {
 到此为止，我们之前实现的所有功能，就使用 thymeleaf 完成了所有的改造。大家记得跑通之后，让页面中所有的操作按钮，全部能用。
 
 # 会话管理
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 项目存在的问题
 部门管理系统现在任何人都可以访问，只要知道请求路径，假设知道部门列表页面的请求路径 `http://localhost:8080/dept/list`
 
@@ -6721,7 +6765,7 @@ public class Argon2PasswordUtil {
             return false;
         }
         int result = 0;
-        for (int i = 0; i < a.length; i++) {
+        for (int i = 0; i &lt; a.length; i++) {
             result |= a[i] ^ b[i];
         }
         return result == 0;
@@ -6763,37 +6807,37 @@ dept 项目的管理员用户名是：`admin`，密码是：`Abc_%*123-dEf`
 把之前开发静态网站时的 `index.html`代码拷贝过来放到 `WEB-INF/templates/index.html`文件中：记得把 css 单独写到 `css/index.css`文件中。
 
 ```html
-<!DOCTYPE html>
-<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>部门管理系统 - 登录</title>
-  <link rel="stylesheet" th:href="@{/css/index.css}">
-</head>
-<body>
+&lt;!DOCTYPE html>
+&lt;html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;部门管理系统 - 登录&lt;/title&gt;
+  &lt;link rel="stylesheet" th:href="@{/css/index.css}"&gt;
+&lt;/head&gt;
+&lt;body&gt;
 
   
-    <h1>部门管理系统</h1>
+    &lt;h1&gt;部门管理系统&lt;/h1&gt;
     请输入您的凭据以继续
   
-  <form th:action="@{/login}" method="post">
+  &lt;form th:action="@{/login}" method="post"&gt;
     
-      <label for="username">用户名</label>
-      <input type="text" id="username" name="username" placeholder="请输入用户名" required>
+      &lt;label for="username"&gt;用户名&lt;/label&gt;
+      &lt;input type="text" id="username" name="username" placeholder="请输入用户名" required&gt;
     
     
-      <label for="password">密码</label>
-      <input type="password" id="password" name="password" placeholder="请输入密码" required>
+      &lt;label for="password"&gt;密码&lt;/label&gt;
+      &lt;input type="password" id="password" name="password" placeholder="请输入密码" required&gt;
     
-    <button type="submit" class="login-btn">登录</button>
-  </form>
+    &lt;button type="submit" class="login-btn"&gt;登录&lt;/button&gt;
+  &lt;/form&gt;
   
     © 2025 部门管理系统 - 版权所有
   
 
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ### 登录页面的展示
@@ -7156,16 +7200,16 @@ public class CheckLoginFilter implements Filter {
 如果我希望把 `http://localhost:8080/dept/index`作为欢迎页的话，应该这样配置：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
          version="6.0">
     
-    <welcome-file-list>
-        <welcome-file>index</welcome-file>
-    </welcome-file-list>
-</web-app>
+    &lt;welcome-file-list&gt;
+        &lt;welcome-file&gt;index&lt;/welcome-file&gt;
+    &lt;/welcome-file-list&gt;
+&lt;/web-app&gt;
 ```
 
 需要注意的是：欢迎页路径在设置的时候，不需要添加项目名，也不需要以 `/`开头。
@@ -7208,7 +7252,7 @@ public class CheckLoginFilter implements Filter {
 在 `add.html`、`list.html`、`edit.html`、`detail.html`的 ``和 ``之间添加以下代码：
 
 ```html
-<!-- 新增的用户信息栏 -->
+&lt;!-- 新增的用户信息栏 --&gt;
 
   当前用户：管理员
   
@@ -7222,7 +7266,7 @@ public class CheckLoginFilter implements Filter {
 在 `add.html`、`list.html`、`edit.html`、`detail.html`中添加 `common.css`样式：
 
 ```html
-<link rel="stylesheet" th:href="@{/css/common.css}">
+&lt;link rel="stylesheet" th:href="@{/css/common.css}"&gt;
 ```
 
 
@@ -8083,7 +8127,7 @@ SELECT COUNT(*) FROM user_remember_tokens WHERE user_id = ? AND revoked = 0 AND 
 
 ```sql
 -- 清理过期token（可设置定时任务）
-DELETE FROM user_remember_tokens WHERE expires_at < NOW() OR revoked = 1;
+DELETE FROM user_remember_tokens WHERE expires_at &lt; NOW() OR revoked = 1;
 ```
 
 3. **敏感操作保护**：
@@ -8091,6 +8135,8 @@ DELETE FROM user_remember_tokens WHERE expires_at < NOW() OR revoked = 1;
 + 重要操作（如支付）要求重新输入密码
 
 # request 常用方法总结
+![](/images/95f67f0f8154959b.jpeg)
+
 ## ServletRequest 接口
 以下是 ServletRequest 接口中的方法：
 
@@ -8110,9 +8156,9 @@ String getParameter(String name);
 // 返回请求中指定名称的所有参数值（多值，如复选框）
 String[] getParameterValues(String name);
 // 返回包含所有请求参数的键值对映射
-Map<String,String[]> getParameterMap();
+Map&lt;String,String[]&gt; getParameterMap();
 // 返回请求中所有参数名称的枚举
-Enumeration<String> getParameterNames();
+Enumeration&lt;String&gt; getParameterNames();
 
 // 返回客户端IP地址
 String getRemoteAddr();
@@ -8146,6 +8192,8 @@ HttpSession getSession();
 ```
 
 # Servlet 线程安全问题
+![](/images/95f67f0f8154959b.jpeg)
+
 ## Tomcat 线程池
 ### 什么是线程池
 线程池（Thread Pool）是一种**多线程处理机制**，它预先创建一组线程并管理它们的生命周期，避免频繁创建和销毁线程带来的性能开销。线程池的核心思想是**复用线程**，减少系统资源消耗，提高任务处理效率。  
@@ -8160,12 +8208,12 @@ HttpSession getSession();
 在 `conf/server.xml` 中，`<Connector>` 标签可以配置线程池参数，例如：  
 
 ```xml
-<Connector 
+&lt;Connector 
     port="8080" 
     protocol="HTTP/1.1"
-    maxThreads="200"       <!-- 最大线程数 -->
-    minSpareThreads="10"   <!-- 最小空闲线程数 -->
-    acceptCount="100"      <!-- 等待队列长度 -->
+    maxThreads="200"       &lt;!-- 最大线程数 --&gt;
+    minSpareThreads="10"   &lt;!-- 最小空闲线程数 --&gt;
+    acceptCount="100"      &lt;!-- 等待队列长度 --&gt;
     connectionTimeout="20000"
 />
 ```
@@ -8192,6 +8240,8 @@ HttpSession getSession();
 4. 实际开发中不建议在 Servlet 中定义成员变量，尽量使用局部变量。如果使用成员变量，尽量不要做修改操作，如果做修改操作，需要使用线程同步机制保证数据的安全。
 
 # 软件架构模式
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 三层架构模式
 三层架构是一种常见的软件架构模式。它将应用程序划分为三个逻辑层次，每层有明确的职责：
 
@@ -8312,13 +8362,13 @@ select * from t_tran;
 ### DeepSeek 生成前端页面
 #### 转账页面
 ```html
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>银行账户转账</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;银行账户转账&lt;/title&gt;
+    &lt;style&gt;
         * {
             box-sizing: border-box;
             margin: 0;
@@ -8419,37 +8469,37 @@ select * from t_tran;
             color: #7f8c8d;
             margin-top: 5px;
         }
-    </style>
-</head>
-<body>
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
 
-    <h1>银行账户转账</h1>
+    &lt;h1&gt;银行账户转账&lt;/h1&gt;
 
-    <form id="transferForm" method="post">
+    &lt;form id="transferForm" method="post"&gt;
         
-            <label for="fromAccount">转出账户</label>
-            <input type="text" id="fromAccount" placeholder="请输入转出账户号码" required>
+            &lt;label for="fromAccount"&gt;转出账户&lt;/label&gt;
+            &lt;input type="text" id="fromAccount" placeholder="请输入转出账户号码" required&gt;
             例如：6222021234567890123
         
 
         
-            <label for="toAccount">转入账户</label>
-            <input type="text" id="toAccount" placeholder="请输入转入账户号码" required>
+            &lt;label for="toAccount"&gt;转入账户&lt;/label&gt;
+            &lt;input type="text" id="toAccount" placeholder="请输入转入账户号码" required&gt;
             例如：6228481234567890123
         
 
         
-            <label for="amount">转账金额 (元)</label>
-            <input type="number" id="amount" min="0.01" step="0.01" placeholder="请输入转账金额" required>
+            &lt;label for="amount"&gt;转账金额 (元)&lt;/label&gt;
+            &lt;input type="number" id="amount" min="0.01" step="0.01" placeholder="请输入转账金额" required&gt;
         
 
-        <button id="transferBtn">确认转账</button>
-    </form>
+        &lt;button id="transferBtn"&gt;确认转账&lt;/button&gt;
+    &lt;/form&gt;
 
     
 
 
-<script>
+&lt;script&gt;
     document.getElementById('transferBtn').addEventListener('click', function(e) {
         e.preventDefault();
         const fromAccount = document.getElementById('fromAccount').value.trim();
@@ -8469,8 +8519,8 @@ select * from t_tran;
         }
 
         // 账户长度验证（通常银行账号16-19位）
-        if (fromAccount.length < 16 || fromAccount.length > 19 ||
-            toAccount.length < 16 || toAccount.length > 19) {
+        if (fromAccount.length &lt; 16 || fromAccount.length > 19 ||
+            toAccount.length &lt; 16 || toAccount.length > 19) {
             showResult('账户号码长度应在16-19位之间', false);
             return;
         }
@@ -8494,22 +8544,22 @@ select * from t_tran;
             resultMessage.style.display = 'none';
         }, 5000);
     }
-</script>
-</body>
-</html>
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ![](/images/4a045f046726aa69.png)
 
 #### 转账成功页面
 ```html
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>转账结果</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;转账结果&lt;/title&gt;
+    &lt;style&gt;
         * {
             box-sizing: border-box;
             margin: 0;
@@ -8608,12 +8658,12 @@ select * from t_tran;
         .continue-btn:hover {
             background-color: #2980b9;
         }
-    </style>
-</head>
-<body>
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
     
         ✓
-        <h1>转账成功</h1>
+        &lt;h1&gt;转账成功&lt;/h1&gt;
         
         
             
@@ -8635,23 +8685,23 @@ select * from t_tran;
         
         
         交易流水号：20231115143025876543
-        <button class="continue-btn">继续转账</button>
+        &lt;button class="continue-btn"&gt;继续转账&lt;/button&gt;
     
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ![](/images/cd03cd7ff95803c3.png)
 
 #### 转账失败页面
 ```html
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>转账失败</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;转账失败&lt;/title&gt;
+    &lt;style&gt;
         * {
             box-sizing: border-box;
             margin: 0;
@@ -8713,17 +8763,17 @@ select * from t_tran;
         .continue-btn:hover {
             background-color: #2980b9;
         }
-    </style>
-</head>
-<body>
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
     
         ✕
-        <h1>转账失败</h1>
+        &lt;h1&gt;转账失败&lt;/h1&gt;
         转账失败原因：账户余额不足
-        <button class="continue-btn" onclick="window.location.href='transfer.html'">继续转账</button>
+        &lt;button class="continue-btn" onclick="window.location.href='transfer.html'"&gt;继续转账&lt;/button&gt;
     
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ![](/images/201ee1ae2d91e784.png)
@@ -8778,23 +8828,23 @@ public class IndexServlet extends HttpServlet {
 修改 `logback.xml`配置文件，代码如下：
 
 ```xml
-<configuration>
-    <!-- 控制台输出格式简化 -->
-    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
-        <encoder>
+&lt;configuration&gt;
+    &lt;!-- 控制台输出格式简化 --&gt;
+    &lt;appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender"&gt;
+        &lt;encoder&gt;
             %d{HH:mm:ss} [%thread] %-5level - %msg%n
-        </encoder>
-    </appender>
+        &lt;/encoder&gt;
+    &lt;/appender&gt;
 
-    <!-- 错误日志单独文件输出:滚动记录，最多保留7天的日志。 -->
-    <appender name="ERROR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <file>logs/error.log</file>
-        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
-            <fileNamePattern>logs/error.%d{yyyy-MM-dd}.log</fileNamePattern>
-            <maxHistory>7</maxHistory>
-        </rollingPolicy>
-        <encoder>
-            <!--
+    &lt;!-- 错误日志单独文件输出:滚动记录，最多保留7天的日志。 --&gt;
+    &lt;appender name="ERROR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender"&gt;
+        &lt;file&gt;logs/error.log&lt;/file&gt;
+        &lt;rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy"&gt;
+            &lt;fileNamePattern&gt;logs/error.%d{yyyy-MM-dd}.log&lt;/fileNamePattern&gt;
+            &lt;maxHistory&gt;7&lt;/maxHistory&gt;
+        &lt;/rollingPolicy&gt;
+        &lt;encoder&gt;
+            &lt;!--
               记录日志的时间、线程、日志级别、类名（缩写）和消息内容，并换行。
                 %d{yyyy-MM-dd HH:mm:ss} 记录日志的时间
                 [%thread] 线程名
@@ -8803,28 +8853,28 @@ public class IndexServlet extends HttpServlet {
                 %msg 日志消息
                 %n 换行
               例如：2026-06-24 18:30:45 [http-nio-8080-exec-1] INFO  com.jkweilai.service.AccountService - 转账成功
-            -->
+            --&gt;
             %d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n
-        </encoder>
-    </appender>
+        &lt;/encoder&gt;
+    &lt;/appender&gt;
 
-    <!-- Thymeleaf相关日志设置：只打印ERROR级别日志，但是给TemplateEngine类开一个小灶，让它能打印INFO级别的日志 -->
-    <logger name="org.thymeleaf" level="ERROR"/>
-    <logger name="org.thymeleaf.TemplateEngine" level="INFO"/>
+    &lt;!-- Thymeleaf相关日志设置：只打印ERROR级别日志，但是给TemplateEngine类开一个小灶，让它能打印INFO级别的日志 --&gt;
+    &lt;logger name="org.thymeleaf" level="ERROR"/&gt;
+    &lt;logger name="org.thymeleaf.TemplateEngine" level="INFO"/&gt;
 
-    <!-- JDBC日志设置：默认Hikari打印日志太多，设置为WARN，只打印重要日志 -->
-    <logger name="java.sql" level="WARN"/>
-    <logger name="com.zaxxer.hikari" level="WARN"/>
+    &lt;!-- JDBC日志设置：默认Hikari打印日志太多，设置为WARN，只打印重要日志 --&gt;
+    &lt;logger name="java.sql" level="WARN"/&gt;
+    &lt;logger name="com.zaxxer.hikari" level="WARN"/&gt;
 
-    <!-- 应用包路径日志设置，可以看到自己写的业务逻辑、控制器、服务类的运行情况 -->
-    <logger name="com.jkweilai" level="INFO"/>
+    &lt;!-- 应用包路径日志设置，可以看到自己写的业务逻辑、控制器、服务类的运行情况 --&gt;
+    &lt;logger name="com.jkweilai" level="INFO"/&gt;
 
-    <!-- 全局日志级别为：全局日志级别设为 WARN，所有日志同时输出到控制台和错误日志文件 -->
-    <root level="WARN">
-        <appender-ref ref="CONSOLE"/>
-        <appender-ref ref="ERROR_FILE"/>
-    </root>
-</configuration>
+    &lt;!-- 全局日志级别为：全局日志级别设为 WARN，所有日志同时输出到控制台和错误日志文件 --&gt;
+    &lt;root level="WARN"&gt;
+        &lt;appender-ref ref="CONSOLE"/&gt;
+        &lt;appender-ref ref="ERROR_FILE"/&gt;
+    &lt;/root&gt;
+&lt;/configuration&gt;
 ```
 
 **日志级别从低到高：**TRACE &lt; DEBUG &lt; INFO &lt; WARN &lt; ERROR（越低，信息越详细）
@@ -9000,18 +9050,18 @@ public class GlobalExceptionHandler extends HttpServlet {
 
 #### 配置全局异常处理器 web.xml
 ```xml
-<error-page>
-    <exception-type>java.lang.Throwable</exception-type>
-    <location>/error-handler</location>
-</error-page>
-<error-page>
-    <error-code>404</error-code>
-    <location>/error-handler</location>
-</error-page>
-<error-page>
-    <error-code>500</error-code>
-    <location>/error-handler</location>
-</error-page>
+&lt;error-page&gt;
+    &lt;exception-type&gt;java.lang.Throwable&lt;/exception-type&gt;
+    &lt;location&gt;/error-handler&lt;/location&gt;
+&lt;/error-page&gt;
+&lt;error-page&gt;
+    &lt;error-code&gt;404&lt;/error-code&gt;
+    &lt;location&gt;/error-handler&lt;/location&gt;
+&lt;/error-page&gt;
+&lt;error-page&gt;
+    &lt;error-code&gt;500&lt;/error-code&gt;
+    &lt;location&gt;/error-handler&lt;/location&gt;
+&lt;/error-page&gt;
 ```
 
 #### 项目异常处理的最佳实践
@@ -9517,7 +9567,7 @@ public class AccountServiceImpl implements AccountService {
             logger.debug("转出账户查询结果: {}", fromAct);
 
             // 2. 检查余额是否充足
-            if (fromAct.getBalance().compareTo(accountDTO.getAmount()) < 0) {
+            if (fromAct.getBalance().compareTo(accountDTO.getAmount()) &lt; 0) {
                 logger.warn("账户余额不足，转出账户: {}, 当前余额: {}, 转账金额: {}", accountDTO.getFromActNo(), fromAct.getBalance(), accountDTO.getAmount());
                 throw new BusinessException("BALANCE_NOT_ENOUGH", "余额不足");
             }
@@ -9701,7 +9751,7 @@ public class DbUtils {
     private static String url;
     private static String user;
     private static String password;
-    private static ThreadLocal<Connection> local = new ThreadLocal<>();
+    private static ThreadLocal&lt;Connection&gt; local = new ThreadLocal<>();
 
     static {
         // 读取属性资源文件
@@ -9798,7 +9848,7 @@ class ThreadLocalMap {
     Entry entry = null; // 用一个Entry来模拟Map
     
     static class Entry {
-        java.lang.ref.WeakReference<ThreadLocal> keyRef;  // 弱引用
+        java.lang.ref.WeakReference&lt;ThreadLocal&gt; keyRef;  // 弱引用
         Object value;  // 强引用
         
         Entry(ThreadLocal key, Object value) {
@@ -9903,6 +9953,8 @@ MVC（Model-View-Controller）是一种软件架构模式，它将应用程序�
 3. MVC的Model在三层架构中可能对应业务逻辑层+数据访问层
 
 # 关于路径的总结及作业
+![](/images/95f67f0f8154959b.jpeg)
+
 1. 前端发送请求的路径：以 `/`开始，添加项目名。
 2. `web.xml`中 `<url-pattern>` 配置的路径：以 `/` 开始，不添加项目名。
 3. `String realPath = application.getRealPath("/WEB-INF/web.xml");` 以 `/` 开始，不添加项目名
@@ -9952,6 +10004,8 @@ MVC（Model-View-Controller）是一种软件架构模式，它将应用程序�
 **另外，在这种环境下标准错误流通常也需要设置一下，不然在出现的异常中异常的描述信息是中文的话也会乱码，可以通过 **`**System.err.charset()**`**代码来查看标准错误流的字符编码方式，它应该也是 GBK。因此也需要在 **`**vm options**`**中进行配置：**`**-Dstderr.encoding=UTF-8**`
 
 # 附录：HTTP状态信息
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 1xx: 信息
 | **消息** | **描述** |
 | --- | --- |

@@ -2,6 +2,8 @@
 title: "16-Stream API"
 ---
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # Stream API的概述
 ## 什么是StreamAPI呢？
 从JDK1.8开始，Java语言引入了一个全新的流式Stream API，StreamAPI把真正的函数式编程风格运用到Java语言中，使用StreamAPI可以帮我们更方便地操作集合，允许开发人员在**不改变原始数据源的情况下**对集合进行操作，这使得代码更加简洁、易读和可维护。
@@ -29,13 +31,15 @@ Stream API：是跟集合相关的计算操作，强调的是计算。
 3. Stream上的操作属于延迟执行，只有等到用户真正需要结果的时候才会执行。
 4. Stream一旦执行了终止操作，则就不能再调用其它中间操作或终止操作了。
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # 创建 Stream的方式
 ## 通过Collection接口提供的方法
 通过Collection接口提供的stream()方法来创建Stream流。
 
 ```java
-List<String> list = Arrays.asList("aa", "bb", "cc");
-Stream<String> stream = list.stream();
+List&lt;String&gt; list = Arrays.asList("aa", "bb", "cc");
+Stream&lt;String&gt; stream = list.stream();
 ```
 
 ## 通过Arrays类提供的方法
@@ -43,7 +47,7 @@ Stream<String> stream = list.stream();
 
 ```java
 String[] arr1 = {"aa", "bb", "cc"};
-Stream<String> stream = Arrays.stream(arr1);
+Stream&lt;String&gt; stream = Arrays.stream(arr1);
 
 int[] arr2 = {11, 22, 33, 44};
 IntStream intStream = Arrays.stream(arr2);
@@ -63,8 +67,8 @@ DoubleStream doubleStream = Arrays.stream(arr4);
 通过Stream接口提供的of(T... values)静态方法来创建Stream流。
 
 ```java
-Stream<String> stringStream = Stream.of("aa", "bb", "cc");
-Stream<Integer> integerStream = Stream.of(11, 22, 33, 44);
+Stream&lt;String&gt; stringStream = Stream.of("aa", "bb", "cc");
+Stream&lt;Integer&gt; integerStream = Stream.of(11, 22, 33, 44);
 ```
 
 ## 顺序流和并行流的理解
@@ -80,12 +84,12 @@ Stream<Integer> integerStream = Stream.of(11, 22, 33, 44);
 
 ```java
 // 创建一个“顺序流”Stream对象
-Stream<String> stream = Stream.of("aa", "bb", "cc");
+Stream&lt;String&gt; stream = Stream.of("aa", "bb", "cc");
 // 验证：stream是否为并行流
 System.out.println(stream.isParallel());         // 输出：false
 // 将Stream对象转化为“并行流”
 // 注意：parallel()方法返回的就是“方法的调用者对象”
-Stream<String> parallelStream = stream.parallel();
+Stream&lt;String&gt; parallelStream = stream.parallel();
 System.out.println(stream == parallelStream);    // 输出：true
 // 验证：stream是否为并行流
 System.out.println(stream.isParallel());         // 输出：true
@@ -96,12 +100,14 @@ System.out.println(stream.isParallel());         // 输出：true
 【示例】使用parallelStream()方法获得一个并行流
 
 ```java
-List<String> list = Arrays.asList("aa", "bb", "cc");
+List&lt;String&gt; list = Arrays.asList("aa", "bb", "cc");
 // 创建一个“并行流”Stream对象
-Stream<String> stream = list.parallelStream();
+Stream&lt;String&gt; stream = list.parallelStream();
 // 验证：stream是否为并行流
 System.out.println(stream.isParallel()); // 输出：true
 ```
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # Stream API的中间操作
 中间操作属于惰式执行，直到执行终止操作才会真正的进行数据的计算，此处调用中间操作只会返回一个标记了该操作的新Stream对象，因此可以进行链式操作。
@@ -137,8 +143,8 @@ public class StudentData {
     /**
      * 获得一个存储Student对象的List集合
      */
-    public static List<Student> getStudentList() {
-        ArrayList<Student> list = new ArrayList<>();
+    public static List&lt;Student&gt; getStudentList() {
+        ArrayList&lt;Student&gt; list = new ArrayList<>();
         list.add(new Student("张三", 21, "男", "武汉"));
         list.add(new Student("李四", 18, "女", "重庆"));
         list.add(new Student("王五", 25, "女", "成都"));
@@ -158,10 +164,10 @@ public class StudentData {
 
 ```java
 // 需求：筛选出年龄大于20的学生对象
-Stream<Student> stream1 = StudentData.getStudentList().stream();
+Stream&lt;Student&gt; stream1 = StudentData.getStudentList().stream();
 stream1.filter(stu -> stu.getAge() > 20).forEach(System.out :: println);
 // 需求：筛选出字符串长度大于3的元素
-Stream<String> stream2 = Stream.of("hello", "too", "like", "jack");
+Stream&lt;String&gt; stream2 = Stream.of("hello", "too", "like", "jack");
 stream2.filter(str -> str.length() > 3).forEach(System.out :: println);
 ```
 
@@ -172,18 +178,18 @@ stream2.filter(str -> str.length() > 3).forEach(System.out :: println);
 
 ```java
 // 需求：把字符串中的字母全部转化为大写
-Stream<String> stream1 = Stream.of("hello", "too", "like", "jack");
+Stream&lt;String&gt; stream1 = Stream.of("hello", "too", "like", "jack");
 // stream1.map(str -> str.toUpperCase()).forEach(System.out :: println);
 stream1.map(String :: toUpperCase).forEach(System.out :: println);
 
 // 需求：获得集合中所有学生的名字
-Stream<Student> stream2 = StudentData.getStudentList().stream();
+Stream&lt;Student&gt; stream2 = StudentData.getStudentList().stream();
 // stream2.map(stu -> stu.getName()).forEach(System.out :: println);
 stream2.map(Student :: getName).forEach(System.out :: println);
 
 // 需求：获得集合中性别为男的学生名字
 // 思路：先筛选，后映射
-Stream<Student> stream3 = StudentData.getStudentList().stream();
+Stream&lt;Student&gt; stream3 = StudentData.getStudentList().stream();
 stream3.filter(stu -> stu.getSex().equals("男")).map(Student :: getName).forEach(System.out :: println);
 ```
 
@@ -193,12 +199,14 @@ stream3.filter(stu -> stu.getSex().equals("男")).map(Student :: getName).forEac
 
 ```java
 // 需求：将三个集合中的元素映射到同一个流中
-Stream<List<Integer>> stream4 = Stream.of(Arrays.asList(1, 2, 3), Arrays.asList(4, 5, 6), Arrays.asList(7, 8, 9));
+Stream&lt;List&lt;Integer&gt;> stream4 = Stream.of(Arrays.asList(1, 2, 3), Arrays.asList(4, 5, 6), Arrays.asList(7, 8, 9));
 stream4.flatMap(list -> list.stream()).forEach(System.out :: println);
 
 // 使用方法引用
 //stream4.flatMap(List::stream).forEach(System.out::println);
 ```
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 除重（distinct）
 除重（distinct），也就是除去重复的元素，底层使用了hashCode()和equals(Object obj)方法来判断元素是否相等。该操作使用了Stream接口提供的“Stream&lt;T&gt; distinct();”方法来实现。
@@ -258,8 +266,8 @@ StudentData.getStudentList().stream().map(Student :: getAge).sorted(Integer :: c
 【示例】将两个Stream合并为一个Stream。
 
 ```java
-Stream<String> stream1 = Stream.of("aa", "bb", "cc");
-Stream<String> stream2 = Stream.of("11", "22", "33");
+Stream&lt;String&gt; stream1 = Stream.of("aa", "bb", "cc");
+Stream&lt;String&gt; stream2 = Stream.of("11", "22", "33");
 Stream.concat(stream1, stream2).forEach(System.out :: println);
 ```
 
@@ -275,6 +283,8 @@ Stream.concat(stream1, stream2).forEach(System.out :: println);
 Stream.of(11, 22, 33, 44, 55, 66).skip(2).limit(3).forEach(System.out :: println);
 ```
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # Stream API的终止操作
 触发终止操作时才会真正执行中间操作，终止操作执行完毕会返回计算的结果，并且终止操作执行完毕那么操作的Stream就失效，也就是不能再执行中间操作或终止操作啦。
 
@@ -284,7 +294,7 @@ Stream.of(11, 22, 33, 44, 55, 66).skip(2).limit(3).forEach(System.out :: println
 【示例】遍历操作的案例
 
 ```java
-List<Student> list = StudentData.getStudentList();
+List&lt;Student&gt; list = StudentData.getStudentList();
 // 遍历所有的元素
 list.stream().forEach(System.out :: println);
 // 遍历学生年龄大于20的元素
@@ -304,7 +314,7 @@ list.stream().filter(stu -> stu.getAge() > 20).forEach(System.out :: println);
 【示例】匹配操作的案例
 
 ```java
-List<Student> list = StudentData.getStudentList();
+List&lt;Student&gt; list = StudentData.getStudentList();
 // 需求：判断学生名字是不是都为“王五”
 boolean all = list.stream().allMatch(stu -> stu.getName().equals("王五"));
 System.out.println("检查是否匹配所有的元素：" + all);
@@ -316,7 +326,7 @@ boolean none = list.stream().noneMatch(stu -> stu.getName().equals("王五"));
 System.out.println("检查是否一个元素都不匹配：" + none);
 
 // 需求：获得第一个学生
-Optional<Student> first = StudentData.getStudentList().stream().findFirst();
+Optional&lt;Student&gt; first = StudentData.getStudentList().stream().findFirst();
 // 直接取（有报异常的风险）
 Student stu = first.get();
 System.out.println(stu);
@@ -344,7 +354,7 @@ StudentData.getStudentList().stream().skip(3).findFirst().ifPresent(System.out::
 【示例】归约操作的案例
 
 ```java
-List<Integer> list = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9);
+List&lt;Integer&gt; list = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9);
 // 需求：获得集合中所有元素“相加”的结果
 // Integer sum = list.stream().reduce((x, y) -> x + y).get();
 Integer sum = list.stream().reduce(Integer :: sum).get();
@@ -374,7 +384,7 @@ reduce操作可以实现从一组元素中生成一个值，而max()、min()、c
 【示例】获得最大、最小和元素的个数
 
 ```java
-List<Student> list = StudentData.getStudentList();
+List&lt;Student&gt; list = StudentData.getStudentList();
 // 需求：获得元素的个数
 long count = StudentData.getStudentList().stream().count();
 System.out.println(count);
@@ -394,6 +404,8 @@ Integer minAge = list.stream().map(Student::getAge).min(Integer::compare).get();
 System.out.println(minAge);
 ```
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 收集（collect）
 收集（collect），可以说是内容最繁多、功能最丰富的部分了。从字面上去理解，就是把一个流收集起来，最终可以是收集成**一个值**也可以收集成**一个新的集合**。
 
@@ -405,17 +417,17 @@ System.out.println(minAge);
 【示例】演示toList、toSet和toMap的实现
 
 ```java
-List<String> stringList = Arrays.asList("I", "love", "you", "too");
+List&lt;String&gt; stringList = Arrays.asList("I", "love", "you", "too");
 // 需求：将Stream转化为List集合
-List<String> list = stringList.stream().collect(Collectors.toList());
+List&lt;String&gt; list = stringList.stream().collect(Collectors.toList());
 System.out.println(list);
 // 需求：将Stream转化为Set集合
-Set<String> set = stringList.stream().collect(Collectors.toSet());
+Set&lt;String&gt; set = stringList.stream().collect(Collectors.toSet());
 System.out.println(set);
 // 需求：将Stream转化为Map集合
 // 明确：每个元素以“:”来分割，左边的为key，右边的为value
-Stream<String> stream = Stream.of("张三:成都", "李四:武汉", "王五:重庆");
-Map<String, String> map = stream.collect(Collectors.toMap(str -> str.substring(0, str.indexOf(":")), str -> str.substring(str.indexOf(":") + 1)));
+Stream&lt;String&gt; stream = Stream.of("张三:成都", "李四:武汉", "王五:重庆");
+Map&lt;String, String&gt; map = stream.collect(Collectors.toMap(str -> str.substring(0, str.indexOf(":")), str -> str.substring(str.indexOf(":") + 1)));
 map.forEach((k, v) -> System.out.println("key：" + k + "，value：" + v));
 ```
 
@@ -424,26 +436,26 @@ map.forEach((k, v) -> System.out.println("key：" + k + "，value：" + v));
 【示例】演示toCollection的实现
 
 ```java
-List<String> list = Arrays.asList("I", "love", "you", "too");
+List&lt;String&gt; list = Arrays.asList("I", "love", "you", "too");
 // 需求：将Stream转化为ArrayList集合
-ArrayList<String> arrayList = list.stream().collect(Collectors.toCollection(ArrayList::new));
+ArrayList&lt;String&gt; arrayList = list.stream().collect(Collectors.toCollection(ArrayList::new));
 System.out.println(arrayList);
 // 需求：将Stream转化为LinkedList集合
-LinkedList<String> linkedList = list.stream().collect(Collectors.toCollection(LinkedList::new));
+LinkedList&lt;String&gt; linkedList = list.stream().collect(Collectors.toCollection(LinkedList::new));
 System.out.println(linkedList);
 // 需求：将Stream转化为HashSet集合
-HashSet<String> hashSet = list.stream().collect(Collectors.toCollection(HashSet::new));
+HashSet&lt;String&gt; hashSet = list.stream().collect(Collectors.toCollection(HashSet::new));
 System.out.println(hashSet);
 // 需求：将Stream转化为TreeSet集合
-TreeSet<String> treeSet = list.stream().collect(Collectors.toCollection(TreeSet::new));
+TreeSet&lt;String&gt; treeSet = list.stream().collect(Collectors.toCollection(TreeSet::new));
 System.out.println(treeSet);
 ```
 
 【示例】获得年龄大于20岁的女同学，然后返回按照年龄进行升序排序后的List集合
 
 ```java
-List<Student> list = StudentData.getStudentList();
-ArrayList<Student> arrayList =
+List&lt;Student&gt; list = StudentData.getStudentList();
+ArrayList&lt;Student&gt; arrayList =
  list.stream().filter(stu -> stu.getAge() > 18). // 过滤年龄小于等于18的学生
  filter(stu -> stu.getSex().equals("女")). // 过滤男性学生
  sorted(Comparator.comparing(Student::getAge)). // 按照年龄执行升序排序
@@ -458,7 +470,7 @@ arrayList.forEach(System.out :: println);
 【示例】将Stream中计算的数据转化为数组
 
 ```java
-List<String> list = Arrays.asList("aa", "bb", "cc", "dd");
+List&lt;String&gt; list = Arrays.asList("aa", "bb", "cc", "dd");
 // 需求：将Stream转化为数组
 Object[] array = list.stream().toArray();
 System.out.println(Arrays.toString(array));
@@ -466,6 +478,8 @@ System.out.println(Arrays.toString(array));
 String[] stringArray = list.stream().toArray(String[]::new);
 System.out.println(Arrays.toString(stringArray));
 ```
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ### 统计（count/averaging）
 Collectors提供了一系列用于数据统计的静态方法：
@@ -479,7 +493,7 @@ Collectors提供了一系列用于数据统计的静态方法：
 【示例】对学生的年龄进行统计
 
 ```java
-List<Student> list = StudentData.getStudentList();
+List&lt;Student&gt; list = StudentData.getStudentList();
 // 需求：获得元素的个数
 Long count = list.stream().collect(Collectors.counting());
 System.out.println(count);
@@ -505,9 +519,9 @@ System.out.println(collect);
 【示例】按照学生性别分为两个Map集合
 
 ```java
-List<Student> list = StudentData.getStudentList();
+List&lt;Student&gt; list = StudentData.getStudentList();
 // 需求：按照学生性别进行分组
-Map<String, List<Student>> map = list.stream().collect(Collectors.groupingBy(Student::getSex));
+Map&lt;String, List&lt;Student&gt;> map = list.stream().collect(Collectors.groupingBy(Student::getSex));
 map.forEach((k, v) -> System.out.println("key：" + k + "，value：" + v));
 ```
 
@@ -517,7 +531,7 @@ map.forEach((k, v) -> System.out.println("key：" + k + "，value：" + v));
 【示例】获得所有学生的名字拼接成一个字符串
 
 ```java
-List<Student> list = StudentData.getStudentList();
+List&lt;Student&gt; list = StudentData.getStudentList();
 // 需求：将所有学生的姓名连接成一个字符串，每个名字之间以“,”连接
 String allName = list.stream().map(Student::getName).collect(Collectors.joining(", "));
 System.out.println(allName);

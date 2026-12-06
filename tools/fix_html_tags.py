@@ -28,6 +28,11 @@ def escape_inline_html(text: str) -> str:
     text = re.sub(r']]>', ']]&gt;', text)
     text = re.sub(r'<!--', '&lt;!--', text)
     text = re.sub(r'-->', '--&gt;', text)
+    # 处理 XML 声明 <?xml ... ?> 和 PHP 风格 <?php ... ?> 等
+    text = re.sub(r'<\?(\w+)', '&lt;?\\1', text)
+    text = re.sub(r'\?>', '?&gt;', text)
+    # 处理 <!DOCTYPE ...> 声明
+    text = re.sub(r'<!DOCTYPE', '&lt;!DOCTYPE', text, flags=re.IGNORECASE)
 
     # 匹配 <word...> 或 </word...>，word 是字母/中文/下划线开头
     def repl_open(m):
@@ -53,6 +58,24 @@ def process_md(text: str) -> str:
             out.append(line)
             continue
         if in_block:
+            # 代码块内：转义会触发 Vue SFC 编译器报错的特殊序列
+            # VitePress 在 markdown-it 渲染前就把整个 md 当 Vue SFC 解析，
+            # 所以代码块内的 <tag> 也会被当 HTML 标签，必须转义
+            # <?xml ... ?> 等 XML/PHP 处理指令
+            line = re.sub(r'<\?(\w+)', '&lt;?\\1', line)
+            line = line.replace('?>', '?&gt;')
+            # <!DOCTYPE 声明
+            line = re.sub(r'<!DOCTYPE', '&lt;!DOCTYPE', line, flags=re.IGNORECASE)
+            # <!-- 注释 -->
+            line = line.replace('<!--', '&lt;!--')
+            line = line.replace('-->', '--&gt;')
+            # <![CDATA[ ]]>
+            line = line.replace('<![CDATA[', '&lt;![CDATA[')
+            line = line.replace(']]>', ']]&gt;')
+            # <word...> 形式的尖括号（Java 泛型 <String>、XML 标签 <mapper>、比较 < n 等）
+            line = re.sub(r'<(/?)([\w\u4e00-\u9fff]+[^<>]*?)>', '&lt;\\1\\2&gt;', line)
+            # 裸 < 后跟字母（如 O(1) < O(n)）
+            line = re.sub(r'<(?=\s*[A-Za-z\d(])', '&lt;', line)
             out.append(line)
             continue
         # 代码块外：保护行内代码 `xxx`，其他部分转义

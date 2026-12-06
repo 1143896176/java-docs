@@ -3,6 +3,8 @@ title: "Vue3"
 ---
 
 # Vue3 简介
+![](/images/95f67f0f8154959b.jpeg)
+
 1. Vue 3 是当前最新的主要版本，是一个用于构建用户界面的**渐进式 JavaScript 框架（****你可以从简单的页面交互开始，按需逐步引入更复杂的特性和工具，最终构建完整的现代化应用****）**，由**尤雨溪（Evan You）**和团队开发。
 2. 2020 年 9 月 18 日 Vue.js 正式发布 3.0 版本，代号 One Piece 海贼王。
 3. 经历了 4800+次提交、40+个 RFC（"提案请求"，用于讨论 Vue 3 新特性或重大变更的设计文档）、600+次 PR（"代码合并请求"）、300+贡献者。
@@ -57,6 +59,8 @@ title: "Vue3"
 Vue 3 在性能、开发体验和扩展性上大幅提升，尤其适合复杂应用和 TypeScript 项目，同时保持低学习曲线的传统优势。对于新项目，建议直接使用 Vue 3；旧项目可评估迁移成本逐步升级。
 
 # 创建 Vue3 工程
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 基于 vue-cli 创建
 vue-cli 是脚手架，底层基于 webpack 实现。这种方式已经不再推荐，如果你硬要按照这种方式创建工程，可以按照以下步骤操作：
 
@@ -113,6 +117,8 @@ npm run serve
 终止服务的话：ctrl + c。
 
 ## 基于 vite 创建【官方推荐】
+![](/images/95f67f0f8154959b.jpeg)
+
 ### 了解 vite
 + **vite** 是新一代前端构建工具（尤雨溪写的），官网地址：[https://vitejs.cn](https://vitejs.cn)
 + **webpack 和 vite 都是构建工具**，什么是构建工具？将开发者编写的源代码和资源，经过转换、打包、优化等处理，最终生成生产环境可部署的高效、兼容的静态文件。
@@ -208,6 +214,8 @@ npm run build
 **最常用的**：`src/App.vue`（写页面）、`src/main.ts`（入口逻辑）、`vite.config.ts`（配置构建）
 
 ## VS Code 安装 Vue 插件
+![](/images/95f67f0f8154959b.jpeg)
+
 ### 安装 Vue.volar 插件
 使用 VS Code 打开 Vue3 项目后，右下角会自动有提示，请安装该扩展：
 
@@ -233,25 +241,27 @@ npm run build
 ![](/images/0a38d2bc3839cc8b.png)
 
 # 第一个 vue 程序
+![](/images/95f67f0f8154959b.jpeg)
+
 将以上自动生成的 Vue3 工程中的 src 目录下的全部内容删除。开始写代码。
 
 ## 第一步：分析入口
 入口程序如下：
 
 ```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + Vue + TS</title>
-  </head>
-  <body>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;link rel="icon" type="image/svg+xml" href="/vite.svg" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+    &lt;title&gt;Vite + Vue + TS&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
     
-    <script type="module" src="/src/main.ts"></script>
-  </body>
-</html>
+    &lt;script type="module" src="/src/main.ts"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
 ```
 
 可以看到入口 `index.html`的 `body`标签中有两个比较重要东西：
@@ -287,7 +297,7 @@ createApp(App).mount('#app');
 **找到 **`**env.d.ts**`**文件，添加如下配置：**
 
 ```typescript
-/// <reference types="vite/client" />
+/// &lt;reference types="vite/client" /&gt;
 declare module '*.vue' {
   import type { DefineComponent } from 'vue'
   const component: DefineComponent<{}, {}, any>
@@ -299,27 +309,27 @@ declare module '*.vue' {
 在 `src`目录下新建 `App.vue`文件，编写以下代码：
 
 ```vue
-<!-- 视图模板 -->
-<template>
-    <!-- html：组件结构 -->
+&lt;!-- 视图模板 --&gt;
+&lt;template&gt;
+    &lt;!-- html：组件结构 --&gt;
     
-        <h1>hello vue3!</h1>
+        &lt;h1&gt;hello vue3!&lt;/h1&gt;
     
-</template>
+&lt;/template&gt;
 
-<!-- 组件逻辑 -->
-<script>
+&lt;!-- 组件逻辑 --&gt;
+&lt;script&gt;
     // Vue2的语法：
     // 对外暴露组件，这种导出方式为：默认导出
     // 默认导出后，在main.ts中的import App from './App.vue';就是用来导入它的。
     export default {
         name: 'MyApp'  // 这个name主要用于在开发者工具（DevTools）显示组件的节点名称（方便调试）。
     }
-</script>
+&lt;/script&gt;
 
-<!-- 组件样式 -->
-<!-- scoped表示该样式为局部样式，只对当前组件有效，如果省略表示全局样式 -->
-<style scoped>
+&lt;!-- 组件样式 --&gt;
+&lt;!-- scoped表示该样式为局部样式，只对当前组件有效，如果省略表示全局样式 --&gt;
+&lt;style scoped&gt;
     /* css：组件样式 */
     .hello {
         /* 设置背景颜色为浅灰色 (#b5f0ee) */
@@ -331,7 +341,7 @@ declare module '*.vue' {
         /* 定义内边距为15px */
         padding: 15px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 ## 第四步：启动服务器测试
@@ -344,6 +354,8 @@ npm run dev
 ![](/images/de9b0c8e4c909680.png)
 
 # 安装 Vue.js devtools
+![](/images/95f67f0f8154959b.jpeg)
+
 Vue.js Devtools 是 Vue.js 官方提供的浏览器开发者工具插件，用于调试和优化 Vue.js 应用程序。它帮助开发者更直观地查看、分析和修改 Vue 组件的状态、事件、路由和性能。
 
 **注意哦：最新版的 Vite+create-vue 脚手架创建的 Vue 项目自带 **`**DevTools**`**，无需额外安装了。**
@@ -380,6 +392,8 @@ Vue.js Devtools 是 Vue.js 官方提供的浏览器开发者工具插件，用�
 ![](/images/00a161078a798a1e.png)
 
 # setup 函数
+![](/images/95f67f0f8154959b.jpeg)
+
 setup 是 Vue3 **组合式 API** 的**核心入口函数（几乎所有组合式的 API 都是要写在这个 setup 函数中的）**，它在组件初始化时最先执行，集中**管理当前组件中的逻辑（状态、方法、生命周期等）**，并返回**视图模板**可访问的内容。（这里的模板是指 `<template>`标签）
 
 ## 基本用法
@@ -391,17 +405,17 @@ setup 是 Vue3 **组合式 API** 的**核心入口函数（几乎所有组合式
 在 src 目录下新建 components 目录，用来存储子组件。在 components 目录下新建 Person.vue 文件。代码如下：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <!-- 插值语法：{{}} -->
-        <h2>姓名：{{name}}</h2>
-        <!-- 绑定事件 -->
-        <button @click="showTel">查看联系方式</button>
+        &lt;!-- 插值语法：{{}} --&gt;
+        &lt;h2&gt;姓名：{{name}}&lt;/h2&gt;
+        &lt;!-- 绑定事件 --&gt;
+        &lt;button @click="showTel"&gt;查看联系方式&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<!-- 编写TypeScript代码，需要在script标签中添加 lang='ts' -->
-<script lang="ts">
+&lt;!-- 编写TypeScript代码，需要在script标签中添加 lang='ts' --&gt;
+&lt;script lang="ts"&gt;
     export default {
         name: 'Person',
 
@@ -423,16 +437,16 @@ setup 是 Vue3 **组合式 API** 的**核心入口函数（几乎所有组合式
             return {name, showTel};
         }
     }
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     .person {
         background-color: skyblue;
         box-shadow: 0 0 15px;
         border-radius: 15px;
         padding: 15px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 知识点总结：
@@ -444,24 +458,24 @@ setup 是 Vue3 **组合式 API** 的**核心入口函数（几乎所有组合式
 
 ### 第二步：编写 App.vue
 ```vue
-<template>
+&lt;template&gt;
     
-        <h1>hello vue3!</h1>
-        <!-- 第三步：使用Person组件 -->
+        &lt;h1&gt;hello vue3!&lt;/h1&gt;
+        &lt;!-- 第三步：使用Person组件 --&gt;
         
     
-</template>
+&lt;/template&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     .hello {
         background-color: #b5f0ee; 
         box-shadow: 0 0 15px;
         border-radius: 15px;
         padding: 15px;
     }
-</style>
+&lt;/style&gt;
 
-<script lang="ts">
+&lt;script lang="ts"&gt;
 
     // 第一步：导入 Person 组件
     import Person from './components/Person.vue';
@@ -472,7 +486,7 @@ setup 是 Vue3 **组合式 API** 的**核心入口函数（几乎所有组合式
         components: {Person} // {Person: Person}的缩写
     }
 
-</script>
+&lt;/script&gt;
 ```
 
 知识点总结：
@@ -529,22 +543,22 @@ return () => '箭头函数渲染内容';
 语法糖指的是简写形式：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>姓名：{{name}}</h2>
-        <button @click="showTel">查看联系方式</button>
+        &lt;h2&gt;姓名：{{name}}&lt;/h2&gt;
+        &lt;button @click="showTel"&gt;查看联系方式&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<!-- 这个script只负责导出当前组件 -->
-<script lang="ts">
+&lt;!-- 这个script只负责导出当前组件 --&gt;
+&lt;script lang="ts"&gt;
     export default {
         name: 'Person' // 这个名字设置devtools中显示的组件节点名字。
     }
-</script>
+&lt;/script&gt;
 
-<!-- 这个script专门编写setup函数中的代码 -->
-<script lang="ts" setup>
+&lt;!-- 这个script专门编写setup函数中的代码 --&gt;
+&lt;script lang="ts" setup&gt;
     // 数据
     let name = '张三';
     let tel = '13000000000';
@@ -553,16 +567,16 @@ return () => '箭头函数渲染内容';
         alert(`手机号：${tel}`);
     }
     // 最终这些数据和方法会自动暴露给模板
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     .person {
         background-color: skyblue;
         box-shadow: 0 0 15px;
         border-radius: 15px;
         padding: 15px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -606,29 +620,29 @@ export default defineConfig({
 两个 `script`就可以合并为一个了，代码如下：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>姓名：{{name}}</h2>
-        <button @click="showTel">查看联系方式</button>
+        &lt;h2&gt;姓名：{{name}}&lt;/h2&gt;
+        &lt;button @click="showTel"&gt;查看联系方式&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="PersonInfo">
+&lt;script lang="ts" setup name="PersonInfo"&gt;
     let name = '张三';
     let tel = '13000000000';
     function showTel() {
         alert(`手机号：${tel}`);
     }
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     .person {
         background-color: skyblue;
         box-shadow: 0 0 15px;
         border-radius: 15px;
         padding: 15px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 查看 `devtools`：
@@ -639,7 +653,7 @@ export default defineConfig({
 在 Vue3 中如果使用了 setup 语法糖，import 的组件会自动注册，不需要再编写注册的代码，之前 App.vue 代码是这样写的：
 
 ```vue
-<script>
+&lt;script&gt;
     import Person from './components/Person.vue';
 
     export default {
@@ -649,15 +663,15 @@ export default defineConfig({
             Person
         }
     }
-</script>
+&lt;/script&gt;
 ```
 
 可以简写为：**使用 setup 语法糖后，不需要手动注册。**
 
 ```vue
-<script lang="ts" setup name="MyApp">
+&lt;script lang="ts" setup name="MyApp"&gt;
     import Person from './components/Person.vue';
-</script>
+&lt;/script&gt;
 ```
 
 ## 配置代码模板
@@ -666,14 +680,14 @@ export default defineConfig({
 要达到的效果：在 VS Code 中输入 vue3 的时候，自动生成以下代码：
 
 ```vue
-<template>
-</template>
+&lt;template&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup>
-</script>
+&lt;script lang='ts' setup&gt;
+&lt;/script&gt;
 
-<style scoped>
-</style>
+&lt;style scoped&gt;
+&lt;/style&gt;
 ```
 
 
@@ -691,16 +705,16 @@ export default defineConfig({
   "Vue 3 Component": {
     "prefix": "vue3",
     "body": [
-      "<template>",
-      "</template>",
+      "&lt;template&gt;",
+      "&lt;/template&gt;",
       "",
-      "<script lang='ts' setup>",
-      "</script>",
+      "&lt;script lang='ts' setup&gt;",
+      "&lt;/script&gt;",
       "",
-      "<style scoped>",
-      "</style>"
+      "&lt;style scoped&gt;",
+      "&lt;/style&gt;"
     ],
-    "description": "Generate a Vue 3 single-file component with <script setup>"
+    "description": "Generate a Vue 3 single-file component with &lt;script setup&gt;"
   }
 }
 ```
@@ -710,6 +724,8 @@ export default defineConfig({
 这样，你只要在 `**Xxx.vue**`文件中输入`**vue3**`回车，然后就会自动生成代码片段了。
 
 # 响应式数据
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 什么是响应式数据
 `setup`中的数据只要一有修改，模板中使用到数据的位置自动修改，这就是响应式。
 
@@ -745,18 +761,18 @@ export default defineConfig({
 实现基本类型数据响应式效果的代码如下：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <!-- 这里不需要加.value，因为底层会自动.value -->
-        <h2>姓名：{{name}}</h2>
-        <h2>年龄：{{age}}</h2>
-        <button @click="changeName">修改名字</button>
-        <button @click="changeAge">修改年龄</button>
-        <button @click="showTel">查看联系方式</button>
+        &lt;!-- 这里不需要加.value，因为底层会自动.value --&gt;
+        &lt;h2&gt;姓名：{{name}}&lt;/h2&gt;
+        &lt;h2&gt;年龄：{{age}}&lt;/h2&gt;
+        &lt;button @click="changeName"&gt;修改名字&lt;/button&gt;
+        &lt;button @click="changeAge"&gt;修改年龄&lt;/button&gt;
+        &lt;button @click="showTel"&gt;查看联系方式&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang="ts" name="PersonInfo" setup>
+&lt;script lang="ts" name="PersonInfo" setup&gt;
     import { ref, type Ref } from 'vue';
 
     let name: Ref = ref('张三');
@@ -773,9 +789,9 @@ export default defineConfig({
     function showTel(){
         alert(`手机号：${tel}`);
     }
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     .person {
         background-color: skyblue;
         box-shadow: 0 0 15px;
@@ -785,7 +801,7 @@ export default defineConfig({
     button {
         margin: 0 5px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -810,16 +826,16 @@ export default defineConfig({
 和 `ref`实现方式差不多，需要实现对象类型数据响应式的，直接使用 `reactive`将对象包裹即可，代码如下：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>姓名：{{person.name}}</h2>
-        <h2>年龄：{{person.age}}</h2>
-        <button @click="changeName">修改名字</button>
-        <button @click="changeAge">修改年龄</button>
+        &lt;h2&gt;姓名：{{person.name}}&lt;/h2&gt;
+        &lt;h2&gt;年龄：{{person.age}}&lt;/h2&gt;
+        &lt;button @click="changeName"&gt;修改名字&lt;/button&gt;
+        &lt;button @click="changeAge"&gt;修改年龄&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang="ts" name="PersonInfo" setup>
+&lt;script lang="ts" name="PersonInfo" setup&gt;
     // 导入reactive函数
     import { reactive } from 'vue';
 
@@ -835,9 +851,9 @@ export default defineConfig({
         person.age += 1;
     }
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     .person {
         background-color: skyblue;
         box-shadow: 0 0 15px;
@@ -847,7 +863,7 @@ export default defineConfig({
     button {
         margin: 0 5px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -863,14 +879,14 @@ export default defineConfig({
 编写以下代码，测试一下深层次的属性是否支持响应式：
 
 ```vue
-<template>
+&lt;template&gt;
     
         {{obj.a.b.c}}
-        <button @click="changeValue">修改</button>
+        &lt;button @click="changeValue"&gt;修改&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="PersonInfo">
+&lt;script lang='ts' setup name="PersonInfo"&gt;
     import { reactive } from 'vue';
 
     let obj = reactive({
@@ -885,7 +901,7 @@ export default defineConfig({
     const changeValue = () =>{
         obj.a.b.c = 200;
     }
-</script>
+&lt;/script&gt;
 ```
 
 通过测试可以看到，响应式对象的深层次属性也是支持响应式的。
@@ -901,11 +917,11 @@ export default defineConfig({
 `v-bind` 的基本语法是将属性名前面加上 `**v-bind:**` 或简写为 `**:**`
 
 ```vue
-<!-- 完整语法 -->
-<img v-bind:src="imageSrc">
+&lt;!-- 完整语法 --&gt;
+&lt;img v-bind:src="imageSrc"&gt;
 
-<!-- 简写语法 -->
-<img :src="imageSrc">
+&lt;!-- 简写语法 --&gt;
+&lt;img :src="imageSrc"&gt;
 ```
 
 在这个例子中，`src` 属性会被绑定到 Vue 实例的 `imageSrc` 数据属性上。
@@ -914,23 +930,23 @@ export default defineConfig({
 
 ### 绑定字符串
 ```vue
-<template>
+&lt;template&gt;
   [点击这里](url)
-</template>
-<script lang="ts" setup name="PersonInfo">
+&lt;/template&gt;
+&lt;script lang="ts" setup name="PersonInfo"&gt;
   const url = "https://vuejs.org";
-</script>
+&lt;/script&gt;
 ```
 
 ### 绑定布尔值
 ```vue
-<template>
-  <button :disabled="isButtonDisabled">提交</button>
-</template>
+&lt;template&gt;
+  &lt;button :disabled="isButtonDisabled"&gt;提交&lt;/button&gt;
+&lt;/template&gt;
 
-<script lang="ts" setup name="PersonInfo">
+&lt;script lang="ts" setup name="PersonInfo"&gt;
   const isButtonDisabled = true;
-</script>
+&lt;/script&gt;
 ```
 
 如果变量值是 `null`或 `undefined`时，该属性不会渲染。不渲染的意思是：**这个属性不存在**。
@@ -947,32 +963,32 @@ export default defineConfig({
     1. **渲染结果是：**`**abc="active,text-danger"**`**，一般这种用法意义不大。**
 
 ```vue
-<template>
-    <!-- v-bind允许绑定一个数组 -->
+&lt;template&gt;
+    &lt;!-- v-bind允许绑定一个数组 --&gt;
     
         这是一个带有动态类名的div元素
     
-    <!-- 请认真阅读以下注释信息： -->
-    <!-- 以上代码如果变量activeClass和errorClass都有值的情况下，最终渲染结果如下 -->
-    <!--
+    &lt;!-- 请认真阅读以下注释信息： --&gt;
+    &lt;!-- 以上代码如果变量activeClass和errorClass都有值的情况下，最终渲染结果如下 --&gt;
+    &lt;!--
     
         这是一个带有动态类名的div元素
     
-    -->
-    <!-- 以上代码如果变量activeClass有值，errorClass是空字符串的情况下，最终渲染结果如下 -->
-    <!--
+    --&gt;
+    &lt;!-- 以上代码如果变量activeClass有值，errorClass是空字符串的情况下，最终渲染结果如下 --&gt;
+    &lt;!--
     
         这是一个带有动态类名的div元素
     
-    -->
-</template>
+    --&gt;
+&lt;/template&gt;
 
-<script lang="ts" setup name="PersonInfo">
+&lt;script lang="ts" setup name="PersonInfo"&gt;
     const activeClass = 'active';
     const errorClass = 'text-danger';
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     /* 基础样式 */
     div {
         padding: 20px;
@@ -992,7 +1008,7 @@ export default defineConfig({
         color: #f56c6c;
         font-weight: bold;
     }
-</style>
+&lt;/style&gt;
 ```
 
 ### 绑定对象
@@ -1002,32 +1018,32 @@ export default defineConfig({
 2. **如果 **`**isActive**`** 和 **`**hasError**`** 都是 true，则最终渲染结果：**`**class="active text-danger"**`
 
 ```vue
-<template>
-    <!-- v-bind 允许绑定对象 -->
+&lt;template&gt;
+    &lt;!-- v-bind 允许绑定对象 --&gt;
     
         这是一个带有动态类名的div元素
     
-    <!-- 请详细阅读以下注释 -->
-    <!-- 当变量 isActive 和 hasError都是true时，以上代码的最终渲染效果如下 -->
-    <!-- 
+    &lt;!-- 请详细阅读以下注释 --&gt;
+    &lt;!-- 当变量 isActive 和 hasError都是true时，以上代码的最终渲染效果如下 --&gt;
+    &lt;!-- 
     
         这是一个带有动态类名的div元素
     
-    -->
-    <!-- 当变量 isActive是true，hasError是false时，以上代码的最终渲染效果如下 -->
-    <!-- 
+    --&gt;
+    &lt;!-- 当变量 isActive是true，hasError是false时，以上代码的最终渲染效果如下 --&gt;
+    &lt;!-- 
     
         这是一个带有动态类名的div元素
     
-    -->
-</template>
+    --&gt;
+&lt;/template&gt;
 
-<script lang="ts" setup name="PersonInfo">
+&lt;script lang="ts" setup name="PersonInfo"&gt;
     const isActive = true;
     const hasError = true;
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     /* 基础样式 */
     div {
         padding: 20px;
@@ -1048,20 +1064,20 @@ export default defineConfig({
         color: #f56c6c;
         font-weight: bold;
     }
-</style>
+&lt;/style&gt;
 ```
 
 ### 动态属性名
 在 Vue 3 中，你可以使用动态属性名：
 
 ```vue
-<template>
+&lt;template&gt;
     
-</template>
-<script lang="ts" setup name="PersonInfo">
+&lt;/template&gt;
+&lt;script lang="ts" setup name="PersonInfo"&gt;
     const attributeName = 'id';
     const value = 'main-content';
-</script>
+&lt;/script&gt;
 ```
 
 查看页面源码，会发现动态生成了属性名和值：
@@ -1072,19 +1088,19 @@ export default defineConfig({
 可以使用对象语法一次性绑定多个属性：
 
 ```vue
-<template>
+&lt;template&gt;
     
-    <!--或者这样写-->
+    &lt;!--或者这样写--&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="PersonInfo">
+&lt;script lang="ts" setup name="PersonInfo"&gt;
     const objectOfAttrs = {
         id: 'container',
         class: 'wrapper',
         'data-attribute': 'example'
     };
-</script>
+&lt;/script&gt;
 ```
 
 查看页面源码，会发现动态生成了属性名和值：
@@ -1093,28 +1109,28 @@ export default defineConfig({
 
 ### 实际应用示例
 ```vue
-<template>
+&lt;template&gt;
     
-        <!-- 绑定图片源 -->
-        <img :src="imagePath" :alt="imageDescription">
+        &lt;!-- 绑定图片源 --&gt;
+        &lt;img :src="imagePath" :alt="imageDescription"&gt;
 
-        <!-- 绑定样式 -->
+        &lt;!-- 绑定样式 --&gt;
         
             动态样式文本
         
 
-        <!-- 绑定表单值 -->
-        <input type="text" :value="inputValue">
+        &lt;!-- 绑定表单值 --&gt;
+        &lt;input type="text" :value="inputValue"&gt;
 
-        <!-- 绑定类名 -->
-        <button :class="{ 'btn-primary': isPrimary, 'btn-disabled': isDisabled }">
+        &lt;!-- 绑定类名 --&gt;
+        &lt;button :class="{ 'btn-primary': isPrimary, 'btn-disabled': isDisabled }"&gt;
             点击我
-        </button>
+        &lt;/button&gt;
 
     
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="PersonInfo">
+&lt;script lang="ts" setup name="PersonInfo"&gt;
     import { ref } from 'vue';
 
     const imagePath = '/vite.svg';
@@ -1125,9 +1141,9 @@ export default defineConfig({
     const inputValue = ref('jackson');
     const isPrimary = ref(true);
     const isDisabled = ref(false);
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     .btn-primary {
         background-color: #42b983;
         color: white;
@@ -1144,7 +1160,7 @@ export default defineConfig({
         opacity: 0.6;
         pointer-events: none;
     }
-</style>
+&lt;/style&gt;
 ```
 
 ### 关于静态资源存放
@@ -1162,25 +1178,22 @@ Vue 项目为我们准备了两个位置存放静态资源：
 **以上两个位置的静态资源的引入方式不同，代码如下：**
 
 ```typescript
-<script lang="ts" setup>
+&lt;script lang="ts" setup&gt;
     let imgPath = '/dog.png';
-</script>
+&lt;/script&gt;
 ```
 
 ```typescript
-<script lang="ts" setup>
+&lt;script lang="ts" setup&gt;
     
     // 以 @ 开头，自动从src目录下开始找。通用写法。
-    import dogImgPath from '@/assets/dog.png';
 
     let imgPath = dogImgPath;
 
     // 切记不能这样写：
-    // @/assets/dog.png 只是一个字符串，Vite 不会去解析字符串里的 @
     // 而 import 语句会被 Vite 在编译时处理，把 @ 转换成真实的文件路径，并返回处理后的最终 URL
-    // let imgPath = '@/assets/dog.png';
 
-</script>
+&lt;/script&gt;
 ```
 
 ## v-model 指令
@@ -1195,41 +1208,41 @@ Vue 项目为我们准备了两个位置存放静态资源：
 `v-bind`联合 `ref` 只支持单向，要想使用 `v-bind`完成双向数据绑定的效果，那就需要额外添加事件处理代码了：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <!-- @input 表示当发生input事件的时候执行：inputValue = ($event.target as HTMLInputElement).value -->
-        <!-- $event 表示当前发生的事件 -->
-        <!-- $event.target 表示当前发生事件的目标元素，as HTMLInputElement是TypeScript中的断言机制，断言类型之后可以解决编译报错问题 -->
-        <!--@input="inputValue = ($event.target as HTMLInputElement).value" 表示当发生input事件的时候，将文本框中value赋值给数据inputValue变量 -->
-        <input type="text" :value="inputValue" @input="inputValue = ($event.target as HTMLInputElement).value">
+        &lt;!-- @input 表示当发生input事件的时候执行：inputValue = ($event.target as HTMLInputElement).value --&gt;
+        &lt;!-- $event 表示当前发生的事件 --&gt;
+        &lt;!-- $event.target 表示当前发生事件的目标元素，as HTMLInputElement是TypeScript中的断言机制，断言类型之后可以解决编译报错问题 --&gt;
+        &lt;!--@input="inputValue = ($event.target as HTMLInputElement).value" 表示当发生input事件的时候，将文本框中value赋值给数据inputValue变量 --&gt;
+        &lt;input type="text" :value="inputValue" @input="inputValue = ($event.target as HTMLInputElement).value"&gt;
 
         您输入的用户名为：{{inputValue}}
     
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="PersonInfo">
+&lt;script lang="ts" setup name="PersonInfo"&gt;
     import { ref } from 'vue';
 
     const inputValue = ref('jackson');
-</script>
+&lt;/script&gt;
 ```
 
 ### 通过 v-model 实现双向数据绑定
 `v-model`指令自动就可以完成双向数据绑定，代码如下：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <input type="text" v-model="inputValue">
+        &lt;input type="text" v-model="inputValue"&gt;
         您输入的用户名为：{{inputValue}}
     
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="PersonInfo">
+&lt;script lang="ts" setup name="PersonInfo"&gt;
     import { ref } from 'vue';
 
     const inputValue = ref('jackson');
-</script>
+&lt;/script&gt;
 ```
 
 **注意：不是 **`**v-model:value**`**，而是 **`**v-model**`**。**
@@ -1240,24 +1253,24 @@ Vue 项目为我们准备了两个位置存放静态资源：
 
 ### 基本语法
 ```vue
-<template>
+&lt;template&gt;
     
-        <ul>
-            <li v-for="person in personList" :key="person.id">
+        &lt;ul&gt;
+            &lt;li v-for="person in personList" :key="person.id"&gt;
                 {{person.name}},{{person.age}}
-            </li>
-        </ul>
+            &lt;/li&gt;
+        &lt;/ul&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' name="PersonInfo" setup>
+&lt;script lang='ts' name="PersonInfo" setup&gt;
   
     let personList = [
         {id: '101', name: 'jack', age: 20},
         {id: '102', name: 'lucy', age: 30},
         {id: '103', name: 'tom', age: 25}
     ];
-</script>
+&lt;/script&gt;
 ```
 
 `**v-for**`** 的基本语法是**：`item in items`，其中：
@@ -1275,79 +1288,79 @@ Vue 项目为我们准备了两个位置存放静态资源：
 你还可以获取当前项的索引：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <ul>
-            <li v-for="(person, index) in personList" :key="person.id">
+        &lt;ul&gt;
+            &lt;li v-for="(person, index) in personList" :key="person.id"&gt;
                 {{index}},{{person.name}},{{person.age}}
-            </li>
-        </ul>
+            &lt;/li&gt;
+        &lt;/ul&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' name="PersonInfo" setup>
+&lt;script lang='ts' name="PersonInfo" setup&gt;
     let personList = [
         {id: '101', name: 'jack', age: 20},
         {id: '102', name: 'lucy', age: 30},
         {id: '103', name: 'tom', age: 25}
     ];
-</script>
+&lt;/script&gt;
 ```
 
 ### 遍历对象
 `v-for` 也可以用来遍历对象的属性：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <ul>
-            <li v-for="(propertyValue, propertyName, index) in person" :key="propertyName">
+        &lt;ul&gt;
+            &lt;li v-for="(propertyValue, propertyName, index) in person" :key="propertyName"&gt;
                 {{propertyValue}},{{index}},{{propertyName}}
-            </li>
-        </ul>
+            &lt;/li&gt;
+        &lt;/ul&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' name="PersonInfo" setup>
+&lt;script lang='ts' name="PersonInfo" setup&gt;
     let person = {
         name: 'jackson',
         age: 20,
         tel: '13000232124'
     };
-</script>
+&lt;/script&gt;
 ```
 
 ### 使用范围值
 `v-for` 也可以接受整数，在这种情况下，它会把模板重复对应次数：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <ul>
-            <li v-for="n in 10" :key="n">
+        &lt;ul&gt;
+            &lt;li v-for="n in 10" :key="n"&gt;
                 {{n}}
-            </li>
-        </ul>
+            &lt;/li&gt;
+        &lt;/ul&gt;
     
-</template>
+&lt;/template&gt;
 ```
 
 ## reactive 实现数组响应式
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>购物清单</h2>
-        <ul>
-            <li v-for="(item, index) in shoppingList" :key="item.id">
+        &lt;h2&gt;购物清单&lt;/h2&gt;
+        &lt;ul&gt;
+            &lt;li v-for="(item, index) in shoppingList" :key="item.id"&gt;
                 {{ index + 1 }}. {{ item.name }} - 数量: {{ item.quantity }}
-                <button @click="removeItem(index)">删除</button>
-            </li>
-        </ul>
-        <button @click="changeFirstItemQuantity">将第一个商品的数量修改为5</button>
+                &lt;button @click="removeItem(index)"&gt;删除&lt;/button&gt;
+            &lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;button @click="changeFirstItemQuantity"&gt;将第一个商品的数量修改为5&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="PersonInfo">
+&lt;script lang="ts" setup name="PersonInfo"&gt;
     import { reactive } from 'vue'
 
     const shoppingList = reactive([
@@ -1363,7 +1376,7 @@ Vue 项目为我们准备了两个位置存放静态资源：
     const changeFirstItemQuantity = () => {
         shoppingList[0].quantity = 5;
     }
-</script>
+&lt;/script&gt;
 
 ```
 
@@ -1383,20 +1396,20 @@ Vue 能够检测到以下数组方法并触发视图更新：
 `ref`不仅可以实现基本类型数据的响应式，还可以实现对象类型数据的响应式，代码如下：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>购物清单</h2>
-        <ul>
-            <li v-for="(item, index) in shoppingList" :key="item.id">
+        &lt;h2&gt;购物清单&lt;/h2&gt;
+        &lt;ul&gt;
+            &lt;li v-for="(item, index) in shoppingList" :key="item.id"&gt;
                 {{ index + 1 }}. {{ item.name }} - 数量: {{ item.quantity }}
-                <button @click="removeItem(index)">删除</button>
-            </li>
-        </ul>
-        <button @click="changeFirstItemQuantity">将第一个商品的数量修改为5</button>
+                &lt;button @click="removeItem(index)"&gt;删除&lt;/button&gt;
+            &lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;button @click="changeFirstItemQuantity"&gt;将第一个商品的数量修改为5&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="PersonInfo">
+&lt;script lang="ts" setup name="PersonInfo"&gt;
     import { ref } from 'vue'
 
     const shoppingList = ref([
@@ -1413,7 +1426,7 @@ Vue 能够检测到以下数组方法并触发视图更新：
         // 取数组对象也需要 .value 才能取到
         shoppingList.value[0].quantity = 5;
     }
-</script>
+&lt;/script&gt;
 ```
 
 
@@ -1440,19 +1453,19 @@ Vue 能够检测到以下数组方法并触发视图更新：
 `reactive`重新分配一个新对象，会失去响应式。**ref 不存在这个问题，但重新指向一个全新的 ref，也会失去响应式，只修改 value 不会失去响应式。**
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <ul>
-            <li>姓名：{{person.name}}</li>
-            <li>年龄：{{person.age}}</li>
-        </ul>
-        <button @click="changeName">修改名字</button>
-        <button @click="changeAge">修改年龄</button>
-        <button @click="changePerson">修改用户信息</button>
+        &lt;ul&gt;
+            &lt;li&gt;姓名：{{person.name}}&lt;/li&gt;
+            &lt;li&gt;年龄：{{person.age}}&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;button @click="changeName"&gt;修改名字&lt;/button&gt;
+        &lt;button @click="changeAge"&gt;修改年龄&lt;/button&gt;
+        &lt;button @click="changePerson"&gt;修改用户信息&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup>
+&lt;script lang='ts' setup&gt;
     import { reactive } from 'vue';
 
     let person = reactive({name: 'jack', age: 20});
@@ -1481,7 +1494,7 @@ Vue 能够检测到以下数组方法并触发视图更新：
         Object.assign(person, {name: 'lucy', age: 18});
     }
 
-</script>
+&lt;/script&gt;
 ```
 
 注意：`**Object.assign(person, {name: 'lucy', age: 18});**`是把新对象的数据合并到老对象上，老对象还是那个老对象，没有变化，所以仍然具有响应式。
@@ -1491,19 +1504,19 @@ Vue 能够检测到以下数组方法并触发视图更新：
 `ref`不存在这个问题，我们来编写代码测试一下：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <ul>
-            <li>姓名：{{person.name}}</li>
-            <li>年龄：{{person.age}}</li>
-        </ul>
-        <button @click="changeName">修改名字</button>
-        <button @click="changeAge">修改年龄</button>
-        <button @click="changePerson">修改用户信息</button>
+        &lt;ul&gt;
+            &lt;li&gt;姓名：{{person.name}}&lt;/li&gt;
+            &lt;li&gt;年龄：{{person.age}}&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;button @click="changeName"&gt;修改名字&lt;/button&gt;
+        &lt;button @click="changeAge"&gt;修改年龄&lt;/button&gt;
+        &lt;button @click="changePerson"&gt;修改用户信息&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup>
+&lt;script lang='ts' setup&gt;
     import { ref } from 'vue';
 
     let person = ref({name: 'jack', age: 20});
@@ -1523,7 +1536,7 @@ Vue 能够检测到以下数组方法并触发视图更新：
         //person = ref({name: 'lucy', age: 18});
     }
 
-</script>
+&lt;/script&gt;
 ```
 
 
@@ -1561,16 +1574,16 @@ console.log(username, age);
 默认情况下，一个 reactive 对象解构之后，生成的每个变量不具备响应性，示例代码：
 
 ```vue
-<template>
-    <ul>
-        <li>姓名：{{name}}</li>
-        <li>年龄：{{age}}</li>
-    </ul>
-    <button @click="changeName">修改名字</button>
-    <button @click="changeAge">修改年龄</button>
-</template>
+&lt;template&gt;
+    &lt;ul&gt;
+        &lt;li&gt;姓名：{{name}}&lt;/li&gt;
+        &lt;li&gt;年龄：{{age}}&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;button @click="changeName"&gt;修改名字&lt;/button&gt;
+    &lt;button @click="changeAge"&gt;修改年龄&lt;/button&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name="PersonInfo">
+&lt;script lang='ts' setup name="PersonInfo"&gt;
     import { reactive } from 'vue';
 
     // 创建reactive响应式对象
@@ -1586,22 +1599,22 @@ console.log(username, age);
     const changeAge = () => {
         age++;
     }
-</script>
+&lt;/script&gt;
 ```
 
 使用 `toRefs`可以让其继续保持响应性，代码如下：
 
 ```vue
-<template>
-    <ul>
-        <li>姓名：{{name}}</li>
-        <li>年龄：{{age}}</li>
-    </ul>
-    <button @click="changeName">修改名字</button>
-    <button @click="changeAge">修改年龄</button>
-</template>
+&lt;template&gt;
+    &lt;ul&gt;
+        &lt;li&gt;姓名：{{name}}&lt;/li&gt;
+        &lt;li&gt;年龄：{{age}}&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;button @click="changeName"&gt;修改名字&lt;/button&gt;
+    &lt;button @click="changeAge"&gt;修改年龄&lt;/button&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name="PersonInfo">
+&lt;script lang='ts' setup name="PersonInfo"&gt;
     import { reactive, toRefs } from 'vue';
 
     // 创建reactive响应式对象
@@ -1617,7 +1630,7 @@ console.log(username, age);
     const changeAge = () => {
         age.value++;
     }
-</script>
+&lt;/script&gt;
 ```
 
 ### toRef
@@ -1626,14 +1639,14 @@ console.log(username, age);
 示例代码：
 
 ```vue
-<template>
-    <ul>
-        <li>年龄：{{age}}</li>
-    </ul>
-    <button @click="changeAge">修改年龄</button>
-</template>
+&lt;template&gt;
+    &lt;ul&gt;
+        &lt;li&gt;年龄：{{age}}&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;button @click="changeAge"&gt;修改年龄&lt;/button&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name="PersonInfo">
+&lt;script lang='ts' setup name="PersonInfo"&gt;
     import { reactive, toRef } from 'vue';
 
     // 创建reactive响应式对象
@@ -1645,25 +1658,27 @@ console.log(username, age);
     const changeAge = () => {
         age.value++;
     }
-</script>
+&lt;/script&gt;
 ```
 
 # 其它需要掌握的指令
+![](/images/95f67f0f8154959b.jpeg)
+
 ## `v-else`
 **作用**：必须紧跟在 `v-if` 或 `v-else-if` 之后，表示“否则”情况。  
 **示例**：  
 
 ```vue
-<template>
+&lt;template&gt;
   欢迎回来！
   请先登录
-</template>
+&lt;/template&gt;
 
-<script setup>
+&lt;script setup&gt;
     import { ref } from 'vue';
 
     const isLoggedIn = ref(false);
-</script>
+&lt;/script&gt;
 ```
 
 ## `v-else-if`
@@ -1671,17 +1686,17 @@ console.log(username, age);
 **示例**：  
 
 ```vue
-<template>
+&lt;template&gt;
   = 90">优秀
   = 60">及格
   不及格
-</template>
+&lt;/template&gt;
 
-<script setup>
+&lt;script setup&gt;
     import { ref } from 'vue';
 
     const score = ref(85);
-</script>
+&lt;/script&gt;
 ```
 
 ## `v-text`
@@ -1689,16 +1704,16 @@ console.log(username, age);
 **示例**：  
 
 ```vue
-<template>
+&lt;template&gt;
   
-  <!-- 等同于 {{ message }} -->
-</template>
+  &lt;!-- 等同于 {{ message }} --&gt;
+&lt;/template&gt;
 
-<script setup>
+&lt;script setup&gt;
     import { ref } from 'vue';
 
     const message = ref("Hello Vue 3!");
-</script>
+&lt;/script&gt;
 ```
 
 ## `v-html`
@@ -1706,15 +1721,15 @@ console.log(username, age);
 **示例**：  
 
 ```vue
-<template>
+&lt;template&gt;
   
-</template>
+&lt;/template&gt;
 
-<script setup>
+&lt;script setup&gt;
     import { ref } from 'vue';
 
     const rawHtml = ref('红色文字');
-</script>
+&lt;/script&gt;
 ```
 
 ## `v-pre`
@@ -1722,10 +1737,10 @@ console.log(username, age);
 **示例**：  
 
 ```vue
-<template>
+&lt;template&gt;
   {{ 这个内容不会被编译 }}
-  <!-- 渲染结果：{{ 这个内容不会被编译 }} -->
-</template>
+  &lt;!-- 渲染结果：{{ 这个内容不会被编译 }} --&gt;
+&lt;/template&gt;
 
 ```
 
@@ -1734,21 +1749,21 @@ console.log(username, age);
 **示例**：  
 
 ```vue
-<template>
+&lt;template&gt;
   {{ message }}
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup>
+&lt;script lang="ts" setup&gt;
     import { ref } from 'vue';
 
     let message = ref("hello message!");
-</script>
+&lt;/script&gt;
 
-<style>
+&lt;style&gt;
     [v-cloak] {
         display: none;
     }
-</style>
+&lt;/style&gt;
 ```
 
 ## `v-once`
@@ -1756,16 +1771,16 @@ console.log(username, age);
 **示例**：  
 
 ```vue
-<template>
+&lt;template&gt;
   {{ staticMessage }}
-  <!-- 即使 staticMessage 变化，这里也不会更新 -->
-</template>
+  &lt;!-- 即使 staticMessage 变化，这里也不会更新 --&gt;
+&lt;/template&gt;
 
-<script setup>
+&lt;script setup&gt;
     import { ref } from 'vue';
 
     const staticMessage = ref("这段内容只渲染一次");
-</script>
+&lt;/script&gt;
 ```
 
 ## `v-memo`（Vue 3 新增）
@@ -1775,21 +1790,21 @@ console.log(username, age);
 **示例**：  
 
 ```vue
-<template>
-  <button @click="data++">其他组件更新 {{ data }}</button>
+&lt;template&gt;
+  &lt;button @click="data++"&gt;其他组件更新 {{ data }}&lt;/button&gt;
   
-  <!-- 没有 v-memo：每次点击按钮都会重新计算 -->
-  <!-- 
+  &lt;!-- 没有 v-memo：每次点击按钮都会重新计算 --&gt;
+  &lt;!-- 
     无缓存：{{ expensiveCalculation() }}
-   -->
+   --&gt;
   
-  <!-- 有 v-memo：点击按钮不会重新计算（因为依赖没变） -->
+  &lt;!-- 有 v-memo：点击按钮不会重新计算（因为依赖没变） --&gt;
   
     有缓存：{{ expensiveCalculation() }}
   
-</template>
+&lt;/template&gt;
 
-<script setup>
+&lt;script setup&gt;
   import { ref } from 'vue';
   
   // 依赖项
@@ -1803,7 +1818,7 @@ console.log(username, age);
     console.log("计算中...");
     return dependency1.value + dependency2.value;
   };
-</script>
+&lt;/script&gt;
 
 
 ```
@@ -1824,6 +1839,8 @@ console.log(username, age);
 这些指令在 Vue 3 开发中非常实用，合理使用可以提升代码性能和可读性。
 
 # 计算属性
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 基础示例
 我们要完成这样一个效果，大家思考一下，根据目前所学应该如何完成？
 
@@ -1834,21 +1851,21 @@ console.log(username, age);
 代码如下：
 
 ```vue
-<template>
-    姓：<input type="text" v-model="firstName">
+&lt;template&gt;
+    姓：&lt;input type="text" v-model="firstName"&gt;
 
-    名：<input type="text" v-model="lastName">
+    名：&lt;input type="text" v-model="lastName"&gt;
 
-    <!-- 插值语法中可以编写表达式： -->
+    &lt;!-- 插值语法中可以编写表达式： --&gt;
     全名：{{firstName.slice(0, 1).toUpperCase() + firstName.slice(1)}}-{{lastName}}
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="PersonInfo">
+&lt;script lang='ts' setup name="PersonInfo"&gt;
     import {ref } from 'vue';
 
     let firstName = ref('张');
     let lastName = ref('三');
-</script>
+&lt;/script&gt;
 ```
 
 
@@ -1865,7 +1882,7 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
 计算属性（只读）的语法格式：
 
 ```vue
-<script lang='ts' setup>
+&lt;script lang='ts' setup&gt;
   import {computed} from 'vue';
   
   let computedProperty = computed(()=>{
@@ -1873,7 +1890,7 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
     // 但如果计算属性关联的所有属性值都没有发生变化，计算属性的值会自动从缓存中获取。因此计算属性是支持缓存的。
     return 值; // 这个值就是计算属性的值。
   });
-</script>
+&lt;/script&gt;
 ```
 
 注意：计算属性返回的也是一个 Ref 响应式对象。
@@ -1883,17 +1900,17 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
 将之前的示例使用计算属性再实现一次：
 
 ```vue
-<template>
-    姓：<input type="text" v-model="firstName">
+&lt;template&gt;
+    姓：&lt;input type="text" v-model="firstName"&gt;
 
-    名：<input type="text" v-model="lastName">
+    名：&lt;input type="text" v-model="lastName"&gt;
 
     全名：{{fullName}}
-    <!-- 直接从缓存中取，不再执行计算过程。计算属性是支持缓存的。 -->
+    &lt;!-- 直接从缓存中取，不再执行计算过程。计算属性是支持缓存的。 --&gt;
     全名：{{fullName}}
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="PersonInfo">
+&lt;script lang='ts' setup name="PersonInfo"&gt;
     import {computed, ref} from 'vue';
 
     let firstName = ref('张');
@@ -1903,25 +1920,25 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
     let fullName = computed(() => {
         return firstName.value.slice(0, 1).toUpperCase() + firstName.value.slice(1) + '-' + lastName.value;
     });
-</script>
+&lt;/script&gt;
 ```
 
 ## 调用方法和计算属性的区别
 插值语法中也可以调用方法，采用调用方法的方式可以实现以上的功能吗？可以，代码如下：
 
 ```vue
-<template>
-    姓：<input type="text" v-model="firstName">
+&lt;template&gt;
+    姓：&lt;input type="text" v-model="firstName"&gt;
 
-    名：<input type="text" v-model="lastName">
-
-    全名：{{fullName()}}
+    名：&lt;input type="text" v-model="lastName"&gt;
 
     全名：{{fullName()}}
 
-</template>
+    全名：{{fullName()}}
 
-<script lang='ts' setup name="PersonInfo">
+&lt;/template&gt;
+
+&lt;script lang='ts' setup name="PersonInfo"&gt;
     import { ref } from 'vue';
 
     let firstName = ref('张');
@@ -1931,7 +1948,7 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
         console.log('fullName()方法执行了');
         return firstName.value.slice(0, 1).toUpperCase() + firstName.value.slice(1) + '-' + lastName.value;
     }
-</script>
+&lt;/script&gt;
 ```
 
 这种方式也可以完成效果，但是效率较低，只要 `{{fullName()}}`一次则调用一次，没有缓存的概念。
@@ -1940,17 +1957,17 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
 只读的计算属性是不可修改的，我们尝试修改一下，看看会报什么错？代码如下：
 
 ```vue
-<template>
-    姓：<input type="text" v-model="firstName">
+&lt;template&gt;
+    姓：&lt;input type="text" v-model="firstName"&gt;
 
-    名：<input type="text" v-model="lastName">
+    名：&lt;input type="text" v-model="lastName"&gt;
 
     全名：{{fullName}}
 
-    <button @click="changeFullName">将全名修改为jack-son</button>
-</template>
+    &lt;button @click="changeFullName"&gt;将全名修改为jack-son&lt;/button&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name="PersonInfo">
+&lt;script lang='ts' setup name="PersonInfo"&gt;
     import {computed, ref} from 'vue';
 
     let firstName = ref('张');
@@ -1965,7 +1982,7 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
     const changeFullName = () => {
         fullName.value = 'jack-son';
     };
-</script>
+&lt;/script&gt;
 ```
 
 报错信息如下：
@@ -1977,10 +1994,10 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
 **对于计算属性（可读可写）的语法格式：**
 
 ```vue
-<script lang='ts' setup>
+&lt;script lang='ts' setup&gt;
   import {type WritableComputedRef, computed} from 'vue';
   
-  let computedProperty: WritableComputedRef<string> = computed({
+  let computedProperty: WritableComputedRef&lt;string&gt; = computed({
     get(){
       // 当读取计算属性的值时，该方法会被调用。
       return 值;
@@ -1989,7 +2006,7 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
       // 当修改计算属性的值时，该方法会被调用。
     }
   });
-</script>
+&lt;/script&gt;
 ```
 
 
@@ -1997,18 +2014,18 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
 **如果你需要一个可读可写的计算属性，代码需要这样写：**
 
 ```vue
-<template>
-    姓：<input type="text" v-model="firstName">
+&lt;template&gt;
+    姓：&lt;input type="text" v-model="firstName"&gt;
 
-    名：<input type="text" v-model="lastName">
+    名：&lt;input type="text" v-model="lastName"&gt;
 
-    <!-- 这里会自动调用计算属性的 get() 方法 -->
+    &lt;!-- 这里会自动调用计算属性的 get() 方法 --&gt;
     全名：{{fullName}}
 
-    <button @click="changeFullName">将全名修改为Jack-son</button>
-</template>
+    &lt;button @click="changeFullName"&gt;将全名修改为Jack-son&lt;/button&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name="PersonInfo">
+&lt;script lang='ts' setup name="PersonInfo"&gt;
     import {computed, ref} from 'vue';
 
     let firstName = ref('张');
@@ -2032,7 +2049,7 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
         // 这里会自动调用计算属性的 set() 方法。并且将值传递给 set(val) 方法的val参数
         fullName.value = 'jack-son';
     };
-</script>
+&lt;/script&gt;
 ```
 
 
@@ -2043,6 +2060,8 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
 + **可读可写的计算属性：**`**computed({对象中写 get 和 set 方法})**`
 
 # watch 监视
+![](/images/95f67f0f8154959b.jpeg)
+
 **作用：监视数据的变化。**
 
 
@@ -2074,7 +2093,7 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
 语法格式：
 
 ```vue
-<script lang='ts' setup>
+&lt;script lang='ts' setup&gt;
     import { watch } from 'vue';
   
     // 只要被监视的对象中的数据发生变化，立即执行回调函数
@@ -2082,7 +2101,7 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
     watch(被监视的对象, (新值, 旧值)=>{
       // 监视后的逻辑
     }, {配置项});
-</script>
+&lt;/script&gt;
 ```
 
 
@@ -2090,14 +2109,14 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
 代码如下：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>count = {{ count }}</h2>
-        <button @click="addOne">计数器加1</button>
+        &lt;h2&gt;count = {{ count }}&lt;/h2&gt;
+        &lt;button @click="addOne"&gt;计数器加1&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup>
+&lt;script lang='ts' setup&gt;
     import { ref, watch } from 'vue';
 
     let count = ref(0);
@@ -2111,7 +2130,7 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
     watch(count, (newVal, oldVal)=>{
         console.log('计数器加1了', newVal, oldVal);
     });
-</script>
+&lt;/script&gt;
 ```
 
 
@@ -2119,14 +2138,14 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
 如何停止监视，请看代码：比如计数器达到 10 的时候停止监视。
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>count = {{ count }}</h2>
-        <button @click="addOne">计数器加1</button>
+        &lt;h2&gt;count = {{ count }}&lt;/h2&gt;
+        &lt;button @click="addOne"&gt;计数器加1&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup>
+&lt;script lang='ts' setup&gt;
     import { ref, watch } from 'vue';
 
     let count = ref(0);
@@ -2143,7 +2162,7 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
             stopWatch();
         }
     });
-</script>
+&lt;/script&gt;
 
 ```
 
@@ -2156,17 +2175,17 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
 当未开启深度监视时，监视的是对象的【地址值】。
 
 ```vue
-<template>
+&lt;template&gt;
     
         姓名：{{ person.name }}
         年龄：{{ person.age }}
-        <button @click="changeName">修改姓名</button>
-        <button @click="changeAge">修改年龄</button>
-        <button @click="changePerson">修改整个人</button>
+        &lt;button @click="changeName"&gt;修改姓名&lt;/button&gt;
+        &lt;button @click="changeAge"&gt;修改年龄&lt;/button&gt;
+        &lt;button @click="changePerson"&gt;修改整个人&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="PersonInfo">
+&lt;script lang='ts' setup name="PersonInfo"&gt;
     import {ref, watch} from 'vue';
 
     // 数据
@@ -2195,13 +2214,13 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
         console.log('person被修改了', newVal, oldVal);
     });
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     button {
         margin: 5px 0;
     }
-</style>
+&lt;/style&gt;
 ```
 
 通过以上代码的测试，只有点击  **修改整个人   **才会触发监视。未开启深度监视时，监视的是对象的【**地址值**】。
@@ -2212,17 +2231,17 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
 使用配置项 `deep: true`开启深度监视。代码如下：
 
 ```vue
-<template>
+&lt;template&gt;
     
         姓名：{{ person.name }}
         年龄：{{ person.age }}
-        <button @click="changeName">修改姓名</button>
-        <button @click="changeAge">修改年龄</button>
-        <button @click="changePerson">修改整个人</button>
+        &lt;button @click="changeName"&gt;修改姓名&lt;/button&gt;
+        &lt;button @click="changeAge"&gt;修改年龄&lt;/button&gt;
+        &lt;button @click="changePerson"&gt;修改整个人&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="PersonInfo">
+&lt;script lang='ts' setup name="PersonInfo"&gt;
     import {ref, watch} from 'vue';
 
     // 数据
@@ -2251,13 +2270,13 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
         console.log('person被修改了', newVal, oldVal);
     }, { deep: true});
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     button {
         margin: 5px 0;
     }
-</style>
+&lt;/style&gt;
 ```
 
 开启深度监视之后，对象地址不变的前提下，对象内部的数据发生变化时也会触发监视。运行结果如下：
@@ -2275,17 +2294,17 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
 **配置项 **`**immediate: true**`**开启之后，会开启立即监视，页面加载完毕立即监视一次。**
 
 ```vue
-<template>
+&lt;template&gt;
     
         姓名：{{ person.name }}
         年龄：{{ person.age }}
-        <button @click="changeName">修改姓名</button>
-        <button @click="changeAge">修改年龄</button>
-        <button @click="changePerson">修改整个人</button>
+        &lt;button @click="changeName"&gt;修改姓名&lt;/button&gt;
+        &lt;button @click="changeAge"&gt;修改年龄&lt;/button&gt;
+        &lt;button @click="changePerson"&gt;修改整个人&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="PersonInfo">
+&lt;script lang='ts' setup name="PersonInfo"&gt;
     import {ref, watch} from 'vue';
 
     // 数据
@@ -2314,13 +2333,13 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
         console.log('person被修改了', newVal, oldVal);
     }, { deep: true, immediate: true});
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     button {
         margin: 5px 0;
     }
-</style>
+&lt;/style&gt;
 ```
 
 执行结果如下：
@@ -2333,17 +2352,17 @@ reactive 只能定义对象类型的数据，不能定义基本类型的数据�
 **重点：监视 reactive 定义的对象数据时，默认开启深度监视，通过 **`**deep: false**`**可以将深度监视关闭。关闭深度监视后，对象的顶层属性仍然能监视到，非顶层属性无法监视到。如果你只需要监视对象的顶层属性，建议关闭深度监视，这样能够提高效率。**
 
 ```vue
-<template>
-    <h2>姓名：{{ person.name }}</h2>
-    <h2>年龄：{{ person.age }}</h2>
-    <h2>城市：{{ person.address.city }}</h2>
-    <button @click="changeName">修改姓名</button>
-    <button @click="changeAge">修改年龄</button>
-    <button @click="changePerson">修改整个人</button>
-    <button @click="changeCity">修改城市</button>
-</template>
+&lt;template&gt;
+    &lt;h2&gt;姓名：{{ person.name }}&lt;/h2&gt;
+    &lt;h2&gt;年龄：{{ person.age }}&lt;/h2&gt;
+    &lt;h2&gt;城市：{{ person.address.city }}&lt;/h2&gt;
+    &lt;button @click="changeName"&gt;修改姓名&lt;/button&gt;
+    &lt;button @click="changeAge"&gt;修改年龄&lt;/button&gt;
+    &lt;button @click="changePerson"&gt;修改整个人&lt;/button&gt;
+    &lt;button @click="changeCity"&gt;修改城市&lt;/button&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name="PersonInfo">
+&lt;script lang='ts' setup name="PersonInfo"&gt;
     import { reactive, watch } from 'vue';
 
     // 数据
@@ -2373,13 +2392,13 @@ reactive 只能定义对象类型的数据，不能定义基本类型的数据�
     watch(person, (newVal, oldVal)=>{
         console.log('person被修改了', newVal, oldVal);
     }, {deep: false}); // 关闭深度监视
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     button {
         margin: 0 5px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 ## 监视响应式对象中的某个属性
@@ -2409,19 +2428,19 @@ vue3 官方说过，watch 只能监视以下四种数据：
 编写代码验证以上结论：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>姓名：{{ person.name }}</h2>
-        <h2>所在城市：{{ person.address.city }}</h2>
-        <h2>所在街道：{{ person.address.street }}</h2>
-        <button @click="changeName">修改姓名</button>
-        <button @click="changeCity">修改城市</button>
-        <button @click="changeStreet">修改街道</button>
-        <button @click="changeAddress">修改整个地址</button>
+        &lt;h2&gt;姓名：{{ person.name }}&lt;/h2&gt;
+        &lt;h2&gt;所在城市：{{ person.address.city }}&lt;/h2&gt;
+        &lt;h2&gt;所在街道：{{ person.address.street }}&lt;/h2&gt;
+        &lt;button @click="changeName"&gt;修改姓名&lt;/button&gt;
+        &lt;button @click="changeCity"&gt;修改城市&lt;/button&gt;
+        &lt;button @click="changeStreet"&gt;修改街道&lt;/button&gt;
+        &lt;button @click="changeAddress"&gt;修改整个地址&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name='PersonInfo'>
+&lt;script lang='ts' setup name='PersonInfo'&gt;
     import { reactive, watch } from 'vue';
 
     // 数据
@@ -2473,32 +2492,32 @@ vue3 官方说过，watch 只能监视以下四种数据：
 
     // 如果你仅仅需要监视对象的某个属性，则建议使用getter函数，指定对应的某个属性开启监视。这样性能也高。
     watch(() => person.address.city, (newVal)=>{})
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     button{
         margin: 0 5px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 ## 监视以上类型的值组成的数组
 需求：我要监视上一个例子中的 `person.name`以及 `person.address.street`，代码应该这样写：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>姓名：{{ person.name }}</h2>
-        <h2>所在城市：{{ person.address.city }}</h2>
-        <h2>所在街道：{{ person.address.street }}</h2>
-        <button @click="changeName">修改姓名</button>
-        <button @click="changeCity">修改城市</button>
-        <button @click="changeStreet">修改街道</button>
-        <button @click="changeAddress">修改整个地址</button>
+        &lt;h2&gt;姓名：{{ person.name }}&lt;/h2&gt;
+        &lt;h2&gt;所在城市：{{ person.address.city }}&lt;/h2&gt;
+        &lt;h2&gt;所在街道：{{ person.address.street }}&lt;/h2&gt;
+        &lt;button @click="changeName"&gt;修改姓名&lt;/button&gt;
+        &lt;button @click="changeCity"&gt;修改城市&lt;/button&gt;
+        &lt;button @click="changeStreet"&gt;修改街道&lt;/button&gt;
+        &lt;button @click="changeAddress"&gt;修改整个地址&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup>
+&lt;script lang='ts' setup&gt;
     import { reactive, watch } from 'vue';
 
     // 数据
@@ -2532,16 +2551,18 @@ vue3 官方说过，watch 只能监视以下四种数据：
         console.log('数据被修改了', newVal, oldVal);
     });
     
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     button{
         margin: 0 5px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 # watchEffect 模糊监视
+![](/images/95f67f0f8154959b.jpeg)
+
 `watch`可以看做是精确监视，`watchEffect`可以做到模糊监视。
 
 
@@ -2570,16 +2591,16 @@ vue3 官方说过，watch 只能监视以下四种数据：
 使用 `watch`实现：
 
 ```vue
-<template>
-    <h2>语文成绩：{{ chineseScores }}分</h2>
-    <h2>数学成绩：{{ mathScores }}分</h2>
+&lt;template&gt;
+    &lt;h2&gt;语文成绩：{{ chineseScores }}分&lt;/h2&gt;
+    &lt;h2&gt;数学成绩：{{ mathScores }}分&lt;/h2&gt;
     
-        <button @click="changeChineseScores">修改语文成绩</button>
-        <button @click="changeMathScores">修改数学成绩</button>
+        &lt;button @click="changeChineseScores"&gt;修改语文成绩&lt;/button&gt;
+        &lt;button @click="changeMathScores"&gt;修改数学成绩&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup>
+&lt;script lang='ts' setup&gt;
     import { ref, watch } from 'vue';
 
     // 数据
@@ -2588,12 +2609,12 @@ vue3 官方说过，watch 只能监视以下四种数据：
 
     // 方法
     function changeChineseScores(){
-        if(chineseScores.value < 100){
+        if(chineseScores.value &lt; 100){
             chineseScores.value += 10;
         }
     }
     function changeMathScores(){
-        if(mathScores.value < 100){
+        if(mathScores.value &lt; 100){
             mathScores.value += 10;
         }
     }
@@ -2612,13 +2633,13 @@ vue3 官方说过，watch 只能监视以下四种数据：
         }
     }, { immediate: true});
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     button {
         margin: 0 5px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -2626,16 +2647,16 @@ vue3 官方说过，watch 只能监视以下四种数据：
 使用 `watchEffect`实现：
 
 ```vue
-<template>
-    <h2>语文成绩：{{ chineseScores }}分</h2>
-    <h2>数学成绩：{{ mathScores }}分</h2>
+&lt;template&gt;
+    &lt;h2&gt;语文成绩：{{ chineseScores }}分&lt;/h2&gt;
+    &lt;h2&gt;数学成绩：{{ mathScores }}分&lt;/h2&gt;
     
-        <button @click="changeChineseScores">修改语文成绩</button>
-        <button @click="changeMathScores">修改数学成绩</button>
+        &lt;button @click="changeChineseScores"&gt;修改语文成绩&lt;/button&gt;
+        &lt;button @click="changeMathScores"&gt;修改数学成绩&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup>
+&lt;script lang='ts' setup&gt;
     import { ref, watchEffect } from 'vue';
 
     // 数据
@@ -2644,12 +2665,12 @@ vue3 官方说过，watch 只能监视以下四种数据：
 
     // 方法
     function changeChineseScores(){
-        if(chineseScores.value < 100){
+        if(chineseScores.value &lt; 100){
             chineseScores.value += 10;
         }
     }
     function changeMathScores(){
-        if(mathScores.value < 100){
+        if(mathScores.value &lt; 100){
             mathScores.value += 10;
         }
     }
@@ -2667,16 +2688,18 @@ vue3 官方说过，watch 只能监视以下四种数据：
         }
     });
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     button {
         margin: 0 5px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 # 标签的 ref 属性
+![](/images/95f67f0f8154959b.jpeg)
+
 现代的开发方式都是 SPA 单网页应用。我们之前虽然编写了 `App.vue`和 `Person.vue`两个文件，但最终渲染的时候都会渲染到同一个 html 文件中，因此在 Vue 组件中标记一个元素的时候尽量不要使用 `id`属性，因为不同的 Vue 组件中可能会出现相同的 `id`，会因此产生覆盖和干扰。此时：标签的 `ref`属性就用上了。
 
 **另外 **`**ref**`**属性还可以完成一个重要的任务：子组件向父组件传递数据。并且当子组件向父组件暴露响应式数据时，在父组件中是可以修改这个响应式数据的。**
@@ -2685,13 +2708,13 @@ vue3 官方说过，watch 只能监视以下四种数据：
 `Person.vue`子组件代码如下：
 
 ```vue
-<template>
-    <!--原理第二步：页面渲染的时候将 dom元素赋值给 RefImpl对象的value属性。-->
+&lt;template&gt;
+    &lt;!--原理第二步：页面渲染的时候将 dom元素赋值给 RefImpl对象的value属性。--&gt;
     这是Person组件中的一个div元素
-    <button @click="showDiv">输出div元素</button>
-</template>
+    &lt;button @click="showDiv"&gt;输出div元素&lt;/button&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name='PersonInfo'>
+&lt;script lang='ts' setup name='PersonInfo'&gt;
     import { ref } from 'vue';
 
     // 数据（myDiv变量代表的就是模板中的div元素）
@@ -2706,7 +2729,7 @@ vue3 官方说过，watch 只能监视以下四种数据：
         // 这个方法是在页面渲染之后才会调用，因此这里的myDiv不是undefined。
         console.log(myDiv.value);
     }
-</script>
+&lt;/script&gt;
 ```
 
 
@@ -2714,16 +2737,16 @@ vue3 官方说过，watch 只能监视以下四种数据：
 `App.vue`父组件代码如下：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h1>hello vue3!</h1>
+        &lt;h1&gt;hello vue3!&lt;/h1&gt;
         这是App组件中的一个div元素
-        <button @click="showDiv">输出div元素</button>
+        &lt;button @click="showDiv"&gt;输出div元素&lt;/button&gt;
         
     
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="MyApp">
+&lt;script lang="ts" setup name="MyApp"&gt;
     import { ref } from 'vue';
     import Person from './components/Person.vue';
 
@@ -2734,16 +2757,16 @@ vue3 官方说过，watch 只能监视以下四种数据：
     function showDiv(){
         console.log(myDiv.value);
     }
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     .hello {
         background-color: #b5f0ee; 
         box-shadow: 0 0 15px;
         border-radius: 15px;
         padding: 15px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -2762,17 +2785,17 @@ vue3 官方说过，watch 只能监视以下四种数据：
 组件标签上也可以使用 `ref`属性。
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h1>hello vue3!</h1>
+        &lt;h1&gt;hello vue3!&lt;/h1&gt;
         这是App组件中的一个div元素
-        <button @click="showDiv">输出div元素</button>
+        &lt;button @click="showDiv"&gt;输出div元素&lt;/button&gt;
         
-        <button @click="showPersonInstance">输出Person组件实例</button>
+        &lt;button @click="showPersonInstance"&gt;输出Person组件实例&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="MyApp">
+&lt;script lang="ts" setup name="MyApp"&gt;
     import { ref } from 'vue';
     import Person from './components/Person.vue';
 
@@ -2790,16 +2813,16 @@ vue3 官方说过，watch 只能监视以下四种数据：
         // 获取的是组件对应的代理对象Proxy。
         console.log(personInstance.value);
     }
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     .hello {
         background-color: #b5f0ee; 
         box-shadow: 0 0 15px;
         border-radius: 15px;
         padding: 15px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 **通过以上的代码我们就可以在父组件中获取到子组件的实例了。**`**personInstance**`**就是子组件对象。**
@@ -2814,12 +2837,12 @@ vue3 官方说过，watch 只能监视以下四种数据：
 子组件实例上的数据如何暴露给父组件，可以在子组件中使用 `defineExpose`，代码如下：
 
 ```vue
-<template>
+&lt;template&gt;
     这是Person组件中的一个div元素
-    <button @click="showDiv">输出div元素</button>
-</template>
+    &lt;button @click="showDiv"&gt;输出div元素&lt;/button&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name='PersonInfo'>
+&lt;script lang='ts' setup name='PersonInfo'&gt;
     import { ref } from 'vue';
 
     // 数据（myDiv变量代表的就是模板中的div元素）
@@ -2835,7 +2858,7 @@ vue3 官方说过，watch 只能监视以下四种数据：
 
     // 暴露给父组件
     defineExpose({a: a});
-</script>
+&lt;/script&gt;
 ```
 
 **注意：不仅可以暴露数据，还可以暴露函数等。**
@@ -2843,18 +2866,18 @@ vue3 官方说过，watch 只能监视以下四种数据：
 
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h1>hello vue3!</h1>
+        &lt;h1&gt;hello vue3!&lt;/h1&gt;
         这是App组件中的一个div元素
-        <button @click="showDiv">输出div元素</button>
+        &lt;button @click="showDiv"&gt;输出div元素&lt;/button&gt;
         
-        <button @click="showPersonInstance">输出Person组件实例</button>
+        &lt;button @click="showPersonInstance"&gt;输出Person组件实例&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<!-- 修改为vue3语法：只需要这样写就可以完成导入Person组件，并且完成Person组件的注册 -->
-<script lang="ts" setup name="MyApp">
+&lt;!-- 修改为vue3语法：只需要这样写就可以完成导入Person组件，并且完成Person组件的注册 --&gt;
+&lt;script lang="ts" setup name="MyApp"&gt;
     import { ref } from 'vue';
     import Person from './components/Person.vue';
 
@@ -2872,21 +2895,23 @@ vue3 官方说过，watch 只能监视以下四种数据：
         console.log(personInstance.value);
         console.log('Person组件实例上的数据',personInstance.value.a);
     }
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     .hello {
         background-color: #b5f0ee; 
         box-shadow: 0 0 15px;
         border-radius: 15px;
         padding: 15px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 **总结：通过以上方式，我们就可以完成一个效果：子组件向父组件传递数据。**
 
 # props
+![](/images/95f67f0f8154959b.jpeg)
+
 `**props**`** 的核心作用：父组件 → 子组件单向传递数据**
 
 + **父组件**通过组件标签的属性（props）向子组件传递数据（静态或动态）。
@@ -2896,25 +2921,25 @@ vue3 官方说过，watch 只能监视以下四种数据：
 父组件中的代码
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <!-- 通过 props 将静态数据传递给子组件 -->
+        &lt;!-- 通过 props 将静态数据传递给子组件 --&gt;
         
     
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="MyApp">
+&lt;script lang="ts" setup name="MyApp"&gt;
     import Person from './components/Person.vue';
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     .hello {
         background-color: #b5f0ee; 
         box-shadow: 0 0 15px;
         border-radius: 15px;
         padding: 15px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -2922,12 +2947,12 @@ vue3 官方说过，watch 只能监视以下四种数据：
 子组件中的代码：请仔细阅读程序的注释信息。
 
 ```vue
-<template>
-    <h2>姓名：{{ name }}</h2>
-    <h2>年龄：{{ age }}</h2>
-</template>
+&lt;template&gt;
+    &lt;h2&gt;姓名：{{ name }}&lt;/h2&gt;
+    &lt;h2&gt;年龄：{{ age }}&lt;/h2&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name='PersonInfo'>
+&lt;script lang='ts' setup name='PersonInfo'&gt;
     // 通过 defineProps 来接收父组件传递过来的数据。
     // 程序执行到这里就完成了接收，并且此时在模板中已经可以用了。
     // 另外需要注意的是：defineProps()的参数要求必须是一个数组。只有一个参数也需要数组。
@@ -2941,7 +2966,7 @@ vue3 官方说过，watch 只能监视以下四种数据：
     
     console.log(fromParentDataObj.name, fromParentDataObj.age);
 
-</script>
+&lt;/script&gt;
 ```
 
 这样就完成了静态数据传递。
@@ -2950,28 +2975,28 @@ vue3 官方说过，watch 只能监视以下四种数据：
 父组件中的代码：使用 `v-bind:`或者 `:`来动态传递数据。
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <!-- 通过 props 将动态数据传递给子组件 -->
+        &lt;!-- 通过 props 将动态数据传递给子组件 --&gt;
         
     
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="MyApp">
+&lt;script lang="ts" setup name="MyApp"&gt;
     import Person from './components/Person.vue';
     // 数据
     let nameData = '杰克';
     let ageData = 19;
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     .hello {
         background-color: #b5f0ee; 
         box-shadow: 0 0 15px;
         border-radius: 15px;
         padding: 15px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 子组件中的代码不需要修改。
@@ -2982,13 +3007,13 @@ vue3 官方说过，watch 只能监视以下四种数据：
 父组件中的代码：
 
 ```vue
-<template>
+&lt;template&gt;
     
         
     
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="MyApp">
+&lt;script lang="ts" setup name="MyApp"&gt;
     import Person from './components/Person.vue';
     import { reactive } from 'vue';
     
@@ -2998,34 +3023,34 @@ vue3 官方说过，watch 只能监视以下四种数据：
         {id: '101', name: 'lucy', age: 19},
         {id: '101', name: 'tom', age: 20}
     ]);
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     .hello {
         background-color: #b5f0ee; 
         box-shadow: 0 0 15px;
         border-radius: 15px;
         padding: 15px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 子组件中的代码：
 
 ```vue
-<template>
-    <ul>
-        <li v-for="p in list" :key="p.id">
+&lt;template&gt;
+    &lt;ul&gt;
+        &lt;li v-for="p in list" :key="p.id"&gt;
             {{ p.id }},{{ p.name }},{{ p.age }}
-        </li>
-    </ul>
-</template>
+        &lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name='PersonInfo'>
+&lt;script lang='ts' setup name='PersonInfo'&gt;
     // 这里的 'list' 是子组件接收的 prop 名称
     // 它必须与父组件绑定的属性名一致
     defineProps(['list']);
-</script>
+&lt;/script&gt;
 ```
 
 
@@ -3038,13 +3063,13 @@ vue3 官方说过，watch 只能监视以下四种数据：
 父组件中的代码：
 
 ```vue
-<template>
+&lt;template&gt;
     
         
     
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="MyApp">
+&lt;script lang="ts" setup name="MyApp"&gt;
     import Person from './components/Person.vue';
     import { reactive } from 'vue';
     
@@ -3054,32 +3079,32 @@ vue3 官方说过，watch 只能监视以下四种数据：
         {id: '101', name: 'lucy', age: 19},
         {id: '101', name: 'tom', age: 20}
     ]);
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     .hello {
         background-color: #b5f0ee; 
         box-shadow: 0 0 15px;
         border-radius: 15px;
         padding: 15px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 子组件中的代码：
 
 ```vue
-<template>
-    <ul>
-        <li v-for="p in list" :key="p.id">
+&lt;template&gt;
+    &lt;ul&gt;
+        &lt;li v-for="p in list" :key="p.id"&gt;
             {{ p.id }},{{ p.name }},{{ p.age }}
-        </li>
-    </ul>
-</template>
+        &lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name='PersonInfo'>
+&lt;script lang='ts' setup name='PersonInfo'&gt;
     defineProps(['list']);
-</script>
+&lt;/script&gt;
 ```
 
 **这是我们之前编写的代码。以上代码存在的问题是：**
@@ -3093,15 +3118,15 @@ vue3 官方说过，watch 只能监视以下四种数据：
 父组件中的代码不需要修改，子组件中的代码修改如下：
 
 ```vue
-<template>
-    <ul>
-        <li v-for="p in list" :key="p.id">
+&lt;template&gt;
+    &lt;ul&gt;
+        &lt;li v-for="p in list" :key="p.id"&gt;
             {{ p.id }},{{ p.name }},{{ p.age }}
-        </li>
-    </ul>
-</template>
+        &lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name='PersonInfo'>
+&lt;script lang='ts' setup name='PersonInfo'&gt;
     // 类型定义
     interface Person {
         id: number | string,
@@ -3112,22 +3137,22 @@ vue3 官方说过，watch 只能监视以下四种数据：
     // 泛型约束父组件必须传递过来一个 Person[] 数组
     // 注意：泛型对象中的属性名 list 必须是父组件的prop
     defineProps<{list: Person[]}>();
-</script>
+&lt;/script&gt;
 ```
 
 ### 限制父组件传递数据的必要性
 子组件可以强制要求父组件必须传递过来数据。当然，子组件也可以要求父组件传递数据时：可传可不传
 
 ```vue
-<template>
-    <ul>
-        <li v-for="p in list" :key="p.id">
+&lt;template&gt;
+    &lt;ul&gt;
+        &lt;li v-for="p in list" :key="p.id"&gt;
             {{ p.id }},{{ p.name }},{{ p.age }}
-        </li>
-    </ul>
-</template>
+        &lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name='PersonInfo'>
+&lt;script lang='ts' setup name='PersonInfo'&gt;
     // 类型定义
     interface Person {
         id: number | string,
@@ -3137,22 +3162,22 @@ vue3 官方说过，watch 只能监视以下四种数据：
 
     // 添加一个问号，表示可传，可不传。
     defineProps<{list?: Person[]}>();
-</script>
+&lt;/script&gt;
 ```
 
 ### 子组件指定默认值
 当父组件可传可不传的时候：父组件选择了不传，在子组件中可以使用 `withDefaults`来指定默认值，代码如下：
 
 ```vue
-<template>
-    <ul>
-        <li v-for="p in list" :key="p.id">
+&lt;template&gt;
+    &lt;ul&gt;
+        &lt;li v-for="p in list" :key="p.id"&gt;
             {{ p.id }},{{ p.name }},{{ p.age }}
-        </li>
-    </ul>
-</template>
+        &lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name='PersonInfo'>
+&lt;script lang='ts' setup name='PersonInfo'&gt;
     // 类型定义
     interface Person {
         id: number | string,
@@ -3168,12 +3193,14 @@ vue3 官方说过，watch 只能监视以下四种数据：
             {id: '333', name: '王五', age: 22}
         ]
     });
-</script>
+&lt;/script&gt;
 ```
 
 此时，如果父组件并没有传递过来 list 数据，子组件将采用默认值。
 
 # Vue3 的组件的生命周期
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 生命周期的理解
 Vue3 的生命周期：指的是组件从出生到死亡的整个过程。
 
@@ -3225,42 +3252,42 @@ Vue3 的生命周期：指的是组件从出生到死亡的整个过程。
 父组件中的代码如下：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>Hello Vue3!</h2>
+        &lt;h2&gt;Hello Vue3!&lt;/h2&gt;
         
     
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="MyApp">
+&lt;script lang="ts" setup name="MyApp"&gt;
     import Person from './components/Person.vue';
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     .hello {
         background-color: #b5f0ee; 
         box-shadow: 0 0 15px;
         border-radius: 15px;
         padding: 15px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 子组件中的代码如下：
 
 ```vue
-<template>
-    <h3 v-if="flag1">v-if指令</h3>
-    <h3 v-show="flag2">v-show指令</h3>
-</template>
+&lt;template&gt;
+    &lt;h3 v-if="flag1"&gt;v-if指令&lt;/h3&gt;
+    &lt;h3 v-show="flag2"&gt;v-show指令&lt;/h3&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name='PersonInfo'>
+&lt;script lang='ts' setup name='PersonInfo'&gt;
     import { ref } from 'vue';
 
     let flag1 = ref(true);
 
     let flag2 = ref(true);
-</script>
+&lt;/script&gt;
 ```
 
 
@@ -3325,39 +3352,39 @@ Vue3 的生命周期：指的是组件从出生到死亡的整个过程。
 编写代码测试一下生命周期，父组件中的代码：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>Hello Vue3!</h2>
+        &lt;h2&gt;Hello Vue3!&lt;/h2&gt;
         
     
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="MyApp">
+&lt;script lang="ts" setup name="MyApp"&gt;
     import { ref } from 'vue';
     import Person from './components/Person.vue';
 
     let isShow = ref(true);
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     .hello {
         background-color: #b5f0ee; 
         box-shadow: 0 0 15px;
         border-radius: 15px;
         padding: 15px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 子组件中的代码：
 
 ```vue
-<template>
-    <h3>计数器：{{ count }}</h3>
-    <button @click="increment">计数器加1</button>
-</template>
+&lt;template&gt;
+    &lt;h3&gt;计数器：{{ count }}&lt;/h3&gt;
+    &lt;button @click="increment"&gt;计数器加1&lt;/button&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name='PersonInfo'>
+&lt;script lang='ts' setup name='PersonInfo'&gt;
     import { onBeforeMount, onBeforeUnmount, onBeforeUpdate, onMounted, onUnmounted, onUpdated, ref } from 'vue';
 
     // 数据
@@ -3394,7 +3421,7 @@ Vue3 的生命周期：指的是组件从出生到死亡的整个过程。
     onUnmounted(()=>{
         console.log('卸载后');
     });
-</script>
+&lt;/script&gt;
 ```
 
 
@@ -3634,6 +3661,8 @@ const 可显示商品 = computed(() => {
 + **组合式**：上班包（书+电脑+钥匙），运动包（运动服+水杯+毛巾）
 
 # Hooks（组合式函数）
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 理解 Hooks
 Hooks 是 Vue 3 组合式 API (Composition API) 的核心概念之一，它借鉴了 React Hooks 的思想，但在实现和使用上有一些不同。
 
@@ -3659,40 +3688,40 @@ Vue 3 中的 Hooks 是组合式 API 的重要实践，它们提供了**一种优
 父组件中的代码：
 
 ```vue
-<template>
+&lt;template&gt;
     
         
     
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="MyApp">
+&lt;script lang="ts" setup name="MyApp"&gt;
 import Person from './components/Person.vue';
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .hello {
     background-color: #b5f0ee;
     box-shadow: 0 0 15px;
     border-radius: 15px;
     padding: 15px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 子组件中的代码：
 
 ```vue
-<template>
-    <h3>计数器：{{ count }}</h3>
-    <button @click="increment">计数器加1</button>
-    <hr>
-    <img v-for="item in imgs" :src="item" alt="找不到图片">
+&lt;template&gt;
+    &lt;h3&gt;计数器：{{ count }}&lt;/h3&gt;
+    &lt;button @click="increment"&gt;计数器加1&lt;/button&gt;
+    &lt;hr&gt;
+    &lt;img v-for="item in imgs" :src="item" alt="找不到图片"&gt;
     
 
-    <button @click="addImg">添加图片</button>
-</template>
+    &lt;button @click="addImg"&gt;添加图片&lt;/button&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name='PersonInfo'>
+&lt;script lang='ts' setup name='PersonInfo'&gt;
     import { reactive, ref } from 'vue';
     import axios from 'axios';
 
@@ -3714,14 +3743,14 @@ import Person from './components/Person.vue';
             alert(error);
         }
     }
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     img {
         width: 100px;
         margin: 0 5px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -3754,24 +3783,24 @@ npm install axios
 父组件中的代码如下：
 
 ```vue
-<template>
+&lt;template&gt;
     
         
     
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="MyApp">
+&lt;script lang="ts" setup name="MyApp"&gt;
 import Person from './components/Person.vue';
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .hello {
     background-color: #b5f0ee;
     box-shadow: 0 0 15px;
     border-radius: 15px;
     padding: 15px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -3829,30 +3858,30 @@ export default function(){
 **第四步：在 Person.vue 组件中使用 Hook**
 
 ```vue
-<template>
-    <h3>计数器：{{ count }}</h3>
-    <button @click="increment">计数器加1</button>
-    <hr>
-    <img v-for="item in imgs" :src="item" alt="找不到图片">
+&lt;template&gt;
+    &lt;h3&gt;计数器：{{ count }}&lt;/h3&gt;
+    &lt;button @click="increment"&gt;计数器加1&lt;/button&gt;
+    &lt;hr&gt;
+    &lt;img v-for="item in imgs" :src="item" alt="找不到图片"&gt;
     
 
-    <button @click="addImg">添加图片</button>
-</template>
+    &lt;button @click="addImg"&gt;添加图片&lt;/button&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name='PersonInfo'>
+&lt;script lang='ts' setup name='PersonInfo'&gt;
     import useImg from '../hooks/useImg.ts';
     import useCount from '../hooks/useCount.ts';
     // 调用函数useImg()，函数最终直接结束会返回一个对象，以下是对象解构语法。
     const { imgs, addImg } = useImg();
     const { count, increment } = useCount();
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 img {
     width: 100px;
     margin: 0 5px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 到这里功能就改进完成了。
@@ -3891,6 +3920,8 @@ export default function () {
 4. **生命周期**：可以在 Hook 中使用生命周期钩子（也可以使用计算属性，以及监视 watch....）
 
 # 路由
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 路由概述
 路由：route，路由器：router。它俩的关系是**路由器管理路由**。
 
@@ -3944,16 +3975,16 @@ npm install vue-router
 
 ### `src/views/HomeView.vue`
 ```vue
-<template>
+&lt;template&gt;
   
-    <h1>Home Page</h1>
+    &lt;h1&gt;Home Page&lt;/h1&gt;
     Welcome to the home page!
   
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="HomeView"></script>
+&lt;script lang="ts" setup name="HomeView"&gt;&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
   .home {
     text-align: center;
     padding: 20px;
@@ -3967,21 +3998,21 @@ npm install vue-router
     text-decoration: none;
     border-radius: 4px;
   }
-</style>
+&lt;/style&gt;
 ```
 
 ### `src/view/AboutView.vue`
 ```vue
-<template>
+&lt;template&gt;
   
-    <h1>About Us</h1>
+    &lt;h1&gt;About Us&lt;/h1&gt;
     This is the about page.
   
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="AboutView"></script>
+&lt;script lang="ts" setup name="AboutView"&gt;&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .about {
   text-align: center;
   padding: 20px;
@@ -3995,7 +4026,7 @@ npm install vue-router
   text-decoration: none;
   border-radius: 4px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ### `src/router/index.ts`
@@ -4066,28 +4097,28 @@ export default router
 **第一种写法：使用 RouterView 和 RouterLink 组件。（推荐）**
 
 ```vue
-<template>
+&lt;template&gt;
   
-    <!-- nav 在 HTML 中就是一个语义化标签，本质上和 div 一样都是块级容器，但多了语义含义 -->
-    <nav>
-      <!-- 路由入口，to属性提供path，active-class属性用来设置当前链接被激活时的样式 -->
-      <RouterLink to="/home" active-class="active">Home</RouterLink>
-      <RouterLink to="/about" active-class="active">About</RouterLink>
-    </nav>
-    <!-- 路由出口：内容将来显示在这里 -->
-    <!-- 一个项目中路由出口可以有多个，Vue在底层是如何选择出口的？-->
-    <!-- 底层会根据路径最佳匹配/最精确匹配原则进行出口的选择。 -->
-    <!-- 如果是同级出口，则需要在 <RouterView> 标签中编写 name 属性用来指定。-->
-    <RouterView />
+    &lt;!-- nav 在 HTML 中就是一个语义化标签，本质上和 div 一样都是块级容器，但多了语义含义 --&gt;
+    &lt;nav&gt;
+      &lt;!-- 路由入口，to属性提供path，active-class属性用来设置当前链接被激活时的样式 --&gt;
+      &lt;RouterLink to="/home" active-class="active"&gt;Home&lt;/RouterLink&gt;
+      &lt;RouterLink to="/about" active-class="active"&gt;About&lt;/RouterLink&gt;
+    &lt;/nav&gt;
+    &lt;!-- 路由出口：内容将来显示在这里 --&gt;
+    &lt;!-- 一个项目中路由出口可以有多个，Vue在底层是如何选择出口的？--&gt;
+    &lt;!-- 底层会根据路径最佳匹配/最精确匹配原则进行出口的选择。 --&gt;
+    &lt;!-- 如果是同级出口，则需要在 &lt;RouterView&gt; 标签中编写 name 属性用来指定。--&gt;
+    &lt;RouterView /&gt;
   
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="App">
+&lt;script lang="ts" setup name="App"&gt;
   // RouterView和RouterLink都是全局注册的组件，因此以下import语句可写可不写。
   //import { RouterView, RouterLink } from 'vue-router';
-</script>
+&lt;/script&gt;
 
-<style>
+&lt;style&gt;
 #app {
   font-family: Avenir, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -4110,27 +4141,27 @@ nav a {
 .active {
   color: #42b983;
 }
-</style>
+&lt;/style&gt;
 ```
 
 **第二种写法：使用 router-view 和 router-link 标签。**
 
 ```vue
-<template>
+&lt;template&gt;
   
-    <nav>
-      <!-- 路由链接，to属性提供path，active-class属性用来设置当前链接被激活时的样式 -->
-      <router-link to="/home" active-class="active">Home</router-link>
-      <router-link to="/about" active-class="active">About</router-link>
-    </nav>
-    <!-- 内容将来显示在这里 -->
-    <router-view />
+    &lt;nav&gt;
+      &lt;!-- 路由链接，to属性提供path，active-class属性用来设置当前链接被激活时的样式 --&gt;
+      &lt;router-link to="/home" active-class="active"&gt;Home&lt;/router-link&gt;
+      &lt;router-link to="/about" active-class="active"&gt;About&lt;/router-link&gt;
+    &lt;/nav&gt;
+    &lt;!-- 内容将来显示在这里 --&gt;
+    &lt;router-view /&gt;
   
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="App"></script>
+&lt;script lang="ts" setup name="App"&gt;&lt;/script&gt;
 
-<style>
+&lt;style&gt;
 #app {
   font-family: Avenir, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -4153,7 +4184,7 @@ nav a {
 .active {
   color: #42b983;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ### `src/main.ts`
@@ -4194,14 +4225,14 @@ app.mount('#app')
 怎么验证一下？可以在任何一个路由组件上编写生命周期钩子：onMounted、onUnmounted
 
 ```vue
-<template>
+&lt;template&gt;
   
-    <h1>About Us</h1>
+    &lt;h1&gt;About Us&lt;/h1&gt;
     This is the about page.
   
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="AboutView">
+&lt;script lang="ts" setup name="AboutView"&gt;
     import { onMounted, onUnmounted } from 'vue';
 
     onMounted(()=>{
@@ -4211,9 +4242,9 @@ app.mount('#app')
     onUnmounted(()=>{
         console.log('AboutView组件已卸载');
     });
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .about {
   text-align: center;
   padding: 20px;
@@ -4227,7 +4258,7 @@ app.mount('#app')
   text-decoration: none;
   border-radius: 4px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -4298,19 +4329,19 @@ export default router
 第一种写法：
 
 ```vue
-<router-link to="/home" active-class="active">Home</router-link>
+&lt;router-link to="/home" active-class="active"&gt;Home&lt;/router-link&gt;
 ```
 
 第二种写法：`:to`可以接收一个带有 path 属性的对象
 
 ```vue
-<router-link :to="{path: '/about'}" active-class="active">About</router-link>
+&lt;router-link :to="{path: '/about'}" active-class="active"&gt;About&lt;/router-link&gt;
 ```
 
 第三种写法：`:to`可以接收一个带有 name 属性的对象
 
 ```vue
-<router-link :to="{name: 'home'}" active-class="active">Home</router-link>
+&lt;router-link :to="{name: 'home'}" active-class="active"&gt;Home&lt;/router-link&gt;
 ```
 
 第二种和第三种写法在后期学习中才可以体会到它的好处。
@@ -4324,39 +4355,39 @@ export default router
 在 `views`目录下新建 `about`目录，在 `about`目录下新建 `TeamView.vue`和 `HistoryView.vue`，并提供以下代码：
 
 ```vue
-<template>
+&lt;template&gt;
   
-    <h2>Our Team</h2>
+    &lt;h2&gt;Our Team&lt;/h2&gt;
     Meet our amazing team members...
   
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup></script>
+&lt;script lang="ts" setup&gt;&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .team {
   text-align: center;
   padding: 20px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ```vue
-<template>
+&lt;template&gt;
   
-    <h2>Company History</h2>
+    &lt;h2&gt;Company History&lt;/h2&gt;
     Learn about our company's journey...
   
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup></script>
+&lt;script lang="ts" setup&gt;&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .history {
   text-align: center;
   padding: 20px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ### 注册子路由组件
@@ -4415,26 +4446,26 @@ export default router
 
 ### 子路由导航链接与出口
 ```vue
-<template>
+&lt;template&gt;
   
-    <h1>About Us</h1>
+    &lt;h1&gt;About Us&lt;/h1&gt;
     This is the about page.
 
-    <!-- 子路由导航链接 -->
-    <nav>
-      <router-link to="/about/team" active-class="active">Team</router-link>
-      <router-link to="/about/history" active-class="active">History</router-link>
-    </nav>
+    &lt;!-- 子路由导航链接 --&gt;
+    &lt;nav&gt;
+      &lt;router-link to="/about/team" active-class="active"&gt;Team&lt;/router-link&gt;
+      &lt;router-link to="/about/history" active-class="active"&gt;History&lt;/router-link&gt;
+    &lt;/nav&gt;
     
-    <!-- 子路由出口 -->
-    <router-view />
+    &lt;!-- 子路由出口 --&gt;
+    &lt;router-view /&gt;
 
   
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="AboutView"></script>
+&lt;script lang="ts" setup name="AboutView"&gt;&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .about {
   text-align: center;
   padding: 20px;
@@ -4459,17 +4490,17 @@ nav a {
 nav a.active {
   color: #42b983;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ## 父子组件参数传递
 大家可能会有疑问：我们之前不是已经学过组件之间可以通过 `props`来完成参数的传递吗？例如我们在 A 组件中使用 B 组件时，给 B 组件传递数据，代码如下：
 
 ```vue
-<template>
-  <!--在A组件中使用B组件，然后通过props给B组件传递参数。-->
-  <B name='jack' age='20'>
-</template>
+&lt;template&gt;
+  &lt;!--在A组件中使用B组件，然后通过props给B组件传递参数。--&gt;
+  &lt;B name='jack' age='20'&gt;
+&lt;/template&gt;
 ```
 
 以上这种方式当然可以完成组件之间数据的传递，这是因为 `**B**` 标签是写在 `**<template>**`中的，是有机会通过属性传参的。
@@ -4480,41 +4511,41 @@ nav a.active {
 在父组件当中给子组件传参，代码这样写：
 
 ```vue
-<template>
+&lt;template&gt;
   
-    <h1>About Us</h1>
+    &lt;h1&gt;About Us&lt;/h1&gt;
     This is the about page.
 
-    <!-- 子路由导航链接 -->
-    <nav>
-      <!-- 第一种方式：拼接字符串 -->
-      <!-- <router-link :to="`/about/team?company=${company}&members=${members}`" active-class="active">Team</router-link>
-      <router-link :to="`/about/history?company=${company}&establishYear=${establishYear}`" active-class="active">History</router-link> -->
-      <!-- 第二种方式：对象形式传参，但是对象query属性名不能随便写，必须写query这个单词。query后面我写的是对象的简写形式，写对象完整格式也是对的。 -->
-       <router-link :to="{path: '/about/team', query: {company, members}}" active-class="active">Team</router-link>
-       <router-link :to="{path: '/about/history', query: {company, establishYear}}" active-class="active">History</router-link>
-    </nav>
+    &lt;!-- 子路由导航链接 --&gt;
+    &lt;nav&gt;
+      &lt;!-- 第一种方式：拼接字符串 --&gt;
+      &lt;!-- &lt;router-link :to="`/about/team?company=${company}&members=${members}`" active-class="active"&gt;Team&lt;/router-link&gt;
+      &lt;router-link :to="`/about/history?company=${company}&establishYear=${establishYear}`" active-class="active"&gt;History&lt;/router-link&gt; --&gt;
+      &lt;!-- 第二种方式：对象形式传参，但是对象query属性名不能随便写，必须写query这个单词。query后面我写的是对象的简写形式，写对象完整格式也是对的。 --&gt;
+       &lt;router-link :to="{path: '/about/team', query: {company, members}}" active-class="active"&gt;Team&lt;/router-link&gt;
+       &lt;router-link :to="{path: '/about/history', query: {company, establishYear}}" active-class="active"&gt;History&lt;/router-link&gt;
+    &lt;/nav&gt;
     
-    <!-- 子路由出口 -->
-    <router-view />
+    &lt;!-- 子路由出口 --&gt;
+    &lt;router-view /&gt;
 
   
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="AboutView">
+&lt;script lang="ts" setup name="AboutView"&gt;
 
   import { ref } from 'vue';
 
   // 公司名
-  let company = ref('示例公司');
+  let company = ref('极课未来');
   // 成员数量
   let members = ref(1);
   // 成立年份
   let establishYear = ref('2025');
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .about {
   text-align: center;
   padding: 20px;
@@ -4539,7 +4570,7 @@ nav a {
 nav a.active {
   color: #42b983;
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -4547,17 +4578,17 @@ nav a.active {
 在子组件中接收父组件传递过来的数据：
 
 ```vue
-<template>
+&lt;template&gt;
   
-    <h2>Our Team</h2>
-    <!-- 可以这样取 -->
+    &lt;h2&gt;Our Team&lt;/h2&gt;
+    &lt;!-- 可以这样取 --&gt;
     {{ route.query.company }} has {{ route.query.members }} member in total.
-    <!-- 也可以先对route.query对象进行解构 -->
+    &lt;!-- 也可以先对route.query对象进行解构 --&gt;
     {{ company }} has {{ members }} member in total.
   
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup>
+&lt;script lang="ts" setup&gt;
   import { useRoute } from 'vue-router';
 
   // useRoute是一个函数，这个函数可以获取到当前路由组件对象。
@@ -4567,38 +4598,38 @@ nav a.active {
   // 对象解构
   let {company, members} = route.query;
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .team {
   text-align: center;
   padding: 20px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ```vue
-<template>
+&lt;template&gt;
   
-    <h2>Company History</h2>
+    &lt;h2&gt;Company History&lt;/h2&gt;
     {{ company }} was established in {{ establishYear }}!
   
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup>
+&lt;script lang="ts" setup&gt;
   import { useRoute } from 'vue-router';
 
   let route = useRoute();
 
   let {company, establishYear} = route.query;
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .history {
   text-align: center;
   padding: 20px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -4662,41 +4693,41 @@ export default router
 然后在父组件中传参：
 
 ```vue
-<template>
+&lt;template&gt;
   
-    <h1>About Us</h1>
+    &lt;h1&gt;About Us&lt;/h1&gt;
     This is the about page.
 
-    <!-- 子路由导航链接 -->
-    <nav>
-      <!-- 第一种方式： -->
-      <!-- <router-link :to="`/about/team/${company}/${members}`" active-class="active">Team</router-link>
-      <router-link :to="`/about/history/${company}/${establishYear}`" active-class="active">History</router-link> -->
-      <!-- 第二种方式：注意，这种方式只支持name，不支持path -->
-      <router-link :to="{name: 'team', params: {company, members}}" active-class="active">Team</router-link>
-      <router-link :to="{name: 'history', params: {company, establishYear}}" active-class="active">History</router-link>
-    </nav>
+    &lt;!-- 子路由导航链接 --&gt;
+    &lt;nav&gt;
+      &lt;!-- 第一种方式： --&gt;
+      &lt;!-- &lt;router-link :to="`/about/team/${company}/${members}`" active-class="active"&gt;Team&lt;/router-link&gt;
+      &lt;router-link :to="`/about/history/${company}/${establishYear}`" active-class="active"&gt;History&lt;/router-link&gt; --&gt;
+      &lt;!-- 第二种方式：注意，这种方式只支持name，不支持path --&gt;
+      &lt;router-link :to="{name: 'team', params: {company, members}}" active-class="active"&gt;Team&lt;/router-link&gt;
+      &lt;router-link :to="{name: 'history', params: {company, establishYear}}" active-class="active"&gt;History&lt;/router-link&gt;
+    &lt;/nav&gt;
     
-    <!-- 子路由出口 -->
-    <router-view />
+    &lt;!-- 子路由出口 --&gt;
+    &lt;router-view /&gt;
 
   
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="AboutView">
+&lt;script lang="ts" setup name="AboutView"&gt;
 
   import { ref } from 'vue';
 
   // 公司名
-  let company = ref('示例公司');
+  let company = ref('极课未来');
   // 成员数量
   let members = ref(1);
   // 成立年份
   let establishYear = ref('2025');
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .about {
   text-align: center;
   padding: 20px;
@@ -4721,7 +4752,7 @@ nav a {
 nav a.active {
   color: #42b983;
 }
-</style>
+&lt;/style&gt;
 ```
 
 **需要引起你注意的是：**
@@ -4734,47 +4765,47 @@ nav a.active {
 最后在子组件中使用 params 接收参数：
 
 ```vue
-<template>
+&lt;template&gt;
   
-    <h2>Our Team</h2>
-    <!--通过子路由组件对象获取params对象。-->
+    &lt;h2&gt;Our Team&lt;/h2&gt;
+    &lt;!--通过子路由组件对象获取params对象。--&gt;
     {{ route.params.company }} has {{ route.params.members }} member in total.
   
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup>
+&lt;script lang="ts" setup&gt;
   import { useRoute } from 'vue-router';
   // 获取子路由组件
   let route = useRoute();
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .team {
   text-align: center;
   padding: 20px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ```vue
-<template>
+&lt;template&gt;
   
-    <h2>Company History</h2>
+    &lt;h2&gt;Company History&lt;/h2&gt;
     {{ route.params.company }} was established in {{ route.params.establishYear }}!
   
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup>
+&lt;script lang="ts" setup&gt;
   import { useRoute } from 'vue-router';
   let route = useRoute();
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .history {
   text-align: center;
   padding: 20px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ### 路由组件的 props 配置
@@ -4792,7 +4823,7 @@ nav a.active {
 加上这个 `props: true`之后，等同于有这样一个配置：
 
 ```vue
-<TeamView company="示例公司" members="1">
+&lt;TeamView company="极课未来" members="1"&gt;
 ```
 
 因此，在子路由组件中，就可以使用 `**defineProps()**`来获取参数，代码如下：
@@ -4865,14 +4896,14 @@ nav a.active {
 要求 `HomeView`组件挂载完后，再过 5 秒，跳转到 `AboutView`组件，在 `HomeView`组件中添加生命周期钩子 `onMounted`，编写代码：
 
 ```vue
-<template>
+&lt;template&gt;
   
-    <h1>Home Page</h1>
+    &lt;h1&gt;Home Page&lt;/h1&gt;
     Welcome to the home page!
   
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="HomeView">
+&lt;script lang="ts" setup name="HomeView"&gt;
   import { onMounted } from 'vue';
   import { useRouter } from 'vue-router';
 
@@ -4886,9 +4917,9 @@ nav a.active {
     }, 1000 * 5);
   });
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
   .home {
     text-align: center;
     padding: 20px;
@@ -4902,38 +4933,38 @@ nav a.active {
     text-decoration: none;
     border-radius: 4px;
   }
-</style>
+&lt;/style&gt;
 ```
 
 ### 功能二
 在 `Team`和 `History`旁边分别添加一个按钮，用户通过点击按钮来完成路由跳转。代码如下：
 
 ```vue
-<template>
+&lt;template&gt;
   
-    <h1>About Us</h1>
+    &lt;h1&gt;About Us&lt;/h1&gt;
     This is the about page.
 
-    <nav>
-      <!-- 编程式路由导航 -->
-      <button @click="goTeam(company, members)">Team</button>
-      <router-link replace :to="{name: 'team', query: {company, members}}" active-class="active">Team</router-link>
-      <!-- 编程式路由导航 -->
-      <button @click="goHistory(company, establishYear)">History</button>
-      <router-link replace :to="{name: 'history', query: {company, establishYear}}" active-class="active">History</router-link>
-    </nav>
+    &lt;nav&gt;
+      &lt;!-- 编程式路由导航 --&gt;
+      &lt;button @click="goTeam(company, members)"&gt;Team&lt;/button&gt;
+      &lt;router-link replace :to="{name: 'team', query: {company, members}}" active-class="active"&gt;Team&lt;/router-link&gt;
+      &lt;!-- 编程式路由导航 --&gt;
+      &lt;button @click="goHistory(company, establishYear)"&gt;History&lt;/button&gt;
+      &lt;router-link replace :to="{name: 'history', query: {company, establishYear}}" active-class="active"&gt;History&lt;/router-link&gt;
+    &lt;/nav&gt;
     
-    <router-view />
+    &lt;router-view /&gt;
 
   
-</template>
+&lt;/template&gt;
 
-<script lang="ts" setup name="AboutView">
+&lt;script lang="ts" setup name="AboutView"&gt;
 
   import { ref } from 'vue';
   import { useRouter } from 'vue-router';
 
-  let company = ref('示例公司');
+  let company = ref('极课未来');
   let members = ref(1);
   let establishYear = ref('2025');
 
@@ -4950,9 +4981,9 @@ nav a.active {
     router.push({name: 'history', query: {company, establishYear}});
   }
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .about {
   text-align: center;
   padding: 20px;
@@ -4977,7 +5008,7 @@ nav a {
 nav a.active {
   color: #42b983;
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -5011,6 +5042,8 @@ nav a.active {
 
 
 **Pinia 是"全局单例"（同一份数据），Hooks 是"每次新建"（各自独立）。**
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## Pinia 概述
 Pinia 的官网地址：[https://pinia.vuejs.org/](https://pinia.vuejs.org/)
@@ -5085,13 +5118,13 @@ app.mount('#app');
 `**src/App.vue**`**代码：**
 
 ```vue
-<template>
-    <Count/>
-</template>
+&lt;template&gt;
+    &lt;Count/&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name="App">
+&lt;script lang='ts' setup name="App"&gt;
     import Count from './components/Count.vue';
-</script>
+&lt;/script&gt;
 ```
 
 
@@ -5099,29 +5132,29 @@ app.mount('#app');
 `**src/components/Count.vue**`**代码：**
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h1>Counter: {{ count }}</h1>
+        &lt;h1&gt;Counter: {{ count }}&lt;/h1&gt;
       
-        <!--.number 保证是数字-->
-        <select v-model.number="n">
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-        </select>
+        &lt;!--.number 保证是数字--&gt;
+        &lt;select v-model.number="n"&gt;
+            &lt;option value="1"&gt;1&lt;/option&gt;
+            &lt;option value="2"&gt;2&lt;/option&gt;
+            &lt;option value="3"&gt;3&lt;/option&gt;
+        &lt;/select&gt;
 
-        <!-- :value 方式也可以保证是数字 -->
-        <!-- <select v-model="n">
-            <option :value="1">1</option>
-            <option :value="2">2</option>
-            <option :value="3">3</option>
-        </select> -->
-        <button @click="add">+</button> 
-        <button @click="minus">-</button>
+        &lt;!-- :value 方式也可以保证是数字 --&gt;
+        &lt;!-- &lt;select v-model="n"&gt;
+            &lt;option :value="1"&gt;1&lt;/option&gt;
+            &lt;option :value="2"&gt;2&lt;/option&gt;
+            &lt;option :value="3"&gt;3&lt;/option&gt;
+        &lt;/select&gt; --&gt;
+        &lt;button @click="add"&gt;+&lt;/button&gt; 
+        &lt;button @click="minus"&gt;-&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Count">
+&lt;script lang='ts' setup name="Count"&gt;
     import { ref } from 'vue';
 
     // 数据
@@ -5136,9 +5169,9 @@ app.mount('#app');
         count.value -= n.value;
     }
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .count {
     background-color: skyblue;
     padding: 10px;
@@ -5150,7 +5183,7 @@ select, button{
     height: 25px;
     width: 40px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -5223,20 +5256,20 @@ export const useCountStore = defineStore('count', () => {
 从仓库中**读取**数据，代码如下：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h1>Counter: {{ countStore.count }}</h1>
-        <select v-model.number="countStore.n">
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-        </select>
-        <button @click="add">+</button> 
-        <button @click="minus">-</button>
+        &lt;h1&gt;Counter: {{ countStore.count }}&lt;/h1&gt;
+        &lt;select v-model.number="countStore.n"&gt;
+            &lt;option value="1"&gt;1&lt;/option&gt;
+            &lt;option value="2"&gt;2&lt;/option&gt;
+            &lt;option value="3"&gt;3&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;button @click="add"&gt;+&lt;/button&gt; 
+        &lt;button @click="minus"&gt;-&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Count">
+&lt;script lang='ts' setup name="Count"&gt;
     import { useCountStore } from '../store/Count';
 
     // 返回的对象是一个 reactive的响应式对象。
@@ -5257,9 +5290,9 @@ export const useCountStore = defineStore('count', () => {
         
     }
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .count {
     background-color: skyblue;
     padding: 10px;
@@ -5271,7 +5304,7 @@ select, button{
     height: 25px;
     width: 40px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 以上代码中隐藏了一个知识点：直接的 ref 响应式对象在访问数据时必须添加 `.value`。如果是一个 reactive 响应式对象，该对象中包裹了一个 ref 对象，访问这个 ref 对象时不需要添加 `.value`。例如以下代码：
@@ -5292,20 +5325,20 @@ console.log(b.c);
 在 `Count.vue`中演示修改数据的三种方式，以下代码呈现了三种方式：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h1>Counter: {{ countStore.count }}</h1>
-        <select v-model.number="countStore.n">
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-        </select>
-        <button @click="add">+</button> 
-        <button @click="minus">-</button>
+        &lt;h1&gt;Counter: {{ countStore.count }}&lt;/h1&gt;
+        &lt;select v-model.number="countStore.n"&gt;
+            &lt;option value="1"&gt;1&lt;/option&gt;
+            &lt;option value="2"&gt;2&lt;/option&gt;
+            &lt;option value="3"&gt;3&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;button @click="add"&gt;+&lt;/button&gt; 
+        &lt;button @click="minus"&gt;-&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Count">
+&lt;script lang='ts' setup name="Count"&gt;
     import { useCountStore } from '../store/Count';
 
     // 返回的对象是一个 reactive的响应式对象。
@@ -5336,9 +5369,9 @@ console.log(b.c);
         countStore.minus();
     }
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .count {
     background-color: skyblue;
     padding: 10px;
@@ -5350,7 +5383,7 @@ select, button{
     height: 25px;
     width: 40px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 以上代码的第三种方式需要在 `count.ts`中编写 `actions`，代码如下：
@@ -5385,20 +5418,20 @@ export const useCountStore = defineStore('count', () => {
 注意：`pinia`提供的 `storeToRefs`**只会将数据**做转换，而 `Vue`的 `toRefs`会转换 store 中所有的数据和方法等。
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h1>Counter: {{ count }}</h1>
-        <select v-model.number="n">
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-        </select>
-        <button @click="add">+</button> 
-        <button @click="minus">-</button>
+        &lt;h1&gt;Counter: {{ count }}&lt;/h1&gt;
+        &lt;select v-model.number="n"&gt;
+            &lt;option value="1"&gt;1&lt;/option&gt;
+            &lt;option value="2"&gt;2&lt;/option&gt;
+            &lt;option value="3"&gt;3&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;button @click="add"&gt;+&lt;/button&gt; 
+        &lt;button @click="minus"&gt;-&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Count">
+&lt;script lang='ts' setup name="Count"&gt;
     import { storeToRefs } from 'pinia';
     import { useCountStore } from '../store/Count';
 
@@ -5419,9 +5452,9 @@ export const useCountStore = defineStore('count', () => {
         countStore.minus();
     }
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .count {
     background-color: skyblue;
     padding: 10px;
@@ -5433,7 +5466,7 @@ select, button{
     height: 25px;
     width: 40px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ### 计算属性
@@ -5475,22 +5508,22 @@ export const useCountStore = defineStore('count', () => {
 取计算属性的数据，展示：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h1>Counter: {{ count }}</h1>
-        <!-- 展现 -->
-        <h1>10x multiplier Counter: {{ bigCount }}</h1>
-        <select v-model.number="n">
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-        </select>
-        <button @click="add">+</button> 
-        <button @click="minus">-</button>
+        &lt;h1&gt;Counter: {{ count }}&lt;/h1&gt;
+        &lt;!-- 展现 --&gt;
+        &lt;h1&gt;10x multiplier Counter: {{ bigCount }}&lt;/h1&gt;
+        &lt;select v-model.number="n"&gt;
+            &lt;option value="1"&gt;1&lt;/option&gt;
+            &lt;option value="2"&gt;2&lt;/option&gt;
+            &lt;option value="3"&gt;3&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;button @click="add"&gt;+&lt;/button&gt; 
+        &lt;button @click="minus"&gt;-&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Count">
+&lt;script lang='ts' setup name="Count"&gt;
     import { storeToRefs } from 'pinia';
     import { useCountStore } from '../store/Count';
 
@@ -5506,9 +5539,9 @@ export const useCountStore = defineStore('count', () => {
         countStore.minus();
     }
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .count {
     background-color: skyblue;
     padding: 10px;
@@ -5520,7 +5553,7 @@ select, button{
     height: 25px;
     width: 40px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ### $subscribe 的使用
@@ -5531,21 +5564,21 @@ select, button{
 **state 参数：**这是变更后的**新状态**（已经是修改后的状态）
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h1>Counter: {{ count }}</h1>
-        <h1>10x multiplier Counter: {{ bigCount }}</h1>
-        <select v-model.number="n">
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-        </select>
-        <button @click="add">+</button> 
-        <button @click="minus">-</button>
+        &lt;h1&gt;Counter: {{ count }}&lt;/h1&gt;
+        &lt;h1&gt;10x multiplier Counter: {{ bigCount }}&lt;/h1&gt;
+        &lt;select v-model.number="n"&gt;
+            &lt;option value="1"&gt;1&lt;/option&gt;
+            &lt;option value="2"&gt;2&lt;/option&gt;
+            &lt;option value="3"&gt;3&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;button @click="add"&gt;+&lt;/button&gt; 
+        &lt;button @click="minus"&gt;-&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Count">
+&lt;script lang='ts' setup name="Count"&gt;
     import { storeToRefs } from 'pinia';
     import { useCountStore } from '../store/Count';
 
@@ -5566,9 +5599,9 @@ select, button{
         countStore.minus();
     }
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .count {
     background-color: skyblue;
     padding: 10px;
@@ -5580,7 +5613,7 @@ select, button{
     height: 25px;
     width: 40px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ## 毒鸡汤案例演示 Pinia
@@ -5622,13 +5655,13 @@ app.mount('#app');
 `**src/App.vue**`**代码：**
 
 ```vue
-<template>
-    <Du/>
-</template>
+&lt;template&gt;
+    &lt;Du/&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name="App">
+&lt;script lang='ts' setup name="App"&gt;
     import Du from './components/Du.vue';
-</script>
+&lt;/script&gt;
 ```
 
 
@@ -5636,18 +5669,18 @@ app.mount('#app');
 `**src/components/Du.vue**`**代码：**
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <button @click="getDu">获取毒鸡汤</button>
-        <ul>
-            <li v-for="(du, index) in duList" :key="du.id">
+        &lt;button @click="getDu"&gt;获取毒鸡汤&lt;/button&gt;
+        &lt;ul&gt;
+            &lt;li v-for="(du, index) in duList" :key="du.id"&gt;
                 {{ index + 1 }}-{{ du.content }}
-            </li>
-        </ul>
+            &lt;/li&gt;
+        &lt;/ul&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup>
+&lt;script lang='ts' setup&gt;
     import axios from 'axios';
     import { reactive } from 'vue';
     import { nanoid } from 'nanoid';
@@ -5669,16 +5702,16 @@ app.mount('#app');
             content: content
         });
     }
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     .du {
         background-color: rgb(171, 214, 129);
         border-radius: 10px;
         box-shadow: 10px;
         padding: 10px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 这个代码中有几个新的知识点：
@@ -5736,19 +5769,19 @@ export const useDuStore = defineStore("du", ()=>{
 从仓库中**读取数据**（读取毒鸡汤）以及**修改数据**，代码如下：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <button @click="getDu">获取毒鸡汤</button>
-        <ul>
-            <!-- duStore.duList 读取数据 -->
-            <li v-for="(du, index) in duStore.duList" :key="du.id">
+        &lt;button @click="getDu"&gt;获取毒鸡汤&lt;/button&gt;
+        &lt;ul&gt;
+            &lt;!-- duStore.duList 读取数据 --&gt;
+            &lt;li v-for="(du, index) in duStore.duList" :key="du.id"&gt;
                 {{ index + 1 }}-{{ du.content }}
-            </li>
-        </ul>
+            &lt;/li&gt;
+        &lt;/ul&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup>
+&lt;script lang='ts' setup&gt;
     import { useDuStore } from '../store/Du';
     
     // 获取单例的仓库实例
@@ -5759,16 +5792,16 @@ export const useDuStore = defineStore("du", ()=>{
         // 修改数据
         duStore.getDu();
     }
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     .du {
         background-color: rgb(171, 214, 129);
         border-radius: 10px;
         box-shadow: 10px;
         padding: 10px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 ### $subscribe 的使用
@@ -5802,18 +5835,18 @@ export const useDuStore = defineStore("du", ()=>{
 ```
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <button @click="getDu">获取毒鸡汤</button>
-        <ul>
-            <li v-for="(du, index) in duStore.duList" :key="du.id">
+        &lt;button @click="getDu"&gt;获取毒鸡汤&lt;/button&gt;
+        &lt;ul&gt;
+            &lt;li v-for="(du, index) in duStore.duList" :key="du.id"&gt;
                 {{ index + 1 }}-{{ du.content }}
-            </li>
-        </ul>
+            &lt;/li&gt;
+        &lt;/ul&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup>
+&lt;script lang='ts' setup&gt;
     import { useDuStore } from '../store/Du';
     
     const duStore = useDuStore();
@@ -5826,16 +5859,16 @@ export const useDuStore = defineStore("du", ()=>{
     duStore.$subscribe((mutate, state)=>{
         localStorage.setItem("duList", JSON.stringify(duStore.duList));
     });
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
     .du {
         background-color: rgb(171, 214, 129);
         border-radius: 10px;
         box-shadow: 10px;
         padding: 10px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 ## 购物车(课后自行查看和理解)
@@ -5924,18 +5957,18 @@ export const useCartStore = defineStore('cart', {
 
 ### 创建商品列表组件
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>商品列表</h2>
-        <ul>
-            <li v-for="product in products" :key="product.id">
+        &lt;h2&gt;商品列表&lt;/h2&gt;
+        &lt;ul&gt;
+            &lt;li v-for="product in products" :key="product.id"&gt;
                 {{ product.name }} - ¥{{ product.price }}
-                <button @click="addToCart(product.id)">加入购物车</button>
-            </li>
-        </ul>
+                &lt;button @click="addToCart(product.id)"&gt;加入购物车&lt;/button&gt;
+            &lt;/li&gt;
+        &lt;/ul&gt;
     
-</template>
-<script setup lang="ts">
+&lt;/template&gt;
+&lt;script setup lang="ts"&gt;
 import { useCartStore } from '../stores/cart.ts'
 import { storeToRefs } from 'pinia'
 
@@ -5945,8 +5978,8 @@ const { products } = storeToRefs(cartStore)
 const addToCart = (productId: number) => {
     cartStore.addToCart(productId)
 }
-</script>
-<style scoped>
+&lt;/script&gt;
+&lt;style scoped&gt;
 .product-list {
     border: 1px solid #ddd;
     padding: 20px;
@@ -5967,27 +6000,27 @@ li {
 button {
     margin-left: 10px;
 }
-</style>
+&lt;/style&gt;
 
 ```
 
 ### 创建购物车组件
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>购物车 ({{ totalItems }}件)</h2>
+        &lt;h2&gt;购物车 ({{ totalItems }}件)&lt;/h2&gt;
         购物车为空
-        <ul v-else>
-            <li v-for="item in items" :key="item.id">
+        &lt;ul v-else&gt;
+            &lt;li v-for="item in items" :key="item.id"&gt;
                 {{ item.name }} × {{ item.quantity }} - ¥{{ item.price * item.quantity }}
-                <button @click="removeFromCart(item.id)">移除</button>
-            </li>
-        </ul>
+                &lt;button @click="removeFromCart(item.id)"&gt;移除&lt;/button&gt;
+            &lt;/li&gt;
+        &lt;/ul&gt;
          0">总价: ¥{{ totalPrice }}
-        <button v-if="items.length > 0" @click="clearCart">清空购物车</button>
+        &lt;button v-if="items.length &gt; 0" @click="clearCart">清空购物车&lt;/button&gt;
     
-</template>
-<script setup lang="ts">
+&lt;/template&gt;
+&lt;script setup lang="ts"&gt;
 import { useCartStore } from '../stores/cart.ts'
 import { storeToRefs } from 'pinia'
 
@@ -6001,8 +6034,8 @@ const removeFromCart = (productId: number) => {
 const clearCart = () => {
     cartStore.clearCart()
 }
-</script>
-<style scoped>
+&lt;/script&gt;
+&lt;style scoped&gt;
 .shopping-cart {
     border: 1px solid #ddd;
     padding: 20px;
@@ -6022,26 +6055,26 @@ li {
 button {
     margin-left: 10px;
 }
-</style>
+&lt;/style&gt;
 
 ```
 
 ### 主应用组件
 ```vue
-<template>
+&lt;template&gt;
     
-        <h1>Pinia 购物车示例</h1>
+        &lt;h1&gt;Pinia 购物车示例&lt;/h1&gt;
         
             
-            <ShoppingCart />
+            &lt;ShoppingCart /&gt;
         
     
-</template>
-<script setup lang="ts">
+&lt;/template&gt;
+&lt;script setup lang="ts"&gt;
 import ProductList from './components/ProductList.vue'
 import ShoppingCart from './components/ShoppingCart.vue'
-</script>
-<style>
+&lt;/script&gt;
+&lt;style&gt;
 .app {
     max-width: 800px;
     margin: 0 auto;
@@ -6056,7 +6089,7 @@ import ShoppingCart from './components/ShoppingCart.vue'
 .container>* {
     flex: 1;
 }
-</style>
+&lt;/style&gt;
 
 ```
 
@@ -6092,6 +6125,8 @@ app.mount('#app')
 这个示例虽然简单，但展示了 Pinia 的核心优势：集中式、类型安全的状态管理，使代码更易于维护和扩展。
 
 # 跨组件通信
+![](/images/95f67f0f8154959b.jpeg)
+
 一个项目中，组件会有很多，组件通信指的是组件之间数据的传递。
 
 ## props
@@ -6105,15 +6140,15 @@ props 是组件通信中使用较多的一种方式，适合于：父子之间�
 父组件：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h1>父组件</h1>
-        <h2 v-if="fromSon">收到了子的：{{ fromSon }}</h2>
-        <Son :life="life" :acceptLove="acceptLove"/>
+        &lt;h1&gt;父组件&lt;/h1&gt;
+        &lt;h2 v-if="fromSon"&gt;收到了子的：{{ fromSon }}&lt;/h2&gt;
+        &lt;Son :life="life" :acceptLove="acceptLove"/&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Parent">
+&lt;script lang='ts' setup name="Parent"&gt;
     import { ref } from 'vue';
     import Son from './Son.vue';
 
@@ -6125,16 +6160,16 @@ props 是组件通信中使用较多的一种方式，适合于：父子之间�
     function acceptLove(value: string){
         fromSon.value = value;
     }
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .parent{
     border-radius: 10px;
     padding: 10px;
     box-shadow: 10px;
     background-color: skyblue;
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -6142,26 +6177,26 @@ props 是组件通信中使用较多的一种方式，适合于：父子之间�
 子组件：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>子组件</h2>
-        <h3>父给了我：{{ life }}</h3>
-        <button @click="acceptLove('关爱')">我应该关爱我的父</button>
+        &lt;h2&gt;子组件&lt;/h2&gt;
+        &lt;h3&gt;父给了我：{{ life }}&lt;/h3&gt;
+        &lt;button @click="acceptLove('关爱')"&gt;我应该关爱我的父&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Son">
+&lt;script lang='ts' setup name="Son"&gt;
     defineProps(['life', 'acceptLove']);
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .son{
     border-radius: 10px;
     padding: 10px;
     box-shadow: 10px;
     background-color: rgb(243, 209, 42);
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -6180,16 +6215,16 @@ props 是组件通信中使用较多的一种方式，适合于：父子之间�
 父组件：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h1>父组件</h1>
-        <h3 v-if="fromSon">收到了子的：{{ fromSon }}</h3>
-        <!-- 注意：Vue开发规范中建议自定义事件的名字要遵循kebab-case风格（烤肉串式命名）。 -->
-        <Son @get-love="acceptLove"/>
+        &lt;h1&gt;父组件&lt;/h1&gt;
+        &lt;h3 v-if="fromSon"&gt;收到了子的：{{ fromSon }}&lt;/h3&gt;
+        &lt;!-- 注意：Vue开发规范中建议自定义事件的名字要遵循kebab-case风格（烤肉串式命名）。 --&gt;
+        &lt;Son @get-love="acceptLove"/&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Parent">
+&lt;script lang='ts' setup name="Parent"&gt;
     import { ref } from 'vue';
     import Son from './Son.vue';
 
@@ -6204,16 +6239,16 @@ props 是组件通信中使用较多的一种方式，适合于：父子之间�
         console.log('发生事件的目标元素是：', event.target);
     }
     
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .parent{
     border-radius: 10px;
     padding: 10px;
     box-shadow: 10px;
     background-color: skyblue;
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -6221,31 +6256,31 @@ props 是组件通信中使用较多的一种方式，适合于：父子之间�
 子组件：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>子组件</h2>
-        <!-- 以下代码表示当鼠标事件发生之后，触发 get-love 事件，触发事件的同时传递 '关爱' 数据 -->
-        <!-- $event 是固定写法，表示当前事件对象，也就是鼠标单击事件 -->
-        <button @click="emit('get-love', '关爱', $event)">我应该关爱我的父</button>
+        &lt;h2&gt;子组件&lt;/h2&gt;
+        &lt;!-- 以下代码表示当鼠标事件发生之后，触发 get-love 事件，触发事件的同时传递 '关爱' 数据 --&gt;
+        &lt;!-- $event 是固定写法，表示当前事件对象，也就是鼠标单击事件 --&gt;
+        &lt;button @click="emit('get-love', '关爱', $event)"&gt;我应该关爱我的父&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Son">
+&lt;script lang='ts' setup name="Son"&gt;
 
     // 宏函数：defineEmits() 可以用来声明/定义事件
     // 以下代码表示定义一个 get-love 事件
     const emit = defineEmits(['get-love']);
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .son{
     border-radius: 10px;
     padding: 10px;
     box-shadow: 10px;
     background-color: rgb(243, 209, 42);
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -6309,42 +6344,42 @@ export default emitter;
 父组件：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h1>父组件</h1>
-        <Son1></Son1>
+        &lt;h1&gt;父组件&lt;/h1&gt;
+        &lt;Son1&gt;&lt;/Son1&gt;
         
 
-        <Son2></Son2>
+        &lt;Son2&gt;&lt;/Son2&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Parent">
+&lt;script lang='ts' setup name="Parent"&gt;
     import Son1 from './Son1.vue';
     import Son2 from './Son2.vue';
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .parent{
     border-radius: 10px;
     padding: 10px;
     box-shadow: 10px;
     background-color: skyblue;
 }
-</style>
+&lt;/style&gt;
 ```
 
 子组件 1：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>子组件1</h2>
-        <button @click="giveMoney">给弟弟一万元</button>
+        &lt;h2&gt;子组件1&lt;/h2&gt;
+        &lt;button @click="giveMoney"&gt;给弟弟一万元&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Son">
+&lt;script lang='ts' setup name="Son"&gt;
     // 重点：发送数据方一定是触发事件
     import emitter from '../utils/emitter';
 
@@ -6353,29 +6388,29 @@ export default emitter;
         emitter.emit('send-money', 10000);
     }
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .son{
     border-radius: 10px;
     padding: 10px;
     box-shadow: 10px;
     background-color: rgb(243, 209, 42);
 }
-</style>
+&lt;/style&gt;
 ```
 
 子组件 2：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>子组件2</h2>
-        <h3 v-if="money">哥哥给了我{{ money }}元</h3>
+        &lt;h2&gt;子组件2&lt;/h2&gt;
+        &lt;h3 v-if="money"&gt;哥哥给了我{{ money }}元&lt;/h3&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Son">
+&lt;script lang='ts' setup name="Son"&gt;
     // 重点：接收数据方一定是绑定事件
     import { ref } from 'vue';
     import emitter from '../utils/emitter';
@@ -6387,16 +6422,16 @@ export default emitter;
     emitter.on('send-money', (value)=>{
         money.value = value;
     });
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .son{
     border-radius: 10px;
     padding: 10px;
     box-shadow: 10px;
     background-color: rgb(171, 197, 140);
 }
-</style>
+&lt;/style&gt;
 ```
 
 最后组件卸载时，建议将**卸载的组件**上绑定的事件解除掉：
@@ -6420,21 +6455,21 @@ onUnmounted(() => {
 父组件：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h1>父组件</h1>
-        <h2>a: {{ a }}</h2>
-        <h2>b: {{ b }}</h2>
+        &lt;h1&gt;父组件&lt;/h1&gt;
+        &lt;h2&gt;a: {{ a }}&lt;/h2&gt;
+        &lt;h2&gt;b: {{ b }}&lt;/h2&gt;
 
-        <!-- 传递数据 -->
-        <!-- v-bind="{x: 300, y: 400}" 表示将对象的所有属性绑定到 Son 标签上 -->
-        <Son :a="a" :b="b" v-bind="{x: 300, y: 400}" :changeB="changeB"/>
+        &lt;!-- 传递数据 --&gt;
+        &lt;!-- v-bind="{x: 300, y: 400}" 表示将对象的所有属性绑定到 Son 标签上 --&gt;
+        &lt;Son :a="a" :b="b" v-bind="{x: 300, y: 400}" :changeB="changeB"/&gt;
 
     
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Parent">
+&lt;script lang='ts' setup name="Parent"&gt;
     import { ref } from 'vue';
     import Son from './Son.vue';
 
@@ -6444,16 +6479,16 @@ onUnmounted(() => {
     function changeB(val: number){
         b.value += val;
     }
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .parent{
     border-radius: 10px;
     padding: 10px;
     box-shadow: 10px;
     background-color: rgb(219, 240, 248);
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -6461,30 +6496,30 @@ onUnmounted(() => {
 子组件：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>子组件</h2>
-        <h2>a: {{ a }}</h2>
-        <h2>$attrs中的数据：{{ $attrs }}</h2>
-        <!-- 传递数据 -->
-        <Grandson v-bind="$attrs"/>
+        &lt;h2&gt;子组件&lt;/h2&gt;
+        &lt;h2&gt;a: {{ a }}&lt;/h2&gt;
+        &lt;h2&gt;$attrs中的数据：{{ $attrs }}&lt;/h2&gt;
+        &lt;!-- 传递数据 --&gt;
+        &lt;Grandson v-bind="$attrs"/&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup>
+&lt;script lang='ts' setup&gt;
     import Grandson from './Grandson.vue';
     // 由于a在这里已经通过defineProps消费掉了。所以$attrs还包含 b x y 的数据。
     defineProps(['a']);
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .son{
     border-radius: 10px;
     padding: 10px;
     box-shadow: 10px;
     background-color: rgb(216, 237, 149);
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -6492,29 +6527,29 @@ onUnmounted(() => {
 孙组件：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>孙组件</h2>
-        <h2>b: {{ b }}</h2>
-        <h2>x: {{ x }}</h2>
-        <h2>y: {{ y }}</h2>
-        <!-- 通过这种方式可以完成 孙 向 祖 传递数据。 -->
-        <button @click="changeB(10)">修改爷爷组件中的b</button>
+        &lt;h2&gt;孙组件&lt;/h2&gt;
+        &lt;h2&gt;b: {{ b }}&lt;/h2&gt;
+        &lt;h2&gt;x: {{ x }}&lt;/h2&gt;
+        &lt;h2&gt;y: {{ y }}&lt;/h2&gt;
+        &lt;!-- 通过这种方式可以完成 孙 向 祖 传递数据。 --&gt;
+        &lt;button @click="changeB(10)"&gt;修改爷爷组件中的b&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup>
+&lt;script lang='ts' setup&gt;
     defineProps(['b', 'x', 'y', 'changeB']);
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .grandson{
     border-radius: 10px;
     padding: 10px;
     box-shadow: 10px;
     background-color: rgb(108, 203, 246);
 }
-</style>
+&lt;/style&gt;
 ```
 
 执行效果如下：
@@ -6531,23 +6566,23 @@ onUnmounted(() => {
 父组件：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h1>父组件</h1>
-        <h4>账户余额：{{ balance }}</h4>
-        <button @click="giveFirst(1000)">给老大1000</button>
-        <button @click="giveSecond(2000)">给老二2000</button>
-        <!-- $refs 是内置的直接用，包含所有被ref属性表示的DOM元素或组件实例 -->
-        <button @click="giveFirstAndSecond($refs,3000)">分别给老大和老二3000</button>
-        <Son1 ref="s1"></Son1>
+        &lt;h1&gt;父组件&lt;/h1&gt;
+        &lt;h4&gt;账户余额：{{ balance }}&lt;/h4&gt;
+        &lt;button @click="giveFirst(1000)"&gt;给老大1000&lt;/button&gt;
+        &lt;button @click="giveSecond(2000)"&gt;给老二2000&lt;/button&gt;
+        &lt;!-- $refs 是内置的直接用，包含所有被ref属性表示的DOM元素或组件实例 --&gt;
+        &lt;button @click="giveFirstAndSecond($refs,3000)"&gt;分别给老大和老二3000&lt;/button&gt;
+        &lt;Son1 ref="s1"&gt;&lt;/Son1&gt;
         
 
-        <Son2 ref="s2"></Son2>
+        &lt;Son2 ref="s2"&gt;&lt;/Son2&gt;
     
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Parent">
+&lt;script lang='ts' setup name="Parent"&gt;
     import { ref } from 'vue';
     import Son1 from './Son1.vue';
     import Son2 from './Son2.vue';
@@ -6579,9 +6614,9 @@ onUnmounted(() => {
 
     // 对外暴露数据
     defineExpose({balance});
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .parent{
     border-radius: 10px;
     padding: 10px;
@@ -6591,7 +6626,7 @@ onUnmounted(() => {
 button {
     margin: 10px 10px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -6599,16 +6634,16 @@ button {
 子组件 1：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>子组件1</h2>
-        <h4>账户余额：{{ balance }}</h4>
-        <!-- $parent 是内置的直接用，获取的是当前组件的父组件实例 -->
-        <button @click="giveAll($parent)">把钱都给父亲</button>
+        &lt;h2&gt;子组件1&lt;/h2&gt;
+        &lt;h4&gt;账户余额：{{ balance }}&lt;/h4&gt;
+        &lt;!-- $parent 是内置的直接用，获取的是当前组件的父组件实例 --&gt;
+        &lt;button @click="giveAll($parent)"&gt;把钱都给父亲&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Son1">
+&lt;script lang='ts' setup name="Son1"&gt;
     import { ref } from 'vue';
 
     let balance = ref(2000);
@@ -6620,16 +6655,16 @@ button {
 
     // 对外暴露数据
     defineExpose({balance});
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .son{
     border-radius: 10px;
     padding: 10px;
     box-shadow: 10px;
     background-color: rgb(3, 213, 250);
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -6637,16 +6672,16 @@ button {
 子组件 2：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>子组件2</h2>
-        <h4>账户余额：{{ balance }}</h4>
-        <!-- $parent 是内置的直接用，获取的是当前组件的父组件实例 -->
-        <button @click="giveAll($parent)">把钱都给父亲</button>
+        &lt;h2&gt;子组件2&lt;/h2&gt;
+        &lt;h4&gt;账户余额：{{ balance }}&lt;/h4&gt;
+        &lt;!-- $parent 是内置的直接用，获取的是当前组件的父组件实例 --&gt;
+        &lt;button @click="giveAll($parent)"&gt;把钱都给父亲&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Son2">
+&lt;script lang='ts' setup name="Son2"&gt;
     import { ref } from 'vue';
 
     let balance = ref(4000);
@@ -6658,16 +6693,16 @@ button {
 
     // 对外暴露数据
     defineExpose({balance});
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .son{
     border-radius: 10px;
     padding: 10px;
     box-shadow: 10px;
     background-color: rgb(247, 239, 6);
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -6684,16 +6719,16 @@ button {
 **父组件**：`**provide**`提供数据
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h1>父组件</h1>
-        <h4>账户余额：{{ balance }}元</h4>
-        <h4>房子：面积{{ house.area }}平方米，位置：{{ house.location }}</h4>
-        <Son/>
+        &lt;h1&gt;父组件&lt;/h1&gt;
+        &lt;h4&gt;账户余额：{{ balance }}元&lt;/h4&gt;
+        &lt;h4&gt;房子：面积{{ house.area }}平方米，位置：{{ house.location }}&lt;/h4&gt;
+        &lt;Son/&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Parent">
+&lt;script lang='ts' setup name="Parent"&gt;
     import { provide, reactive, ref } from 'vue';
     import Son from './Son.vue';
 
@@ -6713,16 +6748,16 @@ button {
     provide('balance' , balance); // 千万不要 balance.value，如果.value传递过去的数据就不是响应式的了。
     provide('house', house);
     provide('changeBalance', changeBalance);
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .parent{
     border-radius: 10px;
     padding: 10px;
     box-shadow: 10px;
     background-color: rgb(219, 240, 248);
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -6730,25 +6765,25 @@ button {
 **子组件**：子组件在这里存在意义就是为了证明 `**provide**`和 `**inject**`在进行**祖←→孙** 数据传递时，中间人不被打扰。
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>子组件</h2>
-        <Grandson/>
+        &lt;h2&gt;子组件&lt;/h2&gt;
+        &lt;Grandson/&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Son">
+&lt;script lang='ts' setup name="Son"&gt;
     import Grandson from './Grandson.vue';
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .son{
     border-radius: 10px;
     padding: 10px;
     box-shadow: 10px;
     background-color: rgb(101, 207, 124);
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -6756,32 +6791,32 @@ button {
 **孙组件**：`**inject**`注入数据
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h3>孙组件</h3>
-        <h4>爷爷的钱我继承了：{{ balance }}元</h4>
-        <h4>爷爷的房子我继承了，房子面积：{{ house.area }}平方米，位置：{{ house.location }}</h4>
-        <button @click="changeBalance(100)">我要花爷爷100元</button>
+        &lt;h3&gt;孙组件&lt;/h3&gt;
+        &lt;h4&gt;爷爷的钱我继承了：{{ balance }}元&lt;/h4&gt;
+        &lt;h4&gt;爷爷的房子我继承了，房子面积：{{ house.area }}平方米，位置：{{ house.location }}&lt;/h4&gt;
+        &lt;button @click="changeBalance(100)"&gt;我要花爷爷100元&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Grandson">
+&lt;script lang='ts' setup name="Grandson"&gt;
     import { inject } from 'vue';
 
     // 注入数据
     let balance = inject('balance', '第二个参数是默认值');
     let house = inject('house', { area: 0, location: ''}); // 使用第二个对象参数作为对象属性的自动推断。用来解决上面的报错问题。
     let changeBalance = inject('changeBalance', (x: number)=> x); // 第二个参数仍然是默认值，解决编译报错问题。
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .grandson{
     border-radius: 10px;
     padding: 10px;
     box-shadow: 10px;
     background-color: rgb(215, 239, 121);
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -6807,32 +6842,32 @@ button {
 父组件：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h1>父组件</h1>
+        &lt;h1&gt;父组件&lt;/h1&gt;
         
-            <Category title="今日新闻热点">
-                <!-- 这里的内容将会放到插槽上 -->
-                 <ul>
-                    <li v-for="news in newsList" :key="news.id">
+            &lt;Category title="今日新闻热点"&gt;
+                &lt;!-- 这里的内容将会放到插槽上 --&gt;
+                 &lt;ul&gt;
+                    &lt;li v-for="news in newsList" :key="news.id"&gt;
                         {{ news.content }}
-                    </li>
-                 </ul>
-            </Category>
-            <Category title="今日美食推荐">
-                <!-- 这里的内容将会放到插槽上 -->
-                <img :src="imgUrl" alt="美食图片加载失败">
-            </Category>
-            <Category title="今日影视推荐">
-                <!-- 这里的内容将会放到插槽上 -->
-                <!-- controls 用来控制视频是否可以操作播放等 -->
-                <video :src="movieUrl" controls></video>
-            </Category>
+                    &lt;/li&gt;
+                 &lt;/ul&gt;
+            &lt;/Category&gt;
+            &lt;Category title="今日美食推荐"&gt;
+                &lt;!-- 这里的内容将会放到插槽上 --&gt;
+                &lt;img :src="imgUrl" alt="美食图片加载失败"&gt;
+            &lt;/Category&gt;
+            &lt;Category title="今日影视推荐"&gt;
+                &lt;!-- 这里的内容将会放到插槽上 --&gt;
+                &lt;!-- controls 用来控制视频是否可以操作播放等 --&gt;
+                &lt;video :src="movieUrl" controls&gt;&lt;/video&gt;
+            &lt;/Category&gt;
         
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Parent">
+&lt;script lang='ts' setup name="Parent"&gt;
     import Category from './Category.vue';
 
     // 新闻列表
@@ -6849,9 +6884,9 @@ button {
 
     // 影视视频
     let movieUrl = 'https://images-assets.nasa.gov/video/One%20Small%20Step/One%20Small%20Step~orig.mp4';
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .parent{
     border-radius: 10px;
     padding: 10px;
@@ -6868,7 +6903,7 @@ button {
 img, video {
     width: 100%;
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -6876,19 +6911,19 @@ img, video {
 子组件：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>{{ title }}</h2>
-        <!-- 默认插槽 -->
-        <slot></slot>
+        &lt;h2&gt;{{ title }}&lt;/h2&gt;
+        &lt;!-- 默认插槽 --&gt;
+        &lt;slot&gt;&lt;/slot&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Category">
+&lt;script lang='ts' setup name="Category"&gt;
     defineProps(['title']);
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .category{
     /* 背景色 */
     background-color: skyblue;
@@ -6907,7 +6942,7 @@ h2 {
     background-color: orange;
     text-align: center;
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -6924,35 +6959,35 @@ h2 {
 父组件：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h1>父组件</h1>
+        &lt;h1&gt;父组件&lt;/h1&gt;
         
-            <!-- 将整个Category标签中的所有内容全部放到 s 插槽中，不够灵活 -->
-            <Category title="今日新闻热点" v-slot:s>
-                <ul>
-                    <li v-for="news in newsList" :key="news.id">
+            &lt;!-- 将整个Category标签中的所有内容全部放到 s 插槽中，不够灵活 --&gt;
+            &lt;Category title="今日新闻热点" v-slot:s&gt;
+                &lt;ul&gt;
+                    &lt;li v-for="news in newsList" :key="news.id"&gt;
                         {{ news.content }}
-                    </li>
-                </ul>
-            </Category>
-            <Category title="今日美食推荐">
-                <!-- 将Category标签中的部分内容放到 s 插槽中，比较灵活 -->
-                <template v-slot:s>
-                    <img :src="imgUrl" alt="美食图片加载失败">
-                </template>
-            </Category>
-            <Category title="今日影视推荐">
-                <!-- 插槽的简写形式 -->
-                <template #s>
-                    <video :src="movieUrl" controls></video>
-                </template>
-            </Category>
+                    &lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/Category&gt;
+            &lt;Category title="今日美食推荐"&gt;
+                &lt;!-- 将Category标签中的部分内容放到 s 插槽中，比较灵活 --&gt;
+                &lt;template v-slot:s&gt;
+                    &lt;img :src="imgUrl" alt="美食图片加载失败"&gt;
+                &lt;/template&gt;
+            &lt;/Category&gt;
+            &lt;Category title="今日影视推荐"&gt;
+                &lt;!-- 插槽的简写形式 --&gt;
+                &lt;template #s&gt;
+                    &lt;video :src="movieUrl" controls&gt;&lt;/video&gt;
+                &lt;/template&gt;
+            &lt;/Category&gt;
         
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Parent">
+&lt;script lang='ts' setup name="Parent"&gt;
     import Category from './Category.vue';
 
     let newsList = [
@@ -6966,9 +7001,9 @@ h2 {
     let imgUrl = 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd';
 
     let movieUrl = 'https://images-assets.nasa.gov/video/One%20Small%20Step/One%20Small%20Step~orig.mp4';
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .parent{
     border-radius: 10px;
     padding: 10px;
@@ -6983,7 +7018,7 @@ h2 {
 img, video {
     width: 100%;
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -6991,19 +7026,19 @@ img, video {
 子组件：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>{{ title }}</h2>
-        <!-- 具名插槽 -->
-        <slot name="s"></slot>
+        &lt;h2&gt;{{ title }}&lt;/h2&gt;
+        &lt;!-- 具名插槽 --&gt;
+        &lt;slot name="s"&gt;&lt;/slot&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Category">
+&lt;script lang='ts' setup name="Category"&gt;
     defineProps(['title']);
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .category{
     background-color: skyblue;
     border-radius: 10px;
@@ -7016,7 +7051,7 @@ h2 {
     background-color: orange;
     text-align: center;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ### 作用域插槽
@@ -7032,45 +7067,45 @@ h2 {
 父组件：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h1>父组件</h1>
+        &lt;h1&gt;父组件&lt;/h1&gt;
         
-            <News>
-                <!-- params是子组件给传递过来的对象，对象中包含 newsList、x、y等数据，params名字不是固定的，可以换名字 -->
-                <template v-slot:s="params">
-                    <ul>
-                        <li v-for="news in params.newsList" :key="news.id">
+            &lt;News&gt;
+                &lt;!-- params是子组件给传递过来的对象，对象中包含 newsList、x、y等数据，params名字不是固定的，可以换名字 --&gt;
+                &lt;template v-slot:s="params"&gt;
+                    &lt;ul&gt;
+                        &lt;li v-for="news in params.newsList" :key="news.id"&gt;
                             {{ news.content }}
-                        </li>
-                    </ul>
-                </template>
-            </News>
-            <News>
-                <template v-slot:s="aaa">
-                    <ol>
-                        <li v-for="news in aaa.newsList" :key="news.id">
+                        &lt;/li&gt;
+                    &lt;/ul&gt;
+                &lt;/template&gt;
+            &lt;/News&gt;
+            &lt;News&gt;
+                &lt;template v-slot:s="aaa"&gt;
+                    &lt;ol&gt;
+                        &lt;li v-for="news in aaa.newsList" :key="news.id"&gt;
                             {{ news.content }}
-                        </li>
-                    </ol>
-                </template>
-            </News>
-            <News>
-                <template v-slot:s="params">
-                    <h5 v-for="news in params.newsList" :key="news.id">
+                        &lt;/li&gt;
+                    &lt;/ol&gt;
+                &lt;/template&gt;
+            &lt;/News&gt;
+            &lt;News&gt;
+                &lt;template v-slot:s="params"&gt;
+                    &lt;h5 v-for="news in params.newsList" :key="news.id"&gt;
                         {{ news.content }}
-                    </h5>
-                </template>
-            </News>
+                    &lt;/h5&gt;
+                &lt;/template&gt;
+            &lt;/News&gt;
         
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Parent">
+&lt;script lang='ts' setup name="Parent"&gt;
     import News from './News.vue';
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .parent{
     border-radius: 10px;
     padding: 10px;
@@ -7082,7 +7117,7 @@ h2 {
     display: flex;
     justify-content: space-evenly;
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -7090,15 +7125,15 @@ h2 {
 子组件：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>今日热点新闻</h2>
-        <!-- 作用域插槽：给父组件开了一个窗口，让父组件可以访问我的数据。 -->
-        <slot :newsList="newsList" x="100" y="200" name="s"></slot>
+        &lt;h2&gt;今日热点新闻&lt;/h2&gt;
+        &lt;!-- 作用域插槽：给父组件开了一个窗口，让父组件可以访问我的数据。 --&gt;
+        &lt;slot :newsList="newsList" x="100" y="200" name="s"&gt;&lt;/slot&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="News">
+&lt;script lang='ts' setup name="News"&gt;
     import { reactive } from 'vue';
 
     let newsList = reactive([
@@ -7108,9 +7143,9 @@ h2 {
         {id: 'news004', content: '亚马尔与巴萨正式续约 新赛季将身披10号球衣'},
         {id: 'news005', content: '听孙颖莎说，而不是替她说'}
     ]);
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .news {
     width: 400px;
     height: 500px;
@@ -7124,7 +7159,7 @@ h2 {
     font-size: 20px;
     font-weight: 800;
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -7134,6 +7169,8 @@ h2 {
 ![](/images/8be5443c82816773.png)
 
 # 其它 API
+![](/images/95f67f0f8154959b.jpeg)
+
 ## shallowRef 与 shallowReactive
 :::success
 官方描述：
@@ -7146,20 +7183,20 @@ h2 {
 特点：只跟踪引用值的变化，不关心值内部的属性变化。
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h3>Person组件</h3>
-        <h4>计数器：{{ count }}</h4>
-        <h4>姓名：{{ person.name }}</h4>
-        <h4>年龄：{{ person.age }}</h4>
-        <button @click="add">计数器加1</button>
-        <button @click="changeName">修改姓名</button>
-        <button @click="changeAge">修改年龄</button>
-        <button @click="changePerson">修改整个人</button>
+        &lt;h3&gt;Person组件&lt;/h3&gt;
+        &lt;h4&gt;计数器：{{ count }}&lt;/h4&gt;
+        &lt;h4&gt;姓名：{{ person.name }}&lt;/h4&gt;
+        &lt;h4&gt;年龄：{{ person.age }}&lt;/h4&gt;
+        &lt;button @click="add"&gt;计数器加1&lt;/button&gt;
+        &lt;button @click="changeName"&gt;修改姓名&lt;/button&gt;
+        &lt;button @click="changeAge"&gt;修改年龄&lt;/button&gt;
+        &lt;button @click="changePerson"&gt;修改整个人&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Person">
+&lt;script lang='ts' setup name="Person"&gt;
     import { ref, shallowRef } from 'vue';
 
     // 数据
@@ -7191,9 +7228,9 @@ h2 {
             age: 30
         };
     }
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .person {
     background-color: rgb(184, 219, 61);
     border-radius: 10px;
@@ -7203,26 +7240,26 @@ h2 {
 button {
     margin: 0 10px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ### shallowReactive
 特点：对象的顶层属性是响应式的，但嵌套的对象属性不是。
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h3>Person组件</h3>
-        <h4>姓名：{{ person.name }}</h4>
-        <h4>年龄：{{ person.age }}</h4>
-        <h4>城市：{{ person.address.city }}</h4>
-        <button @click="changeName">修改姓名</button>
-        <button @click="changeAge">修改年龄</button>
-        <button @click="changeCity">修改城市</button>
+        &lt;h3&gt;Person组件&lt;/h3&gt;
+        &lt;h4&gt;姓名：{{ person.name }}&lt;/h4&gt;
+        &lt;h4&gt;年龄：{{ person.age }}&lt;/h4&gt;
+        &lt;h4&gt;城市：{{ person.address.city }}&lt;/h4&gt;
+        &lt;button @click="changeName"&gt;修改姓名&lt;/button&gt;
+        &lt;button @click="changeAge"&gt;修改年龄&lt;/button&gt;
+        &lt;button @click="changeCity"&gt;修改城市&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Person">
+&lt;script lang='ts' setup name="Person"&gt;
     import { reactive, shallowReactive } from 'vue';
 
     // 数据
@@ -7252,9 +7289,9 @@ button {
     function changeCity(){ // reactive 是响应式，shallowReactive 不是响应式
         person.address.city = 'TianJin';
     }
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .person {
     background-color: rgb(184, 219, 61);
     border-radius: 10px;
@@ -7264,7 +7301,7 @@ button {
 button {
     margin: 0 10px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ## readonly 与 shallowReadonly
@@ -7277,39 +7314,39 @@ button {
 `**readonly**`和 `**shallowReadonly**`对 `**ref**`和 `**reactive**`的响应式数据都有效。以下代码以 `**reactive**`响应式对象为例：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h3>Person组件</h3>
+        &lt;h3&gt;Person组件&lt;/h3&gt;
 
-        <h4>姓名：{{ person.name }}</h4>
-        <h4>年龄：{{ person.age }}</h4>
-        <h4>城市：{{ person.address.city }}</h4>
+        &lt;h4&gt;姓名：{{ person.name }}&lt;/h4&gt;
+        &lt;h4&gt;年龄：{{ person.age }}&lt;/h4&gt;
+        &lt;h4&gt;城市：{{ person.address.city }}&lt;/h4&gt;
 
-        <h4>姓名1：{{ person1.name }}</h4>
-        <h4>年龄1：{{ person1.age }}</h4>
-        <h4>城市1：{{ person1.address.city }}</h4>
+        &lt;h4&gt;姓名1：{{ person1.name }}&lt;/h4&gt;
+        &lt;h4&gt;年龄1：{{ person1.age }}&lt;/h4&gt;
+        &lt;h4&gt;城市1：{{ person1.address.city }}&lt;/h4&gt;
 
-        <h4>姓名2：{{ person2.name }}</h4>
-        <h4>年龄2：{{ person2.age }}</h4>
-        <h4>城市2：{{ person2.address.city }}</h4>
+        &lt;h4&gt;姓名2：{{ person2.name }}&lt;/h4&gt;
+        &lt;h4&gt;年龄2：{{ person2.age }}&lt;/h4&gt;
+        &lt;h4&gt;城市2：{{ person2.address.city }}&lt;/h4&gt;
 
-        <button @click="changeName">修改姓名</button>
-        <button @click="changeAge">修改年龄</button>
-        <button @click="changeCity">修改城市</button>
+        &lt;button @click="changeName"&gt;修改姓名&lt;/button&gt;
+        &lt;button @click="changeAge"&gt;修改年龄&lt;/button&gt;
+        &lt;button @click="changeCity"&gt;修改城市&lt;/button&gt;
         
 
-        <button @click="changeName1">修改姓名</button>
-        <button @click="changeAge1">修改年龄</button>
-        <button @click="changeCity1">修改城市</button>
+        &lt;button @click="changeName1"&gt;修改姓名&lt;/button&gt;
+        &lt;button @click="changeAge1"&gt;修改年龄&lt;/button&gt;
+        &lt;button @click="changeCity1"&gt;修改城市&lt;/button&gt;
         
 
-        <button @click="changeName2">修改姓名</button>
-        <button @click="changeAge2">修改年龄</button>
-        <button @click="changeCity2">修改城市</button>
+        &lt;button @click="changeName2"&gt;修改姓名&lt;/button&gt;
+        &lt;button @click="changeAge2"&gt;修改年龄&lt;/button&gt;
+        &lt;button @click="changeCity2"&gt;修改城市&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Person">
+&lt;script lang='ts' setup name="Person"&gt;
     import { reactive, readonly, shallowReadonly } from 'vue';
 
     // 数据
@@ -7363,9 +7400,9 @@ button {
         // 可以
         person2.address.city = 'TianJin';
     }
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .person {
     background-color: rgb(184, 219, 61);
     border-radius: 10px;
@@ -7382,7 +7419,7 @@ button {
     font-size: 15px;
     font-weight: 800;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ## toRaw 与 markRaw
@@ -7390,10 +7427,10 @@ button {
 `toRaw`可以获取响应式对象对应的原始对象。使用场景：在需要将响应式对象传递给非 Vue 的库或外部系统时，使用 `toRaw`可以确保它们收到的是普通对象。`**toRaw**`**只能作用于 **`**reactive**`**的对象，对 **`**ref**`**无效。**
 
 ```vue
-<template>
-</template>
+&lt;template&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name="Person">
+&lt;script lang='ts' setup name="Person"&gt;
     import { reactive, toRaw } from 'vue';
 
     // 响应式对象
@@ -7408,10 +7445,10 @@ button {
     let rawPerson = toRaw(person);
 
     console.log('普通对象：', rawPerson);
-</script>
+&lt;/script&gt;
 
-<style scoped>
-</style>
+&lt;style scoped&gt;
+&lt;/style&gt;
 ```
 
 
@@ -7424,17 +7461,17 @@ button {
 被 `markRaw`标记的对象永远不会变成响应式对象。使用场景：在你使用第三方库的时候，为了防止把第三方库的某个对象变为响应式对象，可以使用 `markRaw`进行标记。
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h3>Person组件</h3>
-        <h4>姓名：{{ person2.name }}</h4>
-        <h4>年龄：{{ person2.age }}</h4>
-        <button @click="changeName">修改姓名</button>
-        <button @click="changeAge">修改年龄</button>
+        &lt;h3&gt;Person组件&lt;/h3&gt;
+        &lt;h4&gt;姓名：{{ person2.name }}&lt;/h4&gt;
+        &lt;h4&gt;年龄：{{ person2.age }}&lt;/h4&gt;
+        &lt;button @click="changeName"&gt;修改姓名&lt;/button&gt;
+        &lt;button @click="changeAge"&gt;修改年龄&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Person">
+&lt;script lang='ts' setup name="Person"&gt;
     import { markRaw, reactive } from 'vue';
 
     // 数据
@@ -7450,9 +7487,9 @@ button {
     function changeAge(){
         person2.age++;
     }
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .person {
     background-color: rgb(184, 219, 61);
     border-radius: 10px;
@@ -7469,7 +7506,7 @@ button {
     font-size: 15px;
     font-weight: 800;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ## customRef（了解）
@@ -7479,15 +7516,15 @@ button {
 
 ### 实现自定义的延迟性响应式效果
 ```vue
-<template>
+&lt;template&gt;
     
-        <h3>Person组件</h3>
-        <h4>消息: {{ msg }}</h4>
-        <input type="text" v-model="msg">
+        &lt;h3&gt;Person组件&lt;/h3&gt;
+        &lt;h4&gt;消息: {{ msg }}&lt;/h4&gt;
+        &lt;input type="text" v-model="msg"&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Person">
+&lt;script lang='ts' setup name="Person"&gt;
     import { customRef } from 'vue';
 
     // 立即发生响应式，没有延迟效果
@@ -7517,16 +7554,16 @@ button {
         }
     });
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .person {
     background-color: rgb(184, 219, 61);
     border-radius: 10px;
     box-shadow: 0 0 10px;
     padding: 10px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ### 封装 Hook
@@ -7563,18 +7600,18 @@ export default function(initValue: string, delay: number){
 在 `Person.vue`中测试 `hook`：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h3>Person组件</h3>
-        <h4>立即响应式消息: {{ msg2 }}</h4>
-        <input type="text" v-model="msg2">
-        <hr>
-        <h4>延迟性响应式消息: {{ msg }}</h4>
-        <input type="text" v-model="msg">
+        &lt;h3&gt;Person组件&lt;/h3&gt;
+        &lt;h4&gt;立即响应式消息: {{ msg2 }}&lt;/h4&gt;
+        &lt;input type="text" v-model="msg2"&gt;
+        &lt;hr&gt;
+        &lt;h4&gt;延迟性响应式消息: {{ msg }}&lt;/h4&gt;
+        &lt;input type="text" v-model="msg"&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Person">
+&lt;script lang='ts' setup name="Person"&gt;
     import { ref } from 'vue';
     import useMsgRef from '../hooks/useMsgRef';
 
@@ -7583,40 +7620,42 @@ export default function(initValue: string, delay: number){
     // 注意：返回值要解构哦。
     let {msg} = useMsgRef('hello', 3000);
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .person {
     background-color: rgb(184, 219, 61);
     border-radius: 10px;
     box-shadow: 0 0 10px;
     padding: 10px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 # Vue3 的新组件
+![](/images/95f67f0f8154959b.jpeg)
+
 ## Teleport
 Vue3 中内置了一个组件 `<Teleport>`，它可以将**包裹的元素**传送到其它位置，可以解决定位相关的一些问题。（没有它之前，开发者们大部分通过手动操作 DOM 来完成。）
 
 ```vue
-<template>
-    <!-- 父容器添加了filter滤镜样式 -->
+&lt;template&gt;
+    &lt;!-- 父容器添加了filter滤镜样式 --&gt;
     
-        <h2>App组件</h2>
-        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd" alt="">
+        &lt;h2&gt;App组件&lt;/h2&gt;
+        &lt;img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd" alt=""&gt;
         
 
-        <!-- 父容器添加了filter滤镜样式，子组件的样式中有参照视口定位的样式，这个定位会受影响。 -->
-        <Modal/>
+        &lt;!-- 父容器添加了filter滤镜样式，子组件的样式中有参照视口定位的样式，这个定位会受影响。 --&gt;
+        &lt;Modal/&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="App">
+&lt;script lang='ts' setup name="App"&gt;
     import Modal from './components/Modal.vue';
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .outer {
     background-color: #ddd;
     border-radius: 10px;
@@ -7630,29 +7669,29 @@ Vue3 中内置了一个组件 `<Teleport>`，它可以将**包裹的元素**传�
 img {
     width: 180px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ```vue
-<template>
-    <button @click="isShow = true">显示弹窗</button>
-    <!-- 传送走 -->
-    <Teleport to="body">
+&lt;template&gt;
+    &lt;button @click="isShow = true"&gt;显示弹窗&lt;/button&gt;
+    &lt;!-- 传送走 --&gt;
+    &lt;Teleport to="body"&gt;
         
-            <h2>我是弹窗的标题</h2>
+            &lt;h2&gt;我是弹窗的标题&lt;/h2&gt;
             我是弹窗的内容
-            <button @click="isShow = false">关闭弹窗</button>
+            &lt;button @click="isShow = false"&gt;关闭弹窗&lt;/button&gt;
         
-    </Teleport>
-</template>
+    &lt;/Teleport&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup name="Modal">
+&lt;script lang='ts' setup name="Modal"&gt;
     import { ref } from 'vue';
 
     let isShow = ref(false);
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .modal {
     width: 200px;
     height: 150px;
@@ -7668,7 +7707,7 @@ img {
     top: 20px;
     margin-left: -100px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ## Suspense
@@ -7678,43 +7717,43 @@ img {
 
 ### 不使用 Suspense 时
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>App组件</h2>
-        <Child/>
+        &lt;h2&gt;App组件&lt;/h2&gt;
+        &lt;Child/&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="App">
+&lt;script lang='ts' setup name="App"&gt;
     import Child from './components/Child.vue';
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .app {
     background-color: aliceblue;
     border-radius: 10px;
     padding: 10px;
     box-shadow: 0 0 10px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>Child组件</h2>
-        <img :src="imgUrl" alt="">
+        &lt;h2&gt;Child组件&lt;/h2&gt;
+        &lt;img :src="imgUrl" alt=""&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Child">
+&lt;script lang='ts' setup name="Child"&gt;
     import axios from 'axios';
     // 直接编写在setup函数中的axios请求，只要前面使用await修饰，setup函数会自动添加async
     let response = await axios.get('https://dog.ceo/api/breeds/image/random');
     let imgUrl = response.data.message;
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .child {
     background-color: skyblue;
     border-radius: 10px;
@@ -7724,7 +7763,7 @@ img {
 img {
     width: 200px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 最终执行结果如下：
@@ -7743,36 +7782,36 @@ img {
 在 `App`组件中使用 `Suspense`组件，代码如下：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>App组件</h2>
+        &lt;h2&gt;App组件&lt;/h2&gt;
 
-        <Suspense>
-            <!-- 这是Suspense组件的默认插槽 -->
-            <template v-slot:default>
-                <Child/>
-            </template>
-            <!-- 这是Suspense组件的另一个插槽，当默认插槽还没有内容时，显示这个备用插槽的内容 -->
-            <template v-slot:fallback>
-                <h4>图片正在加载，请稍后...</h4>
-            </template>
-        </Suspense>
+        &lt;Suspense&gt;
+            &lt;!-- 这是Suspense组件的默认插槽 --&gt;
+            &lt;template v-slot:default&gt;
+                &lt;Child/&gt;
+            &lt;/template&gt;
+            &lt;!-- 这是Suspense组件的另一个插槽，当默认插槽还没有内容时，显示这个备用插槽的内容 --&gt;
+            &lt;template v-slot:fallback&gt;
+                &lt;h4&gt;图片正在加载，请稍后...&lt;/h4&gt;
+            &lt;/template&gt;
+        &lt;/Suspense&gt;
 
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="App">
+&lt;script lang='ts' setup name="App"&gt;
     import Child from './components/Child.vue';
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .app {
     background-color: aliceblue;
     border-radius: 10px;
     padding: 10px;
     box-shadow: 0 0 10px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 执行效果如下：
@@ -7782,6 +7821,8 @@ img {
 ![](/images/0926dbe4ff1d7ca1.png)
 
 # 全局 API
+![](/images/95f67f0f8154959b.jpeg)
+
 ## app.component()
 `app.component`可以注册全局组件。全局组件在使用时可以直接使用，不需要手动引入。
 
@@ -7790,12 +7831,12 @@ img {
 全局组件的编写：
 
 ```vue
-<template>
-    <h4>当前登录用户：admin</h4>
-</template>
+&lt;template&gt;
+    &lt;h4&gt;当前登录用户：admin&lt;/h4&gt;
+&lt;/template&gt;
 
-<script lang='ts' setup>
-</script>
+&lt;script lang='ts' setup&gt;
+&lt;/script&gt;
 ```
 
 
@@ -7820,49 +7861,49 @@ app.mount('#app');
 使用全局组件：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>App组件</h2>
-        <LoginInfo/>
-        <Child/>
+        &lt;h2&gt;App组件&lt;/h2&gt;
+        &lt;LoginInfo/&gt;
+        &lt;Child/&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="App">
+&lt;script lang='ts' setup name="App"&gt;
     import Child from './components/Child.vue';
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .app {
     background-color: aliceblue;
     border-radius: 10px;
     padding: 10px;
     box-shadow: 0 0 10px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>Child组件</h2>
-        <LoginInfo/>
+        &lt;h2&gt;Child组件&lt;/h2&gt;
+        &lt;LoginInfo/&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Child">
+&lt;script lang='ts' setup name="Child"&gt;
 import LoginInfo from '../LoginInfo.vue';
 
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .child {
     background-color: skyblue;
     border-radius: 10px;
     padding: 10px;
     box-shadow: 0 0 10px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 
@@ -7903,7 +7944,7 @@ import App from "./App.vue";
 const app = createApp(App);
 
 // 全局属性
-app.config.globalProperties.globalName = '示例公司';
+app.config.globalProperties.globalName = '极课未来';
 
 // 全局属性在其他位置使用时，编译器有报错信息，以下代码解决这个报错信息。
 declare module 'vue' {
@@ -7920,47 +7961,47 @@ app.mount('#app');
 在其他组件中使用全局属性：
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>App组件</h2>
-        <h2>{{ globalName }}</h2>
-        <Child/>
+        &lt;h2&gt;App组件&lt;/h2&gt;
+        &lt;h2&gt;{{ globalName }}&lt;/h2&gt;
+        &lt;Child/&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="App">
+&lt;script lang='ts' setup name="App"&gt;
     import Child from './components/Child.vue';
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .app {
     background-color: aliceblue;
     border-radius: 10px;
     padding: 10px;
     box-shadow: 0 0 10px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>Child组件</h2>
-        <h2>{{ globalName }}</h2>
+        &lt;h2&gt;Child组件&lt;/h2&gt;
+        &lt;h2&gt;{{ globalName }}&lt;/h2&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="Child">
-</script>
+&lt;script lang='ts' setup name="Child"&gt;
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .child {
     background-color: skyblue;
     border-radius: 10px;
     padding: 10px;
     box-shadow: 0 0 10px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 ## app.directive()（了解）
@@ -7984,20 +8025,20 @@ app.mount('#app');
 ```
 
 ```vue
-<template>
+&lt;template&gt;
     
-        <h2>App组件</h2>
-        <!-- 通过 v-filter 指令设置图片的滤镜样式 -->
-        <img v-filter="filterValue" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="">
+        &lt;h2&gt;App组件&lt;/h2&gt;
+        &lt;!-- 通过 v-filter 指令设置图片的滤镜样式 --&gt;
+        &lt;img v-filter="filterValue" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt=""&gt;
 
         
 
-        <button @click="add">滤镜值+10</button>
-        <button @click="minus">滤镜值-10</button>
+        &lt;button @click="add"&gt;滤镜值+10&lt;/button&gt;
+        &lt;button @click="minus"&gt;滤镜值-10&lt;/button&gt;
     
-</template>
+&lt;/template&gt;
 
-<script lang='ts' setup name="App">
+&lt;script lang='ts' setup name="App"&gt;
     import { ref } from 'vue';
 
     let filterValue = ref(100);
@@ -8009,9 +8050,9 @@ app.mount('#app');
     function minus(){
         filterValue.value -= 10;
     }
-</script>
+&lt;/script&gt;
 
-<style scoped>
+&lt;style scoped&gt;
 .app {
     background-color: aliceblue;
     border-radius: 10px;
@@ -8024,7 +8065,7 @@ img {
 button {
     margin: 10px 10px;
 }
-</style>
+&lt;/style&gt;
 ```
 
 执行效果如下：
@@ -8059,6 +8100,8 @@ setTimeout(()=>{
 
 # 非兼容性的改变(感兴趣的了解下)
 Vue 3 的非兼容性改变是指那些**可能破坏现有 Vue 2 代码**的变更。如果你直接将 Vue 2 项目升级到 Vue 3，这些改变会导致代码无法正常工作，必须进行相应的修改。
+
+![](/images/95f67f0f8154959b.jpeg)
 
 1. 过渡类名 v-enter 修改为 v-enter-from，过渡类名 v-leave 修改为 v-leave-from
 2. keyCode 作为 v-on 修饰符的支持。

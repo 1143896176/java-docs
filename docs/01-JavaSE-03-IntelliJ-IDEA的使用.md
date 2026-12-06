@@ -2,6 +2,8 @@
 title: "03-IntelliJ IDEA的使用"
 ---
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # IDEA的概述
 ## IDEA的介绍
 IDEA 全称 IntelliJ IDEA，是java编程语言的集成开发环境。IntelliJ在业界被公认为最好的Java开发工具，尤其在智能代码助手、代码自动提示、重构、JavaEE支持、各类版本工具(git、svn等)、JUnit、CVS整合、代码分析、 创新的GUI设计等方面的功能可以说是超常的。IDEA是JetBrains公司的产品，这家公司总部位于捷克共和国的首都布拉格，开发人员以严谨著称的东欧程序员为主。它的旗舰版还支持HTML，CSS，PHP，MySQL，Python等。免费版只支持Java,Kotlin等少数语言。
@@ -14,6 +16,8 @@ IDEA 全称 IntelliJ IDEA，是java编程语言的集成开发环境。IntelliJ�
 双击安装即可，一个是安装路径，需要修改的可以修改一下。快捷方式需要创建的可以创建一下。如下图：
 
 ![](/images/cb236ce8455cd437.png)
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## IDEA的激活
 1. 激活过程中，IDEA 工具保持关闭。
@@ -101,6 +105,8 @@ IDEA安装破解完毕后，我们启动IDEA，则就呈现出以下的欢迎界
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 创建包（Package）
 选中src目录或某个包，然后鼠标右键选中New，接着选中Package，并给包进行命名。
 
@@ -121,6 +127,8 @@ IDEA安装破解完毕后，我们启动IDEA，则就呈现出以下的欢迎界
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # IDEA的编译和运行
 ## 使用IDEA编写程序
 + 生成main方法：psvm
@@ -131,8 +139,12 @@ IDEA 会自动保存，自动编译，编译之后会输出到 `out`目录下。
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 使用IDEA运行程序 
 ![](/images/d5260fd8a1711036.png)
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # IDEA的常用设置
 ## 配置字体与大小
@@ -140,10 +152,14 @@ IDEA 会自动保存，自动编译，编译之后会输出到 `out`目录下。
 
 ![](/images/89cc3fe6bc5d2fa1.png)
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 配置主题风格
 选中导航栏的“File”，然后选中“Settings...”，最后按照下图所示来设置。
 
 ![](/images/240a65f4e0177858.png)
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 设置注释的样式
 选中导航栏的“File”，然后选中“Settings...”，接着按照下图所示来设置。
@@ -153,6 +169,8 @@ IDEA 会自动保存，自动编译，编译之后会输出到 `out`目录下。
 单行注释和多行注释的字体颜色：068052
 
 文档注释字体（Text）颜色：3F5FBF
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # IDEA实用快捷键
 | **快捷键** | **功能说明** |

@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
-"""27 篇语雀文档清单：raw 文件名 = 章节号-标题.html"""
+"""语雀 dujubin/java 知识库全部 92 篇文档清单（从 book.toc 提取）"""
 DOCS = [
-    # 01-JavaSE
+    # 开启
+    ("00-开启/开启", "https://www.yuque.com/dujubin/java/bwpe6m0oem1qtrbg?singleDoc"),
+    # Java核心技术
     ("01-JavaSE/01-初识Java", "https://www.yuque.com/dujubin/java/na23g2vnz7cgzzdi?singleDoc"),
     ("01-JavaSE/02-Java基础语法", "https://www.yuque.com/dujubin/java/rw03xkpkadgaw7u7?singleDoc"),
     ("01-JavaSE/03-IntelliJ IDEA的使用", "https://www.yuque.com/dujubin/java/gqhbqtrtg7ruutad?singleDoc"),
@@ -19,41 +21,93 @@ DOCS = [
     ("01-JavaSE/15-Lambda表达式", "https://www.yuque.com/dujubin/java/oh8efg7v4gfcuvbx?singleDoc"),
     ("01-JavaSE/16-Stream API", "https://www.yuque.com/dujubin/java/piphoczi1zmhhduz?singleDoc"),
     ("01-JavaSE/17-Java新特性", "https://www.yuque.com/dujubin/java/cxnnnxpt8ubmiqle?singleDoc"),
-    # 02-MySQL
+    # JavaSE 综合测试
+    ("01-JavaSE-测试/Java基础语法测试", "https://www.yuque.com/dujubin/java/gfmt74l10z6akz5o?singleDoc"),
+    ("01-JavaSE-测试/Java面向对象和数组测试", "https://www.yuque.com/dujubin/java/gm692buv5xn56snu?singleDoc"),
+    ("01-JavaSE-测试/Java面向对象和数组测试答案", "https://www.yuque.com/dujubin/java/gxa28sa7zsuqtx4z?singleDoc"),
+    ("01-JavaSE-测试/JavaSE综合测试卷", "https://www.yuque.com/dujubin/java/aahmcb8pkag2vy5f?singleDoc"),
+    ("01-JavaSE-测试/JavaSE综合测试卷解析", "https://www.yuque.com/dujubin/java/toqhxqw6o1dyghaa?singleDoc"),
+    ("01-JavaSE-测试/五一假期作业", "https://www.yuque.com/dujubin/java/irfpz5wskq1ni6xt?singleDoc"),
+    ("01-JavaSE-测试/集合小项目", "https://www.yuque.com/dujubin/java/lioaaf0pw9qqsphd?singleDoc"),
+    # 数据库基础
     ("02-MySQL/MySQL", "https://www.yuque.com/dujubin/java/uzw5g4gtnuew49yp?singleDoc"),
-    # 03-JDBC
+    ("02-MySQL/MySQL高级", "https://www.yuque.com/dujubin/java/htvw38eiwggd0g4l?singleDoc"),
     ("03-JDBC/JDBC", "https://www.yuque.com/dujubin/java/cy7vu9zsa0gmpprp?singleDoc"),
-    # 04-Web前端
+    ("03-JDBC-测试/数据库综合测试", "https://www.yuque.com/dujubin/java/ohyf07xngy075k49?singleDoc"),
+    ("03-JDBC-测试/数据库综合测试解析", "https://www.yuque.com/dujubin/java/qwr4ye7srr8ox4x6?singleDoc"),
+    # Web前端基础
     ("04-Web前端/HTML5", "https://www.yuque.com/dujubin/java/gr1diu?singleDoc"),
     ("04-Web前端/CSS3", "https://www.yuque.com/dujubin/java/uqkric?singleDoc"),
     ("04-Web前端/JavaScript(ES6)", "https://www.yuque.com/dujubin/java/lk3u4vr4uc1ekxbk?singleDoc"),
+    ("04-Web前端-测试/Web前端基础综合测试", "https://www.yuque.com/dujubin/java/rd2dm3z94xy61xgi?singleDoc"),
     # 05-XML&JSON
     ("05-XML和JSON/XML和JSON", "https://www.yuque.com/dujubin/java/anghr4?singleDoc"),
-    # 06-JavaWeb
+    # JavaWeb基础
     ("06-JavaWeb/Servlet和Thymeleaf", "https://www.yuque.com/dujubin/java/rd3n67sf9bnakih9?singleDoc"),
-    # 07-Ajax&axios
     ("07-Ajax和axios/Ajax和axios", "https://www.yuque.com/dujubin/java/szlh0l?singleDoc"),
-    # 08-Maven
+    ("06-JavaWeb-测试/JavaWeb综合测试", "https://www.yuque.com/dujubin/java/dgqxzvwcd73fbhbr?singleDoc"),
+    # Java高级框架
     ("08-Maven/Maven和Nexus", "https://www.yuque.com/dujubin/java/hp5bllxqf7g9gmn5?singleDoc"),
-    # 09-MyBatis
     ("09-MyBatis/MyBatis", "https://www.yuque.com/dujubin/java/udots9ngcd97pyui?singleDoc"),
-    # 10-Spring
     ("10-Spring/Spring", "https://www.yuque.com/dujubin/java/lyvg9x9hf3u22s7e?singleDoc"),
-    # 11-SpringMVC
     ("11-SpringMVC/SpringMVC", "https://www.yuque.com/dujubin/java/myxi54xu063hgsl4?singleDoc"),
-    # 12-SpringBoot
     ("12-SpringBoot/SpringBoot", "https://www.yuque.com/dujubin/java/uwxe0halgc03tm93?singleDoc"),
-    # 13-MyBatis-Plus
     ("13-MyBatis-Plus/MyBatis-Plus", "https://www.yuque.com/dujubin/java/qgp36l3entp30hp2?singleDoc"),
-    # 14-TypeScript
+    # Web前端高级
     ("14-TypeScript/TypeScript", "https://www.yuque.com/dujubin/java/mt5sq6akfcx5fr5g?singleDoc"),
-    # 15-Vue3
     ("15-Vue3/Vue3", "https://www.yuque.com/dujubin/java/vu082c?singleDoc"),
-    # 16-ElementPlus
     ("16-ElementPlus/ElementPlus", "https://www.yuque.com/dujubin/java/yw2xscrz4thagw34?singleDoc"),
-    # 17-Linux
+    ("16-ElementPlus-测试/综合测试", "https://www.yuque.com/dujubin/java/coyny2odpwxydbi1?singleDoc"),
+    # 项目前置知识
     ("17-Linux/Linux", "https://www.yuque.com/dujubin/java/nurwunyse629kzwy?singleDoc"),
+    ("18-Redis/Redis", "https://www.yuque.com/dujubin/java/uh9181pya4bfxwty?singleDoc"),
+    ("19-Docker/Docker", "https://www.yuque.com/dujubin/java/vkuk5mnuyeal0ptc?singleDoc"),
+    ("20-Git/Git和GitHub", "https://www.yuque.com/dujubin/java/eonv6vg20l29qlkw?singleDoc"),
     # 美年大健康项目
-    ("18-美年大健康项目/集成MCP", "https://www.yuque.com/dujubin/java/glgqn89qosoa43yo?singleDoc"),
-    ("18-美年大健康项目/集成RAG", "https://www.yuque.com/dujubin/java/egofvzhgrpu3bg1s?singleDoc"),
+    ("21-美年大健康项目/项目-1", "https://www.yuque.com/dujubin/java/gxkel4t8vo45dd73?singleDoc"),
+    ("21-美年大健康项目/项目-2", "https://www.yuque.com/dujubin/java/iv4xx1lhwqa256su?singleDoc"),
+    ("21-美年大健康项目/项目-3", "https://www.yuque.com/dujubin/java/sf6bwzdx7wdauvis?singleDoc"),
+    ("21-美年大健康项目/项目-4", "https://www.yuque.com/dujubin/java/hgeyvxzcifp6iair?singleDoc"),
+    ("21-美年大健康项目/项目-5", "https://www.yuque.com/dujubin/java/xwh276pem506i81f?singleDoc"),
+    ("21-美年大健康项目/项目-6", "https://www.yuque.com/dujubin/java/kdpoc1q6lix1o9km?singleDoc"),
+    ("21-美年大健康项目/项目-7", "https://www.yuque.com/dujubin/java/kp0gn2prorzqfe2a?singleDoc"),
+    ("21-美年大健康项目/项目-8", "https://www.yuque.com/dujubin/java/pv35pcbbkpdw082i?singleDoc"),
+    ("21-美年大健康项目/项目-9", "https://www.yuque.com/dujubin/java/hc4kh0e340r4slsp?singleDoc"),
+    ("21-美年大健康项目/项目-10", "https://www.yuque.com/dujubin/java/dmsbmg8bugv48ay5?singleDoc"),
+    ("21-美年大健康项目/项目-11", "https://www.yuque.com/dujubin/java/oli5qyzx1bvnu465?singleDoc"),
+    ("21-美年大健康项目/集成MCP", "https://www.yuque.com/dujubin/java/glgqn89qosoa43yo?singleDoc"),
+    ("21-美年大健康项目/集成RAG", "https://www.yuque.com/dujubin/java/egofvzhgrpu3bg1s?singleDoc"),
+    ("21-美年大健康项目/重点功能总结", "https://www.yuque.com/dujubin/java/uwaiwrasqxgxvb4b?singleDoc"),
+    # 微服务技术栈 / Spring Cloud
+    ("22-SpringCloud/系统架构演变", "https://www.yuque.com/dujubin/java/qrkhoh8l8ixg4g8g?singleDoc"),
+    ("22-SpringCloud/Nacos", "https://www.yuque.com/dujubin/java/iklny627g49z3plh?singleDoc"),
+    ("22-SpringCloud/OpenFeign", "https://www.yuque.com/dujubin/java/tch1y2vingly3wum?singleDoc"),
+    ("22-SpringCloud/Sentinel", "https://www.yuque.com/dujubin/java/exrgvmwg8362ua5y?singleDoc"),
+    ("22-SpringCloud/Gateway", "https://www.yuque.com/dujubin/java/icm16un205x8g1os?singleDoc"),
+    ("22-SpringCloud/Seata", "https://www.yuque.com/dujubin/java/nv9rrxfbaxezhe8t?singleDoc"),
+    # 中间件
+    ("23-中间件/Nginx", "https://www.yuque.com/dujubin/java/qhpihep7o34y8usc?singleDoc"),
+    ("23-中间件/XXL-JOB", "https://www.yuque.com/dujubin/java/oh29tqop6ivlr4hq?singleDoc"),
+    ("23-中间件/RabbitMQ", "https://www.yuque.com/dujubin/java/ux839hp7gb4kn9fc?singleDoc"),
+    ("23-中间件/Kafka", "https://www.yuque.com/dujubin/java/bugoxg4t95g58wih?singleDoc"),
+    ("23-中间件/Elasticsearch8", "https://www.yuque.com/dujubin/java/iftyy9?singleDoc"),
+    # 安全
+    ("24-安全/Spring Security和OAuth2和JWT", "https://www.yuque.com/dujubin/java/yyf889?singleDoc"),
+    # 运维
+    ("25-运维/K8s和Jenkins", "https://www.yuque.com/dujubin/java/cn11wzgqx3bfiacp?singleDoc"),
+    # 智行代驾项目
+    ("26-智行代驾/代驾01", "https://www.yuque.com/dujubin/java/tgu4q9pigmp4d20w?singleDoc"),
+    ("26-智行代驾/代驾02", "https://www.yuque.com/dujubin/java/vlfvisby2x2ilr8g?singleDoc"),
+    ("26-智行代驾/代驾03", "https://www.yuque.com/dujubin/java/ddacd5891fagaanw?singleDoc"),
+    ("26-智行代驾/代驾04", "https://www.yuque.com/dujubin/java/igh2ubquchv183gw?singleDoc"),
+    ("26-智行代驾/代驾05", "https://www.yuque.com/dujubin/java/xobkpgxlyyrsl3tp?singleDoc"),
+    ("26-智行代驾/代驾06", "https://www.yuque.com/dujubin/java/kgtc0ud19q48k5oq?singleDoc"),
+    ("26-智行代驾/代驾07", "https://www.yuque.com/dujubin/java/srm6obtoiunyqx1g?singleDoc"),
+    ("26-智行代驾/代驾08", "https://www.yuque.com/dujubin/java/lyeuzptdi7gxqnkp?singleDoc"),
+    # 就业冲刺
+    ("27-就业冲刺/JVM面试题", "https://www.yuque.com/dujubin/java/mg2lmkbusgsnmb81?singleDoc"),
+    ("27-就业冲刺/并发编程面试题", "https://www.yuque.com/dujubin/java/izr1qn4f1xg7658d?singleDoc"),
+    ("27-就业冲刺/DDD架构", "https://www.yuque.com/dujubin/java/qf8aznbwo23kaf56?singleDoc"),
+    ("27-就业冲刺/高频面试题", "https://www.yuque.com/dujubin/java/xfkksz99kgkoww83?singleDoc"),
+    ("27-就业冲刺/简历书写与投递", "https://www.yuque.com/dujubin/java/tz82kka78igz93h8?singleDoc"),
 ]

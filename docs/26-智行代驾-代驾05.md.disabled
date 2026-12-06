@@ -1,0 +1,1839 @@
+---
+title: "代驾05"
+---
+
+# 乘客端手动确认司机到达 zxds-odr 子系统实现
+现在我们实现了司机到达上车点的功能，接下来我们该实现乘客端手动确定司机已到达的功能。
+
+乘客点击“司机到达”按钮之后，页面上的最佳线路就变成了**乘客当前定位**到**代驾终点**的最佳线路。
+
+![](/images/0967db7f5e0db912.jpeg)      ![](/images/879cbab8139e321d.jpeg)
+
+**关于订单状态与等时费的业务逻辑设计：**
+
+之所以让司机端在“到达上车点”时就将订单状态改为 3，而不是由乘客端修改，是为了保护司机利益。订单处于 3 状态时，系统会开启等时费计算（免费等待 10 分钟，超时后每分钟 1 元）。如果依赖乘客确认才改状态，一旦乘客故意不点确认，司机将白白损失等待费。
+
+乘客端在 APP 上点击“确认司机已到达”时，**不会修改数据库中的订单状态**（仍保持 3），而是**修改 Redis 中对应的标志位（从 1 改为 2）**。后续当司机端点击“开始代驾”时，系统必须先校验 Redis 标志位是否为 2，校验通过后才允许将订单状态更新为 4（开始代驾）。
+
+
+
+![](/images/78d980d9dafab8a4.png)
+
+## 编写 service 和实现
+在`com.example.zxds.odr.service`包`OrderService.java`接口中，声明抽象方法
+
+```java
+boolean confirmArriveStartPlace(long orderId);
+```
+
+在`com.example.zxds.odr.service.impl`包`OrderServiceImpl.java`类中，实现抽象方法
+
+```java
+@Override
+public boolean confirmArriveStartPlace(long orderId) {
+    String key = "order_driver_arrived#" + orderId;
+    String value = stringRedisTemplate.opsForValue().get(key);
+    if ("1".equals(value)) {
+        stringRedisTemplate.opsForValue().set(key, "2");
+        return true;
+    }
+    return false;
+}
+```
+
+## 编写 form 接收数据并校验
+在`com.example.zxds.odr.controller.form`包中创建`ConfirmArriveStartPlaceForm.java`类
+
+```java
+package com.example.zxds.odr.controller.form;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+
+@Data
+@Schema(description = "更新订单状态的表单")
+public class ConfirmArriveStartPlaceForm {
+    @NotNull(message = "orderId不能为空")
+    @Min(value = 1, message = "orderId不能小于1")
+    @Schema(description = "订单ID")
+    private Long orderId;
+}
+```
+
+## 编写 web 方法
+在`com.example.zxds.odr.controller`包`OrderController.java`类中，声明Web方法
+
+```java
+@PutMapping("/confirm-arrive")
+@Operation(summary = "乘客确认司机到达上车点")
+public R confirmArriveStartPlace(@RequestBody @Valid ConfirmArriveStartPlaceForm form) {
+    boolean result = orderService.confirmArriveStartPlace(form.getOrderId());
+    return R.ok().put("result", result);
+}
+```
+
+# 乘客端手动确认司机到达 bff-customer 子系统实现
+![](/images/e289170e74ba73b7.png)
+
+## 编写 Feign 客户端
+在`com.example.zxds.bff.customer.controller.form`包中创建`ConfirmArriveStartPlaceForm.java`类
+
+```java
+package com.example.zxds.bff.customer.controller.form;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+
+@Data
+@Schema(description = "更新订单状态的表单")
+public class ConfirmArriveStartPlaceForm {
+    @NotNull(message = "orderId不能为空")
+    @Min(value = 1, message = "orderId不能小于1")
+    @Schema(description = "订单ID")
+    private Long orderId;
+}
+```
+
+在`com.example.zxds.bff.customer.feign`包`OdrServiceApi.java`接口中，声明抽象方法。
+
+```java
+@PutMapping("/order/confirm-arrive")
+R confirmArriveStartPlace(@RequestBody ConfirmArriveStartPlaceForm form);
+```
+
+## 编写 service 和实现
+在`com.example.zxds.bff.customer.service`包`OrderService.java`接口中，声明抽象方法
+
+```java
+boolean confirmArriveStartPlace(ConfirmArriveStartPlaceForm form);
+```
+
+在`com.example.zxds.bff.customer.service.impl`包`OrderServiceImpl.java`类中，实现抽象方法
+
+```java
+@Override
+public boolean confirmArriveStartPlace(ConfirmArriveStartPlaceForm form) {
+    R r = odrServiceApi.confirmArriveStartPlace(form);
+    return MapUtil.getBool(r, "result");
+}
+```
+
+## 编写 web 方法
+在`com.example.zxds.bff.customer.controller`包`OrderController.java`类中，声明Web方法
+
+```java
+@PutMapping("/confirm-arrive")
+@SaCheckLogin
+@Operation(summary = "确定司机已经到达")
+public R confirmArriveStartPlace(@RequestBody @Valid ConfirmArriveStartPlaceForm form) {
+    boolean result = orderService.confirmArriveStartPlace(form);
+    return R.ok().put("result", result);
+}
+```
+
+# 乘客端手动确认司机到达小程序端实现
+## 定义全局 URL
+```javascript
+export const url = {
+  ...
+	confirmArriveStartPlace: `${baseUrl}/order/confirm-arrive`,
+}
+
+```
+
+## 手动确认司机达到上车点
+在`move.vue`页面中，我们先来看一下按钮标签
+
+```html
+&lt;up-button class="confirm-btn" v-if="status == 2 || status == 3" text="司机到达"
+  @click="driverArrivedHandle">&lt;/up-button&gt;
+```
+
+按钮点击事件的回调函数，我们来实现一下
+
+```javascript
+/**
+ * 乘客确认司机已到达
+ */
+function driverArrivedHandle() {
+  uni.showModal({
+    title: '提示消息',
+    content: '确定司机已经到达代驾点？',
+    success: (resp) => {
+      if (resp.confirm) {
+        const data = {
+          orderId: orderId.value
+        }
+        ajax(url.confirmArriveStartPlace, 'PUT', data, (resp) => {
+          if (resp.data.result) {
+            uni.showToast({
+              icon: 'success',
+              title: '状态更新成功'
+            })
+
+            // 更新本地状态，准备计算去终点的路线
+            status.value = 4
+            mode.value = 'driving'
+            targetLatitude.value = endLatitude.value
+            targetLongitude.value = endLongitude.value
+          }
+        })
+      }
+    }
+  })
+}
+```
+
+## 测试小程序
+把后端各个子系统运行起来，然后运行乘客端小程序，在司乘同显页面点击“司机到达”按钮，看看页面上是不是变成根据当前乘客定位计算最佳线路
+
+# 司机端开始代驾 zxds-odr 子系统实现
+![](/images/661a305bb6fee39b.png)
+
+![](/images/4b40334a2abe9012.png)
+
+## 编写 service 和实现
+在`com.example.zxds.odr.service`包`OrderService.java`接口中，定义抽象方法
+
+```java
+int startDriving(Map&lt;String, Object&gt; param);
+```
+
+在`com.example.zxds.odr.service.impl`包`OrderServiceImpl.java`类中，实现抽象方法
+
+```java
+@Override
+public int startDriving(Map&lt;String, Object&gt; param) {
+    long orderId = MapUtil.getLong(param, "orderId");
+    String key = "order_driver_arrived#" + orderId;
+    String value = stringRedisTemplate.opsForValue().get(key);
+    if ("2".equals(value)) {
+        int rows = orderDao.updateOrderStatus(param);
+        if (rows == 1) {
+            stringRedisTemplate.delete(key);
+        }
+        return rows;
+    }
+    return 0;
+}
+```
+
+## 编写 form 接收数据并校验
+在`com.example.zxds.odr.controller.form`包中创建`StartDrivingForm.java`类
+
+```java
+package com.example.zxds.odr.controller.form;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+
+@Data
+@Schema(description = "开始代驾的表单")
+public class StartDrivingForm {
+    @NotNull(message = "orderId不能为空")
+    @Min(value = 1, message = "orderId不能小于1")
+    @Schema(description = "订单ID")
+    private Long orderId;
+
+    @NotNull(message = "driverId不能为空")
+    @Min(value = 1, message = "driverId不能小于1")
+    @Schema(description = "司机ID")
+    private Long driverId;
+}
+```
+
+## 编写 web 方法
+在`com.example.zxds.odr.controller`包`OrderController.java`类中，声明Web方法
+
+```java
+@PutMapping("/start-driving")
+@Operation(summary = "开始代驾")
+public R startDriving(@RequestBody @Valid StartDrivingForm form) {
+    Map&lt;String, Object&gt; param = BeanUtil.beanToMap(form);
+    param.put("status", 4);
+    int rows = orderService.startDriving(param);
+    return R.ok().put("rows", rows);
+}
+```
+
+# 司机开始代驾 bff-driver 子系统实现
+![](/images/21ba41ff161a4e01.png)
+
+## 编写 Feign 客户端
+在`com.example.zxds.bff.driver.controller.form`包中创建`StartDrivingForm.java`类
+
+```java
+package com.example.zxds.bff.driver.controller.form;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+
+@Data
+@Schema(description = "开始代驾的表单")
+public class StartDrivingForm {
+    @NotNull(message = "orderId不能为空")
+    @Min(value = 1, message = "orderId不能小于1")
+    @Schema(description = "订单ID")
+    private Long orderId;
+
+    @Schema(description = "司机ID")
+    private Long driverId;
+
+    @NotNull(message = "customerId不能为空")
+    @Min(value = 1, message = "customerId不能小于1")
+    @Schema(description = "客户ID")
+    private Long customerId;
+}
+```
+
+在`com.example.zxds.bff.driver.feign`包`OdrServiceApi.java`接口中，声明Web方法
+
+```java
+@PutMapping("/order/start-driving")
+R startDriving(@RequestBody StartDrivingForm form);
+```
+
+## 编写 service 和实现
+在`com.example.zxds.bff.driver.service`包`OrderService.java`接口中，声明抽象方法
+
+```java
+int startDriving(StartDrivingForm form);
+```
+
+在`com.example.zxds.bff.driver.service.impl`包`OrderServiceImpl.java`类中，实现抽象方法
+
+```java
+@Override
+public int startDriving(StartDrivingForm form) {
+    R r = odrServiceApi.startDriving(form);
+    int rows = MapUtil.getInt(r, "rows");
+    if (rows == 1) {
+        // TODO 发送通知消息给乘客
+    }
+    return rows;
+}
+```
+
+## 编写 web 方法
+在`com.example.zxds.bff.driver.controller`包`OrderController.java`类中，声明Web方法
+
+```java
+@PutMapping("/start-driving")
+@Operation(summary = "开始代驾")
+@SaCheckLogin
+public R startDriving(@RequestBody @Valid StartDrivingForm form) {
+    long driverId = StpUtil.getLoginIdAsLong();
+    form.setDriverId(driverId);
+    int rows = orderService.startDriving(form);
+    return R.ok().put("rows", rows);
+}
+```
+
+# 司机开始代驾-小程序端实现
+## 定义全局 URL
+```javascript
+export const url = {
+  ...
+	startDriving: `${baseUrl}/order/start-driving`,
+}
+```
+
+## 实现开始代驾功能
+在工作台页面上，有开始代驾按钮，我们先来看看具体的标签
+
+```html
+&lt;view class="item" v-show="workStatus == '到达代驾点'" @tap="startDrivingHandle"&gt;
+  &lt;image src="../../static/workbench/drive-start-icon.png" mode="widthFix"
+    class="drive-start-icon">&lt;/image&gt;
+  &lt;text class="drive-start-text"&gt;开始代驾&lt;/text&gt;
+&lt;/view&gt;
+```
+
+开始代驾按钮的点击事件回调函数，我们需要实现一下
+
+```javascript
+/**
+ * 司机点击"开始代驾"按钮
+ */
+function startDrivingHandle() {
+  uni.showModal({
+    title: '消息通知',
+    content: '您已经接到客户，现在开始代驾？',
+    success: (resp) => {
+      if (resp.confirm) {
+        // TODO 设置录音标志位
+        const data = {
+          orderId: executeOrder.id,
+          customerId: executeOrder.customerId
+        }
+
+        ajax(url.startDriving, 'PUT', data, (resp) => {
+          if (resp.data.rows === 1) {
+            uni.showToast({
+              icon: 'success',
+              title: '订单状态更新成功'
+            })
+
+            // 更新工作状态并缓存
+            workStatus.value = '开始代驾'
+            uni.setStorageSync('workStatus', '开始代驾')
+
+            // TODO 开始录音
+          }
+        })
+      }
+    }
+  })
+}
+```
+
+## 测试小程序
+把后端各个子系统开启，手机运行司机端小程序，进入工作台页面之后，点击“开始代驾”按钮，看看订单状态是否更新。
+
+# 司机端利用地图 app 实现驾驶导航
+虽然目前已经实现了司乘同显和最佳线路的展示，但在实际驾驶过程中，司机光盯着屏幕上的路线并不方便，也存在安全隐患，因此我们需要接入真正的“地图导航”功能。
+
+**为什么采用调起第三方地图 App 的方案，而不是在小程序内直接导航？**
+
+1. **驾驶体验与安全**：小程序内嵌的导航在复杂路况下的交互体验远不如手机原生的导航 App。原生导航具备清晰的语音播报、路口放大图、红绿灯倒计时等功能，能让司机在驾驶时视线尽量不离开路面。
+2. **后台运行与锁屏**：司机在代驾时经常需要接打电话或息屏，小程序在锁屏和后台运行时定位能力受限，而原生地图 App 可以持续在后台播报导航。
+3. **行业通用方案**：不仅是微信小程序，包括滴滴代驾在内的各大网约车、代驾平台，在司机端实现导航时，普遍采取的都是**通过 URL Scheme 调起手机已安装的高德/腾讯/百度地图**的方式。这既保证了最佳的用户体验，也降低了小程序本身的开发与维护成本。
+
+
+
+![](/images/05d0b76a235dae73.jpeg)   ![](/images/5a468cf51014563a.jpeg)  ![](/images/1135131964a8e2cc.jpeg)
+
+## 熟悉工作台页面的定位导航按钮
+```html
+&lt;view class="item" @tap="showNavigationHandle"&gt;
+  &lt;image src="../../static/workbench/other-icon-1.png" mode="widthFix" class="location-icon"&gt;
+  &lt;/image&gt;
+  &lt;text class="location-text"&gt;定位导航&lt;/text&gt;
+&lt;/view&gt;
+```
+
+## 实现回调函数
+```javascript
+/**
+ * 调起手机原生导航（高德/腾讯/百度等）
+ */
+function showNavigationHandle() {
+  // 导航的终点坐标和地名
+  let lat = null
+  let lng = null
+  let destination = null
+
+  if (workStatus.value === '接客户') {
+    // 去接客户，导航到代驾起点
+    lat = Number(executeOrder.startPlaceLocation.latitude)
+    lng = Number(executeOrder.startPlaceLocation.longitude)
+    destination = executeOrder.startPlace
+  } else {
+    // 代驾中，导航到代驾终点
+    lat = Number(executeOrder.endPlaceLocation.latitude)
+    lng = Number(executeOrder.endPlaceLocation.longitude)
+    destination = executeOrder.endPlace
+  }
+
+  // 调用手机第三方地图导航
+  if (map.value) {
+    map.value.openMapApp({
+      latitude: lat,
+      longitude: lng,
+      destination: destination
+    })
+  }
+}
+```
+
+# 搭建 HBase+Phoenix 大数据平台
+## 技术选型
+我们的代驾系统需要保存两类核心数据：
+
+**1. GPS轨迹数据（订单的行驶轨迹）**
+
++ 特点：海量高频（每5秒一个点，一个订单对应 N 多 GPS 点，一天上百万个点）
++ 痛点：MySQL单表超2000万就卡顿，根本扛不住
+
+**2. 聊天消息数据**
+
++ 特点：既要存文本内容，又要能按各种条件查（按照时间查、按照订单号查、按照用户查）
++ 痛点：MongoDB虽然能存，但复杂条件查询效率低、写法别扭
+
+我们需要一个既能保存海量数据，又支持复杂条件检索的数据存储平台。HBase 最合适。
+
+## HBase
+![](/images/4080b90913fb680c.png)
+
+### HBase是什么？
+它是一个专为海量数据设计的**列式数据库**，运行在 Hadoop 上的数据库。Hadoop 是 Apache 的顶级项目。是大数据领域的地基。
+
+**大数据主要解决了两个核心的问题：**
+
+1. **数据存储：HDFS（解决海量数据怎么存储的问题）**
+2. **数据计算：MapReduce（解决在海量数据的环境中如何快速完成分析和计算）**
+
+
+
+**五大核心特点：**
+
+1. **海量存储**  
+支持**百亿行×百万列**级别的数据规模，可达 PB级。【**1PB = 1024TB**】
+2. **列式存储**  
+数据按列组织，查询时只读取所需列，效率高（不像 mysql 以整行为单位，要查一个 name 字段，需要先把整行数据取到，再从行中取出 name）；
+
+支持动态增减列，结构灵活。（不像 mysql，即使你只想给 name 字段插入值，其他字段不给值，也会自动插入 null，因为 mysql 以行为单位）
+
+3. **近实时查询**  
+即使数据量极大，仍能实现百毫秒级的快速响应。
+4. **多版本记录**  
+每列数据可保留多个历史版本，便于数据追溯与回滚。
+5. **高可靠架构**  
+数据持久化存储在HDFS，并通过ZooKeeper协调节点，保障服务稳定与数据安全。
+
+### HBase 中的数据表及命令
+![](/images/c7111b1d916af537.png)
+
+以上是 HBase 中的数据表（**假想图**）。
+
+**实际的 HBase 存的是 Key-Value 结构：**
+
+```text
+行键0001 → 实际存的是这些Key-Value对：
+    ("0001", "StuInfo:Name", T2) → "Tom Green"
+    ("0001", "StuInfo:Age", T2) → "18"
+    ("0001", "StuInfo:Sex", T2) → "Male"
+    ("0001", "Grades:BigData", T2) → "80"
+    ("0001", "Grades:Computer", T2) → "90"
+    ("0001", "Grades:Math", T2) → "85"
+
+行键0002 → 实际存的是：
+    ("0002", "StuInfo:Name", T1) → "Amy"
+    ("0002", "StuInfo:Age", T1) → "19"
+    ("0002", "Grades:Class", T1) → "01"
+    ("0002", "Grades:BigData", T1) → "95"
+    ("0002", "Grades:Math", T1) → "89"
+    // 注意：Sex字段根本没存！Computer字段也没存！
+
+行键0003 → 实际存的是：
+    ("0003", "StuInfo:Name", T1) → "Allen"
+    ("0003", "StuInfo:Age", T1) → "19"
+    ("0003", "StuInfo:Sex", T1) → "Male"
+    ("0003", "Grades:Class", T1) → "02"
+    ("0003", "Grades:BigData", T1) → "90"
+    ("0003", "Grades:Math", T1) → "88"
+```
+
+
+
+可以使用以下的命令，对数据表中的数据进行操作。
+
+如果我们给学生表添加新的记录，就需要执行下面的命令：
+
+```shell
+# 最后那个1是时间戳（版本号）
+put 'Student', '0001', 'Stulnfo:Name', 'Tom Green', 1
+```
+
+想要获取数据的时候，我们执行get命令就可以了
+
+```shell
+get 'Student', '0001'
+```
+
+上面的命令如果简单还行，要是叠加上复杂的条件和函数，对于我们来说可读性非常差：
+
+```shell
+scan 'mytest:test01',FILTER=>"RowFilter(=,'substring:202006')",LIMIT=>1
+# 扫描 mytest 命名空间下的 test01 表
+# 行键过滤器，只保留行键中包含 202006 这个子串的行
+# 只返回1条结果
+```
+
+想用我们程序员熟悉的 SQL 语句操作 HBase，可以使用 `Phoenix`。
+
+## Phoenix
+![](/images/d848d4111bfd5a07.png)
+
+建立在 HBase 之上的 **SQL 查询引擎**，让我们能够用熟悉的 **SQL 语句** 直接读写 HBase 中的数据。
+
+
+
+**它的核心价值：**
+
+1. **SQL 化操作**  
+为 HBase 添加了 SQL 语法层，将 HBase 的底层 `scan` 操作封装成标准 SQL 查询。
+2. **高性能查询**  
+即使面对千万级数据行，查询响应也仅需毫秒到秒级，满足低延迟的联机事务处理需求。
+3. **结果集标准化**  
+查询结果自动转为 JDBC 标准格式，便于应用程序直接使用。
+4. **开发友好**  
+支持 MyBatis 等主流框架，可无缝集成到像“智行代驾”这样的 Java 项目中，减少开发适配成本。
+
+## 部署 HBase 与 Phoenix
+以下操作在最初搭建环境的时候已经完成了：
+
+### 导入镜像
+```shell
+docker load &lt; phoenix.tar.gz
+```
+
+### 创建容器
+镜像中已经包含和HBase和Phoenix，直接创建容器即可。由于HBase需要使用的内存较大，这里我没有规定具体的内存大小，容器会自动使用空闲的内存。容器中数据目录是`/tmp/hbase-root/hbase/data`，我把这个目录映射到宿主机的`/root/hbase/data`目录。
+
+```shell
+docker run -it -d \
+  --restart=unless-stopped \
+  -p 2181:2181 \
+  -p 8765:8765 \
+  -p 15165:15165 \
+  -p 16000:16000 \
+  -p 16010:16010 \
+  -p 16020:16020 \
+  -v /root/hbase/data:/tmp/hbase-root/hbase/data \
+  --name phoenix \
+  --net mynet \
+  --ip 172.18.0.15 \
+  boostport/hbase-phoenix-all-in-one:2.0-5.0
+```
+
+| **重点端口** | **作用** | **你用他来干啥** |
+| --- | --- | --- |
+| **2181** | ZooKeeper端口 | **如果用HBase原生API走2181** |
+| **8765** | Phoenix查询端口 | **如果用Phoenix JDBC走8765** |
+
+
+## 初始化 Phoenix
+进入到Phoenix容器中，然后执行命令设置`HBASE_CONF_DIR`环境变量
+
+```shell
+docker exec -it phoenix bash
+
+export HBASE_CONF_DIR=/opt/hbase/conf/
+```
+
+连接Phoenix的命令行客户端**（有没有类似于 navicat 的客户端工具，有：****DBeaver，但最新的 DBeaver 只能使用 JDK8，我们这里就不再折腾了。****）**
+
+```shell
+/opt/phoenix-server/bin/sqlline.py localhost
+```
+
+## 创建逻辑库和数据表
+为了存储数据，我们需要像操作MySQL一样，先创建逻辑库，然后定义数据表。在Phoenix的命令行客户端我们先来执行创建逻辑库的命令。
+
+```sql
+CREATE SCHEMA zxds;
+
+USE zxds;
+```
+
+接下来我们要创建`order_voice_text`、`order_monitoring`和`order_gps`数据表。
+
+其中`order_voice_text`表存放司乘对话内容的文字内容；
+
+```sql
+CREATE TABLE zxds.order_voice_text(
+    "id" BIGINT NOT NULL PRIMARY KEY, 
+    "uuid" VARCHAR,
+    "order_id" BIGINT,
+    "record_file" VARCHAR,
+    "text" VARCHAR,
+    "label" VARCHAR,
+    "suggestion" VARCHAR,
+    "keywords" VARCHAR,
+    "create_time" DATE
+);
+
+CREATE SEQUENCE zxds.ovt_sequence START WITH 1 INCREMENT BY 1;
+
+CREATE INDEX ovt_index_1 ON zxds.order_voice_text("uuid");
+CREATE INDEX ovt_index_2 ON zxds.order_voice_text("order_id");
+CREATE INDEX ovt_index_3 ON zxds.order_voice_text("label");
+CREATE INDEX ovt_index_4 ON zxds.order_voice_text("suggestion");
+CREATE INDEX ovt_index_5 ON zxds.order_voice_text("create_time");
+
+```
+
+| **字段名** | **数据类型** | **代驾系统业务含义** |
+| --- | --- | --- |
+| `id` | BIGINT | **主键**，该条语音文本记录的唯一标识 |
+| `uuid` | VARCHAR | **音频唯一标识**，用于关联存储在对象存储里的原始录音文件 |
+| `order_id` | BIGINT | **代驾订单ID**，关联具体是哪一单代驾业务 |
+| `record_file` | VARCHAR | **录音文件路径/URL**，客服或风控人员调取原声的地址 |
+| `text` | VARCHAR | **对话文字内容**，代驾途中司乘语音转写（ASR）后的文本 |
+| `label` | VARCHAR | **质检标签**，如：正常闲聊、路线争议、费用纠纷、危险驾驶等 |
+| `suggestion` | VARCHAR | **AI/系统处理建议**，如：正常放行、建议客服介入、重点预警 |
+| `keywords` | VARCHAR | **命中关键词**，如：“代驾费”、“绕路”、“刹车”、“投诉”、“报警”等 |
+| `create_time` | DATE | **记录生成时间**，即该段对话发生或入库的时间 |
+
+
+
+
+`order_monitoring`表存储：AI 分析对话内容的安全评级结果。
+
+```sql
+CREATE TABLE zxds.order_monitoring
+(
+    "id"          BIGINT NOT NULL PRIMARY KEY,
+    "order_id"    BIGINT,
+    "status"      TINYINT,
+    "records"     INTEGER,
+    "safety"       VARCHAR,
+    "reviews"     INTEGER,
+    "alarm"       TINYINT,
+    "create_time" DATE
+);
+
+CREATE INDEX om_index_1 ON zxds.order_monitoring("order_id");
+CREATE INDEX om_index_2 ON zxds.order_monitoring("status");
+CREATE INDEX om_index_3 ON zxds.order_monitoring("safety");
+CREATE INDEX om_index_4 ON zxds.order_monitoring("reviews");
+CREATE INDEX om_index_5 ON zxds.order_monitoring("alarm");
+CREATE INDEX om_index_6 ON zxds.order_monitoring("create_time");
+
+CREATE SEQUENCE zxds.om_sequence START WITH 1 INCREMENT BY 1;
+
+```
+
+| **字段名** | **数据类型** | **代驾系统业务含义** |
+| --- | --- | --- |
+| `id` | BIGINT | **主键**，该条监控记录的唯一标识 |
+| `order_id` | BIGINT | **代驾订单ID**，关联具体是哪一单代驾业务 |
+| `status` | TINYINT | **监控状态**，通常用数字表示（如：0-待处理，1-处理中，2-已处理，3-已忽略） |
+| `records` | INTEGER | **录音片段数量**，该订单被 AI 分析过的语音条数/对话记录总数 |
+| `safety` | VARCHAR | **安全评级**，AI 给出的代驾安全等级（如：安全、低风险、高风险、危险） |
+| `reviews` | INTEGER | **复核次数**，该订单被人工客服或安全专员复审的次数 |
+| `alarm` | TINYINT | **报警标志**，0-未报警，1-已报警（**报警标志指系统内部检测到代驾过程中发生高风险异常（如激烈争吵、危险驾驶、敏感求救等）而触发的安全预警开关，用于提醒平台人工介入，而非直接联系公安。**） |
+| `create_time` | DATE | **监控记录生成时间** |
+
+
+
+
+
+
+`order_gps`表保存的是代驾过程中的GPS定位
+
+```sql
+CREATE TABLE zxds.order_gps(
+    "id" BIGINT NOT NULL PRIMARY KEY, 
+    "order_id" BIGINT,
+    "driver_id" BIGINT,
+    "customer_id" BIGINT,
+    "latitude" VARCHAR,
+    "longitude" VARCHAR,
+    "speed" VARCHAR,
+    "create_time" DATE
+);
+
+CREATE SEQUENCE zxds.og_sequence START WITH 1 INCREMENT BY 1;
+
+CREATE INDEX og_index_1 ON zxds.order_gps("order_id");
+CREATE INDEX og_index_2 ON zxds.order_gps("driver_id");
+CREATE INDEX og_index_3 ON zxds.order_gps("customer_id");
+CREATE INDEX og_index_4 ON zxds.order_gps("create_time");
+
+```
+
+| **字段名** | **数据类型** | **代驾系统业务含义** |
+| --- | --- | --- |
+| `id` | BIGINT | **主键**，该条 GPS 定位记录的唯一标识 |
+| `order_id` | BIGINT | **代驾订单ID**，关联具体是哪一单代驾业务 |
+| `driver_id` | BIGINT | **司机ID**，产生该定位点的代驾司机 |
+| `customer_id` | BIGINT | **乘客ID**，该订单的车主/客户 |
+| `latitude` | VARCHAR | **纬度**，车辆实时的 GPS 纬度坐标 |
+| `longitude` | VARCHAR | **经度**，车辆实时的 GPS 经度坐标 |
+| `speed` | VARCHAR | **速度**，该定位点上报的瞬时车速（如 km/h） |
+| `create_time` | DATE | **定位上报时间**，即该坐标点采集的时间戳 |
+
+
+## 编写 zxds-nebula 子系统
+先来看一下`zxds-nebula`子系统的`application.yml`文件，里面的JDBC驱动和URL路径都是为了连接Phoenix的。
+
+![](/images/eecd797b9cdac6de.png)
+
+
+
+### 定义 POJO 类
+既然我们要用MyBatis连接Phoenix，那么持久层的POJO类、DAO接口和XML文件都要配齐了才可以。在`com.example.zxds.nebula.db.pojo`包中，创建3个POJO类。
+
+```java
+package com.example.zxds.nebula.db.pojo;
+
+import lombok.Data;
+
+@Data
+public class OrderGpsEntity {
+    private Long id;
+    private Long orderId;
+    private Long driverId;
+    private Long customerId;
+    private String latitude;
+    private String longitude;
+    private String speed;
+    private String createTime;
+}
+```
+
+```java
+package com.example.zxds.nebula.db.pojo;
+
+import lombok.Data;
+
+@Data
+public class OrderMonitoringEntity {
+    private Long id;
+    private Long orderId;
+    private Byte status;
+    private Integer records;
+    private String safety;
+    private Integer reviews;
+    private Byte alarm;
+    private String createTime;
+}
+```
+
+```java
+package com.example.zxds.nebula.db.pojo;
+
+import lombok.Data;
+
+@Data
+public class OrderVoiceTextEntity {
+    private Long id;
+    private String uuid;
+    private Long orderId;
+    private String recordFile;
+    private String text;
+    private String label;
+    private String suggestion;
+    private String keywords;
+    private String createTime;
+}
+```
+
+### 定义 DAO 接口
+在`com.example.zxds.nebula.db.dao`包中，声明3个DAO接口。
+
+```java
+package com.example.zxds.nebula.db.dao;
+
+public interface OrderGpsDao {
+}
+```
+
+```java
+package com.example.zxds.nebula.db.dao;
+
+public interface OrderMonitoringDao {
+}
+```
+
+```java
+package com.example.zxds.nebula.db.dao;
+
+public interface OrderVoiceTextDao {
+}
+```
+
+### 定义 XML 文件
+在`resources`目录中创建`mapper`文件夹，定义3个XML文件
+
+```xml
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+&lt;mapper namespace="com.example.zxds.nebula.db.dao.OrderGpsDao"&gt;
+
+&lt;/mapper&gt;
+```
+
+```xml
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+&lt;mapper namespace="com.example.zxds.nebula.db.dao.OrderMonitoringDao"&gt;
+
+&lt;/mapper&gt;
+```
+
+```xml
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+&lt;mapper namespace="com.example.zxds.nebula.db.dao.OrderVoiceTextDao"&gt;
+  
+&lt;/mapper&gt;
+```
+
+### 运行子系统
+上述内容都配置完成之后，我们就可以启动`zxds-nebula`子系统了，如果控制台没有报错信息，说明咱们的配置都是正确的
+
+# 保存录音文件及聊天文本-编写 zxds-nebula 子系统
+功能：保存录音文件到 minio 服务器，保存聊天文本到 HBase。
+
+![](/images/67303b6894353893.png)
+
+## 编写持久层
+在`OrderVoiceTextDao.xml`文件中，声明SQL语句。Phoenix的**添加和修改**操作都用的是`UPSERT INTO`关键字。
+
+```xml
+&lt;insert id="insert" parameterType="com.example.zxds.nebula.db.pojo.OrderVoiceTextEntity"&gt;
+    UPSERT INTO zxds.order_voice_text("id", "uuid", "order_id", "record_file", "text", "create_time")
+    VALUES(NEXT VALUE FOR zxds.ovt_sequence, '${uuid}', #{orderId}, '${recordFile}', '${text}', NOW())
+&lt;/insert&gt;
+```
+
+**注意事项：**
+
+1. 字段名要使用双引号括起来，保持小写，因为建表的时候，字段名是小写的。如果不使用双引号括起来，字段名会自动转换为大写。
+2. 字符串类型传值使用 `${}`语法。【**存在 SQL 注入风险，需要控制**】
+3. 数字类型传值使用 `#{}`语法。
+
+在`com.example.zxds.nebula.db.dao`包`OrderVoiceTextDao.java`接口中，声明DAO方法
+
+```java
+int insert(OrderVoiceTextEntity entity);
+```
+
+## 防止 SQL 注入
+在 `common`子模块中编写工具类防止 SQL 注入：
+
+```java
+package com.example.zxds.common.util;
+
+/**
+ * Phoenix SQL 注入防御工具类
+ */
+public class SqlEscapeUtils {
+
+    /**
+     * 转义 Phoenix SQL 中的字符串
+     * 原理：将单引号 ' 替换为两个单引号 ''，过滤反斜杠
+     */
+    public static String escape(String input) {
+        if (input == null) {
+            return null;
+        }
+        // 1. 过滤反斜杠，防止转义绕过
+        String result = input.replace("\\", "\\\\");
+        // 2. 将单引号替换为两个单引号（SQL 标准转义）
+        result = result.replace("'", "''");
+        return result;
+    }
+}
+```
+
+**第一部分：把 **`**'**`** 替换成 **`**''**`
+
+**原理**：让单引号失去“结束字符串”的作用，变成普通字符。  
+**举例**：
+
++ 恶意输入：`'); DROP TABLE t; --`
++ 直接拼接：`VALUES(''); DROP TABLE t; --')` —— 字符串被提前闭合，`DROP` 被执行。
++ 转义后：`VALUES('''); DROP TABLE t; --')` —— `''` 被识别为普通单引号，`DROP` 只是字符串内容，**不会执行**。
+
+
+
+**第二部分：把 **`**\**`**替换成 **`**\\**`**，如果不处理这个问题就会：**
+
++ **输入**：`\'); DROP TABLE t_user; --`
++ **替换后**：`\''); DROP TABLE t_user; --`
++ **拼进 SQL**：`VALUES('\''); DROP TABLE t_user; --')`
++ **数据库解析**：`\'` 被当成普通单引号，**第二个 **`**'**`** 变成了真正的字符串结束符**，后面的 `); DROP TABLE t_user; --` 正常执行，**表被删了**。
+
+## 编写 minio 客户端配置
+```java
+package com.example.zxds.nebula.config;
+
+import io.minio.MinioClient;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class MinioConfig {
+
+    @Value("${minio.endpoint}")
+    private String endpoint;
+
+    @Value("${minio.access-key}")
+    private String accessKey;
+
+    @Value("${minio.secret-key}")
+    private String secretKey;
+
+    @Bean
+    public MinioClient minioClient() {
+        return MinioClient.builder().endpoint(endpoint).credentials(accessKey, secretKey).build();
+    }
+}
+```
+
+## 编写 service 和实现
+在`com.example.zxds.nebula.service`包中创建`MonitoringService.java`接口，声明抽象方法
+
+```java
+package com.example.zxds.nebula.service;
+
+import org.springframework.web.multipart.MultipartFile;
+
+public interface MonitoringService {
+    void monitoring(MultipartFile file, String name, String text);
+}
+```
+
+在`com.example.zxds.nebula.service.impl`包中创建`MonitoringServiceImpl.java`类，实现抽象方法
+
+```java
+package com.example.zxds.nebula.service.impl;
+
+import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.StrUtil;
+import com.example.zxds.common.exception.ZxdsException;
+import com.example.zxds.common.util.SqlEscapeUtils;
+import com.example.zxds.nebula.db.dao.OrderVoiceTextDao;
+import com.example.zxds.nebula.db.pojo.OrderVoiceTextEntity;
+import com.example.zxds.nebula.service.MonitoringService;
+import io.minio.MinioClient;
+import io.minio.PutObjectArgs;
+import io.minio.RemoveObjectArgs;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+@Service
+@Slf4j
+@RequiredArgsConstructor
+public class MonitoringServiceImpl implements MonitoringService {
+
+    private final OrderVoiceTextDao orderVoiceTextDao;
+    private final MinioClient client;
+
+    private static final String BUCKET_NAME = "zxds-record";
+
+    @Override
+    public void monitoring(MultipartFile file, String name, String text) {
+        // 1. 解析订单号
+        Long orderId = parseOrderId(name);
+        String uuid = IdUtil.simpleUUID();
+
+        // 2. 上传录音文件到 Minio
+        try {
+            client.putObject(PutObjectArgs.builder()
+                    .bucket(BUCKET_NAME).object(name)
+                    .stream(file.getInputStream(), -1, 5 * 1024 * 1024)
+                    .contentType("audio/x-mpeg")
+                    .build()
+            );
+        } catch (Exception e) {
+            log.error("上传代驾录音文件失败, orderId={}, fileName={}", orderId, name, e);
+            throw new ZxdsException("上传代驾录音文件失败");
+        }
+
+        // 3. 构建实体并保存文稿到 HBase
+        OrderVoiceTextEntity entity = new OrderVoiceTextEntity();
+        entity.setUuid(uuid);
+        entity.setOrderId(orderId);
+        entity.setRecordFile(SqlEscapeUtils.escape(name));
+        entity.setText(SqlEscapeUtils.escape(text));
+
+        try {
+            int rows = orderVoiceTextDao.insert(entity);
+            if (rows != 1) {
+                throw new ZxdsException("保存录音文稿失败");
+            }
+        } catch (Exception e) {
+            // 数据库失败时删除已上传的 Minio 文件，避免垃圾残留
+            log.error("保存录音文稿失败, 尝试回滚 Minio 文件, uuid={}", uuid, e);
+            try {
+                client.removeObject(RemoveObjectArgs.builder().bucket(BUCKET_NAME).object(name).build());
+            } catch (Exception ex) {
+                log.error("回滚删除 Minio 文件失败, 请人工清理: bucket={}, object={}", BUCKET_NAME, name, ex);
+            }
+            throw new ZxdsException("保存录音文稿失败");
+        }
+    }
+
+    /**
+     * 解析文件名中的订单号，例如 "2156356656617-时间戳.mp3" -> 2156356656617
+     */
+    private Long parseOrderId(String name) {
+        if (StrUtil.isBlank(name) || !name.contains(".mp3") || !name.contains("-")) {
+            throw new ZxdsException("录音文件名格式不合法: " + name);
+        }
+        try {
+            String[] temp = name.substring(0, name.indexOf(".mp3")).split("-");
+            return Long.parseLong(temp[0]);
+        } catch (Exception e) {
+            log.error("解析订单号失败, fileName={}", name, e);
+            throw new ZxdsException("录音文件名格式不合法: " + name);
+        }
+    }
+}
+```
+
+## 编写 web 方法
+在`com.example.zxds.nebula.controller`包中，创建`MonitoringController.java`类，声明Web方法
+
+```java
+package com.example.zxds.nebula.controller;
+
+import cn.hutool.core.util.StrUtil;
+import com.example.zxds.common.exception.ZxdsException;
+import com.example.zxds.common.util.R;
+import com.example.zxds.nebula.service.MonitoringService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+@RestController
+@RequestMapping("/monitoring")
+@Tag(name = "MonitoringController", description = "监控服务的Web接口")
+@Slf4j
+@RequiredArgsConstructor
+public class MonitoringController {
+
+    private final MonitoringService monitoringService;
+
+    @PostMapping(value = "/uploadRecordFile")
+    @Operation(summary = "上传代驾录音文件")
+    public R uploadRecordFile(@RequestPart("file") MultipartFile file,
+                              @RequestParam("name") String name,
+                              @RequestParam(value = "text", required = false) String text) {
+        // 1. 基础校验
+        if (file.isEmpty()) {
+            throw new ZxdsException("录音文件不能为空");
+        }
+        if (file.getSize() > 50 * 1024 * 1024) {
+            throw new ZxdsException("录音文件不能超过 50MB");
+        }
+        if (StrUtil.isBlank(name)) {
+            throw new ZxdsException("文件名不能为空");
+        }
+
+        // 2. 后缀校验（兼容大小写）
+        String originalFilename = file.getOriginalFilename();
+        if (originalFilename == null || !originalFilename.toLowerCase().endsWith(".mp3")) {
+            throw new ZxdsException("仅支持 MP3 格式的录音文件");
+        }
+
+        // 3. 调用 Service
+        monitoringService.monitoring(file, name, text);
+        return R.ok();
+    }
+}
+```
+
+# 保存录音文件及聊天文本-编写 bff-driver 子系统
+![](/images/61fdf52a9249daa2.png)
+
+## 编写 Feign 客户端
+在`com.example.zxds.bff.driver.feign`包中，创建`NebulaServiceApi.java`接口，定义抽象方法
+
+```java
+package com.example.zxds.bff.driver.feign;
+
+import com.example.zxds.bff.driver.config.MultipartSupportConfig;
+import com.example.zxds.common.util.R;
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestPart;
+import org.springframework.web.multipart.MultipartFile;
+
+// 指定Feign客户端使用自定义配置类 MultipartSupportConfig，核心是启用其中的 SpringFormEncoder 编码器，从而支持 MultipartFile 文件上传。
+@FeignClient(value = "zxds-nebula", configuration = MultipartSupportConfig.class)
+public interface NebulaServiceApi {
+
+    // consumes作用：告诉Feign用 multipart/form-data 格式编码请求体，从而正确把文件和文本字段打包发出去。
+    @PostMapping(value = "/monitoring/uploadRecordFile", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    R uploadRecordFile(@RequestPart("file") MultipartFile file,
+                       @RequestParam("name") String name,
+                       @RequestParam(value = "text", required = false) String text);
+}
+```
+
+## 编写 web 方法
+在`com.example.zxds.bff.driver.controller`包中，创建`MonitoringController.java`类，声明Web方法。这里之所以让Web方法直接调用Feign接口，是因为要把接收到的文件直接传递给`zxds-nebula`子系统。如果通过业务层去调用Feign接口，业务方法的参数用上`@RequestPart("file")`非常不适合。
+
+```java
+package com.example.zxds.bff.driver.controller;
+
+import cn.hutool.core.util.StrUtil;
+import com.example.zxds.bff.driver.feign.NebulaServiceApi;
+import com.example.zxds.common.exception.ZxdsException;
+import com.example.zxds.common.util.R;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+@RestController
+@RequestMapping("/monitoring")
+@Tag(name = "MonitoringController", description = "订单监控服务的Web接口")
+@Slf4j
+@RequiredArgsConstructor
+public class MonitoringController {
+
+    private final NebulaServiceApi nebulaServiceApi;
+
+    @PostMapping(value = "/uploadRecordFile")
+    @Operation(summary = "上传代驾录音文件")
+    public R uploadRecordFile(@RequestPart("file") MultipartFile file, 
+                              @RequestParam("name") String name, 
+                              @RequestParam(value = "text", required = false) String text) {
+        // 1. 基础校验（与下游保持一致）
+        if (file.isEmpty()) {
+            throw new ZxdsException("上传文件不能为空");
+        }
+        if (file.getSize() > 50 * 1024 * 1024) {
+            throw new ZxdsException("录音文件不能超过 50MB");
+        }
+        if (StrUtil.isBlank(name)) {
+            throw new ZxdsException("文件名不能为空");
+        }
+
+        // 2. 后缀校验（兼容大小写）
+        String originalFilename = file.getOriginalFilename();
+        if (originalFilename == null || !originalFilename.toLowerCase().endsWith(".mp3")) {
+            throw new ZxdsException("仅支持 MP3 格式的录音文件");
+        }
+
+        // 3. 调用下游 Feign
+        R result = nebulaServiceApi.uploadRecordFile(file, name, text);
+        if (result == null || !Integer.valueOf(200).equals(result.get("code"))) {
+            log.error("调用下游上传录音失败, name={}, result={}", name, result);
+            throw new ZxdsException("上传录音失败");
+        }
+        return R.ok();
+    }
+}
+```
+
+# 更新订单状态-编写 zxds-odr 子系统
+司机点击开始代驾就开启录音。司机点击停止代驾就停止录音。司机停止代驾，就需要更新订单状态。接下来实现一下订单状态的更新。
+
+![](/images/97ef4d4bd1f9d268.png)
+
+## 编写 service 和实现
+在`com.example.zxds.odr.service`包`OrderService.java`接口中，声明抽象方法
+
+```java
+int updateOrderStatus(Map&lt;String, Object&gt; param);
+```
+
+在`com.example.zxds.odr.service.impl`包`OrderServiceImpl.java`类中，实现抽象方法
+
+```java
+@Override
+public int updateOrderStatus(Map&lt;String, Object&gt; param) {
+    int rows = orderDao.updateOrderStatus(param);
+    if (rows != 1) {
+        throw new ZxdsException("更新订单记录失败");
+    }
+    return rows;
+}
+```
+
+## 编写 form 接收数据并校验
+在`com.example.zxds.odr.controller.form`包中创建`UpdateOrderStatusForm.java`类
+
+```java
+package com.example.zxds.odr.controller.form;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+import org.hibernate.validator.constraints.Range;
+
+@Data
+@Schema(description = "更新订单状态的表单")
+public class UpdateOrderStatusForm {
+    @NotNull(message = "orderId不能为空")
+    @Min(value = 1, message = "orderId不能小于1")
+    @Schema(description = "订单ID")
+    private Long orderId;
+
+    @NotNull(message = "status不能为空")
+    @Range(min = 1, max = 12, message = "status内容不正确")
+    @Schema(description = "订单状态")
+    private Byte status;
+}
+```
+
+## 编写 web 方法
+在`com.example.zxds.odr.controller`包`OrderController.java`类中，声明Web方法
+
+```java
+@PutMapping("/status")
+@Operation(summary = "更新订单状态")
+public R updateOrderStatus(@RequestBody @Valid UpdateOrderStatusForm form) {
+    Map&lt;String, Object&gt; param = BeanUtil.beanToMap(form);
+    int rows = orderService.updateOrderStatus(param);
+    return R.ok().put("rows", rows);
+}
+```
+
+# 更新订单状态-编写 bff-driver 子系统
+![](/images/aa88e76b4e979197.png)
+
+## 编写 Feign 客户端
+在`com.example.zxds.bff.driver.controller.form`包中创建`UpdateOrderStatusForm.java`类
+
+```java
+package com.example.zxds.bff.driver.controller.form;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+import org.hibernate.validator.constraints.Range;
+
+@Data
+@Schema(description = "更新订单状态的表单")
+public class UpdateOrderStatusForm {
+    @NotNull(message = "orderId不能为空")
+    @Min(value = 1, message = "orderId不能小于1")
+    @Schema(description = "订单ID")
+    private Long orderId;
+
+    @NotNull(message = "status不能为空")
+    @Range(min = 1, max = 12, message = "status内容不正确")
+    @Schema(description = "订单状态")
+    private Byte status;
+
+    @NotNull(message = "customerId不能为空")
+    @Min(value = 1, message = "customerId不能小于1")
+    @Schema(description = "客户ID")
+    private Long customerId;
+}
+```
+
+在`com.example.zxds.bff.driver.feign`包`OdrServiceApi.java`接口中，声明抽象方法
+
+```java
+@PutMapping("/order/status")
+R updateOrderStatus(@RequestBody UpdateOrderStatusForm form);
+```
+
+## 编写 service 和实现
+在`com.example.zxds.bff.driver.service`包`OrderService.java`接口中，声明抽象方法
+
+```java
+int updateOrderStatus(UpdateOrderStatusForm form);
+```
+
+在`com.example.zxds.bff.driver.service.impl`包`OrderServiceImpl.java`类中，实现抽象方法
+
+```java
+@Override
+public int updateOrderStatus(UpdateOrderStatusForm form) {
+    R r = odrServiceApi.updateOrderStatus(form);
+    int rows = MapUtil.getInt(r, "rows");
+    // TODO 判断订单的状态，然后实现后续业务
+    return rows;
+}
+```
+
+## 编写 web 方法
+在`com.example.zxds.bff.driver.controller`包`OrderController.java`类中，声明Web方法
+
+```java
+@PutMapping("/status")
+@SaCheckLogin
+@Operation(summary = "更新订单状态")
+public R updateOrderStatus(@RequestBody @Valid UpdateOrderStatusForm form) {
+    int rows = orderService.updateOrderStatus(form);
+    return R.ok().put("rows", rows);
+}
+```
+
+# 移动端实现保存录音文件和聊天文本
+移动端实现保存录音文件和聊天文本。思路是：页面加载后绑定录音插件的各种回调函数。然后当司机点击开始代驾时开启录音，点击结束代驾时停止录音。
+
+## 定义全局 URL
+司机端的 `common.js`文件中编写：
+
+```javascript
+export const url = {
+  ...
+	uploadRecordFile: `${baseUrl}/monitoring/uploadRecordFile`,
+	updateOrderStatus: `${baseUrl}/order/status`
+}
+```
+
+## 同声传译插件的 API
+同声传译插件可以实现录音，并且把录音中的语音部分转换成文本。官方文档：[https://mp.weixin.qq.com/wxopen/plugindevdoc?appid=wx069ba97219f66d99&token=61191740&lang=zh_CN](https://mp.weixin.qq.com/wxopen/plugindevdoc?appid=wx069ba97219f66d99&token=61191740&lang=zh_CN)
+
+****
+
+**示例代码如下：**
+
+```javascript
+// 引入微信同声传译插件
+const plugin = requirePlugin("WechatSI")
+// 获取录音识别管理器对象（支持边录音边流式返回识别文本）
+const manager = plugin.getRecordRecognitionManager()
+
+// 录音识别正常开始时触发
+manager.onStart = function(res) {
+    console.log("成功开始录音识别", res)
+}
+
+// 录音过程中实时返回中间识别结果（可能多次触发，非最终文本）
+manager.onRecognize = function(res) {
+    // 比较适合屏幕上实时显示聊天的文本（流式的，不是最终的文本）
+    console.log("current result", res.result)
+}
+
+// 录音结束（或达到最长时长）时触发，可拿到最终音频文件和完整识别文本
+manager.onStop = function(res) {
+    // res.tempFilePath：录音生成的 mp3 临时文件路径
+    console.log("record file path", res.tempFilePath)
+    // res.result：本次录音对应的最终完整文本（可能为空，建议真机调试）
+    console.log("result", res.result)
+}
+
+// 录音或识别过程中出现异常时触发
+manager.onError = function(res) {
+    console.error("error msg", res.msg)
+}
+
+// 开始录音并识别中文语音，最长录音 30 秒
+manager.start({ duration: 30000, lang: "zh_CN" })
+```
+
+## 封装“初始化录音识别管理器”
+在司机端的工作台页面封装以下函数：
+
+```javascript
+const recordManager = ref(null)
+const recordNum = ref(0)
+const stopRecord = ref(false)
+
+// 初始化录音识别管理器
+function initRecordManager() {
+  const manager = plugin.getRecordRecognitionManager()
+
+  manager.onRecognize = function(resp) {
+    // 识别中间结果，实时字幕可在此处处理
+  }
+
+  // 录音结束回调：上传录音，并判断是否继续录音
+  manager.onStop = function(resp) {
+    // 如果当前是"开始代驾"状态，且没有强制停止，就继续录音
+    if (workStatus.value === '开始代驾' && !stopRecord.value) {
+      manager.start({
+        duration: 20 * 1000,
+        lang: 'zh_CN'
+      })
+    }
+
+    const tempFilePath = resp.tempFilePath
+    if (!tempFilePath) return // 防止异常时无文件
+
+    // 上传录音
+    recordNum.value += 1
+    const data = {
+      name: `${executeOrder.id}-${Date.now()}.mp3`,
+      text: resp.result
+    }
+
+    uni.uploadFile({
+      url: url.uploadRecordFile,
+      filePath: tempFilePath,
+      name: 'file',
+      header: {
+        token: uni.getStorageSync('token')
+      },
+      formData: data,
+      success: (uploadResp) => {
+        // uploadResp.data 返回的是字符串，需要转换为对象
+        let resData = uploadResp.data
+        if (typeof resData === 'string') { // 为防止转换失败先判断
+          try {
+            resData = JSON.parse(resData)
+          } catch (e) {
+            console.error('解析上传响应失败', e)
+            return
+          }
+        }
+        if (uploadResp.statusCode === 200 && resData.code === 200) {
+          console.log('录音文件上传成功')
+          // 重要：如果已结束代驾，重置录音计数和停止标记
+          if (stopRecord.value) {
+            recordNum.value = 0
+            stopRecord.value = false
+          }
+        } else {
+          console.log('录音文件上传失败', resData)
+        }
+      },
+      fail: (err) => {
+        console.error('录音上传失败', err)
+      }
+    })
+  }
+
+  // 录音开始回调
+  manager.onStart = function(resp) {
+    console.log('成功开始录音识别')
+    if (recordNum.value === 0) {
+      uni.vibrateLong({
+        complete: function() {
+          uni.showToast({
+            icon: 'none',
+            title: '请提示客户系上安全带！'
+          })
+        }
+      })
+    }
+  }
+
+  // 录音异常回调
+  manager.onError = function(resp) {
+    console.error('录音识别故障', resp.msg)
+  }
+
+  return manager
+}
+```
+
+## 页面加载时绑定回调函数
+在工作台页面的`onLoad()`函数中，添加代码：
+
+```javascript
+onLoad(() => {
+  // 新增代码：如果实名认证信息审核中，直接结束
+  if (reviewAuth.value) return
+
+  // 新增代码：初始化录音识别管理器
+  recordManager.value = initRecordManager()
+
+
+  // 查询正在执行的订单，司机可能上次没结束代驾就退出了，重新进工作台要把状态恢复回来
+  ajax(url.searchDriverCurrentOrder, 'GET', null, (resp) => {
+    if (resp.data.result) {
+      ...
+
+      // 新增代码：如果工作状态是开始代驾，则开启录音
+      if (workStatus.value === '开始代驾') {
+        recordManager.value.start({
+          duration: 20 * 1000,
+          lang: 'zh_CN'
+        })
+      }
+    }
+  }, false)
+
+  ...
+})
+```
+
+## 司机开始代驾和结束代驾
+司机点击开始代驾按钮之后，开始录音。在之前编写的代码基础之上添加两行代码即可：
+
+```javascript
+/**
+ * 司机点击"开始代驾"按钮
+ */
+function startDrivingHandle() {
+  uni.showModal({
+    title: '消息通知',
+    content: '您已经接到客户，现在开始代驾？',
+    success: (resp) => {
+      if (resp.confirm) {
+        
+        // ~~~新增代码：设置录音标志位~~~
+        stopRecord.value = false
+        
+        const data = {
+          orderId: executeOrder.id,
+          customerId: executeOrder.customerId
+        }
+
+        ajax(url.startDriving, 'PUT', data, (resp) => {
+          if (resp.data.rows === 1) {
+            uni.showToast({
+              icon: 'success',
+              title: '订单状态更新成功'
+            })
+
+            // 更新工作状态并缓存
+            workStatus.value = '开始代驾'
+            uni.setStorageSync('workStatus', '开始代驾')
+
+            // ~~~新增代码：开始录音~~~
+            recordManager.value.start({
+              duration: 20 * 1000,
+              lang: 'zh_CN'
+            })
+            
+          }
+        })
+      }
+    }
+  })
+}
+```
+
+结束代驾的时候，要更新订单状态，然后停止录音
+
+```javascript
+/**
+ * 司机点击"结束代驾"按钮
+ */
+function endDrivingHandle() {
+  uni.showModal({
+    title: '消息通知',
+    content: '已经到达终点，现在结束代驾？',
+    success: (resp) => {
+      if (!resp.confirm) return
+
+      const data = {
+        orderId: executeOrder.id,
+        customerId: executeOrder.customerId,
+        status: 5
+      }
+
+      ajax(url.updateOrderStatus, 'PUT', data, (resp) => {
+        try {
+          // 1. 停止录音（stopRecord 标记用于 onStop 回调判断是否重置计数）
+          stopRecord.value = true
+          if (recordManager.value) {
+            recordManager.value.stop()
+          }
+
+          // 2. 更新工作状态并缓存
+          workStatus.value = '结束代驾'
+          uni.setStorageSync('workStatus', '结束代驾')
+
+          // 3. 跳转到费用录入页
+          uni.navigateTo({
+            url: `/order/enter_fee/enter_fee?orderId=${executeOrder.id}&customerId=${executeOrder.customerId}`
+          })
+        } catch (e) {
+          console.error('结束代驾处理异常', e)
+        }
+      })
+    }
+  })
+}
+```
+
+
+
+# 根据司机实时位置限定司机开始代驾和结束代驾
+业务描述：
+
+1. 司机的实时位置必须在代驾点的起点一公里范围内才能开始代驾。
+2. 司机的实时位置必须在代驾终点两公里范围内才能结束代驾。
+
+使用腾讯位置服务计算距离。
+
+## 如何使用腾讯位置服务计算距离
+在移动端计算两个坐标点之间的距离，可以使用腾讯位置服务。腾讯位置服务提供了根据定位计算距离的API接口（[https://lbs.qq.com/miniProgram/jsSdk/jsSdkGuide/methodCalculatedistance](https://lbs.qq.com/miniProgram/jsSdk/jsSdkGuide/methodCalculatedistance)）。calculateDistance函数的参数和响应结构如下：
+
+| **参数名** | **类型** | **参数值** |
+| --- | --- | --- |
+| mode | String | 可选值：driving（驾车）、walking（步行），straight（直线距离） |
+| from | JSON | { latitude : 纬度 , longitude : 经度 } |
+| to | JSON | [ { latitude : 纬度 , longitude : 经度 } , …… ] |
+
+
+调用该接口，返回的结果如下：
+
+```json
+{
+    message: "query ok", 
+    result: {
+        elements:[
+          { distance: 3203, …… }
+        ]
+    },
+    status: 0
+}
+```
+
+## 编写司机端小程序
+在工作台页面上，引入腾讯位置服务的SDK依赖库。
+
+```javascript
+import QQMapWX from '@/lib/qqmap-wx-jssdk.min.js'
+
+let qqmapsdk = null
+```
+
+在`onLoad()`函数中，初始化SDK对象
+
+```javascript
+qqmapsdk = new QQMapWX({
+  key: tencent.map.key
+})
+```
+
+修改到达上车点按钮点击事件回调函数`arriveStartPlaceHandle()`的内容
+
+```javascript
+/**
+ * 司机点击"到达代驾点"按钮
+ */
+function arriveStartPlaceHandle() {
+  uni.showModal({
+    title: '消息通知',
+    content: '确认已经到达了代驾点？',
+    success: (resp) => {
+      if (!resp.confirm) return
+
+      // ===== 新增代码：距离校验，1 公里内才允许更新状态 =====
+      qqmapsdk.calculateDistance({
+        mode: 'straight',
+        from: {
+          latitude: latitude.value,
+          longitude: longitude.value
+        },
+        to: [{
+          latitude: Number(executeOrder.startPlaceLocation.latitude),
+          longitude: Number(executeOrder.startPlaceLocation.longitude)
+        }],
+        success: (distanceResp) => {
+          const distance = distanceResp.result.elements[0].distance
+          if (distance > 1000) {
+            uni.showToast({
+              icon: 'none',
+              title: '请移动到距离代驾起点1公里以内'
+            })
+            return
+          }
+
+          // ===== 之前的代码不用修改：距离符合，更新订单状态 =====
+          const data = {
+            orderId: executeOrder.id,
+            customerId: executeOrder.customerId
+          }
+
+          ajax(url.arriveStartPlace, 'PUT', data, (resp) => {
+            if (resp.data.rows === 1) {
+              uni.showToast({
+                icon: 'success',
+                title: '订单状态更新成功'
+              })
+
+              workStatus.value = '到达代驾点'
+              uni.setStorageSync('workStatus', '到达代驾点')
+            }
+          })
+        },
+        // ~~~新增代码~~~
+        fail: (error) => {
+          console.error('计算距离失败', error)
+          uni.showToast({
+            icon: 'none',
+            title: '距离计算失败，请检查定位'
+          })
+        }
+      })
+    }
+  })
+}
+```
+
+修改结束代驾按钮点击事件的回调函数
+
+```javascript
+/**
+ * 司机点击"结束代驾"按钮
+ * 先计算当前位置与代驾终点的距离，2 公里内才允许结束代驾
+ */
+function endDrivingHandle() {
+  uni.showModal({
+    title: '消息通知',
+    content: '已经到达终点，现在结束代驾？',
+    success: (resp) => {
+      if (!resp.confirm) return
+
+      // 新增代码：计算当前位置到代驾终点的距离
+      qqmapsdk.calculateDistance({
+        mode: 'straight',
+        from: {
+          latitude: latitude.value,
+          longitude: longitude.value
+        },
+        to: [{
+          latitude: Number(executeOrder.endPlaceLocation.latitude),
+          longitude: Number(executeOrder.endPlaceLocation.longitude)
+        }],
+        success: (distanceResp) => {
+          const distance = distanceResp.result.elements[0].distance
+
+          // 超过 2 公里，提示司机移动
+          if (distance > 2000) {
+            uni.showToast({
+              icon: 'none',
+              title: '请移动到距离代驾终点2公里以内'
+            })
+            return
+          }
+
+          // 原始代码，不用修改：距离符合，调用后端更新订单状态
+          const data = {
+            orderId: executeOrder.id,
+            customerId: executeOrder.customerId,
+            status: 5
+          }
+
+          ajax(url.updateOrderStatus, 'PUT', data, (ajaxResp) => {
+            try {
+              // 停止录音（stopRecord 标记用于 onStop 回调判断是否重置计数）
+              stopRecord.value = true
+              if (recordManager.value) {
+                recordManager.value.stop()
+              }
+
+              // 更新工作状态并缓存
+              workStatus.value = '结束代驾'
+              uni.setStorageSync('workStatus', '结束代驾')
+
+              // 跳转到费用录入页
+              uni.navigateTo({
+                url: `/order/enter_fee/enter_fee?orderId=${executeOrder.id}&customerId=${executeOrder.customerId}`
+              })
+            } catch (e) {
+              console.error('结束代驾处理异常', e)
+            }
+          })
+        },
+        // 新增代码
+        fail: (error) => {
+          console.error('计算距离失败', error)
+          uni.showToast({
+            icon: 'none',
+            title: '距离计算失败，请检查定位'
+          })
+        }
+      })
+    }
+  })
+}
+```
+
+**以上代码编写完之后，再把代码恢复到之前的状态，在开发阶段开启验证的话，影响开发。**

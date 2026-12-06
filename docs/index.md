@@ -2,9 +2,9 @@
 layout: home
 
 hero:
-  name: "Java 全栈笔记"
-  text: "JavaSE → Spring → Vue3 全栈学习路线"
-  tagline: 37 篇系统化 Java 全栈学习笔记
+  name: "杜聚斌 Java 全栈笔记"
+  text: "JavaSE → Spring → 微服务 → 就业冲刺 全栈路线"
+  tagline: 内容抓取自语雀 dujubin/java 知识库，92 篇系统化笔记
   actions:
     - theme: brand
       text: 开始阅读
@@ -15,51 +15,48 @@ hero:
 
 features:
   - title: 01-JavaSE
-    details: 17 章 — 初识 Java、基础语法、面向对象、集合、IO、多线程、反射、注解、Lambda、Stream 等
+    details: 17 章 + 7 套测试卷 — Java 基础语法、面向对象、集合、IO、多线程、反射、注解、Lambda、Stream
     link: /01-JavaSE-01-初识Java
   - title: 02-MySQL
-    details: SQL 基础、查询、事务、索引、优化
+    details: MySQL 基础 + MySQL 高级（索引/事务/锁/MVCC/主从）
     link: /02-MySQL-MySQL
   - title: 03-JDBC
-    details: JDBC 核心、连接池、CRUD、事务
+    details: JDBC 核心 + 数据库综合测试
     link: /03-JDBC-JDBC
   - title: 04-Web 前端
     details: HTML5 / CSS3 / JavaScript（ES6）
     link: /04-Web前端-HTML5
   - title: 06-JavaWeb
-    details: Servlet & Thymeleaf
+    details: Servlet & Thymeleaf + Ajax & Axios
     link: /06-JavaWeb-Servlet和Thymeleaf
-  - title: 08-Maven
-    details: Maven & Nexus
+  - title: 08-高级框架
+    details: Maven / MyBatis / Spring / SpringMVC / SpringBoot / MyBatis-Plus
     link: /08-Maven-Maven和Nexus
-  - title: 09-MyBatis
-    details: MyBatis 核心、映射、动态 SQL
-    link: /09-MyBatis-MyBatis
-  - title: 10-Spring
-    details: IoC / AOP / 事务 / 注解
-    link: /10-Spring-Spring
-  - title: 11-SpringMVC
-    details: SpringMVC 全流程
-    link: /11-SpringMVC-SpringMVC
-  - title: 12-SpringBoot
-    details: SpringBoot 自动配置、整合
-    link: /12-SpringBoot-SpringBoot
-  - title: 13-MyBatis-Plus
-    details: MyBatis-Plus 增强
-    link: /13-MyBatis-Plus-MyBatis-Plus
-  - title: 14-TypeScript
-    details: TS 类型系统
+  - title: 14-前端高级
+    details: TypeScript / Vue3 / Element Plus
     link: /14-TypeScript-TypeScript
-  - title: 15-Vue3
-    details: Composition API、组件、路由、Pinia
-    link: /15-Vue3-Vue3
-  - title: 16-ElementPlus
-    details: Element Plus 组件库
-    link: /16-ElementPlus-ElementPlus
-  - title: 17-Linux
-    details: Linux 常用命令、部署
+  - title: 17-项目前置
+    details: Linux / Redis / Docker / Git & GitHub
     link: /17-Linux-Linux
-  - title: 18-美年大健康项目
-    details: MCP / RAG 集成实战
-    link: /18-美年大健康项目-集成MCP
+  - title: 21-美年大健康项目
+    details: 11 章项目实战 + MCP/RAG 集成 + 重点功能总结
+    link: /21-美年大健康项目-项目-1
+  - title: 22-Spring Cloud
+    details: 系统架构 / Nacos / OpenFeign / Sentinel / Gateway / Seata
+    link: /22-SpringCloud-系统架构演变
+  - title: 23-中间件
+    details: Nginx / XXL-JOB / RabbitMQ / Kafka / Elasticsearch 8
+    link: /23-中间件-Nginx
+  - title: 24-安全
+    details: Spring Security & OAuth2 & JWT
+    link: /24-安全-Spring-Security和OAuth2和JWT
+  - title: 25-运维
+    details: K8s & Jenkins
+    link: /25-运维-K8s和Jenkins
+  - title: 26-智行代驾项目
+    details: 8 章项目实战
+    link: /26-智行代驾-代驾01
+  - title: 27-就业冲刺
+    details: JVM 面试题 / 并发编程 / DDD 架构 / 高频面试题 / 简历书写
+    link: /27-就业冲刺-JVM面试题
 ---

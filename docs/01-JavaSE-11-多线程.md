@@ -2,6 +2,8 @@
 title: "11-多线程"
 ---
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # 多线程概述
 ## 多线程介绍
 多线程是Java语言的重要特性，大量应用于网络编程、服务器端程序的开发，最常见的UI界面底层原理、操作系统底层原理都大量使用了多线程。
@@ -32,6 +34,8 @@ title: "11-多线程"
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ### 线程
 线程是进程中的一个执行单元，负责当前进程中任务的执行，一个进程中至少有一个线程，也可以有多个线程。
 
@@ -52,6 +56,8 @@ title: "11-多线程"
 由java命令启动JVM，JVM启动就相当于启动了一个进程，该线程在负责java程序的运行，而且这个线程运行的代码存在于main方法中，我们把这个线程称之为主线程。
 
 JVM虚拟机的启动是单线程的还是多线程的? 答案是多线程。原因是垃圾回收线程也要先启动，否则很容易会出现内存溢出。现在的垃圾回收线程加上前面的主线程，最低启动了两个线程，所以，JVM的启动其实是多线程的。
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 线程调度策略
 如果多个线程被分配到一个CPU内核中执行，则同一时刻只能允许有一个线程能获得CPU的执行权，那么进程中的多个线程就会抢夺CPU的执行权，这就是涉及到线程调度策略。
@@ -77,6 +83,8 @@ JVM虚拟机的启动是单线程的还是多线程的? 答案是多线程。原
 在同一个时间点上，一个CPU只能支持一个线程在执行。因为CPU运行的速度很快，CPU使用抢占式调度模式在多个线程间进行着高速的切换，因此我们看起来的感觉就像是多线程一样，也就是看上去就是在同一时刻运行。
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ### 并行(parallellism)
 使用多核CPU的时候，同一时刻，有多条指令在多个CPU上同时执行。
@@ -107,6 +115,8 @@ A任务算10秒，B任务也算10秒。如果顺序执行，A+B总共20秒。如
 **结论：CPU密集型任务采用「少量线程并行」（线程数≈核心数），IO密集型任务采用「大量线程并发」（线程数远大于核心数）。**
 
 ****
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # 线程的创建
 在Java中使用多线程非常简单，我们先学习如何创建和使用线程，然后结合案例再深入剖析线程的特性。
@@ -152,9 +162,9 @@ class TestThread extends Thread {
 	}
 	@Override
 	public void run() {
-		for (int i = 0; i < 10; i++) {
+		for (int i = 0; i &lt; 10; i++) {
 			// 通过Thread的getName()方法获取线程名字
-			System.out.println(this.getName() + "--->" + i);
+			System.out.println(this.getName() + "---&gt;" + i);
 		}
 	}
 }
@@ -169,7 +179,7 @@ public class Test {
 		// 启动线程
 		th1.start(); // 注意：一个线程对象的start()方法只能被调用一次。
 		th2.start();
-		for(int i = 0; i < 10; i++) {
+		for(int i = 0; i &lt; 10; i++) {
 			System.out.println("主线程：" + i);
 		}
 	}
@@ -179,6 +189,8 @@ public class Test {
 运行以上案例代码，输出结果如下：
 
 ![](/images/4d1cbb369e488792.png)
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 【扩展】创建线程深度剖析
 **思考1：线程对象调用run方法和调用start方法区别？**
@@ -328,6 +340,8 @@ public class Test {
 
 ![](/images/c065b8387bc7268e.png)
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 创建线程方式二：实现Runnable接口
 使用继承Thread类的方式来创建线程有一个缺点，那就是自定义的类继承Thread类后就不能继承别的父类，如果还想继承别的父类那么可以选用第二种创建线程的方式。
 
@@ -358,7 +372,7 @@ public class Test {
 class TestRunnable implements Runnable {
 	@Override
 	public void run() {
-		for(int i = 0; i < 10; i++) {
+		for(int i = 0; i &lt; 10; i++) {
 			System.out.println("线程名称：" + Thread.currentThread().getName());
 		}
 	}
@@ -376,7 +390,7 @@ public class Test {
 		// 启动线程
 		th1.start();
 		th2.start();
-		for(int i = 0; i < 10; i++) {
+		for(int i = 0; i &lt; 10; i++) {
 			System.out.println("线程名称：" + Thread.currentThread().getName());
 		}
 	}
@@ -400,6 +414,8 @@ public class Test {
 1. 实现Runnable接口来创建线程，则线程类就可以继承别的父类，那么就避免单继承的局限性。
 2. 实现Runnable接口来创建线程，实现了任务对象和线程对象相分离，实现了代码的解耦操作。
 3. 实现Runnable接口来创建线程，可以实现数据的共享，而使用Thread创建线程不方便数据的共享。
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # 线程的生命周期和状态控制
 ## 线程的生命周期
@@ -449,6 +465,8 @@ public class Test {
 ### 死亡状态（TERMINATED）
 线程在run()方法执行完了或者因异常退出了run()方法，该线程结束生命周期。此外，如果线程执行了interrupt()或stop()方法，那么它也会以异常退出的方式进入死亡状态。
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 线程状态的控制
 Java提供了一些便捷的方法用于线程状态的控制。线程状态的控制Java给我们提供了很多方法，但是有些已经标注为过时的，我们应该尽可能的避免使用它们，此处我们重点关注start()、join()、sleep()、yield()等直接控制方法，和setDaemon()、setPriority()等间接控制方法。
 
@@ -464,7 +482,7 @@ Java提供了一些便捷的方法用于线程状态的控制。线程状态的�
 ```java
 public class Test {
 	public static void main(String[] args) {
-		for(int i = 1; i < 10; i++) {
+		for(int i = 1; i &lt; 10; i++) {
 			System.out.println(i);
 			try {
 				Thread.sleep(1000); // 对主线程休眠1秒钟
@@ -521,7 +539,7 @@ class TestThread extends Thread {
 	}
 	@Override
 	public void run() {
-		for (int i = 0; i < 10; i++) {
+		for (int i = 0; i &lt; 10; i++) {
 			System.out.println(this.getName() + "线程第" + i + "次执行！");
 		}
 	}
@@ -538,6 +556,8 @@ public class Test {
 ```
 
 执行程序，从结果可以看到，一般情况下，高级线程更先执行完毕。
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ### 线程让步
 yield()方法和sleep()方法有点相似，yield()方法也是Thread类提供的一个静态的方法，它也可以让当前正在执行的线程暂停，让出CPU资源给其它的线程。但是和sleep()方法不同的是，它不会进入到阻塞状态，而是进入到就绪状态。yield()方法只是让当前线程暂停一下，重新进入就绪的线程池中，让系统的线程调度器重新调度器重新调度一次，完全可能出现这样的情况：当某个线程调用yield()方法之后，线程调度器又将其调度出来重新进入到运行状态执行。
@@ -558,7 +578,7 @@ class TestThread extends Thread {
 	}
 	@Override
 	public void run() {
-		for (int i = 0; i < 5; i++) {
+		for (int i = 0; i &lt; 5; i++) {
 			System.out.println(this.getName() + "线程第" + i + "次执行！");
 			Thread.yield(); // 线程让步
 		}
@@ -606,7 +626,7 @@ class TestThread extends Thread {
 	}
 	@Override
 	public void run() {
-		for (int i = 0; i < 30; i++) {
+		for (int i = 0; i &lt; 30; i++) {
 			System.out.println(this.getName() + "线程第" + i + "次执行！");
 		}
 	}
@@ -625,7 +645,7 @@ public class Test {
 			e.printStackTrace();
 		}
         // 主线程任务
-		for (int i = 0; i < 30; i++) {
+		for (int i = 0; i &lt; 30; i++) {
 			String name = Thread.currentThread().getName();
 			System.out.println(name + "线程第" + i + "次执行！");
 		}
@@ -634,6 +654,8 @@ public class Test {
 ```
 
 在这个例子中，在主线程中调用th.join(); 就是将主线程加入到th子线程后面等待执行。
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ### 守护线程
 守护线程与普通线程写法上基本没啥区别，调用线程对象的方法setDaemon(true)，就可以把该线程标记为守护线程。
@@ -647,7 +669,7 @@ public class Test {
 class CommonThread extends Thread {
 	@Override
 	public void run() {
-		for (int i = 0; i < 5; i++) {
+		for (int i = 0; i &lt; 5; i++) {
 			System.out.println("前台线程第" + i + "次执行！");
 		}
 	}
@@ -741,7 +763,7 @@ class MyThread extends Thread {
 
     @Override
     public void run() {
-        for (int i = 0; i < 100; i++) {
+        for (int i = 0; i &lt; 100; i++) {
             if (!isRun) {
                 break;
             }
@@ -780,7 +802,7 @@ public class ThreadStop {
 class MyThread extends Thread {
     @Override
     public void run() {
-        for (int i = 0; i < 10000000; i++) {
+        for (int i = 0; i &lt; 10000000; i++) {
             // 检查线程中断标记
             if (Thread.currentThread().isInterrupted()) {
                 System.out.println("线程被中断");
@@ -797,6 +819,8 @@ class MyThread extends Thread {
 **中断线程的代码是 **`**t.interrupt();**`**，然后在线程内部检查中断标记 **`**Thread.currentThread().isInterrupted()**`**。**
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # 线程同步
 前面章节，我们学习了线程的创建和状态控制，但是每个线程之间几乎都没有什么太大的联系。可是有的时候，可能存在多个线程对同一个数据进行操作，这样，可能就会引用各种奇怪的问题。现在就来学习多线程对数据访问的控制吧。
@@ -875,6 +899,8 @@ public class Test {
 为了避免这样的事情发生，我们要保证线程同步互斥，所谓同步互斥就是：**并发执行的多个线程在某个时间内只允许一个线程在执行并访问共享数据。**就好比：教室里，只有一台电脑，多个人都想使用。天然的解决办法就是，在电脑旁边，大家排队。上一个人使用完后，下一个人再使用。
 
 为了解决这个问题，java提供了线程同步机制，它能够解决上述的线程安全问题，线程同步的方式有两种：同步代码块和同步方法。
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 同步代码块详解
 “非线程安全”其实就是在多个线程对同一个对象中的实例变量进行并发访问时发生，产生的后果就是“脏读”，也就是取到的数据其实是被更改过的的结果。在Java中，关键字synchronized可以保证在同一个时刻，只有一个线程可以执行某个方法或者某个代码块（主要是对方法或者代码块中存在共享数据的操作）。
@@ -960,6 +986,8 @@ public class AccountRunnable implements Runnable {
 | **可重入性** | 同一线程可以多次获取同一把锁 |
 | **与对象绑定** | 每个对象都有自己独立的监视器 |
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 同步方法详解
 当某一个方法中的所有代码都需要同步的时候，这时候我们可以使用同步方法，同步方法就是在方法声明上加添加synchronized关键字。
@@ -1363,6 +1391,8 @@ class MyClass {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 死锁详解
 简单的说就是：当A线程等待B线程释放资源，而同时B又在等待A线程释放资源，这就形成了死锁。这里举一个通俗的例子，例如在人行道上两个人迎面相遇，为了给对方让道，两人同时向一侧迈出一步，双方无法通过，又同时向另一侧迈出一步，这样还是无法通过。假设这种情况一直持续下去，这样就会发生死锁现象。
 
@@ -1435,6 +1465,8 @@ public class Test {
 
 死锁是线程间相互等待锁造成的，在实际中发生的概率非常的小。如果真的遇见死锁的这种情况，我们只避免死锁的发生，唯一的解决方案就是优化代码的逻辑。
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # 线程之间的通信
 多线程环境下，我们经常需要多个线程的并发和通信。关于线程通信，最经典的例子就是生产者和消费者的问题。 
 
@@ -1471,6 +1503,8 @@ wait()方法有三种形式：无时间参数的wait()方法（一直等待，�
 2. sleep方法可以在任何地方使用，而wait方法必须在同步代码中使用。
 3. sleep在休眠的时间内，不能唤醒，而wait在等待的时间内，能被唤醒。
 4. sleep不释放同步锁，会一直持有锁，而wait方法会释放同步锁。
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 生产者消费者模式
 学习“生产者消费者模式”，需要明白什么是生产者，什么是消费者，什么是缓冲区。
@@ -1560,7 +1594,7 @@ public class ProductStock {
             e.printStackTrace();
         }
         product.setColor(color);
-        System.out.println("生产者----->" + color + name);
+        System.out.println("生产者-----&gt;" + color + name);
         // 3.更改商品状态
         this.flag = true;
         // 4.唤醒消费者线程，告诉消费者可以消费了
@@ -1578,7 +1612,7 @@ public class ProductStock {
         }
         // 2.如果有商品，则消费
         // 输出消费的商品信息
-        System.out.println("消费者-->" + product.getColor() + product.getName());
+        System.out.println("消费者--&gt;" + product.getColor() + product.getName());
         // 3.更改仓库商品状态
         this.flag = false;
         // 4.唤醒生产着线程，告诉生产者可以继续生产了
@@ -1664,6 +1698,8 @@ public class Test {
 
 ![](/images/e36096a2d3b0c967.png)
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 多生产者多消费者问题
 在上一个章节中，我们在测试类中开启了一个生产者线程和一个消费者线程，可以通过标志位flag的if判断和同步方法互斥较好解决两个线程，一个生产者和一个消费者交替执行的功能。
 
@@ -1735,7 +1771,7 @@ public class ProductStock {
             e.printStackTrace();
         }
         product.setColor(color);
-        System.out.println("生产者----->" + color + name);
+        System.out.println("生产者-----&gt;" + color + name);
         // 3.更改商品状态
         this.flag = true;
         // 4.唤醒线程池中任意一个线程，未必是消费者线程
@@ -1753,7 +1789,7 @@ public class ProductStock {
         }
         // 2.如果有商品，则消费
         // 输出消费的商品信息
-        System.out.println("消费者-->" + product.getColor() + product.getName());
+        System.out.println("消费者--&gt;" + product.getColor() + product.getName());
         // 3.更改商品状态
         this.flag = false;
         // 4.唤醒线程池中任意一个线程，未必是生产者线程
@@ -1806,7 +1842,7 @@ public class ProductStock {
             e.printStackTrace();
         }
         product.setColor(color);
-        System.out.println("生产者----->" + color + name);
+        System.out.println("生产者-----&gt;" + color + name);
         // 3.更改商品状态
         this.flag = true;
         // 4.唤醒线程池中所有的线程
@@ -1824,7 +1860,7 @@ public class ProductStock {
         }
         // 2.如果有商品，则消费
         // 输出消费的商品信息
-        System.out.println("消费者-->" + product.getColor() + product.getName());
+        System.out.println("消费者--&gt;" + product.getColor() + product.getName());
         // 3.更改商品状态
         this.flag = false;
         // 4.唤醒线程池中所有的线程
@@ -1834,6 +1870,8 @@ public class ProductStock {
 ```
 
 通过以上两种优化方案，我们就实现了多生产者多消费者模式。生产者每生产一个商品，消费者就对应消费对应生产的商品，也就是完成了生产者和消费者交替执行的功能。
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # Lock锁
 前面章节我们学习了如何使用关键字synchronized来实现同步访问。本文我们继续来探讨这个问题，从JDK1.5之后，在java.util.concurrent.locks包下提供了另外一种方式来实现同步访问，那就是Lock。
@@ -1896,6 +1934,8 @@ try{
 	lock.unlock(); // 释放锁
 }
 ```
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## ReentrantLock类详解
 ReentrantLock，意思是“可重入锁”。ReentrantLock类是Lock接口的实现类，并且ReentrantLock类中提供了更多的实用方法。下面通过一些实例具体看一下如何使用ReentrantLock。
@@ -1993,6 +2033,8 @@ class TicketRunnable implements Runnable {
 }
 ```
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 多生产者多消费者问题
 多生产者多消费者带来的问题，我们可以通过while判断和notifyAll()全唤醒方案来解决，但是notifyAll()全唤醒也带来了弊端，它要唤醒所有的被等待的线程，意味着既唤醒了对方，也唤醒了本方，在唤醒本方线程后还要不断判断标记，就降低了程序的效率。
 
@@ -2025,7 +2067,7 @@ public class ProductStock {
 			// 2.如果没有商品，则生产。
 			product.setName(name);
 			product.setColor(color);
-			System.out.println("生产者----->" + color + name);
+			System.out.println("生产者-----&gt;" + color + name);
 			// 3.更改商品状态
 			this.flag = true;
 			// 4.唤醒消费者线程，告诉消费者可以消费了
@@ -2045,7 +2087,7 @@ public class ProductStock {
 				this.wait(); // 消费者线程进入线程池等待
 			// 2.如果有商品，则消费
 			// 输出消费的商品信息
-			System.out.println("消费者-->" + product.getColor() + product.getName());
+			System.out.println("消费者--&gt;" + product.getColor() + product.getName());
 			// 3.更改商品状态
 			this.flag = false;
 			// 4.唤醒生产着线程，可以继续生产产品了
@@ -2096,7 +2138,7 @@ public class ProductStock {
 			// 2.如果没有商品，则生产。
 			product.setName(name);
 			product.setColor(color);
-			System.out.println("生产者----->" + color + name);
+			System.out.println("生产者-----&gt;" + color + name);
 			// 3.更改商品状态
 			this.flag = true;
 			// 4.唤醒所有的消费者线程，告诉消费者可以消费了
@@ -2116,7 +2158,7 @@ public class ProductStock {
 				condition_con.await(); // 消费者线程进入等待
 			// 2.如果有商品，则消费
 			// 输出消费的商品信息
-			System.out.println("消费者-->" + product.getColor() + product.getName());
+			System.out.println("消费者--&gt;" + product.getColor() + product.getName());
 			// 3.更改商品状态
 			this.flag = false;
 			// 4.唤醒所有的生产者线程，可以继续生产产品了
@@ -2129,6 +2171,8 @@ public class ProductStock {
 	}
 }
 ```
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # 线程的其它创建方式
 ## 创建线程方式三：实现Callable接口
@@ -2166,7 +2210,7 @@ Callable接口在java.util.concurrent包中，该接口用来指定每个线程�
 /**
  * 注意：此处Callable的泛型类型，指的就是call方法的返回值类型
  */
-public class MyCallable implements Callable<Integer> {
+public class MyCallable implements Callable&lt;Integer&gt; {
     /**
      * 计算1+2+3+...+99+100的结果
      * @return
@@ -2186,7 +2230,7 @@ public class Test01 {
         // 1.实例化Callable接口的实现类对象
         MyCallable callable = new MyCallable();
         // 2.实例化FutureTask对象，构造方法中传入Callable接口的实现类对象
-        FutureTask<Integer> task = new FutureTask<>(callable);
+        FutureTask&lt;Integer&gt; task = new FutureTask<>(callable);
         // 3.实例化Thread对象，在构造方法中存入FutureTask对象
         new Thread(task, "线程A").start();
         try {
@@ -2200,6 +2244,8 @@ public class Test01 {
     }
 }
 ```
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 创建线程方式四：线程池
 在前面的章节中，我们使用线程的时候就去创建一个线程，这样实现起来非常简便，但是就会有一个问题：
@@ -2237,7 +2283,7 @@ ExecutorService将Runnable对象或Callable对象提交给该线程池执行任�
 | **方法名** | **描述** |
 | --- | --- |
 | &lt;T&gt; Future&lt;T&gt; submit(Callable&lt;T&gt; task); | 提交一个Callable的任务用于执行 |
-| Future<?> submit(Runnable task); | 提交一个Runable的任务用于执行 |
+| Future<?&gt; submit(Runnable task); | 提交一个Runable的任务用于执行 |
 | void shutdown(); | 关闭线程池，不接受新任务，但是正在执行的线程会正常执行完毕 |
 
 
@@ -2274,7 +2320,7 @@ public class Test01 {
         // 实例化Runnable接口的实现类对象
         MyRunnable runnable = new MyRunnable();
         // 定义一个for循环，开启5个线程任务
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i &lt; 5; i++) {
             // 调用线程池的submit()方法，并传入Runnable实现类对象
             service.submit(runnable);
         }
@@ -2303,7 +2349,7 @@ Callable接口与Runnable接口功能相似，用来指定线程的任务。其�
 【示例】使用线程池方式之Callable接口
 
 ```java
-public class MyCallable implements Callable<Integer> {
+public class MyCallable implements Callable&lt;Integer&gt; {
     @Override
     public Integer call() throws Exception {
         System.out.println(Thread.currentThread().getName() + "正在执行！");
@@ -2321,9 +2367,9 @@ public class Test02 {
         // 实例化Callable接口的实现类对象
         MyCallable callable = new MyCallable();
         // 通过for循环，开启十个线程任务
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i &lt; 10; i++) {
             // 调用线程池对象的submit()方法，传入Callable实现类对象
-            Future<Integer> future = service.submit(callable);
+            Future&lt;Integer&gt; future = service.submit(callable);
             try {
                 // 调用Future的get()方法，获得call()方法的返回值
                 Integer result = future.get();
@@ -2343,6 +2389,8 @@ public class Test02 {
 以上案例中，通过Callable接口的call()方法来执行线程任务，并得到了call()方法的返回值。
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # 单例模式：从线程不安全到线程安全
 ## 线程不安全的单例模式
@@ -2492,6 +2540,8 @@ s = new Singleton();
 ```
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ### 方法3：静态内部类（推荐使用）
 ```java

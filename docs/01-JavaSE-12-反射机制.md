@@ -2,6 +2,8 @@
 title: "12-反射机制"
 ---
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # 反射（reflection）
 ## 反射的定义
 Java的反射（reflection）机制是指在程序的运行状态中，可以构造任意一个类的对象，可以了解任意一个对象所属的类，可以了解任意一个类的成员变量和方法，可以调用任意一个对象的属性和方法。这种动态获取程序信息以及动态调用对象的功能称为Java语言的反射机制。
@@ -30,6 +32,8 @@ java.lang.reflect.Method：代表类的方法
 
 java.lang.reflect.Constructor：代表类的构造方法
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # 获得Class对象
 ## 获得Class对象的方式
 ### 方式一
@@ -37,7 +41,7 @@ java.lang.reflect.Constructor：代表类的构造方法
 
 ```java
 // 获得Tiger类的Class对象
-Class<Tiger> clazz = Tiger.class;
+Class&lt;Tiger&gt; clazz = Tiger.class;
 System.out.println(clazz);
 ```
 
@@ -56,7 +60,7 @@ System.out.println(clazz);
 
 ```java
 // 通过全类名来获得Class对象
-Class<?> clazz = Class.forName("com.jkweilai.reflect.Tiger");
+Class<?&gt; clazz = Class.forName("com.jkweilai.reflect.Tiger");
 System.out.println(clazz);
 ```
 
@@ -67,7 +71,7 @@ System.out.println(clazz);
 // 获得系统类加载器
 ClassLoader classLoader = ClassLoader.getSystemClassLoader();
 // 通过类加载器来获得Class对象
-Class<?> clazz = classLoader.loadClass("com.jkweilai.reflect.Tiger");
+Class<?&gt; clazz = classLoader.loadClass("com.jkweilai.reflect.Tiger");
 System.out.println(clazz);
 ```
 
@@ -76,31 +80,31 @@ System.out.println(clazz);
 
 ```java
 // 获得基本数据类型的Class对象
-Class<Integer> cls01 = int.class;
+Class&lt;Integer&gt; cls01 = int.class;
 System.out.println(cls01);
 // 获得一维数组类型的Class对象
-Class<int[]> cls02 = int[].class;
+Class&lt;int[]&gt; cls02 = int[].class;
 System.out.println(cls02);
 // 获得二维数组类型的Class对象
-Class<int[][]> cls03 = int[][].class;
+Class&lt;int[][]&gt; cls03 = int[][].class;
 System.out.println(cls03);
 // 获得void的Class对象
-Class<Void> cls04 = void.class;
+Class&lt;Void&gt; cls04 = void.class;
 System.out.println(cls04);
 // 获得包装类的Class对象
-Class<Integer> cls05 = Integer.class;
+Class&lt;Integer&gt; cls05 = Integer.class;
 System.out.println(cls05);
 // 获得自定义类的Class对象
-Class<Tiger> cls06 = Tiger.class;
+Class&lt;Tiger&gt; cls06 = Tiger.class;
 System.out.println(cls06);
 // 获得接口的Class对象
-Class<AutoCloseable> cls07 = AutoCloseable.class;
+Class&lt;AutoCloseable&gt; cls07 = AutoCloseable.class;
 System.out.println(cls07);
 // 获得泛型的Class对象
-Class<Override> cls08 = Override.class;
+Class&lt;Override&gt; cls08 = Override.class;
 System.out.println(cls08);
 // 获得枚举的Class对象
-Class<ElementType> cls09 = ElementType.class;
+Class&lt;ElementType&gt; cls09 = ElementType.class;
 System.out.println(cls09);
 ```
 
@@ -109,7 +113,7 @@ System.out.println(cls09);
 
 ```java
 // 1.通过class属性来获得
-Class<Tiger> clazz01 = Tiger.class;
+Class&lt;Tiger&gt; clazz01 = Tiger.class;
 System.out.println(clazz01.hashCode()); // 输出：1163157884
 
 // 2.通过对象的getClass()方法获得
@@ -118,16 +122,18 @@ Class<? extends Tiger> clazz02 = tiger.getClass();
 System.out.println(clazz02.hashCode()); // 输出：1163157884
 
 // 3.通过forName()方法获得
-Class<?> clazz03 = Class.forName("com.jkweilai.reflection.Tiger");
+Class<?&gt; clazz03 = Class.forName("com.jkweilai.reflection.Tiger");
 System.out.println(clazz03.hashCode()); // 输出：1163157884
 
 // 4.通过类加载器来获取
 // 获得类加载器
 ClassLoader classLoader = ClassLoader.getSystemClassLoader();
 // 通过类加载器获得Class对象
-Class<?> clazz04 = classLoader.loadClass("com.jkweilai.reflection.Tiger");
+Class<?&gt; clazz04 = classLoader.loadClass("com.jkweilai.reflection.Tiger");
 System.out.println(clazz04.hashCode()); // 输出：1163157884
 ```
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # 类的加载过程分析
 ## 加载类的分析
@@ -164,6 +170,8 @@ System.out.println(clazz04.hashCode()); // 输出：1163157884
 在类加载的**初始化阶段**，**JVM 会执行**编译期生成的 `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);"><clinit>()</font>` 方法（**类构造器，负责初始化类本身**）。（静态变量显示初始化赋值+静态代码块执行）
 
 该方法由编译器自动合成，包含了**所有静态变量的显式初始化赋值**和**静态代码块中的语句**，按源码出现顺序合并而成。如果类中没有需要执行的静态初始化逻辑，编译器不会生成该方法。
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 类的加载器分析
 ### 类加载器的作用
@@ -251,6 +259,8 @@ classLoader.loaderClass()：是一个实例化方法，需要一个ClassLoader�
 
 双亲委派机制的好处，避免类的俯冲加载，确保类的全局唯一性，同时保护程序安全，防止核心API被随意篡改。例如：如果自己写了一个java.lang.String类就会因为双亲委派机制不能被加载，不会破坏原生的String类的加载。
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # 通过反射创建对象
 ## newInstance()方法
 在前面的学习中，学习了四种方式来获得Class对象，那么获得的Class对象可以用来做什么呢？我们通过获得的Class对象来调用newInstance()方法，就可以实例化一个对象。
@@ -269,7 +279,7 @@ public class Test01 {
     public static void main(String[] args)  {
         try {
             // 1.获得Tiger类的Class对象
-            Class<Tiger> clazz = Tiger.class;
+            Class&lt;Tiger&gt; clazz = Tiger.class;
             // 2.通过newInstance()方法来创建对象
             Tiger tiger = clazz.newInstance();
             System.out.println(tiger);
@@ -321,7 +331,7 @@ public class Test02 {
             // 获取配置文件中的类名
             String className = properties.getProperty("className");
             // 通过类名获得Class对象
-            Class<?> clazz = Class.forName(className);
+            Class<?&gt; clazz = Class.forName(className);
             // 通过Class对象调用newInstance()方法来创建对象
             Object obj = clazz.newInstance();
             System.out.println(obj);
@@ -338,6 +348,8 @@ classinfo.properties配置文件中的内容如下：
 className=com.jkweilai.p2.reflection.instance.Tiger
 ```
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # 获取类的所有结构
 ## 获得类的相关信息
 想要获得Class对象对应的类名、包名、父类和实现的接口，则需要使用Class类提供的方法来实现，常见方法如下：
@@ -348,7 +360,7 @@ className=com.jkweilai.p2.reflection.instance.Tiger
 | public String getSimpleName() | 获得类名（不包含类名） |
 | public Package getPackage() | 获得类对应包的Package对象 |
 | public native Class<? super T> getSuperclass() | 获得该类的父类Class对象 |
-| public Class<?>[] getInterfaces() | 获得类实现的接口，返回的是数组类型。 |
+| public Class<?&gt;[] getInterfaces() | 获得类实现的接口，返回的是数组类型。 |
 
 
 【示例】获得类名
@@ -357,7 +369,7 @@ className=com.jkweilai.p2.reflection.instance.Tiger
 public static void main(String[] args) {
     try {
         // 获得Tiger类的class对象
-        Class<?> clazz = Class.forName("com.reflection.Tiger");
+        Class<?&gt; clazz = Class.forName("com.reflection.Tiger");
         // 获得带包名的类
         String name = clazz.getName();
         System.out.println(name); // 输出：com.reflection.Tiger
@@ -368,11 +380,11 @@ public static void main(String[] args) {
         Package clazzPackage = clazz.getPackage();
         System.out.println(clazzPackage.getName()); // 输出：com.reflection
         // 获得该类的父类
-        Class<?> sClass = clazz.getSuperclass();
+        Class<?&gt; sClass = clazz.getSuperclass();
         System.out.println(sClass.getName()); // 输出：com.reflection.Animal
         // 获得当前类实现的接口
-        Class<?>[] interfaces = clazz.getInterfaces();
-        for (Class<?> anInterface : interfaces) {
+        Class<?&gt;[] interfaces = clazz.getInterfaces();
+        for (Class<?&gt; anInterface : interfaces) {
             System.out.println(anInterface.getName()); 
         }
     } catch (ClassNotFoundException e) {
@@ -396,7 +408,7 @@ public static void main(String[] args) {
 
 ```java
 public static void main(String[] args) {
-    Class<Tiger> clazz = Tiger.class;
+    Class&lt;Tiger&gt; clazz = Tiger.class;
     // 获得当前类和父类的公开权限的属性
     Field[] fields = clazz.getFields();
     for (Field field : fields) {
@@ -418,7 +430,7 @@ public static void main(String[] args) {
 | **方法名** | **描述** |
 | --- | --- |
 | public String getName() | 获得属性的名字 |
-| public Class<?> getType() | 以Class类型的方式返回属性的类型 |
+| public Class<?&gt; getType() | 以Class类型的方式返回属性的类型 |
 | public int getModifiers() | 获取属性的修饰符列表，返回修饰符是一个数字，每个数字是修饰符的代号（配合Modifier类的toString()方法使用） |
 
 
@@ -426,7 +438,7 @@ public static void main(String[] args) {
 
 ```java
 public static void main(String[] args) {
-    Class<Tiger> clazz = Tiger.class;
+    Class&lt;Tiger&gt; clazz = Tiger.class;
     // 获得当前类的所有权限的属性
     Field[] fields = clazz.getDeclaredFields();
     for (Field field : fields) {
@@ -451,6 +463,8 @@ public static void main(String[] args) {
 }
 ```
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 获得类的所有方法
 想要获得Class对象对应的所有方法（成员方法和静态方法），则需要使用Class类提供的方法来实现，常见方法如下：
 
@@ -464,7 +478,7 @@ public static void main(String[] args) {
 
 ```java
 public static void main(String[] args) {
-    Class<Tiger> clazz = Tiger.class;
+    Class&lt;Tiger&gt; clazz = Tiger.class;
     // 获得当前类和父类的公开方法
     Method[] methods = clazz.getMethods();
     for (Method method : methods) {
@@ -486,16 +500,16 @@ public static void main(String[] args) {
 | **方法名** | **描述** |
 | --- | --- |
 | public int getModifiers() | 获取方法的修饰符列表，返回修饰符是一个数字，每个数字是修饰符的代号（配合Modifier类的toString()方法使用） |
-| public Class<?> getReturnType() | 以Class类型的方式来获得返回值类型 |
+| public Class<?&gt; getReturnType() | 以Class类型的方式来获得返回值类型 |
 | public String getName() | 获得方法的名字 |
-| public Class<?>[] getParameterTypes() | 获得方法的形参类型（形参可能有多个） |
+| public Class<?&gt;[] getParameterTypes() | 获得方法的形参类型（形参可能有多个） |
 
 
 【示例】获得Tiger类中的所有方法内容
 
 ```java
 public static void main(String[] args) {
-    Class<Tiger> clazz = Tiger.class;
+    Class&lt;Tiger&gt; clazz = Tiger.class;
     // 获得当前类的所有权限的方法
     Method[] declaredMethods = clazz.getDeclaredMethods();
     for (Method method : declaredMethods) {
@@ -516,9 +530,9 @@ public static void main(String[] args) {
         // 方法名
         System.out.print(method.getName() + "(");
         // 形参列表
-        Class<?>[] parameterTypes = method.getParameterTypes();
-        for (int i = 0; i < parameterTypes.length; i++) {
-            Class<?> parameterType = parameterTypes[i];
+        Class<?&gt;[] parameterTypes = method.getParameterTypes();
+        for (int i = 0; i &lt; parameterTypes.length; i++) {
+            Class<?&gt; parameterType = parameterTypes[i];
             // 如果是最后一个形参，则直接拼接类型
             if (i == parameterTypes.length - 1) {
                 System.out.print(parameterType.getSimpleName());
@@ -535,31 +549,33 @@ public static void main(String[] args) {
 }
 ```
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 获得类的构造方法
 想要获得Class对象对应的所有构造方法，则需要使用Class类提供的方法来实现，常见方法如下：
 
 | **方法名** | **描述** |
 | --- | --- |
-| public Constructor<?>[] getConstructors() | 获得当前类公开的构造方法 |
-| public Constructor<?>[] getDeclaredConstructors() | 获得当前类所有权限的构造方法 |
+| public Constructor<?&gt;[] getConstructors() | 获得当前类公开的构造方法 |
+| public Constructor<?&gt;[] getDeclaredConstructors() | 获得当前类所有权限的构造方法 |
 
 
 【示例】获得类的构造方法
 
 ```java
 public static void main(String[] args) {
-    Class<Tiger> clazz = Tiger.class;
+    Class&lt;Tiger&gt; clazz = Tiger.class;
     // 获得当前类的公开构造方法
-    Constructor<?>[] constructors = clazz.getConstructors();
-    for (Constructor<?> constructor : constructors) {
+    Constructor<?&gt;[] constructors = clazz.getConstructors();
+    for (Constructor<?&gt; constructor : constructors) {
         System.out.println(constructor.getName());
     }
 
     System.out.println("-----------------------------");
 
     // 获得当前类所有权限的构造方法
-    Constructor<?>[] dConstructors = clazz.getDeclaredConstructors();
-    for (Constructor<?> constructor : dConstructors) {
+    Constructor<?&gt;[] dConstructors = clazz.getDeclaredConstructors();
+    for (Constructor<?&gt; constructor : dConstructors) {
         System.out.println(constructor.getName() );
     }
 }
@@ -571,17 +587,17 @@ public static void main(String[] args) {
 | --- | --- |
 | public int getModifiers() | 获取方法的修饰符列表，返回修饰符是一个数字，每个数字是修饰符的代号（配合Modifier类的toString()方法使用） |
 | public String getName() | 获得方法的名字 |
-| public Class<?>[] getParameterTypes() | 获得方法的形参类型（形参可能有多个） |
+| public Class<?&gt;[] getParameterTypes() | 获得方法的形参类型（形参可能有多个） |
 
 
 【示例】获得Tiger类中的所有构造方法内容
 
 ```java
 public static void main(String[] args) {
-    Class<Tiger> clazz = Tiger.class;
+    Class&lt;Tiger&gt; clazz = Tiger.class;
     // 获得当前类所有权限的构造方法
-    Constructor<?>[] dConstructors = clazz.getDeclaredConstructors();
-    for (Constructor<?> constructor : dConstructors) {
+    Constructor<?&gt;[] dConstructors = clazz.getDeclaredConstructors();
+    for (Constructor<?&gt; constructor : dConstructors) {
         /**
          * 修饰符    十进制     二进制
          * public      1         1
@@ -597,9 +613,9 @@ public static void main(String[] args) {
         // 获得构造方法名
         System.out.print(constructor.getName() + "(");
         // 形参列表
-        Class<?>[] parameterTypes = constructor.getParameterTypes();
-        for (int i = 0; i < parameterTypes.length; i++) {
-            Class<?> parameterType = parameterTypes[i];
+        Class<?&gt;[] parameterTypes = constructor.getParameterTypes();
+        for (int i = 0; i &lt; parameterTypes.length; i++) {
+            Class<?&gt; parameterType = parameterTypes[i];
             // 如果是最后一个形参，则直接拼接类型
             if (i == parameterTypes.length - 1) {
                 System.out.print(parameterType.getSimpleName());
@@ -615,6 +631,8 @@ public static void main(String[] args) {
     }
 }
 ```
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # 操作类的所有结构
 ## 操作类中的属性
@@ -644,7 +662,7 @@ public static void main(String[] args) {
 public static void main(String[] args) {
     try {
         // 获得Tiger类的Class对象
-        Class<?> clazz = Class.forName("com.jkweilai.reflection.Tiger");
+        Class<?&gt; clazz = Class.forName("com.jkweilai.reflection.Tiger");
         // 获得Tiger类中公开的的name属性
         Field nameField = clazz.getField("name");
         // 通过反射机制来实例化Tiger对象
@@ -676,7 +694,7 @@ public static void main(String[] args) {
 public static void main(String[] args) {
     try {
         // 获得Tiger类的Class对象
-        Class<?> clazz = Class.forName("com.jkweilai.reflection.Tiger");
+        Class<?&gt; clazz = Class.forName("com.jkweilai.reflection.Tiger");
         // 获得私有的color属性
         Field colorField = clazz.getDeclaredField("color");
         // 通过反射来实例化Tiger对象
@@ -708,7 +726,7 @@ public static void main(String[] args) {
 public static void main(String[] args) {
     try {
         // 获得Tiger类的Class对象
-        Class<?> clazz = Class.forName("com.jkweilai.reflection.Tiger");
+        Class<?&gt; clazz = Class.forName("com.jkweilai.reflection.Tiger");
         // 获得私有的classRoom属性
         Field colorField = clazz.getDeclaredField("classRoom");
         // 设置允许操作私有权限的属性
@@ -728,6 +746,8 @@ public static void main(String[] args) {
 }
 ```
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 操作类中的方法
 想要操作Class对象对应的某个方法（成员方法和静态方法），则首先应该获得该方法的Method对象，然后再调用Method类提供的方法来操作。
 
@@ -735,8 +755,8 @@ public static void main(String[] args) {
 
 | **方法名** | **描述** |
 | --- | --- |
-| public Method getMethod(String name, Class<?>... parameterTypes) | 获得公开权限的方法（包含父类），第一个参数为方法名，第二个参数为形参类型。 |
-| public Method getDeclaredMethod(String name, Class<?>... parameterTypes) | 获得当前类的某个方法（任意权限）。第一个参数为方法名，第二个参数为形参类型。 |
+| public Method getMethod(String name, Class<?&gt;... parameterTypes) | 获得公开权限的方法（包含父类），第一个参数为方法名，第二个参数为形参类型。 |
+| public Method getDeclaredMethod(String name, Class<?&gt;... parameterTypes) | 获得当前类的某个方法（任意权限）。第一个参数为方法名，第二个参数为形参类型。 |
 
 
 在Method类中，操作方法的方式如下：
@@ -753,7 +773,7 @@ public static void main(String[] args) {
 public static void main(String[] args) {
     try {
         // 获得Tiger类对应的Class对象
-        Class<?> clazz = Class.forName("com.jkweilai.reflection.Tiger");
+        Class<?&gt; clazz = Class.forName("com.jkweilai.reflection.Tiger");
         // 获得公开的eat(String)方法
         Method eatMethod = clazz.getMethod("eat", String.class);
         // 通过反射机制来创建Tiger对象
@@ -776,7 +796,7 @@ public static void main(String[] args) {
 }
 ```
 
-在以上代码中，我们只能调用当前类和父类中的某个公开方法，如果想要调用当前类中某个任意权限的方法（例如私有权限的方法），则就必须通过getDeclaredMethod(String name, Class<?>... parameterTypes)方法来获得该方法的Method对象，然后在调用Method类提供的方法来调用。
+在以上代码中，我们只能调用当前类和父类中的某个公开方法，如果想要调用当前类中某个任意权限的方法（例如私有权限的方法），则就必须通过getDeclaredMethod(String name, Class<?&gt;... parameterTypes)方法来获得该方法的Method对象，然后在调用Method类提供的方法来调用。
 
 操作权限不够的方法时（例如私有权限的方法性），则还必须调用Method类提供的setAccessible(boolean flag)方法，并且设置该方法的实参为true，这样才能够去调用该私有方法，否则就会抛出IllegalAccessException异常。
 
@@ -786,7 +806,7 @@ public static void main(String[] args) {
 public static void main(String[] args) {
     try {
         // 获得Tiger类对应的Class对象
-        Class<?> clazz = Class.forName("com.jkweilai.reflection.Tiger");
+        Class<?&gt; clazz = Class.forName("com.jkweilai.reflection.Tiger");
         // 获得私有的show(String, int)方法
         Method showMethod = clazz.getDeclaredMethod("show", String.class, int.class);
         // 通过反射机制来创建Tiger对象
@@ -819,7 +839,7 @@ public static void main(String[] args) {
 public static void main(String[] args) {
     try {
         // 获得Tiger类对应的Class对象
-        Class<?> clazz = Class.forName("com.jkweilai.reflection.Tiger");
+        Class<?&gt; clazz = Class.forName("com.jkweilai.reflection.Tiger");
         // 获得私有的sleep(String)方法
         Method showMethod = clazz.getDeclaredMethod("sleep", String.class);
         // 设置私有的静态方法可以调用
@@ -840,6 +860,8 @@ public static void main(String[] args) {
 }
 ```
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 操作类中的构造方法
 想要获得Class对象中的某个构造方法，然后再通过构造方法来创建对象，则首先应获得该构造方法的Constructor对象，然后再调用Constructor类提供的方法来实例化对象。
 
@@ -847,8 +869,8 @@ public static void main(String[] args) {
 
 | **方法名** | **描述** |
 | --- | --- |
-| public Constructor&lt;T&gt; getConstructor(Class<?>... parameterTypes) | 获得公开权限的构造方法，参数为构造方法的形参类型 |
-| public Constructor&lt;T&gt; getDeclaredConstructor(Class<?>... parameterTypes) | 获得任意权限的构造方法，参数为构造方法的形参类型 |
+| public Constructor&lt;T&gt; getConstructor(Class<?&gt;... parameterTypes) | 获得公开权限的构造方法，参数为构造方法的形参类型 |
+| public Constructor&lt;T&gt; getDeclaredConstructor(Class<?&gt;... parameterTypes) | 获得任意权限的构造方法，参数为构造方法的形参类型 |
 
 
 在Constructor类中，操作方法的方式如下：
@@ -865,9 +887,9 @@ public static void main(String[] args) {
 public static void main(String[] args) {
     try {
         // 获得Tiger类对应的Class对象
-        Class<?> clazz = Class.forName("com.jkweilai.reflection.Tiger");
+        Class<?&gt; clazz = Class.forName("com.jkweilai.reflection.Tiger");
         // 获得公开权限的有参构造方法
-        Constructor<?> constructor = clazz.getConstructor(String.class);
+        Constructor<?&gt; constructor = clazz.getConstructor(String.class);
         // 调用有参构造方法来创建对象
         Tiger tiger = (Tiger) constructor.newInstance("母老虎");
         System.out.println(tiger);
@@ -885,7 +907,7 @@ public static void main(String[] args) {
 }
 ```
 
-在以上代码中，我们只能操作类中某个公开构造方法，如果想要操作类中某个任意权限的构造方法（例如私有权限的构造方法），则就必须通过getDeclaredConstructor(Class<?>... parameterTypes)方法来获得该构造方法的Constructor对象，然后在调用Constructor类提供的方法来创建对象。
+在以上代码中，我们只能操作类中某个公开构造方法，如果想要操作类中某个任意权限的构造方法（例如私有权限的构造方法），则就必须通过getDeclaredConstructor(Class<?&gt;... parameterTypes)方法来获得该构造方法的Constructor对象，然后在调用Constructor类提供的方法来创建对象。
 
 操作权限不够的构造方法时（例如私有权限的方法性），则还必须调用Constructor类提供的setAccessible(boolean flag)方法，并且设置该方法的实参为true，这样才能够去调用该私有权限的构造方法，否则就会抛出IllegalAccessException异常。
 
@@ -895,9 +917,9 @@ public static void main(String[] args) {
 public static void main(String[] args) {
     try {
         // 获得Tiger类对应的Class对象
-        Class<?> clazz = Class.forName("com.jkweilai.reflection.Tiger");
+        Class<?&gt; clazz = Class.forName("com.jkweilai.reflection.Tiger");
         // 获得私有权限的有参构造方法
-        Constructor<?> constructor = clazz.getDeclaredConstructor(String.class, double.class);
+        Constructor<?&gt; constructor = clazz.getDeclaredConstructor(String.class, double.class);
         // 设置允许操作私有权限的构造方法
         constructor.setAccessible(true);
         // 调用有参构造方法来创建对象
@@ -921,6 +943,8 @@ public static void main(String[] args) {
 
 【思考】在JDK17版本中，我们是否能够操作JDK中私有的属性、方法和构造方法呢？？？
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # 反射中获取泛型参数
 ## 反射中泛型的概述
 Java泛型本质是编译期的类型检查，运行时通过类型擦除实现兼容性。虽然泛型信息在运行时大部分被移除，但JDK 1.5引入的**Signature属性**在字节码中保留了关键的**泛型签名**，使得反射可以获取父类、字段、方法等声明的泛型参数，这为框架开发提供了类型推断的基础能力。
@@ -933,18 +957,18 @@ Java泛型本质是编译期的类型检查，运行时通过类型擦除实现�
 /**
  * 父类
  */
-public class Animal<E, F> { }
+public class Animal&lt;E, F&gt; { }
 /**
  * 子类
  */
-public class Tiger extends Animal<String, Integer> {  }
+public class Tiger extends Animal&lt;String, Integer&gt; {  }
 /**
  * 测试类
  */
 public class Test01 {
     public static void main(String[] args) {
         // 获得Tiger类对应的Class对象
-        Class<Tiger> clazz = Tiger.class;
+        Class&lt;Tiger&gt; clazz = Tiger.class;
         // 获得父类的泛型信息
         Type superType = clazz.getGenericSuperclass();
         // 判断superType对象是否为ParameterizedType接口的实例（也就是说：是否是一个带有泛型参数的类型）
@@ -970,18 +994,18 @@ public class Test01 {
 /**
  * 接口
  */
-public interface Flyable<E, F>{  }
+public interface Flyable&lt;E, F&gt;{  }
 /**
  * 子类
  */
-public class Tiger implements Flyable<String, Integer> {  }
+public class Tiger implements Flyable&lt;String, Integer&gt; {  }
 /**
  * 测试类
  */
 public class Test01 {
     public static void main(String[] args) {
         // 获得Tiger类对应的Class对象
-        Class<Tiger> clazz = Tiger.class;
+        Class&lt;Tiger&gt; clazz = Tiger.class;
         // 获得接口中的泛型（一个类可以实现多个接口）
         Type[] genericInterfaces = clazz.getGenericInterfaces();
         // 遍历genericInterfaces数组，获得所有接口中的泛型
@@ -1003,6 +1027,8 @@ public class Test01 {
 }
 ```
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 获得类中组成的泛型
 ### 获得属性中的泛型
 【示例】获得Tiger类中属性的泛型
@@ -1012,7 +1038,7 @@ public class Test01 {
  * Tiger类
  */
 public class Tiger {
-    private Map<String, Integer> map;
+    private Map&lt;String, Integer&gt; map;
 }
 /**
  * 测试类
@@ -1020,7 +1046,7 @@ public class Tiger {
 public class Test01 {
     public static void main(String[] args) {
         try {
-            Class<Tiger> clazz = Tiger.class;
+            Class&lt;Tiger&gt; clazz = Tiger.class;
             // 获得私有的map成员变量
             Field mapField = clazz.getDeclaredField("map");
             // 获得mapField对象中的泛型信息
@@ -1049,7 +1075,7 @@ public class Test01 {
 
 ```java
 public class Tiger {
-    private void argsTest(List<String> list) {}
+    private void argsTest(List&lt;String&gt; list) {}
 }
 /**
  * 测试类
@@ -1057,7 +1083,7 @@ public class Tiger {
 public class Test01 {
     public static void main(String[] args) {
         try {
-            Class<Tiger> clazz = Tiger.class;
+            Class&lt;Tiger&gt; clazz = Tiger.class;
             // 获得私有的agrsTest方法
             Method method = clazz.getDeclaredMethod("argsTest", List.class);
             // 获得method对象中形参的泛型信息
@@ -1094,7 +1120,7 @@ public class Test01 {
  * Tiger类
  */
 public class Tiger {
-    private Map<String, Integer> returnTest() {
+    private Map&lt;String, Integer&gt; returnTest() {
         return null;
     }
 }
@@ -1104,7 +1130,7 @@ public class Tiger {
 public class Test01 {
     public static void main(String[] args) {
         try {
-            Class<Tiger> clazz = Tiger.class;
+            Class&lt;Tiger&gt; clazz = Tiger.class;
             // 获得私有的returnTest()方法
             Method method = clazz.getDeclaredMethod("returnTest");
             // 获得method对象中返回值类型的泛型信息
@@ -1138,7 +1164,7 @@ public class Test01 {
  * Tiger类
  */
 public class Tiger {
-    public Tiger(Map<String, Integer> map) { }
+    public Tiger(Map&lt;String, Integer&gt; map) { }
 }
 /**
  * 测试类
@@ -1146,9 +1172,9 @@ public class Tiger {
 public class Test01 {
     public static void main(String[] args) {
         try {
-            Class<Tiger> clazz = Tiger.class;
+            Class&lt;Tiger&gt; clazz = Tiger.class;
             // 获得Tiger类的有参构造方法
-            Constructor<Tiger> constructor = clazz.getConstructor(Map.class);
+            Constructor&lt;Tiger&gt; constructor = clazz.getConstructor(Map.class);
             // 获得构造方法中形参的泛型
             Type[] parameterTypes = constructor.getGenericParameterTypes();
             // 遍历parameterTypes数组，获得所有形参的泛型信息
@@ -1172,6 +1198,8 @@ public class Test01 {
     }
 }
 ```
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # 反射的实战案例
 ## 榨果汁的案例
@@ -1253,7 +1281,7 @@ public class Test01 {
             ResourceBundle bundle = ResourceBundle.getBundle("classinfo");
             String className = bundle.getString("className");
             // 通过反射来实例化水果对象
-            Class<?> clazz = Class.forName(className);
+            Class<?&gt; clazz = Class.forName(className);
             Fruit fruit = (Fruit) clazz.newInstance();
             // 创建榨汁机对象，并开启榨汁
             new Juicer().run(fruit);
@@ -1275,6 +1303,8 @@ public class Test01 {
 接下来，我们修改classinfo.properties配置文件中的数据，将className设置为“com.jkweilai.p8.reflection.Apple”，则继续执行程序输出的结果如下：
 
 ![](/images/161b67a1fd2a92d1.png)
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 模拟简单框架
 需求：在不改变程序代码的前提下，来创建出任意类的对象，并通过该对象来调用指定方法。
@@ -1326,8 +1356,8 @@ public class Test01 {
             String userName = properties.getProperty("className");
             String methodName = properties.getProperty("methodName");
             // 通过反射来创建对象
-            Class<?> clazz = Class.forName(userName);
-            Constructor<?> constructor = clazz.getDeclaredConstructor();
+            Class<?&gt; clazz = Class.forName(userName);
+            Constructor<?&gt; constructor = clazz.getDeclaredConstructor();
             Object obj = constructor.newInstance();
             // 通过反射来调用方法
             Method method = clazz.getDeclaredMethod(methodName);

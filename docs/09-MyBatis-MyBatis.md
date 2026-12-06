@@ -3,6 +3,8 @@ title: "MyBatis"
 ---
 
 # MyBatis概述
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 框架的理解
 + 在文献中看到的framework被翻译为框架
 + Java常用框架：
@@ -55,7 +57,7 @@ int count = ps.executeUpdate();
 String sql = "select id,idCard,username,password,birth,gender,email,city,street,zipcode,phone,grade from t_user";
 PreparedStatement ps = conn.prepareStatement(sql);
 ResultSet rs = ps.executeQuery();
-List<User> userList = new ArrayList<>();
+List&lt;User&gt; userList = new ArrayList<>();
 // 思考以下循环中的所有代码是否可以使用反射进行自动化封装。
 while(rs.next()){
     // 获取数据
@@ -131,6 +133,8 @@ M（Mapping）：将 JVM 中的Java对象映射到数据库表中一行记录，
 ![](/images/ff09e61d4b4e2f47.png)
 
 # MyBatis入门程序
+![](/images/95f67f0f8154959b.jpeg)
+
 MyBatis 英文文档地址：[https://mybatis.org/mybatis-3/](https://mybatis.org/mybatis-3/)
 
 MyBatis 中文文档地址：[https://mybatis.org/mybatis-3/zh_CN/index.html](https://mybatis.org/mybatis-3/zh_CN/index.html)
@@ -180,46 +184,46 @@ INSERT INTO `t_car` VALUES (2, '京A66666', '劳斯莱斯泡影', 300.00, '2025-
 7. 引入 mybatis 依赖、mysql 驱动依赖
 
 ```xml
-<!--mybatis核心依赖-->
-<dependency>
-    <groupId>org.mybatis</groupId>
-    <artifactId>mybatis</artifactId>
-    <version>3.5.19</version>
-</dependency>
-<!--mysql驱动依赖-->
-<dependency>
-    <groupId>mysql</groupId>
-    <artifactId>mysql-connector-java</artifactId>
-    <version>8.0.24</version>
-    <scope>runtime</scope>
-</dependency>
+&lt;!--mybatis核心依赖--&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.mybatis&lt;/groupId&gt;
+    &lt;artifactId&gt;mybatis&lt;/artifactId&gt;
+    &lt;version&gt;3.5.19&lt;/version&gt;
+&lt;/dependency&gt;
+&lt;!--mysql驱动依赖--&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;mysql&lt;/groupId&gt;
+    &lt;artifactId&gt;mysql-connector-java&lt;/artifactId&gt;
+    &lt;version&gt;8.0.24&lt;/version&gt;
+    &lt;scope&gt;runtime&lt;/scope&gt;
+&lt;/dependency&gt;
 ```
 
 ### 编写 mybatis 核心配置文件
 在 `resources` 根目录下新建 `mybatis-config.xml` 配置文件（可以参考mybatis手册拷贝）
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE configuration
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE configuration
         PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-config.dtd">
-<configuration>
-    <environments default="development">
-        <environment id="development">
-            <transactionManager type="JDBC"/>
-            <dataSource type="POOLED">
+&lt;configuration&gt;
+    &lt;environments default="development"&gt;
+        &lt;environment id="development"&gt;
+            &lt;transactionManager type="JDBC"/&gt;
+            &lt;dataSource type="POOLED"&gt;
                 
                 
                 
                 
-            </dataSource>
-        </environment>
-    </environments>
-    <mappers>
-        <!--sql映射文件创建好之后，需要将该文件路径配置到这里-->
-        <mapper resource=""/>
-    </mappers>
-</configuration>
+            &lt;/dataSource&gt;
+        &lt;/environment&gt;
+    &lt;/environments&gt;
+    &lt;mappers&gt;
+        &lt;!--sql映射文件创建好之后，需要将该文件路径配置到这里--&gt;
+        &lt;mapper resource=""/&gt;
+    &lt;/mappers&gt;
+&lt;/configuration&gt;
 ```
 
 配置文件的名字和存放位置随意，无特定要求。但一般叫做 `mybatis-config.xml`，一般存放在类根路径下。
@@ -228,20 +232,20 @@ INSERT INTO `t_car` VALUES (2, '京A66666', '劳斯莱斯泡影', 300.00, '2025-
 在resources根目录下新建CarMapper.xml配置文件，在该文件中编写 SQL 语句（可以参考mybatis手册拷贝）
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<!--namespace先随意写一个-->
-<mapper namespace="car">
-    <!--insert sql：保存一个汽车信息-->
-    <insert id="insertCar">
+&lt;!--namespace先随意写一个--&gt;
+&lt;mapper namespace="car"&gt;
+    &lt;!--insert sql：保存一个汽车信息--&gt;
+    &lt;insert id="insertCar"&gt;
         insert into t_car
             (id,car_num,brand,guide_price,produce_time,car_type) 
         values
             (null,'京A66688','丰田mirai',40.30,'2025-10-05','氢能源')
-    </insert>
-</mapper>
+    &lt;/insert&gt;
+&lt;/mapper&gt;
 ```
 
 1. **sql语句最后结尾可以不写“;”**
@@ -250,7 +254,7 @@ INSERT INTO `t_car` VALUES (2, '京A66666', '劳斯莱斯泡影', 300.00, '2025-
 4. 将CarMapper.xml文件路径配置到mybatis-config.xml：
 
 ```xml
-<mapper resource="CarMapper.xml"/>
+&lt;mapper resource="CarMapper.xml"/&gt;
 ```
 
 ### 编写 MyBatis 执行程序
@@ -315,7 +319,7 @@ import java.io.IOException;
 
 /**
  * 比较完整的第一个mybatis程序写法
- * @author example
+ * @author 老杜
  */
 public class MyBatisCompleteCodeTest {
     public static void main(String[] args) {
@@ -354,12 +358,12 @@ public class MyBatisCompleteCodeTest {
 写测试程序我们要频繁创建新的类，编写 main 方法，为了解决这个问题，引入 JUnit：
 
 ```xml
-<dependency>
-    <groupId>org.junit.jupiter</groupId>
-    <artifactId>junit-jupiter</artifactId>
-    <version>5.10.2</version>
-    <scope>test</scope>
-</dependency>
+&lt;dependency&gt;
+    &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+    &lt;artifactId&gt;junit-jupiter&lt;/artifactId&gt;
+    &lt;version&gt;5.10.2&lt;/version&gt;
+    &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;
 ```
 
 
@@ -412,9 +416,9 @@ public class CarMapperTest {
 为了看清楚mybatis执行的具体sql，启用标准日志组件：只需要在mybatis-config.xml文件中添加以下配置：【可参考mybatis手册】
 
 ```xml
-<settings>
-  <setting name="logImpl" value="STDOUT_LOGGING" />
-</settings>
+&lt;settings&gt;
+  &lt;setting name="logImpl" value="STDOUT_LOGGING" /&gt;
+&lt;/settings&gt;
 ```
 
 它就是 MyBatis **内置**的一个“日志打印器”，而不是一个独立的第三方日志框架。它本质上就是一个“让 MyBatis 用 `System.out.println` 把 SQL 打印到控制台”的快速开关，而不是一个功能完整的日志框架。如果在开发中，想要快速打印 SQL 日志，这是一个最便捷的方案。当然，如果你需要集成第三方真正的日志框架，那也超级简单，只需要把日志框架添加到 classpath 中即可，mybatis 运行时会自动检查 classpath 中是否存在具体的日志框架，如果存在则直接使用你提供的。日志框架的查找顺序官方文档有说明：
@@ -435,7 +439,7 @@ import org.apache.ibatis.session.SqlSessionFactoryBuilder;
 /**
  * MyBatis工具类
  *
- * @author example
+ * @author 老杜
  */
 public class SqlSessionUtil {
     private static SqlSessionFactory sqlSessionFactory;
@@ -482,6 +486,8 @@ mybatis-config.xml和SqlMapper.xml文件可以在IDEA中提前创建好模板，
 ![](/images/6213e0f296a1de2b.png)
 
 # 使用MyBatis完成CRUD
+![](/images/95f67f0f8154959b.jpeg)
+
 创建module（Maven的普通Java模块）：mybatis-002-crud
 
 ## insert
@@ -495,17 +501,17 @@ mybatis-config.xml和SqlMapper.xml文件可以在IDEA中提前创建好模板，
 分析以下SQL映射文件中SQL语句存在的问题
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<!--namespace先随便写-->
-<mapper namespace="car">
-    <insert id="insertCar">
+&lt;!--namespace先随便写--&gt;
+&lt;mapper namespace="car"&gt;
+    &lt;insert id="insertCar"&gt;
         insert into t_car(car_num,brand,guide_price,produce_time,car_type) values('103', '奔驰E300L', 50.3, '2022-01-01', '燃油车')
-    </insert>
-</mapper>
+    &lt;/insert&gt;
+&lt;/mapper&gt;
 ```
 
 存在的问题是：SQL语句中的值不应该写死，值应该是用户提供的。之前的JDBC代码是这样写的：
@@ -542,13 +548,13 @@ import java.util.Map;
 
 /**
  * 测试MyBatis的CRUD
- * @author example
+ * @author 老杜
  */
 public class CarMapperTest {
     @Test
     public void testInsertCar(){
         // 准备数据
-        Map<String, Object> map = new HashMap<>();
+        Map&lt;String, Object&gt; map = new HashMap<>();
         map.put("k1", "103");
         map.put("k2", "奔驰E300L");
         map.put("k3", 50.3);
@@ -566,17 +572,17 @@ public class CarMapperTest {
 SQL语句这样写：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<!--namespace先随便写-->
-<mapper namespace="car">
-    <insert id="insertCar">
+&lt;!--namespace先随便写--&gt;
+&lt;mapper namespace="car"&gt;
+    &lt;insert id="insertCar"&gt;
         insert into t_car(car_num,brand,guide_price,produce_time,car_type) values(#{k1},#{k2},#{k3},#{k4},#{k5})
-    </insert>
-</mapper>
+    &lt;/insert&gt;
+&lt;/mapper&gt;
 ```
 
 **#{} 的里面必须填写map集合的key，不能随便写。**
@@ -584,16 +590,16 @@ SQL语句这样写：
 如果#{}里写的是map集合中不存在的key会有什么问题？
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="car">
-    <insert id="insertCar">
+&lt;mapper namespace="car"&gt;
+    &lt;insert id="insertCar"&gt;
         insert into t_car(car_num,brand,guide_price,produce_time,car_type) values(#{kk},#{k2},#{k3},#{k4},#{k5})
-    </insert>
-</mapper>
+    &lt;/insert&gt;
+&lt;/mapper&gt;
 ```
 
 运行程序：
@@ -610,7 +616,7 @@ SQL语句这样写：
 在以上sql语句中，可以看到#{k1} #{k2} #{k3} #{k4} #{k5}的可读性太差，为了增强可读性，我们可以将Java程序做如下修改：
 
 ```java
-Map<String, Object> map = new HashMap<>();
+Map&lt;String, Object&gt; map = new HashMap<>();
 // 让key的可读性增强
 map.put("carNum", "103");
 map.put("brand", "奔驰E300L");
@@ -622,15 +628,15 @@ map.put("carType", "燃油车");
 SQL语句做如下修改，这样可以增强程序的可读性：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="car">
-    <insert id="insertCar">
+&lt;mapper namespace="car"&gt;
+    &lt;insert id="insertCar"&gt;
         insert into t_car(car_num,brand,guide_price,produce_time,car_type) values(#{carNum},#{brand},#{guidePrice},#{produceTime},#{carType})
-    </insert>
-</mapper>
+    &lt;/insert&gt;
+&lt;/mapper&gt;
 ```
 
 运行程序，查看数据库表：
@@ -646,7 +652,7 @@ package com.jkweilai.mybatis.pojo;
 
 /**
  * POJOs，简单普通的Java对象。封装数据用的。
- * @author example
+ * @author 老杜
  */
 public class Car {
     private Long id;
@@ -683,10 +689,10 @@ public void testInsertCarByPOJO(){
 + 第三步：SQL语句
 
 ```xml
-<insert id="insertCarByPOJO">
-  <!--#{} 里写的是POJO的属性名-->
+&lt;insert id="insertCarByPOJO"&gt;
+  &lt;!--#{} 里写的是POJO的属性名--&gt;
   insert into t_car(car_num,brand,guide_price,produce_time,car_type) values(#{carNum},#{brand},#{guidePrice},#{produceTime},#{carType})
-</insert>
+&lt;/insert&gt;
 ```
 
 + 运行程序，查看数据库表：
@@ -703,13 +709,13 @@ public void testInsertCarByPOJO(){
 注意：其实传参数的时候有一个属性parameterType，这个属性用来指定传参的数据类型，不过这个属性是可以省略的
 
 ```xml
-<insert id="insertCar" parameterType="java.util.Map">
+&lt;insert id="insertCar" parameterType="java.util.Map"&gt;
   insert into t_car(car_num,brand,guide_price,produce_time,car_type) values(#{carNum},#{brand},#{guidePrice},#{produceTime},#{carType})
-</insert>
+&lt;/insert&gt;
 
-<insert id="insertCarByPOJO" parameterType="com.jkweilai.mybatis.pojo.Car">
+&lt;insert id="insertCarByPOJO" parameterType="com.jkweilai.mybatis.pojo.Car"&gt;
   insert into t_car(car_num,brand,guide_price,produce_time,car_type) values(#{carNum},#{brand},#{guidePrice},#{produceTime},#{carType})
-</insert>
+&lt;/insert&gt;
 ```
 
 ## delete
@@ -718,9 +724,9 @@ public void testInsertCarByPOJO(){
 SQL语句这样写：
 
 ```xml
-<delete id="deleteByCarNum">
+&lt;delete id="deleteByCarNum"&gt;
   delete from t_car where car_num = #{SuiBianXie}
-</delete>
+&lt;/delete&gt;
 ```
 
 Java程序这样写：
@@ -744,13 +750,13 @@ public void testDeleteByCarNum(){
 SQL语句如下：
 
 ```xml
-<update id="updateCarByPOJO">
+&lt;update id="updateCarByPOJO"&gt;
   update t_car set 
     car_num = #{carNum}, brand = #{brand}, 
     guide_price = #{guidePrice}, produce_time = #{produceTime}, 
     car_type = #{carType} 
   where id = #{id}
-</update>
+&lt;/update&gt;
 ```
 
 Java代码如下：
@@ -789,9 +795,9 @@ select语句和其它语句不同的是：查询会有一个结果集。
 SQL语句如下：
 
 ```xml
-<select id="selectCarById">
+&lt;select id="selectCarById"&gt;
   select * from t_car where id = #{id}
-</select>
+&lt;/select&gt;
 ```
 
 Java程序如下：
@@ -820,9 +826,9 @@ public void testSelectCarById(){
 所以说，你想让mybatis查询之后返回一个Java对象的话，至少你要告诉mybatis返回一个什么类型的Java对象，可以在&lt;select&gt;标签中添加resultType属性，用来指定查询要转换的类型：
 
 ```xml
-<select id="selectCarById" resultType="com.jkweilai.mybatis.pojo.Car">
+&lt;select id="selectCarById" resultType="com.jkweilai.mybatis.pojo.Car"&gt;
   select * from t_car where id = #{id}
-</select>
+&lt;/select&gt;
 ```
 
 运行结果：
@@ -842,14 +848,14 @@ Car类的属性名：id, carNum, brand, guidePrice, produceTime, carType
 通过观察发现：只有id和brand是一致的，其他字段名和属性名对应不上，这是不是导致null的原因呢？我们尝试在sql语句中使用as关键字来给查询结果列名起别名试试：
 
 ```xml
-<select id="selectCarById" resultType="com.jkweilai.mybatis.pojo.Car">
+&lt;select id="selectCarById" resultType="com.jkweilai.mybatis.pojo.Car"&gt;
   select 
     id, car_num as carNum, brand, guide_price as guidePrice, produce_time as produceTime, car_type as carType 
   from 
     t_car 
   where 
     id = #{id}
-</select>
+&lt;/select&gt;
 ```
 
 运行结果如下：
@@ -866,14 +872,14 @@ Car类的属性名：id, carNum, brand, guidePrice, produceTime, carType
 SQL语句如下：
 
 ```xml
-<!--虽然结果是List集合，但是resultType属性需要指定的是List集合中元素的类型。-->
-<select id="selectCarAll" resultType="com.jkweilai.mybatis.pojo.Car">
-  <!--记得使用as起别名，让查询结果的字段名和java类的属性名对应上。-->
+&lt;!--虽然结果是List集合，但是resultType属性需要指定的是List集合中元素的类型。--&gt;
+&lt;select id="selectCarAll" resultType="com.jkweilai.mybatis.pojo.Car"&gt;
+  &lt;!--记得使用as起别名，让查询结果的字段名和java类的属性名对应上。--&gt;
   select
     id, car_num as carNum, brand, guide_price as guidePrice, produce_time as produceTime, car_type as carType
   from
     t_car
-</select>
+&lt;/select&gt;
 ```
 
 Java代码如下：
@@ -884,7 +890,7 @@ public void testSelectCarAll(){
     // 获取SqlSession对象
     SqlSession sqlSession = SqlSessionUtil.openSession();
     // 执行SQL语句
-    List<Object> cars = sqlSession.selectList("selectCarAll");
+    List&lt;Object&gt; cars = sqlSession.selectList("selectCarAll");
     // 输出结果
     cars.forEach(car -> System.out.println(car));
 }
@@ -896,19 +902,19 @@ public void testSelectCarAll(){
 创建CarMapper2.xml文件，代码如下：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="car2">
-    <select id="selectCarAll" resultType="com.jkweilai.mybatis.pojo.Car">
+&lt;mapper namespace="car2"&gt;
+    &lt;select id="selectCarAll" resultType="com.jkweilai.mybatis.pojo.Car"&gt;
         select
             id, car_num as carNum, brand, guide_price as guidePrice, produce_time as produceTime, car_type as carType
         from
             t_car
-    </select>
-</mapper>
+    &lt;/select&gt;
+&lt;/mapper&gt;
 ```
 
 不难看出，CarMapper.xml和CarMapper2.xml文件中都有 id="selectCarAll"
@@ -916,10 +922,10 @@ public void testSelectCarAll(){
 将CarMapper2.xml配置到mybatis-config.xml文件中。
 
 ```xml
-<mappers>
-  <mapper resource="CarMapper.xml"/>
-  <mapper resource="CarMapper2.xml"/>
-</mappers>
+&lt;mappers&gt;
+  &lt;mapper resource="CarMapper.xml"/&gt;
+  &lt;mapper resource="CarMapper2.xml"/&gt;
+&lt;/mappers&gt;
 ```
 
 编写Java代码如下：
@@ -930,7 +936,7 @@ public void testNamespace(){
     // 获取SqlSession对象
     SqlSession sqlSession = SqlSessionUtil.openSession();
     // 执行SQL语句
-    List<Object> cars = sqlSession.selectList("selectCarAll");
+    List&lt;Object&gt; cars = sqlSession.selectList("selectCarAll");
     // 输出结果
     cars.forEach(car -> System.out.println(car));
 }
@@ -954,8 +960,8 @@ public void testNamespace(){
     // 获取SqlSession对象
     SqlSession sqlSession = SqlSessionUtil.openSession();
     // 执行SQL语句
-    //List<Object> cars = sqlSession.selectList("car.selectCarAll");
-    List<Object> cars = sqlSession.selectList("car2.selectCarAll");
+    //List&lt;Object&gt; cars = sqlSession.selectList("car.selectCarAll");
+    List&lt;Object&gt; cars = sqlSession.selectList("car2.selectCarAll");
     // 输出结果
     cars.forEach(car -> System.out.println(car));
 }
@@ -966,28 +972,30 @@ public void testNamespace(){
 ![](/images/58a46c864059dccd.png)
 
 # MyBatis核心配置文件详解
+![](/images/95f67f0f8154959b.jpeg)
+
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE configuration
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE configuration
         PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-config.dtd">
-<configuration>
-    <environments default="development">
-        <environment id="development">
-            <transactionManager type="JDBC"/>
-            <dataSource type="POOLED">
+&lt;configuration&gt;
+    &lt;environments default="development"&gt;
+        &lt;environment id="development"&gt;
+            &lt;transactionManager type="JDBC"/&gt;
+            &lt;dataSource type="POOLED"&gt;
                 
                 
                 
                 
-            </dataSource>
-        </environment>
-    </environments>
-    <mappers>
-        <mapper resource="CarMapper.xml"/>
-        <mapper resource="CarMapper2.xml"/>
-    </mappers>
-</configuration>
+            &lt;/dataSource&gt;
+        &lt;/environment&gt;
+    &lt;/environments&gt;
+    &lt;mappers&gt;
+        &lt;mapper resource="CarMapper.xml"/&gt;
+        &lt;mapper resource="CarMapper2.xml"/&gt;
+    &lt;/mappers&gt;
+&lt;/configuration&gt;
 ```
 
 + configuration：根标签，表示配置信息。
@@ -1027,53 +1035,53 @@ public void testNamespace(){
 mybatis-003-configuration
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE configuration
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE configuration
         PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-config.dtd">
-<configuration>
-    <!--默认使用开发环境-->
-    <!--<environments default="dev">-->
-    <!--默认使用生产环境-->
-    <environments default="production">
-        <!--开发环境-->
-        <environment id="dev">
-            <transactionManager type="JDBC"/>
-            <dataSource type="POOLED">
+&lt;configuration&gt;
+    &lt;!--默认使用开发环境--&gt;
+    &lt;!--&lt;environments default="dev"&gt;--&gt;
+    &lt;!--默认使用生产环境--&gt;
+    &lt;environments default="production"&gt;
+        &lt;!--开发环境--&gt;
+        &lt;environment id="dev"&gt;
+            &lt;transactionManager type="JDBC"/&gt;
+            &lt;dataSource type="POOLED"&gt;
                 
                 
                 
                 
-            </dataSource>
-        </environment>
-        <!--生产环境-->
-        <environment id="production">
-            <transactionManager type="JDBC" />
-            <dataSource type="POOLED">
+            &lt;/dataSource&gt;
+        &lt;/environment&gt;
+        &lt;!--生产环境--&gt;
+        &lt;environment id="production"&gt;
+            &lt;transactionManager type="JDBC" /&gt;
+            &lt;dataSource type="POOLED"&gt;
                 
                 
                 
                 
-            </dataSource>
-        </environment>
-    </environments>
-    <mappers>
-        <mapper resource="CarMapper.xml"/>
-    </mappers>
-</configuration>
+            &lt;/dataSource&gt;
+        &lt;/environment&gt;
+    &lt;/environments&gt;
+    &lt;mappers&gt;
+        &lt;mapper resource="CarMapper.xml"/&gt;
+    &lt;/mappers&gt;
+&lt;/configuration&gt;
 ```
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="car">
-    <insert id="insertCar">
+&lt;mapper namespace="car"&gt;
+    &lt;insert id="insertCar"&gt;
         insert into t_car(id,car_num,brand,guide_price,produce_time,car_type) values(null,#{carNum},#{brand},#{guidePrice},#{produceTime},#{carType})
-    </insert>
-</mapper>
+    &lt;/insert&gt;
+&lt;/mapper&gt;
 ```
 
 ```java
@@ -1120,26 +1128,26 @@ public class ConfigurationTest {
 ## dataSource
 ### 测试POOLED和UNPOOLED
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE configuration
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE configuration
         PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-config.dtd">
-<configuration>
-    <environments default="dev">
-        <environment id="dev">
-            <transactionManager type="JDBC"/>
-            <dataSource type="UNPOOLED">
+&lt;configuration&gt;
+    &lt;environments default="dev"&gt;
+        &lt;environment id="dev"&gt;
+            &lt;transactionManager type="JDBC"/&gt;
+            &lt;dataSource type="UNPOOLED"&gt;
                 
                 
                 
                 
-            </dataSource>
-        </environment>
-    </environments>
-    <mappers>
-        <mapper resource="CarMapper.xml"/>
-    </mappers>
-</configuration>
+            &lt;/dataSource&gt;
+        &lt;/environment&gt;
+    &lt;/environments&gt;
+    &lt;mappers&gt;
+        &lt;mapper resource="CarMapper.xml"/&gt;
+    &lt;/mappers&gt;
+&lt;/configuration&gt;
 ```
 
 ```java
@@ -1174,7 +1182,7 @@ public void testDataSource() throws Exception{
 修改配置文件mybatis-config3.xml中的配置：
 
 ```xml
-<dataSource type="POOLED">
+&lt;dataSource type="POOLED"&gt;
 ```
 
 Java测试程序不需要修改，直接执行，看控制台输出：
@@ -1187,34 +1195,34 @@ Java测试程序不需要修改，直接执行，看控制台输出：
 type="POOLED"的时候，它的属性有哪些？
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE configuration
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE configuration
         PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-config.dtd">
-<configuration>
-    <environments default="dev">
-        <environment id="dev">
-            <transactionManager type="JDBC"/>
-            <dataSource type="POOLED">
+&lt;configuration&gt;
+    &lt;environments default="dev"&gt;
+        &lt;environment id="dev"&gt;
+            &lt;transactionManager type="JDBC"/&gt;
+            &lt;dataSource type="POOLED"&gt;
                 
                 
                 
                 
-                <!--最大的活动的连接数量-->
+                &lt;!--最大的活动的连接数量--&gt;
                 
-                <!--最多空闲数量-->
+                &lt;!--最多空闲数量--&gt;
                 
-                <!--这是一个底层设置，如果获取连接花费了相当长的时间，连接池会打印状态日志并重新尝试获取一个连接（避免在误配置的情况下一直失败且不打印日志），默认值：20000 毫秒（即 20 秒）-->
+                &lt;!--这是一个底层设置，如果获取连接花费了相当长的时间，连接池会打印状态日志并重新尝试获取一个连接（避免在误配置的情况下一直失败且不打印日志），默认值：20000 毫秒（即 20 秒）--&gt;
                 
-                <!--一个连接被应用程序借走后，最多能用多久，超时则被强制收回-->
+                &lt;!--一个连接被应用程序借走后，最多能用多久，超时则被强制收回--&gt;
                 
-            </dataSource>
-        </environment>
-    </environments>
-    <mappers>
-        <mapper resource="CarMapper.xml"/>
-    </mappers>
-</configuration>
+            &lt;/dataSource&gt;
+        &lt;/environment&gt;
+    &lt;/environments&gt;
+    &lt;mappers&gt;
+        &lt;mapper resource="CarMapper.xml"/&gt;
+    &lt;/mappers&gt;
+&lt;/configuration&gt;
 ```
 
 poolMaximumActiveConnections：最大的活动的连接数量。默认值10
@@ -1248,34 +1256,34 @@ jdbc.url=jdbc:mysql://localhost:3306/mybatis
 在mybatis核心配置文件中引入并使用：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE configuration
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE configuration
         PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-config.dtd">
-<configuration>
+&lt;configuration&gt;
 
-    <!--引入外部属性资源文件-->
+    &lt;!--引入外部属性资源文件--&gt;
     
         
         
     
 
-    <environments default="dev">
-        <environment id="dev">
-            <transactionManager type="JDBC"/>
-            <dataSource type="POOLED">
-                <!--${key}使用-->
+    &lt;environments default="dev"&gt;
+        &lt;environment id="dev"&gt;
+            &lt;transactionManager type="JDBC"/&gt;
+            &lt;dataSource type="POOLED"&gt;
+                &lt;!--${key}使用--&gt;
                 
                 
                 
                 
-            </dataSource>
-        </environment>
-    </environments>
-    <mappers>
-        <mapper resource="CarMapper.xml"/>
-    </mappers>
-</configuration>
+            &lt;/dataSource&gt;
+        &lt;/environment&gt;
+    &lt;/environments&gt;
+    &lt;mappers&gt;
+        &lt;mapper resource="CarMapper.xml"/&gt;
+    &lt;/mappers&gt;
+&lt;/configuration&gt;
 ```
 
 编写Java程序进行测试：
@@ -1308,9 +1316,9 @@ mapper标签用来指定SQL映射文件的路径，包含多种指定方式，�
 第一种：resource，从类的根路径下开始加载【比url常用】
 
 ```xml
-<mappers>
-  <mapper resource="CarMapper.xml"/>
-</mappers>
+&lt;mappers&gt;
+  &lt;mapper resource="CarMapper.xml"/&gt;
+&lt;/mappers&gt;
 ```
 
 如果是这样写的话，必须保证类的根下有CarMapper.xml文件。
@@ -1318,27 +1326,27 @@ mapper标签用来指定SQL映射文件的路径，包含多种指定方式，�
 如果类的根路径下有一个包叫做test，CarMapper.xml如果放在test包下的话，这个配置应该是这样写：
 
 ```xml
-<mappers>
-  <mapper resource="test/CarMapper.xml"/>
-</mappers>
+&lt;mappers&gt;
+  &lt;mapper resource="test/CarMapper.xml"/&gt;
+&lt;/mappers&gt;
 ```
 
 **重点注意事项：以上test目录需要在resources目录下新建，默认情况下在java目录下的xml文件将不会编译到**`**target/classes**`**目录下，除非pom.xml做一些配置，例如：**
 
 ```xml
-<build>
-    <resources>
-        <resource>
-            <directory>src/main/resources</directory>
-        </resource>
-        <resource>
-            <directory>src/main/java</directory>
-            <includes>
-                <include>**/*.xml</include>
-            </includes>
-        </resource>
-    </resources>
-</build>
+&lt;build&gt;
+    &lt;resources&gt;
+        &lt;resource&gt;
+            &lt;directory&gt;src/main/resources&lt;/directory&gt;
+        &lt;/resource&gt;
+        &lt;resource&gt;
+            &lt;directory&gt;src/main/java&lt;/directory&gt;
+            &lt;includes&gt;
+                &lt;include&gt;**/*.xml&lt;/include&gt;
+            &lt;/includes&gt;
+        &lt;/resource&gt;
+    &lt;/resources&gt;
+&lt;/build&gt;
 ```
 
 
@@ -1348,14 +1356,16 @@ mapper标签用来指定SQL映射文件的路径，包含多种指定方式，�
 假设CarMapper.xml文件放在d盘的根下，这个配置就需要这样写：
 
 ```xml
-<mappers>
-  <mapper url="file:///d:/CarMapper.xml"/>
-</mappers>
+&lt;mappers&gt;
+  &lt;mapper url="file:///d:/CarMapper.xml"/&gt;
+&lt;/mappers&gt;
 ```
 
 **mapper还有其他的指定方式，后面再看！！！**
 
 # 在WEB中应用MyBatis（使用三层架构）
+![](/images/95f67f0f8154959b.jpeg)
+
 我们在学习Servlet的时候，编写了一个银行账户转账的功能。并且当时开发的这个功能使用了三层架构，并且也解决了事务的问题。只不过底层使用了JDBC。我们现在把持久层换成MyBatis。当然，大家也可以按照下面的手册重新从零写一个全新的账户转账功能。
 
 
@@ -1398,34 +1408,34 @@ mapper标签用来指定SQL映射文件的路径，包含多种指定方式，�
     - 引入的依赖包括：mybatis，mysql驱动，junit，servlet。
 
 ```xml
-<dependencies>
-    <!--servlet api-->
-    <dependency>
-        <groupId>jakarta.servlet</groupId>
-        <artifactId>jakarta.servlet-api</artifactId>
-        <version>6.0.0</version>
-        <scope>provided</scope>
-    </dependency>
-    <!--mysql-->
-    <dependency>
-        <groupId>mysql</groupId>
-        <artifactId>mysql-connector-java</artifactId>
-        <version>8.0.30</version>
-    </dependency>
-    <!--mybatis-->
-    <dependency>
-        <groupId>org.mybatis</groupId>
-        <artifactId>mybatis</artifactId>
-        <version>3.5.10</version>
-    </dependency>
-    <!--junit-->
-    <dependency>
-        <groupId>org.junit.jupiter</groupId>
-        <artifactId>junit-jupiter</artifactId>
-        <version>5.10.2</version>
-        <scope>test</scope>
-    </dependency>
-</dependencies>
+&lt;dependencies&gt;
+    &lt;!--servlet api--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;jakarta.servlet&lt;/groupId&gt;
+        &lt;artifactId&gt;jakarta.servlet-api&lt;/artifactId&gt;
+        &lt;version&gt;6.0.0&lt;/version&gt;
+        &lt;scope&gt;provided&lt;/scope&gt;
+    &lt;/dependency&gt;
+    &lt;!--mysql--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;mysql&lt;/groupId&gt;
+        &lt;artifactId&gt;mysql-connector-java&lt;/artifactId&gt;
+        &lt;version&gt;8.0.30&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;!--mybatis--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.mybatis&lt;/groupId&gt;
+        &lt;artifactId&gt;mybatis&lt;/artifactId&gt;
+        &lt;version&gt;3.5.10&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;!--junit--&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+        &lt;artifactId&gt;junit-jupiter&lt;/artifactId&gt;
+        &lt;version&gt;5.10.2&lt;/version&gt;
+        &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
+&lt;/dependencies&gt;
 ```
 
 + 引入相关配置文件，放到resources目录下（全部放到类的根路径下）
@@ -1441,64 +1451,64 @@ jdbc.password=root
 ```
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE configuration
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE configuration
         PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-config.dtd">
-<configuration>
+&lt;configuration&gt;
 
     
 
-    <environments default="dev">
-        <environment id="dev">
-            <transactionManager type="JDBC"/>
-            <dataSource type="POOLED">
+    &lt;environments default="dev"&gt;
+        &lt;environment id="dev"&gt;
+            &lt;transactionManager type="JDBC"/&gt;
+            &lt;dataSource type="POOLED"&gt;
                 
                 
                 
                 
-            </dataSource>
-        </environment>
-    </environments>
-    <mappers>
-        <!--一定要注意这里的路径哦！！！-->
-        <mapper resource="AccountMapper.xml"/>
-    </mappers>
-</configuration>
+            &lt;/dataSource&gt;
+        &lt;/environment&gt;
+    &lt;/environments&gt;
+    &lt;mappers&gt;
+        &lt;!--一定要注意这里的路径哦！！！--&gt;
+        &lt;mapper resource="AccountMapper.xml"/&gt;
+    &lt;/mappers&gt;
+&lt;/configuration&gt;
 ```
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="account">
+&lt;mapper namespace="account"&gt;
 
-</mapper>
+&lt;/mapper&gt;
 ```
 
 ### 第二步：前端页面index.html
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>银行账户转账</title>
-</head>
-<body>
-<!--/bank是应用的根，部署web应用到tomcat的时候一定要注意这个名字-->
-<form action="/bank/transfer" method="post">
-    转出账户：<input type="text" name="fromActno"/>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;银行账户转账&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;!--/bank是应用的根，部署web应用到tomcat的时候一定要注意这个名字--&gt;
+&lt;form action="/bank/transfer" method="post"&gt;
+    转出账户：&lt;input type="text" name="fromActno"/&gt;
 
-    转入账户：<input type="text" name="toActno"/>
+    转入账户：&lt;input type="text" name="toActno"/&gt;
 
-    转账金额：<input type="text" name="money"/>
+    转账金额：&lt;input type="text" name="money"/&gt;
 
-    <input type="submit" value="转账"/>
-</form>
-</body>
-</html>
+    &lt;input type="submit" value="转账"/&gt;
+&lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ### 第三步：创建pojo包、service包、dao包、web包、utils包
@@ -1517,7 +1527,7 @@ package com.jkweilai.bank.pojo;
 
 /**
  * 银行账户类
- * @author example
+ * @author 老杜
  */
 public class Account {
     private Long id;
@@ -1582,7 +1592,7 @@ import com.jkweilai.bank.pojo.Account;
 
 /**
  * 账户数据访问对象
- * @author example
+ * @author 老杜
  */
 public interface AccountDao {
 
@@ -1634,19 +1644,19 @@ public class AccountDaoImpl implements AccountDao {
 
 ### 第六步：AccountDaoImpl中编写了mybatis代码，需要编写SQL映射文件了
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="account">
-    <select id="selectByActno" resultType="com.jkweilai.bank.pojo.Account">
+&lt;mapper namespace="account"&gt;
+    &lt;select id="selectByActno" resultType="com.jkweilai.bank.pojo.Account"&gt;
         select * from t_act where actno = #{actno}
-    </select>
-    <update id="update">
+    &lt;/select&gt;
+    &lt;update id="update"&gt;
         update t_act set balance = #{balance} where actno = #{actno}
-    </update>
-</mapper>
+    &lt;/update&gt;
+&lt;/mapper&gt;
 ```
 
 ### 第七步：编写AccountService接口以及AccountServiceImpl
@@ -1655,7 +1665,7 @@ package com.jkweilai.bank.exception;
 
 /**
  * 余额不足异常
- * @author example
+ * @author 老杜
  */
 public class MoneyNotEnoughException extends Exception{
     public MoneyNotEnoughException(){}
@@ -1669,7 +1679,7 @@ package com.jkweilai.bank.exception;
 
 /**
  * 应用异常
- * @author example
+ * @author 老杜
  */
 public class AppException extends Exception{
     public AppException(){}
@@ -1686,7 +1696,7 @@ import com.jkweilai.bank.exception.MoneyNotEnoughException;
 
 /**
  * 账户业务类。
- * @author example
+ * @author 老杜
  */
 public interface AccountService {
 
@@ -1721,7 +1731,7 @@ public class AccountServiceImpl implements AccountService {
     public void transfer(String fromActno, String toActno, double money) throws MoneyNotEnoughException, AppException {
         // 查询转出账户的余额
         Account fromAct = accountDao.selectByActno(fromActno);
-        if (fromAct.getBalance() < money) {
+        if (fromAct.getBalance() &lt; money) {
             throw new MoneyNotEnoughException("对不起，您的余额不足。");
         }
         try {
@@ -1759,7 +1769,7 @@ import java.io.PrintWriter;
 
 /**
  * 账户控制器
- * @author example
+ * @author 老杜
  */
 @WebServlet("/transfer")
 public class AccountController extends HttpServlet {
@@ -1783,7 +1793,7 @@ public class AccountController extends HttpServlet {
             AccountService accountService = new AccountServiceImpl();
             
             accountService.transfer(fromActno, toActno, money);
-            out.print("<h1>转账成功！！！</h1>");
+            out.print("&lt;h1&gt;转账成功！！！&lt;/h1&gt;");
         } catch (MoneyNotEnoughException e) {
             out.print(e.getMessage());
         } catch (AppException e) {
@@ -1845,7 +1855,7 @@ public class AccountServiceImpl implements AccountService {
     public void transfer(String fromActno, String toActno, double money) throws MoneyNotEnoughException, AppException {
         // 查询转出账户的余额
         Account fromAct = accountDao.selectByActno(fromActno);
-        if (fromAct.getBalance() < money) {
+        if (fromAct.getBalance() &lt; money) {
             throw new MoneyNotEnoughException("对不起，您的余额不足。");
         }
         try {
@@ -1900,7 +1910,7 @@ import org.apache.ibatis.session.SqlSessionFactoryBuilder;
 /**
  * MyBatis工具类
  *
- * @author example
+ * @author 老杜
  */
 public class SqlSessionUtil {
     private static SqlSessionFactory sqlSessionFactory;
@@ -1917,7 +1927,7 @@ public class SqlSessionUtil {
         }
     }
 
-    private static ThreadLocal<SqlSession> local = new ThreadLocal<>();
+    private static ThreadLocal&lt;SqlSession&gt; local = new ThreadLocal<>();
 
     /**
      * 每调用一次openSession()可获取一个新的会话，该会话支持自动提交。
@@ -1996,7 +2006,7 @@ public class AccountServiceImpl implements AccountService {
     public void transfer(String fromActno, String toActno, double money) throws MoneyNotEnoughException, AppException {
         // 查询转出账户的余额
         Account fromAct = accountDao.selectByActno(fromActno);
-        if (fromAct.getBalance() < money) {
+        if (fromAct.getBalance() &lt; money) {
             throw new MoneyNotEnoughException("对不起，您的余额不足。");
         }
         try {
@@ -2055,6 +2065,8 @@ public class AccountServiceImpl implements AccountService {
 ![](/images/5acfee5effbdf844.png)
 
 # MyBatis中接口代理机制及使用
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 分析当前程序存在的问题
 我们来看一下DaoImpl的代码
 
@@ -2110,6 +2122,8 @@ AccountDao accountDao = (AccountDao)sqlSession.getMapper(AccountDao.class);
 ![](/images/fd7248dc225a46e5.png)
 
 # MyBatis小技巧
+![](/images/95f67f0f8154959b.jpeg)
+
 ## `#{}`和`${}`
 + `**#{}**`：是**参数占位符**，MyBatis 会将其替换为 `?`，并通过 PreparedStatement 安全地设置参数。能有效**防止 SQL 注入**。
 + `**${}**`：是**字符串替换**，MyBatis 会将其内容直接**拼接**到 SQL 语句中。**存在 SQL 注入风险**。
@@ -2132,7 +2146,7 @@ import java.util.List;
 
 /**
  * Car的sql映射对象
- * @author example
+ * @author 老杜
  */
 public interface CarMapper {
 
@@ -2141,7 +2155,7 @@ public interface CarMapper {
      * @param carType
      * @return
      */
-    List<Car> selectByCarType(String carType);
+    List&lt;Car&gt; selectByCarType(String carType);
 
 }
 
@@ -2152,21 +2166,21 @@ public interface CarMapper {
 CarMapper.xml：**注意namespace必须和接口名一致。id必须和接口中方法名一致**。
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.jkweilai.mybatis.mapper.CarMapper">
-    <select id="selectByCarType" resultType="com.jkweilai.mybatis.pojo.Car">
+&lt;mapper namespace="com.jkweilai.mybatis.mapper.CarMapper"&gt;
+    &lt;select id="selectByCarType" resultType="com.jkweilai.mybatis.pojo.Car"&gt;
         select
             id,car_num as carNum,brand,guide_price as guidePrice,produce_time as produceTime,car_type as carType
         from
             t_car
         where
             car_type = #{carType}
-    </select>
-</mapper>
+    &lt;/select&gt;
+&lt;/mapper&gt;
 ```
 
 
@@ -2185,14 +2199,14 @@ import java.util.List;
 
 /**
  * CarMapper测试类
- * @author example
+ * @author 老杜
  */
 public class CarMapperTest {
 
     @Test
     public void testSelectByCarType(){
         CarMapper mapper = (CarMapper) SqlSessionUtil.openSession().getMapper(CarMapper.class);
-        List<Car> cars = mapper.selectByCarType("燃油车");
+        List&lt;Car&gt; cars = mapper.selectByCarType("燃油车");
         cars.forEach(System.out::println);
     }
 }
@@ -2215,22 +2229,22 @@ public class CarMapperTest {
 CarMapper.xml文件修改如下：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.jkweilai.mybatis.mapper.CarMapper">
-    <select id="selectByCarType" resultType="com.jkweilai.mybatis.pojo.Car">
+&lt;mapper namespace="com.jkweilai.mybatis.mapper.CarMapper"&gt;
+    &lt;select id="selectByCarType" resultType="com.jkweilai.mybatis.pojo.Car"&gt;
         select
             id,car_num as carNum,brand,guide_price as guidePrice,produce_time as produceTime,car_type as carType
         from
             t_car
         where
-            <!--car_type = #{carType}-->
+            &lt;!--car_type = #{carType}--&gt;
             car_type = ${carType}
-    </select>
-</mapper>
+    &lt;/select&gt;
+&lt;/mapper&gt;
 ```
 
 再次运行测试程序：
@@ -2246,23 +2260,23 @@ CarMapper.xml文件修改如下：
 修改：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.jkweilai.mybatis.mapper.CarMapper">
-    <select id="selectByCarType" resultType="com.jkweilai.mybatis.pojo.Car">
+&lt;mapper namespace="com.jkweilai.mybatis.mapper.CarMapper"&gt;
+    &lt;select id="selectByCarType" resultType="com.jkweilai.mybatis.pojo.Car"&gt;
         select
             id,car_num as carNum,brand,guide_price as guidePrice,produce_time as produceTime,car_type as carType
         from
             t_car
         where
-            <!--car_type = #{carType}-->
-            <!--car_type = ${carType}-->
+            &lt;!--car_type = #{carType}--&gt;
+            &lt;!--car_type = ${carType}--&gt;
             car_type = '${carType}'
-    </select>
-</mapper>
+    &lt;/select&gt;
+&lt;/mapper&gt;
 ```
 
 再执行测试程序：
@@ -2281,12 +2295,12 @@ CarMapper.xml文件修改如下：
 使用${}会是这样：select * from t_car
 
 ```xml
-<select id="selectAllByTableName" resultType="car">
+&lt;select id="selectAllByTableName" resultType="car"&gt;
   select
   id,car_num as carNum,brand,guide_price as guidePrice,produce_time as produceTime,car_type as carType
   from
   ${tableName}
-</select>
+&lt;/select&gt;
 ```
 
 ```java
@@ -2295,14 +2309,14 @@ CarMapper.xml文件修改如下：
  * @param tableName
  * @return
  */
-List<Car> selectAllByTableName(String tableName);
+List&lt;Car&gt; selectAllByTableName(String tableName);
 ```
 
 ```java
 @Test
 public void testSelectAllByTableName(){
     CarMapper mapper = SqlSessionUtil.openSession().getMapper(CarMapper.class);
-    List<Car> cars = mapper.selectAllByTableName("t_car");
+    List&lt;Car&gt; cars = mapper.selectAllByTableName("t_car");
     cars.forEach(System.out::println);
 }
 ```
@@ -2330,14 +2344,14 @@ public void testSelectAllByTableName(){
 
 ### 第一种：concat函数
 ```xml
-<select id="selectLikeByBrand" resultType="Car">
+&lt;select id="selectLikeByBrand" resultType="Car"&gt;
   select
   id,car_num as carNum,brand,guide_price as guidePrice,produce_time as produceTime,car_type as carType
   from
   t_car
   where
   brand like concat('%',#{brand},'%')
-</select>
+&lt;/select&gt;
 ```
 
 执行结果：
@@ -2346,14 +2360,14 @@ public void testSelectAllByTableName(){
 
 ### 第二种：双引号方式
 ```xml
-<select id="selectLikeByBrand" resultType="Car">
+&lt;select id="selectLikeByBrand" resultType="Car"&gt;
   select
   id,car_num as carNum,brand,guide_price as guidePrice,produce_time as produceTime,car_type as carType
   from
   t_car
   where
   brand like "%"#{brand}"%"
-</select>
+&lt;/select&gt;
 ```
 
 ![](/images/fe885c7e5151ac8a.png)
@@ -2362,30 +2376,30 @@ public void testSelectAllByTableName(){
 我们来观察一下CarMapper.xml中的配置信息：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.jkweilai.mybatis.mapper.CarMapper">
+&lt;mapper namespace="com.jkweilai.mybatis.mapper.CarMapper"&gt;
 
-    <select id="selectAll" resultType="com.jkweilai.mybatis.pojo.Car">
+    &lt;select id="selectAll" resultType="com.jkweilai.mybatis.pojo.Car"&gt;
         select
             id,car_num as carNum,brand,guide_price as guidePrice,produce_time as produceTime,car_type as carType
         from
             t_car
         order by carNum ${key}
-    </select>
+    &lt;/select&gt;
 
-    <select id="selectByCarType" resultType="com.jkweilai.mybatis.pojo.Car">
+    &lt;select id="selectByCarType" resultType="com.jkweilai.mybatis.pojo.Car"&gt;
         select
             id,car_num as carNum,brand,guide_price as guidePrice,produce_time as produceTime,car_type as carType
         from
             t_car
         where
             car_type = '${carType}'
-    </select>
-</mapper>
+    &lt;/select&gt;
+&lt;/mapper&gt;
 ```
 
 resultType属性用来指定查询结果集的封装类型，这个名字太长，可以起别名吗？可以。
@@ -2394,9 +2408,9 @@ resultType属性用来指定查询结果集的封装类型，这个名字太长�
 
 ### 第一种方式：typeAlias
 ```xml
-<typeAliases>
-  <typeAlias type="com.jkweilai.mybatis.pojo.Car" alias="Car"/>
-</typeAliases>
+&lt;typeAliases&gt;
+  &lt;typeAlias type="com.jkweilai.mybatis.pojo.Car" alias="Car"/&gt;
+&lt;/typeAliases&gt;
 ```
 
 + 首先要注意typeAliases标签的放置位置，如果不清楚的话，可以看看错误提示信息。
@@ -2411,39 +2425,39 @@ resultType属性用来指定查询结果集的封装类型，这个名字太长�
 如果一个包下的类太多，每个类都要起别名，会导致typeAlias标签配置较多，所以mybatis用提供package的配置方式，只需要指定包名，该包下的所有类都自动起别名，别名就是简类名。并且别名不区分大小写。
 
 ```xml
-<typeAliases>
+&lt;typeAliases&gt;
   
-</typeAliases>
+&lt;/typeAliases&gt;
 ```
 
 package也可以配置多个的。
 
 ### 在SQL映射文件中用一下
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.jkweilai.mybatis.mapper.CarMapper">
+&lt;mapper namespace="com.jkweilai.mybatis.mapper.CarMapper"&gt;
 
-    <select id="selectAll" resultType="CAR">
+    &lt;select id="selectAll" resultType="CAR"&gt;
         select
             id,car_num as carNum,brand,guide_price as guidePrice,produce_time as produceTime,car_type as carType
         from
             t_car
         order by carNum ${key}
-    </select>
+    &lt;/select&gt;
 
-    <select id="selectByCarType" resultType="car">
+    &lt;select id="selectByCarType" resultType="car"&gt;
         select
             id,car_num as carNum,brand,guide_price as guidePrice,produce_time as produceTime,car_type as carType
         from
             t_car
         where
             car_type = '${carType}'
-    </select>
-</mapper>
+    &lt;/select&gt;
+&lt;/mapper&gt;
 ```
 
 运行测试程序：正常。
@@ -2460,22 +2474,22 @@ SQL映射文件的配置方式包括四种：
 这种方式是从类路径中加载配置文件，所以这种方式要求SQL映射文件必须放在resources目录下或其子目录下。
 
 ```xml
-<mappers>
-  <mapper resource="org/mybatis/builder/AuthorMapper.xml"/>
-  <mapper resource="org/mybatis/builder/BlogMapper.xml"/>
-  <mapper resource="org/mybatis/builder/PostMapper.xml"/>
-</mappers>
+&lt;mappers&gt;
+  &lt;mapper resource="org/mybatis/builder/AuthorMapper.xml"/&gt;
+  &lt;mapper resource="org/mybatis/builder/BlogMapper.xml"/&gt;
+  &lt;mapper resource="org/mybatis/builder/PostMapper.xml"/&gt;
+&lt;/mappers&gt;
 ```
 
 ### url
 这种方式显然使用了绝对路径的方式，这种配置对SQL映射文件存放的位置没有要求，随意。
 
 ```xml
-<mappers>
-  <mapper url="file:///var/mappers/AuthorMapper.xml"/>
-  <mapper url="file:///var/mappers/BlogMapper.xml"/>
-  <mapper url="file:///var/mappers/PostMapper.xml"/>
-</mappers>
+&lt;mappers&gt;
+  &lt;mapper url="file:///var/mappers/AuthorMapper.xml"/&gt;
+  &lt;mapper url="file:///var/mappers/BlogMapper.xml"/&gt;
+  &lt;mapper url="file:///var/mappers/PostMapper.xml"/&gt;
+&lt;/mappers&gt;
 ```
 
 ### class
@@ -2485,12 +2499,12 @@ SQL映射文件的配置方式包括四种：
 + SQL映射文件的名字也必须和mapper接口名一致。
 
 ```xml
-<!-- 使用映射器接口实现类的完全限定类名 -->
-<mappers>
-  <mapper class="org.mybatis.builder.AuthorMapper"/>
-  <mapper class="org.mybatis.builder.BlogMapper"/>
-  <mapper class="org.mybatis.builder.PostMapper"/>
-</mappers>
+&lt;!-- 使用映射器接口实现类的完全限定类名 --&gt;
+&lt;mappers&gt;
+  &lt;mapper class="org.mybatis.builder.AuthorMapper"/&gt;
+  &lt;mapper class="org.mybatis.builder.BlogMapper"/&gt;
+  &lt;mapper class="org.mybatis.builder.PostMapper"/&gt;
+&lt;/mappers&gt;
 ```
 
 将CarMapper.xml文件移动到和mapper接口同一个目录下：
@@ -2500,9 +2514,9 @@ SQL映射文件的配置方式包括四种：
 + 修改mybatis-config.xml文件
 
 ```xml
-<mappers>
-  <mapper class="com.jkweilai.mybatis.mapper.CarMapper"/>
-</mappers>
+&lt;mappers&gt;
+  &lt;mapper class="com.jkweilai.mybatis.mapper.CarMapper"/&gt;
+&lt;/mappers&gt;
 ```
 
 运行程序：正常！！！
@@ -2511,10 +2525,10 @@ SQL映射文件的配置方式包括四种：
 如果class较多，可以使用这种package的方式，但前提条件和上一种方式一样。
 
 ```xml
-<!-- 将包内的映射器接口实现全部注册为映射器 -->
-<mappers>
+&lt;!-- 将包内的映射器接口实现全部注册为映射器 --&gt;
+&lt;mappers&gt;
   
-</mappers>
+&lt;/mappers&gt;
 ```
 
 ## 插入数据时获取自动生成的主键
@@ -2533,9 +2547,9 @@ void insertUseGeneratedKeys(Car car);
 ```
 
 ```xml
-<insert id="insertUseGeneratedKeys" useGeneratedKeys="true" keyProperty="id">
+&lt;insert id="insertUseGeneratedKeys" useGeneratedKeys="true" keyProperty="id"&gt;
   insert into t_car(id,car_num,brand,guide_price,produce_time,car_type) values(null,#{carNum},#{brand},#{guidePrice},#{produceTime},#{carType})
-</insert>
+&lt;/insert&gt;
 ```
 
 ```java
@@ -2555,6 +2569,8 @@ public void testInsertUseGeneratedKeys(){
 ```
 
 # MyBatis参数处理
+![](/images/95f67f0f8154959b.jpeg)
+
 **MyBatis参数处理指的是，在MyBatis当中都有哪些方式可以给SQL语句的占位符**`**#{}**`**传值？通常有以下几种方式：**
 
 1. **单个简单类型参数**
@@ -2593,7 +2609,7 @@ import java.util.Date;
 
 /**
  * 学生类
- * @author example
+ * @author 老杜
  */
 public class Student {
     private Long id;
@@ -2632,7 +2648,7 @@ import java.util.List;
 
 /**
  * 学生数据Sql映射器
- * @author example
+ * @author 老杜
  */
 public interface StudentMapper {
     /**
@@ -2640,22 +2656,22 @@ public interface StudentMapper {
      * @param birth
      * @return
      */
-    List<Student> selectByBirth(Date birth);
+    List&lt;Student&gt; selectByBirth(Date birth);
 }
 
 ```
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.jkweilai.mybatis.mapper.StudentMapper">
-    <select id="selectByBirth" resultType="student">
+&lt;mapper namespace="com.jkweilai.mybatis.mapper.StudentMapper"&gt;
+    &lt;select id="selectByBirth" resultType="student"&gt;
         select * from t_student where birth = #{birth}
-    </select>
-</mapper>
+    &lt;/select&gt;
+&lt;/mapper&gt;
 ```
 
 ```java
@@ -2679,7 +2695,7 @@ public class StudentMapperTest {
     public void testSelectByBirth(){
         try {
             Date birth = new SimpleDateFormat("yyyy-MM-dd").parse("2022-08-16");
-            List<Student> students = mapper.selectByBirth(birth);
+            List&lt;Student&gt; students = mapper.selectByBirth(birth);
             students.forEach(student -> System.out.println(student));
         } catch (ParseException e) {
             throw new RuntimeException(e);
@@ -2699,9 +2715,9 @@ public class StudentMapperTest {
 其实SQL映射文件中的配置比较完整的写法是：
 
 ```xml
-<select id="selectByName" resultType="student" parameterType="java.lang.String">
+&lt;select id="selectByName" resultType="student" parameterType="java.lang.String"&gt;
   select * from t_student where name = #{name, javaType=String, jdbcType=VARCHAR}
-</select>
+&lt;/select&gt;
 ```
 
 其中sql语句中的javaType，jdbcType，以及select标签中的parameterType属性，都是用来帮助mybatis进行类型确定的。不过这些配置多数是可以省略的。因为mybatis它有强大的自动类型推断机制。
@@ -2723,20 +2739,20 @@ Student selectById(Long id);
 在 XML 中，如果你想在 `<if>` 条件中判断 id 是否为空：**【要测试出以下的错误，要求 mybatis 版本必须是 3.5.1 及之前，3.5.2 及之后的版本已经解决了这个问题】**
 
 ```xml
-<!-- 错误写法：MyBatis 不知道 'id' 这个参数名 -->
-<select id="selectById" resultType="student" parameterType="Long">
+&lt;!-- 错误写法：MyBatis 不知道 'id' 这个参数名 --&gt;
+&lt;select id="selectById" resultType="student" parameterType="Long"&gt;
     SELECT * FROM t_student
-    <if test="id != null">  <!-- 这里会报错，找不到 'id' 属性 -->
+    &lt;if test="id != null"&gt;  &lt;!-- 这里会报错，找不到 'id' 属性 --&gt;
         WHERE id = #{id}
-    </if>
-</select>
-<!-- 正确写法：使用 _parameter -->
-<select id="selectById" resultType="student">
+    &lt;/if&gt;
+&lt;/select&gt;
+&lt;!-- 正确写法：使用 _parameter --&gt;
+&lt;select id="selectById" resultType="student"&gt;
     SELECT * FROM t_student
-    <if test="_parameter != null">  <!-- 使用 _parameter 引用整个参数 -->
-        WHERE id = #{_parameter}    <!-- 这里也可以用 #{id} -->
-    </if>
-</select>
+    &lt;if test="_parameter != null"&gt;  &lt;!-- 使用 _parameter 引用整个参数 --&gt;
+        WHERE id = #{_parameter}    &lt;!-- 这里也可以用 #{id} --&gt;
+    &lt;/if&gt;
+&lt;/select&gt;
 ```
 
 **为什么？** 因为对于单个简单参数，MyBatis 没有为其分配参数名，所以在 OGNL 表达式中无法通过 `id` 来引用。
@@ -2759,13 +2775,13 @@ Student selectById(@Param("id") Long id);
 ```
 
 ```xml
-<!-- 现在可以直接使用参数名了 -->
-<select id="selectById" resultType="student">
+&lt;!-- 现在可以直接使用参数名了 --&gt;
+&lt;select id="selectById" resultType="student"&gt;
     SELECT * FROM t_student
-    <if test="id != null">  <!-- 现在可以正确识别 'id' -->
+    &lt;if test="id != null"&gt;  &lt;!-- 现在可以正确识别 'id' --&gt;
         WHERE id = #{id}
-    </if>
-</select>
+    &lt;/if&gt;
+&lt;/select&gt;
 ```
 
 
@@ -2774,17 +2790,17 @@ Student selectById(@Param("id") Long id);
 
 ```java
 // 复杂类型参数
-List<Student> selectByBirth(LocalDate birth);
+List&lt;Student&gt; selectByBirth(LocalDate birth);
 ```
 
 ```xml
-<!-- 可以直接使用参数名，因为 LocalDate 是复杂类型 -->
-<select id="selectByBirth" resultType="student">
+&lt;!-- 可以直接使用参数名，因为 LocalDate 是复杂类型 --&gt;
+&lt;select id="selectByBirth" resultType="student"&gt;
     SELECT * FROM t_student
-    <if test="birth != null">  <!-- 这里能正常工作 -->
+    &lt;if test="birth != null"&gt;  &lt;!-- 这里能正常工作 --&gt;
         WHERE birth = #{birth}
-    </if>
-</select>
+    &lt;/if&gt;
+&lt;/select&gt;
 ```
 
 ## Map参数
@@ -2798,26 +2814,26 @@ List<Student> selectByBirth(LocalDate birth);
 * @param paramMap
 * @return
 */
-List<Student> selectByParamMap(Map<String,Object> paramMap);
+List&lt;Student&gt; selectByParamMap(Map&lt;String,Object&gt; paramMap);
 ```
 
 ```java
 @Test
 public void testSelectByParamMap(){
     // 准备Map
-    Map<String,Object> paramMap = new HashMap<>();
+    Map&lt;String,Object&gt; paramMap = new HashMap<>();
     paramMap.put("nameKey", "张三");
     paramMap.put("ageKey", 20);
 
-    List<Student> students = mapper.selectByParamMap(paramMap);
+    List&lt;Student&gt; students = mapper.selectByParamMap(paramMap);
     students.forEach(student -> System.out.println(student));
 }
 ```
 
 ```xml
-<select id="selectByParamMap" resultType="student">
+&lt;select id="selectByParamMap" resultType="student"&gt;
   select * from t_student where name = #{nameKey} and age = #{ageKey}
-</select>
+&lt;/select&gt;
 ```
 
 测试运行正常。
@@ -2839,9 +2855,9 @@ int insert(Student student);
 ```
 
 ```xml
-<insert id="insert">
+&lt;insert id="insert"&gt;
   insert into t_student values(null,#{name},#{age},#{height},#{birth},#{sex})
-</insert>
+&lt;/insert&gt;
 ```
 
 ```java
@@ -2872,21 +2888,21 @@ public void testInsert(){
  * @param sex
  * @return
  */
-List<Student> selectByNameAndSex(String name, Character sex);
+List&lt;Student&gt; selectByNameAndSex(String name, Character sex);
 ```
 
 ```java
 @Test
 public void testSelectByNameAndSex(){
-    List<Student> students = mapper.selectByNameAndSex("张三", '女');
+    List&lt;Student&gt; students = mapper.selectByNameAndSex("张三", '女');
     students.forEach(student -> System.out.println(student));
 }
 ```
 
 ```xml
-<select id="selectByNameAndSex" resultType="student">
+&lt;select id="selectByNameAndSex" resultType="student"&gt;
   select * from t_student where name = #{name} and sex = #{sex}
-</select>
+&lt;/select&gt;
 ```
 
 执行结果：
@@ -2898,10 +2914,10 @@ public void testSelectByNameAndSex(){
 修改StudentMapper.xml配置文件：尝试使用[arg1, arg0, param1, param2]去参数
 
 ```xml
-<select id="selectByNameAndSex" resultType="student">
-  <!--select * from t_student where name = #{name} and sex = #{sex}-->
+&lt;select id="selectByNameAndSex" resultType="student"&gt;
+  &lt;!--select * from t_student where name = #{name} and sex = #{sex}--&gt;
   select * from t_student where name = #{arg0} and sex = #{arg1}
-</select>
+&lt;/select&gt;
 ```
 
 运行结果：
@@ -2911,12 +2927,12 @@ public void testSelectByNameAndSex(){
 再次尝试修改StudentMapper.xml文件
 
 ```xml
-<select id="selectByNameAndSex" resultType="student">
-  <!--select * from t_student where name = #{name} and sex = #{sex}-->
-  <!--select * from t_student where name = #{arg0} and sex = #{arg1}-->
-  <!--select * from t_student where name = #{param1} and sex = #{param2}-->
+&lt;select id="selectByNameAndSex" resultType="student"&gt;
+  &lt;!--select * from t_student where name = #{name} and sex = #{sex}--&gt;
+  &lt;!--select * from t_student where name = #{arg0} and sex = #{arg1}--&gt;
+  &lt;!--select * from t_student where name = #{param1} and sex = #{param2}--&gt;
   select * from t_student where name = #{arg0} and sex = #{param2}
-</select>
+&lt;/select&gt;
 ```
 
 通过测试可以看到：
@@ -2929,7 +2945,7 @@ public void testSelectByNameAndSex(){
 实现原理：**实际上在mybatis底层会创建一个map集合，以arg0/param1为key，以方法上的参数为value**，例如以下代码：
 
 ```java
-Map<String,Object> map = new HashMap<>();
+Map&lt;String,Object&gt; map = new HashMap<>();
 map.put("arg0", name);
 map.put("arg1", sex);
 map.put("param1", name);
@@ -2953,21 +2969,21 @@ map.put("param2", sex);
  * @param age
  * @return
  */
-List<Student> selectByNameAndAge(@Param(value="name") String name, @Param("age") int age);
+List&lt;Student&gt; selectByNameAndAge(@Param(value="name") String name, @Param("age") int age);
 ```
 
 ```java
 @Test
 public void testSelectByNameAndAge(){
-    List<Student> stus = mapper.selectByNameAndAge("张三", 20);
+    List&lt;Student&gt; stus = mapper.selectByNameAndAge("张三", 20);
     stus.forEach(student -> System.out.println(student));
 }
 ```
 
 ```xml
-<select id="selectByNameAndAge" resultType="student">
+&lt;select id="selectByNameAndAge" resultType="student"&gt;
   select * from t_student where name = #{name} and age = #{age}
-</select>
+&lt;/select&gt;
 ```
 
 通过测试，一切正常。
@@ -2975,6 +2991,8 @@ public void testSelectByNameAndAge(){
 核心：@Param("**这里填写的其实就是map集合的key**")
 
 # MyBatis查询语句专题
+![](/images/95f67f0f8154959b.jpeg)
+
 模块名：mybatis-007-select
 
 ## 返回Car
@@ -2993,7 +3011,7 @@ import com.jkweilai.mybatis.pojo.Car;
 
 /**
  * Car SQL映射器
- * @author example
+ * @author 老杜
  */
 public interface CarMapper {
 
@@ -3008,16 +3026,16 @@ public interface CarMapper {
 ```
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.jkweilai.mybatis.mapper.CarMapper">
-    <select id="selectById" resultType="Car">
+&lt;mapper namespace="com.jkweilai.mybatis.mapper.CarMapper"&gt;
+    &lt;select id="selectById" resultType="Car"&gt;
         select id,car_num carNum,brand,guide_price guidePrice,produce_time produceTime,car_type carType from t_car where id = #{id}
-    </select>
-</mapper>
+    &lt;/select&gt;
+&lt;/mapper&gt;
 ```
 
 ```java
@@ -3051,20 +3069,20 @@ public class CarMapperTest {
 * 根据id主键查询：结果最多只有一条，可以放到List集合中吗？
 * @return
 */
-List<Car> selectByIdToList(Long id);
+List&lt;Car&gt; selectByIdToList(Long id);
 ```
 
 ```xml
-<select id="selectByIdToList" resultType="Car">
+&lt;select id="selectByIdToList" resultType="Car"&gt;
   select id,car_num carNum,brand,guide_price guidePrice,produce_time produceTime,car_type carType from t_car where id = #{id}
-</select>
+&lt;/select&gt;
 ```
 
 ```java
 @Test
 public void testSelectByIdToList(){
     CarMapper mapper = SqlSessionUtil.openSession().getMapper(CarMapper.class);
-    List<Car> cars = mapper.selectByIdToList(35L);
+    List&lt;Car&gt; cars = mapper.selectByIdToList(35L);
     System.out.println(cars);
 }
 ```
@@ -3087,20 +3105,20 @@ public void testSelectByIdToList(){
 * 查询所有的Car
 * @return
 */
-List<Car> selectAll();
+List&lt;Car&gt; selectAll();
 ```
 
 ```xml
-<select id="selectAll" resultType="Car">
+&lt;select id="selectAll" resultType="Car"&gt;
   select id,car_num carNum,brand,guide_price guidePrice,produce_time produceTime,car_type carType from t_car
-</select>
+&lt;/select&gt;
 ```
 
 ```java
 @Test
 public void testSelectAll(){
     CarMapper mapper = SqlSessionUtil.openSession().getMapper(CarMapper.class);
-    List<Car> cars = mapper.selectAll();
+    List&lt;Car&gt; cars = mapper.selectAll();
     cars.forEach(car -> System.out.println(car));
 }
 ```
@@ -3118,9 +3136,9 @@ Car selectAll2();
 ```
 
 ```xml
-<select id="selectAll2" resultType="Car">
+&lt;select id="selectAll2" resultType="Car"&gt;
   select id,car_num carNum,brand,guide_price guidePrice,produce_time produceTime,car_type carType from t_car
-</select>
+&lt;/select&gt;
 ```
 
 ```java
@@ -3149,13 +3167,13 @@ public void testSelectAll2(){
  * @param id
  * @return
  */
-Map<String, Object> selectByIdRetMap(Long id);
+Map&lt;String, Object&gt; selectByIdRetMap(Long id);
 ```
 
 ```xml
-<select id="selectByIdRetMap" resultType="map">
+&lt;select id="selectByIdRetMap" resultType="map"&gt;
   select id,car_num carNum,brand,guide_price guidePrice,produce_time produceTime,car_type carType from t_car where id = #{id}
-</select>
+&lt;/select&gt;
 ```
 
 **resultMap="map"，这是因为mybatis内置了很多别名。【参见mybatis开发手册】**
@@ -3164,7 +3182,7 @@ Map<String, Object> selectByIdRetMap(Long id);
 @Test
 public void testSelectByIdRetMap(){
     CarMapper mapper = SqlSessionUtil.openSession().getMapper(CarMapper.class);
-    Map<String,Object> car = mapper.selectByIdRetMap(35L);
+    Map&lt;String,Object&gt; car = mapper.selectByIdRetMap(35L);
     System.out.println(car);
 }
 ```
@@ -3187,20 +3205,20 @@ public void testSelectByIdRetMap(){
  * 查询所有的Car，返回一个List集合。List集合中存储的是Map集合。
  * @return
  */
-List<Map<String,Object>> selectAllRetListMap();
+List&lt;Map&lt;String,Object&gt;> selectAllRetListMap();
 ```
 
 ```xml
-<select id="selectAllRetListMap" resultType="map">
+&lt;select id="selectAllRetListMap" resultType="map"&gt;
   select id,car_num carNum,brand,guide_price guidePrice,produce_time produceTime,car_type carType from t_car
-</select>
+&lt;/select&gt;
 ```
 
 ```java
 @Test
 public void testSelectAllRetListMap(){
     CarMapper mapper = SqlSessionUtil.openSession().getMapper(CarMapper.class);
-    List<Map<String,Object>> cars = mapper.selectAllRetListMap();
+    List&lt;Map&lt;String,Object&gt;> cars = mapper.selectAllRetListMap();
     System.out.println(cars);
 }
 ```
@@ -3230,20 +3248,20 @@ public void testSelectAllRetListMap(){
  * @return
  */
 @MapKey("id")
-Map<Long,Map<String,Object>> selectAllRetMap();
+Map&lt;Long,Map&lt;String,Object&gt;> selectAllRetMap();
 ```
 
 ```xml
-<select id="selectAllRetMap" resultType="map">
+&lt;select id="selectAllRetMap" resultType="map"&gt;
   select id,car_num carNum,brand,guide_price guidePrice,produce_time produceTime,car_type carType from t_car
-</select>
+&lt;/select&gt;
 ```
 
 ```java
 @Test
 public void testSelectAllRetMap(){
     CarMapper mapper = SqlSessionUtil.openSession().getMapper(CarMapper.class);
-    Map<Long,Map<String,Object>> cars = mapper.selectAllRetMap();
+    Map&lt;Long,Map&lt;String,Object&gt;> cars = mapper.selectAllRetMap();
     System.out.println(cars);
 }
 ```
@@ -3273,38 +3291,38 @@ public void testSelectAllRetMap(){
  * 查询所有Car，使用resultMap进行结果映射
  * @return
  */
-List<Car> selectAllByResultMap();
+List&lt;Car&gt; selectAllByResultMap();
 ```
 
 ```xml
-<!--
+&lt;!--
         resultMap:
             id：这个结果映射的标识，作为select标签的resultMap属性的值。
             type：结果集要映射的类。可以使用别名。
--->
-<resultMap id="carResultMap" type="car">
-  <!--对象的唯一标识，官方解释是：为了提高mybatis的性能。建议写上。-->
-  <id property="id" column="id"/>
-  <result property="carNum" column="car_num"/>
-  <!--当属性名和数据库列名一致时，可以省略。但建议都写上。-->
-  <!--javaType用来指定属性类型。jdbcType用来指定列类型。一般可以省略。-->
-  <result property="brand" column="brand" javaType="string" jdbcType="VARCHAR"/>
-  <result property="guidePrice" column="guide_price"/>
-  <result property="produceTime" column="produce_time"/>
-  <result property="carType" column="car_type"/>
-</resultMap>
+--&gt;
+&lt;resultMap id="carResultMap" type="car"&gt;
+  &lt;!--对象的唯一标识，官方解释是：为了提高mybatis的性能。建议写上。--&gt;
+  &lt;id property="id" column="id"/&gt;
+  &lt;result property="carNum" column="car_num"/&gt;
+  &lt;!--当属性名和数据库列名一致时，可以省略。但建议都写上。--&gt;
+  &lt;!--javaType用来指定属性类型。jdbcType用来指定列类型。一般可以省略。--&gt;
+  &lt;result property="brand" column="brand" javaType="string" jdbcType="VARCHAR"/&gt;
+  &lt;result property="guidePrice" column="guide_price"/&gt;
+  &lt;result property="produceTime" column="produce_time"/&gt;
+  &lt;result property="carType" column="car_type"/&gt;
+&lt;/resultMap&gt;
 
-<!--resultMap属性的值必须和resultMap标签中id属性值一致。-->
-<select id="selectAllByResultMap" resultMap="carResultMap">
+&lt;!--resultMap属性的值必须和resultMap标签中id属性值一致。--&gt;
+&lt;select id="selectAllByResultMap" resultMap="carResultMap"&gt;
   select * from t_car
-</select>
+&lt;/select&gt;
 ```
 
 ```java
 @Test
 public void testSelectAllByResultMap(){
     CarMapper carMapper = SqlSessionUtil.openSession().getMapper(CarMapper.class);
-    List<Car> cars = carMapper.selectAllByResultMap();
+    List&lt;Car&gt; cars = carMapper.selectAllByResultMap();
     System.out.println(cars);
 }
 ```
@@ -3330,10 +3348,10 @@ SQL命名规范：全部小写，单词之间采用下划线分割。
 如何启用该功能，在mybatis-config.xml文件中进行配置：
 
 ```xml
-<!--放在properties标签后面-->
-<settings>
-  <setting name="mapUnderscoreToCamelCase" value="true"/>
-</settings>
+&lt;!--放在properties标签后面--&gt;
+&lt;settings&gt;
+  &lt;setting name="mapUnderscoreToCamelCase" value="true"/&gt;
+&lt;/settings&gt;
 ```
 
 ```java
@@ -3341,20 +3359,20 @@ SQL命名规范：全部小写，单词之间采用下划线分割。
 * 查询所有Car，启用驼峰命名自动映射
 * @return
 */
-List<Car> selectAllByMapUnderscoreToCamelCase();
+List&lt;Car&gt; selectAllByMapUnderscoreToCamelCase();
 ```
 
 ```xml
-<select id="selectAllByMapUnderscoreToCamelCase" resultType="Car">
+&lt;select id="selectAllByMapUnderscoreToCamelCase" resultType="Car"&gt;
   select * from t_car
-</select>
+&lt;/select&gt;
 ```
 
 ```java
 @Test
 public void testSelectAllByMapUnderscoreToCamelCase(){
     CarMapper carMapper = SqlSessionUtil.openSession().getMapper(CarMapper.class);
-    List<Car> cars = carMapper.selectAllByMapUnderscoreToCamelCase();
+    List&lt;Car&gt; cars = carMapper.selectAllByMapUnderscoreToCamelCase();
     System.out.println(cars);
 }
 ```
@@ -3373,10 +3391,10 @@ Long selectTotal();
 ```
 
 ```xml
-<!--long是别名，可参考mybatis开发手册。-->
-<select id="selectTotal" resultType="long">
+&lt;!--long是别名，可参考mybatis开发手册。--&gt;
+&lt;select id="selectTotal" resultType="long"&gt;
   select count(*) from t_car
-</select>
+&lt;/select&gt;
 ```
 
 ```java
@@ -3389,6 +3407,8 @@ public void testSelectTotal(){
 ```
 
 # 动态SQL
+![](/images/95f67f0f8154959b.jpeg)
+
 有的业务场景，也需要SQL语句进行动态拼接，例如：
 
 + 批量删除
@@ -3432,33 +3452,33 @@ public interface CarMapper {
      * @param carType
      * @return
      */
-    List<Car> selectByMultiCondition(@Param("brand") String brand, @Param("guidePrice") Double guidePrice, @Param("carType") String carType);
+    List&lt;Car&gt; selectByMultiCondition(@Param("brand") String brand, @Param("guidePrice") Double guidePrice, @Param("carType") String carType);
 }
 
 ```
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.jkweilai.mybatis.mapper.CarMapper">
+&lt;mapper namespace="com.jkweilai.mybatis.mapper.CarMapper"&gt;
 
-    <select id="selectByMultiCondition" resultType="car">
+    &lt;select id="selectByMultiCondition" resultType="car"&gt;
         select * from t_car where
-        <if test="brand != null and brand != ''">
+        &lt;if test="brand != null and brand != ''"&gt;
             brand like #{brand}"%"
-        </if>
-        <if test="guidePrice != null and guidePrice != ''">
+        &lt;/if&gt;
+        &lt;if test="guidePrice != null and guidePrice != ''"&gt;
             and guide_price >= #{guidePrice}
-        </if>
-        <if test="carType != null and carType != ''">
+        &lt;/if&gt;
+        &lt;if test="carType != null and carType != ''"&gt;
             and car_type = #{carType}
-        </if>
-    </select>
+        &lt;/if&gt;
+    &lt;/select&gt;
 
-</mapper>
+&lt;/mapper&gt;
 ```
 
 ```java
@@ -3475,7 +3495,7 @@ public class CarMapperTest {
     @Test
     public void testSelectByMultiCondition(){
         CarMapper mapper = SqlSessionUtil.openSession().getMapper(CarMapper.class);
-        List<Car> cars = mapper.selectByMultiCondition("丰田", 20.0, "燃油车");
+        List&lt;Car&gt; cars = mapper.selectByMultiCondition("丰田", 20.0, "燃油车");
         System.out.println(cars);
     }
 }
@@ -3489,7 +3509,7 @@ public class CarMapperTest {
 如果第一个条件为空，剩下两个条件不为空，会是怎样呢？
 
 ```java
-List<Car> cars = mapper.selectByMultiCondition("", 20.0, "燃油车");
+List&lt;Car&gt; cars = mapper.selectByMultiCondition("", 20.0, "燃油车");
 ```
 
 执行结果：
@@ -3509,7 +3529,7 @@ List<Car> cars = mapper.selectByMultiCondition("", 20.0, "燃油车");
 如果三个条件都是空，有影响吗？
 
 ```java
-List<Car> cars = mapper.selectByMultiCondition("", null, "");
+List&lt;Car&gt; cars = mapper.selectByMultiCondition("", null, "");
 ```
 
 执行结果：
@@ -3519,7 +3539,7 @@ List<Car> cars = mapper.selectByMultiCondition("", null, "");
 三个条件都不为空呢？
 
 ```java
-List<Car> cars = mapper.selectByMultiCondition("丰田", 20.0, "燃油车");
+List&lt;Car&gt; cars = mapper.selectByMultiCondition("丰田", 20.0, "燃油车");
 ```
 
 执行结果：
@@ -3542,31 +3562,31 @@ where标签的作用：让where子句更加动态智能。
 * @param carType
 * @return
 */
-List<Car> selectByMultiConditionWithWhere(@Param("brand") String brand, @Param("guidePrice") Double guidePrice, @Param("carType") String carType);
+List&lt;Car&gt; selectByMultiConditionWithWhere(@Param("brand") String brand, @Param("guidePrice") Double guidePrice, @Param("carType") String carType);
 ```
 
 ```xml
-<select id="selectByMultiConditionWithWhere" resultType="car">
+&lt;select id="selectByMultiConditionWithWhere" resultType="car"&gt;
   select * from t_car
-  <where>
-    <if test="brand != null and brand != ''">
+  &lt;where&gt;
+    &lt;if test="brand != null and brand != ''"&gt;
       and brand like #{brand}"%"
-    </if>
-    <if test="guidePrice != null and guidePrice != ''">
+    &lt;/if&gt;
+    &lt;if test="guidePrice != null and guidePrice != ''"&gt;
       and guide_price >= #{guidePrice}
-    </if>
-    <if test="carType != null and carType != ''">
+    &lt;/if&gt;
+    &lt;if test="carType != null and carType != ''"&gt;
       and car_type = #{carType}
-    </if>
-  </where>
-</select>
+    &lt;/if&gt;
+  &lt;/where&gt;
+&lt;/select&gt;
 ```
 
 ```java
 @Test
 public void testSelectByMultiConditionWithWhere(){
     CarMapper mapper = SqlSessionUtil.openSession().getMapper(CarMapper.class);
-    List<Car> cars = mapper.selectByMultiConditionWithWhere("丰田", 20.0, "燃油车");
+    List&lt;Car&gt; cars = mapper.selectByMultiConditionWithWhere("丰田", 20.0, "燃油车");
     System.out.println(cars);
 }
 ```
@@ -3578,7 +3598,7 @@ public void testSelectByMultiConditionWithWhere(){
 如果所有条件都是空呢？
 
 ```java
-List<Car> cars = mapper.selectByMultiConditionWithWhere("", null, "");
+List&lt;Car&gt; cars = mapper.selectByMultiConditionWithWhere("", null, "");
 ```
 
 运行结果：
@@ -3588,24 +3608,24 @@ List<Car> cars = mapper.selectByMultiConditionWithWhere("", null, "");
 它可以自动去掉前面多余的and，那可以自动去掉前面多余的or吗？
 
 ```java
-List<Car> cars = mapper.selectByMultiConditionWithWhere("丰田", 20.0, "燃油车");
+List&lt;Car&gt; cars = mapper.selectByMultiConditionWithWhere("丰田", 20.0, "燃油车");
 ```
 
 ```xml
-<select id="selectByMultiConditionWithWhere" resultType="car">
+&lt;select id="selectByMultiConditionWithWhere" resultType="car"&gt;
   select * from t_car
-  <where>
-    <if test="brand != null and brand != ''">
+  &lt;where&gt;
+    &lt;if test="brand != null and brand != ''"&gt;
       or brand like #{brand}"%"
-    </if>
-    <if test="guidePrice != null and guidePrice != ''">
+    &lt;/if&gt;
+    &lt;if test="guidePrice != null and guidePrice != ''"&gt;
       and guide_price >= #{guidePrice}
-    </if>
-    <if test="carType != null and carType != ''">
+    &lt;/if&gt;
+    &lt;if test="carType != null and carType != ''"&gt;
       and car_type = #{carType}
-    </if>
-  </where>
-</select>
+    &lt;/if&gt;
+  &lt;/where&gt;
+&lt;/select&gt;
 ```
 
 执行结果：
@@ -3615,25 +3635,25 @@ List<Car> cars = mapper.selectByMultiConditionWithWhere("丰田", 20.0, "燃油�
 它可以自动去掉前面多余的and，那可以自动去掉后面多余的and吗？
 
 ```xml
-<select id="selectByMultiConditionWithWhere" resultType="car">
+&lt;select id="selectByMultiConditionWithWhere" resultType="car"&gt;
   select * from t_car
-  <where>
-    <if test="brand != null and brand != ''">
+  &lt;where&gt;
+    &lt;if test="brand != null and brand != ''"&gt;
       brand like #{brand}"%" and
-    </if>
-    <if test="guidePrice != null and guidePrice != ''">
+    &lt;/if&gt;
+    &lt;if test="guidePrice != null and guidePrice != ''"&gt;
       guide_price >= #{guidePrice} and
-    </if>
-    <if test="carType != null and carType != ''">
+    &lt;/if&gt;
+    &lt;if test="carType != null and carType != ''"&gt;
       car_type = #{carType}
-    </if>
-  </where>
-</select>
+    &lt;/if&gt;
+  &lt;/where&gt;
+&lt;/select&gt;
 ```
 
 ```xml
 // 让最后一个条件为空
-List<Car> cars = mapper.selectByMultiConditionWithWhere("丰田", 20.0, "");
+List&lt;Car&gt; cars = mapper.selectByMultiConditionWithWhere("丰田", 20.0, "");
 ```
 
 运行结果：
@@ -3658,31 +3678,31 @@ trim标签的属性：
 * @param carType
 * @return
 */
-List<Car> selectByMultiConditionWithTrim(@Param("brand") String brand, @Param("guidePrice") Double guidePrice, @Param("carType") String carType);
+List&lt;Car&gt; selectByMultiConditionWithTrim(@Param("brand") String brand, @Param("guidePrice") Double guidePrice, @Param("carType") String carType);
 ```
 
 ```xml
-<select id="selectByMultiConditionWithTrim" resultType="car">
+&lt;select id="selectByMultiConditionWithTrim" resultType="car"&gt;
   select * from t_car
-  <trim prefix="where" suffixOverrides="and|or">
-    <if test="brand != null and brand != ''">
+  &lt;trim prefix="where" suffixOverrides="and|or"&gt;
+    &lt;if test="brand != null and brand != ''"&gt;
       brand like #{brand}"%" and
-    </if>
-    <if test="guidePrice != null and guidePrice != ''">
+    &lt;/if&gt;
+    &lt;if test="guidePrice != null and guidePrice != ''"&gt;
       guide_price >= #{guidePrice} and
-    </if>
-    <if test="carType != null and carType != ''">
+    &lt;/if&gt;
+    &lt;if test="carType != null and carType != ''"&gt;
       car_type = #{carType}
-    </if>
-  </trim>
-</select>
+    &lt;/if&gt;
+  &lt;/trim&gt;
+&lt;/select&gt;
 ```
 
 ```java
 @Test
 public void testSelectByMultiConditionWithTrim(){
     CarMapper mapper = SqlSessionUtil.openSession().getMapper(CarMapper.class);
-    List<Car> cars = mapper.selectByMultiConditionWithTrim("丰田", 20.0, "");
+    List&lt;Car&gt; cars = mapper.selectByMultiConditionWithTrim("丰田", 20.0, "");
     System.out.println(cars);
 }
 ```
@@ -3692,7 +3712,7 @@ public void testSelectByMultiConditionWithTrim(){
 如果所有条件为空，where会被加上吗？
 
 ```java
-List<Car> cars = mapper.selectByMultiConditionWithTrim("", null, "");
+List&lt;Car&gt; cars = mapper.selectByMultiConditionWithTrim("", null, "");
 ```
 
 执行结果：
@@ -3714,17 +3734,17 @@ int updateWithSet(Car car);
 ```
 
 ```xml
-<update id="updateWithSet">
+&lt;update id="updateWithSet"&gt;
   update t_car
-  <set>
-    <if test="carNum != null and carNum != ''">car_num = #{carNum},</if>
-    <if test="brand != null and brand != ''">brand = #{brand},</if>
-    <if test="guidePrice != null and guidePrice != ''">guide_price = #{guidePrice},</if>
-    <if test="produceTime != null and produceTime != ''">produce_time = #{produceTime},</if>
-    <if test="carType != null and carType != ''">car_type = #{carType},</if>
-  </set>
+  &lt;set&gt;
+    &lt;if test="carNum != null and carNum != ''"&gt;car_num = #{carNum},&lt;/if&gt;
+    &lt;if test="brand != null and brand != ''"&gt;brand = #{brand},&lt;/if&gt;
+    &lt;if test="guidePrice != null and guidePrice != ''"&gt;guide_price = #{guidePrice},&lt;/if&gt;
+    &lt;if test="produceTime != null and produceTime != ''"&gt;produce_time = #{produceTime},&lt;/if&gt;
+    &lt;if test="carType != null and carType != ''"&gt;car_type = #{carType},&lt;/if&gt;
+  &lt;/set&gt;
   where id = #{id}
-</update>
+&lt;/update&gt;
 ```
 
 ```java
@@ -3746,12 +3766,12 @@ public void testUpdateWithSet(){
 这三个标签是在一起使用的：
 
 ```xml
-<choose>
-  <when></when>
-  <when></when>
-  <when></when>
-  <otherwise></otherwise>
-</choose>
+&lt;choose&gt;
+  &lt;when&gt;&lt;/when&gt;
+  &lt;when&gt;&lt;/when&gt;
+  &lt;when&gt;&lt;/when&gt;
+  &lt;otherwise&gt;&lt;/otherwise&gt;
+&lt;/choose&gt;
 ```
 
 等同于：
@@ -3782,36 +3802,36 @@ if(){
 * @param produceTime
 * @return
 */
-List<Car> selectWithChoose(@Param("brand") String brand, @Param("guidePrice") Double guidePrice, @Param("produceTime") String produceTime);
+List&lt;Car&gt; selectWithChoose(@Param("brand") String brand, @Param("guidePrice") Double guidePrice, @Param("produceTime") String produceTime);
 ```
 
 ```xml
-<select id="selectWithChoose" resultType="car">
+&lt;select id="selectWithChoose" resultType="car"&gt;
   select * from t_car
-  <where>
-    <choose>
-      <when test="brand != null and brand != ''">
+  &lt;where&gt;
+    &lt;choose&gt;
+      &lt;when test="brand != null and brand != ''"&gt;
         brand like #{brand}"%"
-      </when>
-      <when test="guidePrice != null and guidePrice != ''">
+      &lt;/when&gt;
+      &lt;when test="guidePrice != null and guidePrice != ''"&gt;
         guide_price >= #{guidePrice}
-      </when>
-      <otherwise>
+      &lt;/when&gt;
+      &lt;otherwise&gt;
         produce_time >= #{produceTime}
-      </otherwise>
-    </choose>
-  </where>
-</select>
+      &lt;/otherwise&gt;
+    &lt;/choose&gt;
+  &lt;/where&gt;
+&lt;/select&gt;
 ```
 
 ```java
 @Test
 public void testSelectWithChoose(){
     CarMapper mapper = SqlSessionUtil.openSession().getMapper(CarMapper.class);
-    //List<Car> cars = mapper.selectWithChoose("丰田霸道", 20.0, "2000-10-10");
-    //List<Car> cars = mapper.selectWithChoose("", 20.0, "2000-10-10");
-    //List<Car> cars = mapper.selectWithChoose("", null, "2000-10-10");
-    List<Car> cars = mapper.selectWithChoose("", null, "");
+    //List&lt;Car&gt; cars = mapper.selectWithChoose("丰田霸道", 20.0, "2000-10-10");
+    //List&lt;Car&gt; cars = mapper.selectWithChoose("", 20.0, "2000-10-10");
+    //List&lt;Car&gt; cars = mapper.selectWithChoose("", null, "2000-10-10");
+    List&lt;Car&gt; cars = mapper.selectWithChoose("", null, "");
     System.out.println(cars);
 }
 ```
@@ -3846,19 +3866,19 @@ int deleteBatchByForeach(@Param("ids") Long[] ids);
 ```
 
 ```xml
-<!--
+&lt;!--
 collection：集合或数组【如果使用了@Param注解，则写ids，如果没有使用@Param注解，当参数是数组时固定写array，是List集合时固定写list】
 item：集合或数组中的元素
 separator：分隔符
 open：foreach标签中所有内容的开始
 close：foreach标签中所有内容的结束
--->
-<delete id="deleteBatchByForeach">
+--&gt;
+&lt;delete id="deleteBatchByForeach"&gt;
   delete from t_car where id in
-  <foreach collection="ids" item="id" separator="," open="(" close=")">
+  &lt;foreach collection="ids" item="id" separator="," open="(" close=")"&gt;
     #{id}
-  </foreach>
-</delete>
+  &lt;/foreach&gt;
+&lt;/delete&gt;
 ```
 
 ```java
@@ -3887,12 +3907,12 @@ int deleteBatchByForeach2(@Param("ids") Long[] ids);
 ```
 
 ```xml
-<delete id="deleteBatchByForeach2">
+&lt;delete id="deleteBatchByForeach2"&gt;
   delete from t_car where
-  <foreach collection="ids" item="id" separator="or">
+  &lt;foreach collection="ids" item="id" separator="or"&gt;
     id = #{id}
-  </foreach>
-</delete>
+  &lt;/foreach&gt;
+&lt;/delete&gt;
 ```
 
 ```java
@@ -3916,16 +3936,16 @@ public void testDeleteBatchByForeach2(){
 * @param cars
 * @return
 */
-int insertBatchByForeach(@Param("cars") List<Car> cars);
+int insertBatchByForeach(@Param("cars") List&lt;Car&gt; cars);
 ```
 
 ```xml
-<insert id="insertBatchByForeach">
+&lt;insert id="insertBatchByForeach"&gt;
   insert into t_car values 
-  <foreach collection="cars" item="car" separator=",">
+  &lt;foreach collection="cars" item="car" separator=","&gt;
     (null,#{car.carNum},#{car.brand},#{car.guidePrice},#{car.produceTime},#{car.carType})
-  </foreach>
-</insert>
+  &lt;/foreach&gt;
+&lt;/insert&gt;
 ```
 
 ```java
@@ -3935,7 +3955,7 @@ public void testInsertBatchByForeach(){
     Car car1 = new Car(null, "2001", "兰博基尼", 100.0, "1998-10-11", "燃油车");
     Car car2 = new Car(null, "2001", "兰博基尼", 100.0, "1998-10-11", "燃油车");
     Car car3 = new Car(null, "2001", "兰博基尼", 100.0, "1998-10-11", "燃油车");
-    List<Car> cars = Arrays.asList(car1, car2, car3);
+    List&lt;Car&gt; cars = Arrays.asList(car1, car2, car3);
     int count = mapper.insertBatchByForeach(cars);
     System.out.println("插入了几条记录" + count);
     SqlSessionUtil.openSession().commit();
@@ -3954,22 +3974,24 @@ include标签用来将声明的sql片段包含到某个sql语句当中
 作用：代码复用。易维护。
 
 ```xml
-<sql id="carCols">id,car_num carNum,brand,guide_price guidePrice,produce_time produceTime,car_type carType</sql>
+&lt;sql id="carCols"&gt;id,car_num carNum,brand,guide_price guidePrice,produce_time produceTime,car_type carType&lt;/sql&gt;
 
-<select id="selectAllRetMap" resultType="map">
-  select <include refid="carCols"/> from t_car
-</select>
+&lt;select id="selectAllRetMap" resultType="map"&gt;
+  select &lt;include refid="carCols"/&gt; from t_car
+&lt;/select&gt;
 
-<select id="selectAllRetListMap" resultType="map">
-  select <include refid="carCols"/> carType from t_car
-</select>
+&lt;select id="selectAllRetListMap" resultType="map"&gt;
+  select &lt;include refid="carCols"/&gt; carType from t_car
+&lt;/select&gt;
 
-<select id="selectByIdRetMap" resultType="map">
-  select <include refid="carCols"/> from t_car where id = #{id}
-</select>
+&lt;select id="selectByIdRetMap" resultType="map"&gt;
+  select &lt;include refid="carCols"/&gt; from t_car where id = #{id}
+&lt;/select&gt;
 ```
 
 # MyBatis的高级映射及延迟加载
+![](/images/95f67f0f8154959b.jpeg)
+
 模块名：mybatis-009-advanced-mapping
 
 
@@ -4012,7 +4034,7 @@ package com.jkweilai.mybatis.pojo;
 
 /**
  * 学生类
- * @author example
+ * @author 老杜
  */
 public class Student {
     private Integer sid;
@@ -4027,7 +4049,7 @@ package com.jkweilai.mybatis.pojo;
 
 /**
  * 班级类
- * @author example
+ * @author 老杜
  */
 public class Clazz {
     private Integer cid;
@@ -4056,7 +4078,7 @@ package com.jkweilai.mybatis.pojo;
 
 /**
  * 学生类
- * @author example
+ * @author 老杜
  */
 public class Student {
     private Integer sid;
@@ -4108,25 +4130,25 @@ public class Student {
 ```
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.jkweilai.mybatis.mapper.StudentMapper">
+&lt;mapper namespace="com.jkweilai.mybatis.mapper.StudentMapper"&gt;
 
-    <resultMap id="studentResultMap" type="Student">
-        <id property="sid" column="sid"/>
-        <result property="sname" column="sname"/>
-        <result property="clazz.cid" column="cid"/>
-        <result property="clazz.cname" column="cname"/>
-    </resultMap>
+    &lt;resultMap id="studentResultMap" type="Student"&gt;
+        &lt;id property="sid" column="sid"/&gt;
+        &lt;result property="sname" column="sname"/&gt;
+        &lt;result property="clazz.cid" column="cid"/&gt;
+        &lt;result property="clazz.cname" column="cname"/&gt;
+    &lt;/resultMap&gt;
 
-    <select id="selectBySid" resultMap="studentResultMap">
+    &lt;select id="selectBySid" resultMap="studentResultMap"&gt;
         select s.*, c.* from t_student s join t_clazz c on s.cid = c.cid where sid = #{sid}
-    </select>
+    &lt;/select&gt;
 
-</mapper>
+&lt;/mapper&gt;
 ```
 
 ```java
@@ -4156,14 +4178,14 @@ public class StudentMapperTest {
 其他位置都不需要修改，只需要修改resultMap中的配置：association即可。
 
 ```xml
-<resultMap id="studentResultMap" type="Student">
-  <id property="sid" column="sid"/>
-  <result property="sname" column="sname"/>
-  <association property="clazz" javaType="Clazz">
-    <id property="cid" column="cid"/>
-    <result property="cname" column="cname"/>
-  </association>
-</resultMap>
+&lt;resultMap id="studentResultMap" type="Student"&gt;
+  &lt;id property="sid" column="sid"/&gt;
+  &lt;result property="sname" column="sname"/&gt;
+  &lt;association property="clazz" javaType="Clazz"&gt;
+    &lt;id property="cid" column="cid"/&gt;
+    &lt;result property="cname" column="cname"/&gt;
+  &lt;/association&gt;
+&lt;/resultMap&gt;
 ```
 
 association翻译为：关联。
@@ -4176,17 +4198,17 @@ association翻译为：关联。
 第一处：association中select位置填写sqlId。sqlId=namespace+id。其中column属性作为这条子sql语句的条件。
 
 ```xml
-<resultMap id="studentResultMap" type="Student">
-  <id property="sid" column="sid"/>
-  <result property="sname" column="sname"/>
-  <association property="clazz"
+&lt;resultMap id="studentResultMap" type="Student"&gt;
+  &lt;id property="sid" column="sid"/&gt;
+  &lt;result property="sname" column="sname"/&gt;
+  &lt;association property="clazz"
                select="com.jkweilai.mybatis.mapper.ClazzMapper.selectByCid"
                column="cid"/>
-</resultMap>
+&lt;/resultMap&gt;
 
-<select id="selectBySid" resultMap="studentResultMap">
+&lt;select id="selectBySid" resultMap="studentResultMap"&gt;
   select s.* from t_student s where sid = #{sid}
-</select>
+&lt;/select&gt;
 ```
 
 第二处：在ClazzMapper接口中添加方法
@@ -4198,7 +4220,7 @@ import com.jkweilai.mybatis.pojo.Clazz;
 
 /**
  * Clazz映射器接口
- * @author example
+ * @author 老杜
  */
 public interface ClazzMapper {
 
@@ -4215,16 +4237,16 @@ public interface ClazzMapper {
 第三处：在ClazzMapper.xml文件中进行配置
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.jkweilai.mybatis.mapper.ClazzMapper">
-    <select id="selectByCid" resultType="Clazz">
+&lt;mapper namespace="com.jkweilai.mybatis.mapper.ClazzMapper"&gt;
+    &lt;select id="selectByCid" resultType="Clazz"&gt;
         select * from t_clazz where cid = #{cid}
-    </select>
-</mapper>
+    &lt;/select&gt;
+&lt;/mapper&gt;
 ```
 
 执行结果，可以很明显看到先后有两条sql语句执行：
@@ -4242,14 +4264,14 @@ public interface ClazzMapper {
 修改StudentMapper.xml文件：
 
 ```xml
-<resultMap id="studentResultMap" type="Student">
-  <id property="sid" column="sid"/>
-  <result property="sname" column="sname"/>
-  <association property="clazz"
+&lt;resultMap id="studentResultMap" type="Student"&gt;
+  &lt;id property="sid" column="sid"/&gt;
+  &lt;result property="sname" column="sname"/&gt;
+  &lt;association property="clazz"
                select="com.jkweilai.mybatis.mapper.ClazzMapper.selectByCid"
                column="cid"
                fetchType="lazy"/>
-</resultMap>
+&lt;/resultMap&gt;
 ```
 
 我们现在只查询学生名字，修改测试程序：
@@ -4298,9 +4320,9 @@ public class StudentMapperTest {
 ![](/images/9e6b1d13798f1910.png)
 
 ```xml
-<settings>
-  <setting name="lazyLoadingEnabled" value="true"/>
-</settings>
+&lt;settings&gt;
+  &lt;setting name="lazyLoadingEnabled" value="true"/&gt;
+&lt;/settings&gt;
 ```
 
 **把fetchType="lazy"去掉。**
@@ -4331,14 +4353,14 @@ public class StudentMapperTest {
 开启全局延迟加载之后，所有的sql都会支持延迟加载，如果某个sql你不希望它支持延迟加载怎么办呢？将fetchType设置为eager：
 
 ```xml
-<resultMap id="studentResultMap" type="Student">
-  <id property="sid" column="sid"/>
-  <result property="sname" column="sname"/>
-  <association property="clazz"
+&lt;resultMap id="studentResultMap" type="Student"&gt;
+  &lt;id property="sid" column="sid"/&gt;
+  &lt;result property="sname" column="sname"/&gt;
+  &lt;association property="clazz"
                select="com.jkweilai.mybatis.mapper.ClazzMapper.selectByCid"
                column="cid"
                fetchType="eager"/>
-</resultMap>
+&lt;/resultMap&gt;
 ```
 
 ![](/images/3ae598d83847e210.png)
@@ -4356,7 +4378,7 @@ public class StudentMapperTest {
 public class Clazz {
     private Integer cid;
     private String cname;
-    private List<Student> stus;
+    private List&lt;Student&gt; stus;
     // set get方法
     // 构造方法
     // toString方法
@@ -4376,7 +4398,7 @@ import com.jkweilai.mybatis.pojo.Clazz;
 
 /**
  * Clazz映射器接口
- * @author example
+ * @author 老杜
  */
 public interface ClazzMapper {
 
@@ -4398,18 +4420,18 @@ public interface ClazzMapper {
 ```
 
 ```xml
-<resultMap id="clazzResultMap" type="Clazz">
-  <id property="cid" column="cid"/>
-  <result property="cname" column="cname"/>
-  <collection property="stus" ofType="Student">
-    <id property="sid" column="sid"/>
-    <result property="sname" column="sname"/>
-  </collection>
-</resultMap>
+&lt;resultMap id="clazzResultMap" type="Clazz"&gt;
+  &lt;id property="cid" column="cid"/&gt;
+  &lt;result property="cname" column="cname"/&gt;
+  &lt;collection property="stus" ofType="Student"&gt;
+    &lt;id property="sid" column="sid"/&gt;
+    &lt;result property="sname" column="sname"/&gt;
+  &lt;/collection&gt;
+&lt;/resultMap&gt;
 
-<select id="selectClazzAndStusByCid" resultMap="clazzResultMap">
+&lt;select id="selectClazzAndStusByCid" resultMap="clazzResultMap"&gt;
   select * from t_clazz c join t_student s on c.cid = s.cid where c.cid = #{cid}
-</select>
+&lt;/select&gt;
 ```
 
 注意是ofType，表示“集合中的类型”。
@@ -4441,19 +4463,19 @@ public class ClazzMapperTest {
 修改以下三个位置即可：
 
 ```xml
-<resultMap id="clazzResultMap" type="Clazz">
-  <id property="cid" column="cid"/>
-  <result property="cname" column="cname"/>
-  <!--主要看这里-->
-  <collection property="stus"
+&lt;resultMap id="clazzResultMap" type="Clazz"&gt;
+  &lt;id property="cid" column="cid"/&gt;
+  &lt;result property="cname" column="cname"/&gt;
+  &lt;!--主要看这里--&gt;
+  &lt;collection property="stus"
               select="com.jkweilai.mybatis.mapper.StudentMapper.selectByCid"
               column="cid"/>
-</resultMap>
+&lt;/resultMap&gt;
 
-<!--sql语句也变化了-->
-<select id="selectClazzAndStusByCid" resultMap="clazzResultMap">
+&lt;!--sql语句也变化了--&gt;
+&lt;select id="selectClazzAndStusByCid" resultMap="clazzResultMap"&gt;
   select * from t_clazz c where c.cid = #{cid}
-</select>
+&lt;/select&gt;
 ```
 
 ```java
@@ -4462,13 +4484,13 @@ public class ClazzMapperTest {
 * @param cid
 * @return
 */
-List<Student> selectByCid(Integer cid);
+List&lt;Student&gt; selectByCid(Integer cid);
 ```
 
 ```xml
-<select id="selectByCid" resultType="Student">
+&lt;select id="selectByCid" resultType="Student"&gt;
   select * from t_student where cid = #{cid}
-</select>
+&lt;/select&gt;
 ```
 
 执行结果：
@@ -4482,6 +4504,8 @@ List<Student> selectByCid(Integer cid);
 + 第二种：修改全局的配置setting，**lazyLoadingEnabled=true，**如果开启全局延迟加载，想让某个sql不使用延迟加载：fetchType="eager"
 
 # MyBatis的缓存
+![](/images/95f67f0f8154959b.jpeg)
+
 缓存：cache
 
 缓存的作用：通过减少IO的方式，来提高程序的执行效率。
@@ -4521,18 +4545,18 @@ public interface CarMapper {
 ```
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.jkweilai.mybatis.mapper.CarMapper">
+&lt;mapper namespace="com.jkweilai.mybatis.mapper.CarMapper"&gt;
 
-  <select id="selectById" resultType="Car">
+  &lt;select id="selectById" resultType="Car"&gt;
     select * from t_car where id = #{id}
-  </select>
+  &lt;/select&gt;
 
-</mapper>
+&lt;/mapper&gt;
 ```
 
 ```java
@@ -4607,9 +4631,9 @@ void insertAccount();
 ```
 
 ```xml
-<insert id="insertAccount">
+&lt;insert id="insertAccount"&gt;
   insert into t_act values(3, 'act003', 10000)
-</insert>
+&lt;/insert&gt;
 ```
 
 ![](/images/accae7af12fe3d8b.png)
@@ -4635,7 +4659,7 @@ MyBatis 自带的二级缓存我们实际开发中用不上。以前没有缓存
 测试二级缓存：
 
 ```xml
-<cache/>
+&lt;cache/&gt;
 ```
 
 ```java
@@ -4688,6 +4712,8 @@ public void testSelectById2() throws Exception{
     1. 设置二级缓存中最多可存储的java对象数量。默认值1024。
 
 # MyBatis的逆向工程
+![](/images/95f67f0f8154959b.jpeg)
+
 所谓的逆向工程是：根据数据库表逆向生成Java的pojo类，SqlMapper.xml文件，以及Mapper接口类等。
 
 要完成这个工作，需要借助别人写好的逆向工程插件。
@@ -4709,32 +4735,32 @@ public void testSelectById2() throws Exception{
 
 ### 第二步：在pom中添加逆向工程插件
 ```xml
-<!--定制构建过程-->
-<build>
-  <!--可配置多个插件-->
+&lt;!--定制构建过程--&gt;
+&lt;build&gt;
+  &lt;!--可配置多个插件--&gt;
   
-    <!--其中的一个插件：mybatis逆向工程插件-->
+    &lt;!--其中的一个插件：mybatis逆向工程插件--&gt;
     
-      <!--插件的GAV坐标-->
-      <groupId>org.mybatis.generator</groupId>
-      <artifactId>mybatis-generator-maven-plugin</artifactId>
-      <version>1.4.1</version>
-      <!--允许覆盖-->
-      <configuration>
-        <overwrite>true</overwrite>
-      </configuration>
-      <!--插件的依赖-->
-      <dependencies>
-        <!--mysql驱动依赖-->
-        <dependency>
-          <groupId>mysql</groupId>
-          <artifactId>mysql-connector-java</artifactId>
-          <version>8.0.30</version>
-        </dependency>
-      </dependencies>
+      &lt;!--插件的GAV坐标--&gt;
+      &lt;groupId&gt;org.mybatis.generator&lt;/groupId&gt;
+      &lt;artifactId&gt;mybatis-generator-maven-plugin&lt;/artifactId&gt;
+      &lt;version&gt;1.4.1&lt;/version&gt;
+      &lt;!--允许覆盖--&gt;
+      &lt;configuration&gt;
+        &lt;overwrite&gt;true&lt;/overwrite&gt;
+      &lt;/configuration&gt;
+      &lt;!--插件的依赖--&gt;
+      &lt;dependencies&gt;
+        &lt;!--mysql驱动依赖--&gt;
+        &lt;dependency&gt;
+          &lt;groupId&gt;mysql&lt;/groupId&gt;
+          &lt;artifactId&gt;mysql-connector-java&lt;/artifactId&gt;
+          &lt;version&gt;8.0.30&lt;/version&gt;
+        &lt;/dependency&gt;
+      &lt;/dependencies&gt;
     
   
-</build>
+&lt;/build&gt;
 ```
 
 ### 第三步：配置generatorConfig.xml
@@ -4743,62 +4769,62 @@ public void testSelectById2() throws Exception{
 该文件必须放在类的根路径下。
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE generatorConfiguration
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE generatorConfiguration
         PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
         "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
 
-<generatorConfiguration>
-    <!--
+&lt;generatorConfiguration&gt;
+    &lt;!--
         targetRuntime有两个值：
             MyBatis3Simple：生成的是基础版，只有基本的增删改查。
             MyBatis3：生成的是增强版，除了基本的增删改查之外还有复杂的增删改查。
-    -->
-    <context id="DB2Tables" targetRuntime="MyBatis3">
-        <!--防止生成重复代码-->
+    --&gt;
+    &lt;context id="DB2Tables" targetRuntime="MyBatis3"&gt;
+        &lt;!--防止生成重复代码--&gt;
         
       
-        <commentGenerator>
-            <!--是否去掉生成日期-->
+        &lt;commentGenerator&gt;
+            &lt;!--是否去掉生成日期--&gt;
             
-            <!--是否去除注释-->
+            &lt;!--是否去除注释--&gt;
             
-        </commentGenerator>
+        &lt;/commentGenerator&gt;
 
-        <!--连接数据库信息-->
-        <jdbcConnection driverClass="com.mysql.cj.jdbc.Driver"
+        &lt;!--连接数据库信息--&gt;
+        &lt;jdbcConnection driverClass="com.mysql.cj.jdbc.Driver"
                         connectionURL="jdbc:mysql://localhost:3306/mybatis"
                         userId="root"
                         password="123456">
-        </jdbcConnection>
+        &lt;/jdbcConnection&gt;
 
-        <!-- 生成entity包名和位置 -->
-        <javaModelGenerator targetPackage="com.jkweilai.mybatis.entity" targetProject="src/main/java">
-            <!--是否开启子包-->
+        &lt;!-- 生成entity包名和位置 --&gt;
+        &lt;javaModelGenerator targetPackage="com.jkweilai.mybatis.entity" targetProject="src/main/java"&gt;
+            &lt;!--是否开启子包--&gt;
             
-            <!--是否去除字段名的前后空白-->
+            &lt;!--是否去除字段名的前后空白--&gt;
             
-        </javaModelGenerator>
+        &lt;/javaModelGenerator&gt;
 
-        <!-- 生成SQL映射文件的包名和位置 -->
-        <sqlMapGenerator targetPackage="com.jkweilai.mybatis.mapper" targetProject="src/main/resources">
-            <!--是否开启子包-->
+        &lt;!-- 生成SQL映射文件的包名和位置 --&gt;
+        &lt;sqlMapGenerator targetPackage="com.jkweilai.mybatis.mapper" targetProject="src/main/resources"&gt;
+            &lt;!--是否开启子包--&gt;
             
-        </sqlMapGenerator>
+        &lt;/sqlMapGenerator&gt;
 
-        <!-- 生成Mapper接口的包名和位置 -->
-        <javaClientGenerator
+        &lt;!-- 生成Mapper接口的包名和位置 --&gt;
+        &lt;javaClientGenerator
                 type="xmlMapper"
                 targetPackage="com.jkweilai.mybatis.mapper"
                 targetProject="src/main/java">
             
-        </javaClientGenerator>
+        &lt;/javaClientGenerator&gt;
 
-        <!-- 表名和对应的实体类名-->
-        <table tableName="t_car" domainObjectName="Car"/>
+        &lt;!-- 表名和对应的实体类名--&gt;
+        &lt;table tableName="t_car" domainObjectName="Car"/&gt;
 
-    </context>
-</generatorConfiguration>
+    &lt;/context&gt;
+&lt;/generatorConfiguration&gt;
 ```
 
 ### 第四步：运行插件
@@ -4865,7 +4891,7 @@ public class GeneratorTest {
         Car car = mapper.selectByPrimaryKey(89L);
         System.out.println(car);
         // 查所有
-        List<Car> cars = mapper.selectByExample(null);
+        List&lt;Car&gt; cars = mapper.selectByExample(null);
         cars.forEach(c -> System.out.println(c));
         // 多条件查询
         // QBC 风格：Query By Criteria 一种查询方式，比较面向对象，看不到sql语句。
@@ -4886,6 +4912,8 @@ public class GeneratorTest {
 ```
 
 # MyBatis使用PageHelper
+![](/images/95f67f0f8154959b.jpeg)
+
 ## limit分页
 mysql的limit后面两个数字：
 
@@ -4927,22 +4955,22 @@ public interface CarMapper {
     * @param pageSize 每页显示记录条数
     * @return
     */
-    List<Car> selectAllByPage(@Param("startIndex") Integer startIndex, @Param("pageSize") Integer pageSize);
+    List&lt;Car&gt; selectAllByPage(@Param("startIndex") Integer startIndex, @Param("pageSize") Integer pageSize);
 }
 ```
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.jkweilai.mybatis.mapper.CarMapper">
+&lt;mapper namespace="com.jkweilai.mybatis.mapper.CarMapper"&gt;
 
-    <select id="selectAllByPage" resultType="Car">
+    &lt;select id="selectAllByPage" resultType="Car"&gt;
         select * from t_car limit #{startIndex},#{pageSize}
-    </select>
-</mapper>
+    &lt;/select&gt;
+&lt;/mapper&gt;
 ```
 
 ```java
@@ -4972,7 +5000,7 @@ public class PageTest {
         // 起始下标
         Integer startIndex = (pageNum - 1) * pageSize;
 
-        List<Car> cars = mapper.selectAllByPage(startIndex, pageSize);
+        List&lt;Car&gt; cars = mapper.selectAllByPage(startIndex, pageSize);
         cars.forEach(car -> System.out.println(car));
 
         sqlSession.commit();
@@ -4993,11 +5021,11 @@ public class PageTest {
 
 ### 第一步：引入依赖
 ```xml
-<dependency>
-  <groupId>com.github.pagehelper</groupId>
-  <artifactId>pagehelper</artifactId>
-  <version>5.3.1</version>
-</dependency>
+&lt;dependency&gt;
+  &lt;groupId&gt;com.github.pagehelper&lt;/groupId&gt;
+  &lt;artifactId&gt;pagehelper&lt;/artifactId&gt;
+  &lt;version&gt;5.3.1&lt;/version&gt;
+&lt;/dependency&gt;
 ```
 
 ### 第二步：在mybatis-config.xml文件中配置插件
@@ -5011,13 +5039,13 @@ typeAliases标签下面进行配置：
 
 ### 第三步：编写Java代码
 ```java
-List<Car> selectAll();
+List&lt;Car&gt; selectAll();
 ```
 
 ```xml
-<select id="selectAll" resultType="Car">
+&lt;select id="selectAll" resultType="Car"&gt;
   select * from t_car
-</select>
+&lt;/select&gt;
 ```
 
 关键点：
@@ -5038,10 +5066,10 @@ public void testPageHelper() throws Exception{
     PageHelper.startPage(2, 2);
 
     // 执行查询语句
-    List<Car> cars = mapper.selectAll();
+    List&lt;Car&gt; cars = mapper.selectAll();
 
     // 获取分页信息对象
-    PageInfo<Car> pageInfo = new PageInfo<>(cars, 5);
+    PageInfo&lt;Car&gt; pageInfo = new PageInfo<>(cars, 5);
 
     System.out.println(pageInfo);
 }
@@ -5065,6 +5093,8 @@ PageInfo{
 ```
 
 # MyBatis的注解式开发
+![](/images/95f67f0f8154959b.jpeg)
+
 mybatis中也提供了注解式开发方式，采用注解可以减少Sql映射文件的配置。
 
 当然，使用注解式开发的话，sql语句是写在java程序中的，这种方式也会给sql语句的维护带来成本。

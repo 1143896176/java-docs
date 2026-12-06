@@ -2,6 +2,8 @@
 title: "CSS3"
 ---
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # CSS的简介
 ## 什么是CSS
 CSS（层叠样式表，Cascading Style Sheets）是一种用于控制网页外观和布局的标记语言，专门为HTML（或XML等结构化文档）设计。它的核心作用是将网页的内容（HTML）与样式（如颜色、字体、间距等）分离，让开发者更高效地管理网页的视觉效果。
@@ -36,6 +38,8 @@ CSS是前端开发的三大基石之一（HTML+CSS+JavaScript），负责将枯�
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # CSS基础语法
 关于 CSS 的学习，可以参考官方文档：[**MDN Web Docs**](https://developer.mozilla.org/zh-CN/)
 
@@ -57,7 +61,7 @@ CSS是前端开发的三大基石之一（HTML+CSS+JavaScript），负责将枯�
 
 ### 内部样式
 ```css
-<style>
+&lt;style&gt;
     body {
         /*设置背景颜色*/
         background-color: yellow;
@@ -69,7 +73,7 @@ CSS是前端开发的三大基石之一（HTML+CSS+JavaScript），负责将枯�
         /*设置字体大小*/
         font-size: 30px;
     }
-</style>
+&lt;/style&gt;
 ```
 
 注意：CSS中的注释写法
@@ -96,12 +100,12 @@ h1 {
 第二步：在需要引入css文件的html文档中使用`<link>`引入
 
 ```html
-<head>
-    <meta charset="UTF-8">
-    <title>CSS层叠样式表</title>
-    <!--引入外部的层叠样式表，href指向的是需要加载样式表的.css文件-->
-    <link rel="stylesheet" href="css/index.css">
-</head>
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;CSS层叠样式表&lt;/title&gt;
+    &lt;!--引入外部的层叠样式表，href指向的是需要加载样式表的.css文件--&gt;
+    &lt;link rel="stylesheet" href="css/index.css"&gt;
+&lt;/head&gt;
 ```
 
 
@@ -124,6 +128,8 @@ _对比：内联CSS（写在HTML中）每次访问页面都需重新加载。_
 通过`<link>`引入外部CSS文件是**可维护性、性能、复用性**的最佳平衡方案，尤其适合中大型项目。只有极少数特殊情况（如关键首屏样式）才会考虑内联CSS。
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 样式的优先级
 
@@ -148,10 +154,10 @@ _对比：内联CSS（写在HTML中）每次访问页面都需重新加载。_
 对 em 的理解，可以参考下面代码：
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-<style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
   .parent {
     font-size: 20px;
     background-color: rgb(4, 94, 94);
@@ -163,9 +169,9 @@ _对比：内联CSS（写在HTML中）每次访问页面都需重新加载。_
     width: 10em;
   }
   
-</style>
-</head>
-<body>
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
 
 
   父节点
@@ -174,8 +180,8 @@ _对比：内联CSS（写在HTML中）每次访问页面都需重新加载。_
   
 
 
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ## 颜色单位
@@ -185,6 +191,8 @@ _对比：内联CSS（写在HTML中）每次访问页面都需重新加载。_
 2. 十六进制颜色是这样规定的：#RRGGBB，其中的 RR（红色）、GG（绿色）、BB（蓝色）十六进制整数规定了颜色的成分。所有值必须介于00 到 FF（255的十六进制是 FF） 之间。另外十六进制方式是可以简写的，可简写为：#RGB
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 相对路径与绝对路径
 在Web开发中，**路径（Path）** 用于定位外部资源（如图片、CSS文件、JavaScript文件等）。路径分为 **相对路径** 和 **绝对路径**，它们的核心区别在于 **参照点的不同**。以下是详细解释：
@@ -218,14 +226,14 @@ project/
 **在 **`index.html`** 中引用资源**
 
 ```html
-<!-- 引入同级css文件夹中的style.css -->
-<link rel="stylesheet" href="css/style.css">
+&lt;!-- 引入同级css文件夹中的style.css --&gt;
+&lt;link rel="stylesheet" href="css/style.css"&gt;
 
-<!-- 引入images文件夹下的logo.png -->
-<img src="images/logo.png">
+&lt;!-- 引入images文件夹下的logo.png --&gt;
+&lt;img src="images/logo.png"&gt;
 
-<!-- 引入images/bg/下的background.jpg -->
-<img src="images/bg/background.jpg">
+&lt;!-- 引入images/bg/下的background.jpg --&gt;
+&lt;img src="images/bg/background.jpg"&gt;
 ```
 
 **在 **`style.css`** 中引用图片**
@@ -248,9 +256,9 @@ body {
     - _示例_：  
 
 ```html
-<!-- 无论当前文件在哪，都从根目录开始找 -->
-<img src="/images/logo.png">
-<link rel="stylesheet" href="/css/style.css">
+&lt;!-- 无论当前文件在哪，都从根目录开始找 --&gt;
+&lt;img src="/images/logo.png"&gt;
+&lt;link rel="stylesheet" href="/css/style.css"&gt;
 ```
 
 2. **完整URL的绝对路径**  
@@ -258,15 +266,14 @@ body {
     - _示例_：  
 
 ```html
-<img src="https://example.com/images/logo.png">
-<link rel="stylesheet" href="https://cdn.example.com/style.css">
+&lt;img src="https://example.com/images/logo.png"&gt;
+&lt;link rel="stylesheet" href="https://cdn.example.com/style.css"&gt;
 ```
 
 #### 示例场景
 ```text
 project/（网站根目录）
   ├── index.html
-  └── assets/
        ├── css/
        │    └── style.css
        └── images/
@@ -274,12 +281,12 @@ project/（网站根目录）
 ```
 
 ```html
-<!-- 从根目录开始找 -->
-<img src="/assets/images/logo.png">
-<link rel="stylesheet" href="/assets/css/style.css">
+&lt;!-- 从根目录开始找 --&gt;
 ```
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # CSS选择器
 CSS选择器主要包括：
@@ -301,25 +308,25 @@ CSS选择器主要包括：
 
 ### 标签选择器
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>CSS选择器</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;CSS选择器&lt;/title&gt;
+    &lt;style&gt;
         p {
             color: blue;
             font-size: 18px;
             background-color: yellow;
         }
-    </style>
-</head>
-<body>
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
     我是第一个p标签
     我是第二个p标签
     我是第三个p标签
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 直接以`标签名`作为选择器，以上代码的含义是：页面中所有的`p`标签将全部使用该样式。
@@ -330,22 +337,22 @@ CSS选择器主要包括：
 第二步：选中该元素再添加样式 `.类名 { 属性: 值; }`
 
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>CSS层叠样式表</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;CSS层叠样式表&lt;/title&gt;
+    &lt;style&gt;
         .tag {
             color: blue;
         }
-    </style>
-</head>
-<body>
-    <h1 class="tag">我是标题</h1>
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1 class="tag"&gt;我是标题&lt;/h1&gt;
     我是一个div
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 可以看到类选择器可以将样式应用在不同的标签上。
@@ -356,12 +363,12 @@ CSS选择器主要包括：
 第二步：选中该元素添加样式 `#id { 属性: 值; }`
 
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>CSS选择器</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;CSS选择器&lt;/title&gt;
+    &lt;style&gt;
         #title {
             color: blue;
         }
@@ -370,27 +377,29 @@ CSS选择器主要包括：
             text-align: center;
             color: red;
         }
-    </style>
-</head>
-<body>
-    <h1 id="title">我是标题</h1>
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1 id="title"&gt;我是标题&lt;/h1&gt;
     我是一个div
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 关系选择器
 ### 交集选择器
 CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空格）**，它用于选中**同时满足两个条件**的元素。
 
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>交集选择器</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;交集选择器&lt;/title&gt;
+    &lt;style&gt;
         /* 交集选择器：选择器之间没有空格 */
         div.vipInfo {
             width: 200px;
@@ -399,64 +408,66 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
             color: blue;
             font-weight: bold;
         }
-    </style>
-</head>
-<body>
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
     用户信息
     会员信息
     会员的描述信息..
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ### 并集选择器
 并集选择器是由**多个选择器通过逗号**`**,**`**连接在一起**的，这些选择器分别是：标签选择器、类选择器或id选择器等。
 
 ```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>并集选择器</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+    &lt;title&gt;并集选择器&lt;/title&gt;
+    &lt;style&gt;
       /* 并集选择器：多个选择器使用逗号隔开 */
       div.userInfo,p,#important {
         color: rgb(3, 125, 93);
         font-size: 20px;
         font-weight: bold;
       }
-    </style>
-  </head>
-  <body>
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
     用户信息
     会员信息
     会员的描述信息..
-    <h1 id="important">重要信息</h1>
-  </body>
-</html>
+    &lt;h1 id="important"&gt;重要信息&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
 
 ```
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ### 后代选择器
 后代选择器又称为包含选择器，选择所有被`E元素`包含的`F元素`，**中间用**`**空格**`**隔开**。
 
 ```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>后代选择器</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+    &lt;title&gt;后代选择器&lt;/title&gt;
+    &lt;style&gt;
       div span {
         color: red;
       }
-    </style>
-  </head>
-  <body>
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
     
       用户列表
       
@@ -466,8 +477,8 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
       
     
     订单列表
-  </body>
-</html>
+  &lt;/body&gt;
+&lt;/html&gt;
 
 ```
 
@@ -475,19 +486,19 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 选择所有作为`E元素`的直接`子元素F`，**对**`**孙子元素**`**不起作用，用**`**大于号**`**表示。**
 
 ```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>亲子选择器</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+    &lt;title&gt;亲子选择器&lt;/title&gt;
+    &lt;style&gt;
       div > span {
         color: red;
       }
-    </style>
-  </head>
-  <body>
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
     
       用户列表
       
@@ -497,8 +508,8 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
       
     
     订单列表
-  </body>
-</html>
+  &lt;/body&gt;
+&lt;/html&gt;
 
 ```
 
@@ -506,28 +517,28 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 请看下面这个效果就有点意思了：
 
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>css的亲子选择器</title>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;css的亲子选择器&lt;/title&gt;
+  &lt;style&gt;
     .tag > span{
       color: red;
       font-size: 30px;
       font-weight: bold;
     }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   
-    <span>spanA
+    &lt;span&gt;spanA
       spanA1
-    </span>
+    &lt;/span&gt;
     spanB
   
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 以上代码渲染之后：`spanA1`为什么也有样式？不是亲子选择器吗？不是应该只作用于 `spanA`元素吗？
@@ -597,32 +608,34 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 我们可以添加一个不能被继承的样式测试一下，比如 `border`就不支持继承，测试一下：
 
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>css的亲子选择器</title>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;css的亲子选择器&lt;/title&gt;
+  &lt;style&gt;
     .tag > span{
       color: red;
       font-size: 30px;
       font-weight: bold;
       border: 1px solid black;
     }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   
-    <span>spanA
+    &lt;span&gt;spanA
       spanA1
-    </span>
+    &lt;/span&gt;
     spanB
   
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 属性选择器
 通过html的属性来选择元素：
@@ -638,44 +651,44 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 选择具有attr属性的E元素，不用去管attr属性的值是什么。
 
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>CSS选择器</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;CSS选择器&lt;/title&gt;
+    &lt;style&gt;
         [class] {
             color: red;
         }
-    </style>
-</head>
-<body>
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
     我是一个div标签
     我是一个p标签
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ### E[attr="val"]
 选择具有attr属性且属性值等于val的E元素。
 
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>CSS选择器</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;CSS选择器&lt;/title&gt;
+    &lt;style&gt;
         [class="title"] {
             color: red;
         }
-    </style>
-</head>
-<body>
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
     我是一个div标签
     我是一个p标签
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ## 伪类选择器
@@ -684,13 +697,13 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 伪类选择器选择的**已经不是普通的元素，而是元素的状态**。这样就可以给元素的某个状态来设置样式了。例如：鼠标按下时这个元素的状态，鼠标悬停时这个元素的状态。
 
 ```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>伪类选择器</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+    &lt;title&gt;伪类选择器&lt;/title&gt;
+    &lt;style&gt;
       .testActive:active {
         font-weight: bold;
         color: red;
@@ -703,21 +716,23 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
         font-weight: bold;
         color: aqua;
       }
-    </style>
-  </head>
-  <body>
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
     鼠标按下时字体加粗，颜色变为红色
     鼠标悬停时字体变为斜体字，颜色变为绿色
     
       用户信息
       商品信息
     
-  </body>
-</html>
+  &lt;/body&gt;
+&lt;/html&gt;
 
 ```
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 通配符选择器
 在 CSS 中，**通配符选择器** 主要用于匹配具有特定模式的元素名称、属性或属性值。以下是常见的通配符及其用法：
@@ -740,7 +755,7 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 ```css
 * {
   /* 清除 body 元素的默认外边距 */
-  /* 浏览器通常给 <body> 设置约 8px 的默认 margin，这会导致页面内容不贴边 */
+  /* 浏览器通常给 &lt;body&gt; 设置约 8px 的默认 margin，这会导致页面内容不贴边 */
   margin: 0;
   /* 清除 body 元素的默认内边距，确保 body 内部元素从最边缘开始布局 */
   padding: 0;
@@ -777,23 +792,25 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ### 属性选择器中的通配符
 #### `[attr^="value"]`（匹配开头）
 + **作用**：选择属性值以 `"value"` **开头** 的元素。  
 + **示例**：
 
 ```css
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     a[href^="https"] {
       color: green;
       font-weight: bold;
     }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   [百度 (https - 绿色)](https://www.baidu.com)
 
   [Example (http - 默认颜色)](http://www.example.com)
@@ -801,8 +818,8 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
   [GitHub (https - 绿色)](https://github.com)
 
   [本地页面 (默认颜色)](/local-page.html)
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 #### `[attr$="value"]`（匹配结尾）
@@ -810,17 +827,17 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 + **示例**：
 
 ```css
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     a[href$=".pdf"] {
       color: red;
       font-weight: bold;
     }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   [PDF文档 (红色)](document.pdf)
 
   [在线PDF (红色)](https://example.com/file.pdf)
@@ -828,8 +845,8 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
   [图片文件 (默认颜色)](image.jpg)
 
   [Word文档 (默认颜色)](report.doc)
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 #### `[attr*="value"]`（匹配包含）
@@ -837,25 +854,25 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 + **示例**：
 
 ```css
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     div[class*="box"] {
       border: 2px solid blue;
       padding: 10px;
       margin: 5px;
     }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   class="box" (有边框)
   class="content-box" (有边框)
   class="box-container" (有边框)
   class="container" (无边框)
   class="sidebar" (无边框)
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 #### `[attr~="value"]`（匹配完整单词）
@@ -863,26 +880,26 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 + **示例**：
 
 ```css
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     /* 匹配 class="highlight" 或 class="text highlight" */
     p[class~="highlight"] {
       background: yellow;
       padding: 5px;
     }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   class="highlight" (黄色背景)
   class="text highlight" (黄色背景)
   class="highlight important" (黄色背景)
   class="text-highlight" (无背景)
   class="highlighted" (无背景)
   class="normal" (无背景)
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 #### `[attr|="value"]`（匹配前缀或独立值）
@@ -890,10 +907,10 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 + **示例**：
 
 ```css
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     /* 匹配 lang="en" 或 lang="en-US" */
     div[lang|="en"] {
       font-family: Arial;
@@ -901,9 +918,9 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
       padding: 10px;
       margin: 5px;
     }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   lang="en" (匹配)
   lang="en-US" (匹配)
   lang="en-GB" (匹配)
@@ -911,8 +928,8 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
   lang="english" (无效果)
   lang="fr" (无效果)
   lang="es-MX" (无效果)
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ### 伪类选择器中的通配符
@@ -922,35 +939,35 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 + **示例**：
 
 ```css
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     /* 匹配所有奇数位置的 li */
     li:nth-child(odd) {
       background: #f0f0f0;
       padding: 5px;
     }
-  </style>
-</head>
-<body>
-  <ul>
-    <li>第1项 - 奇数 (灰色背景)</li>
-    <li>第2项 - 偶数 (无背景)</li>
-    <li>第3项 - 奇数 (灰色背景)</li>
-    <li>第4项 - 偶数 (无背景)</li>
-    <li>第5项 - 奇数 (灰色背景)</li>
-    <li>第6项 - 偶数 (无背景)</li>
-  </ul>
-</body>
-</html>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;ul&gt;
+    &lt;li&gt;第1项 - 奇数 (灰色背景)&lt;/li&gt;
+    &lt;li&gt;第2项 - 偶数 (无背景)&lt;/li&gt;
+    &lt;li&gt;第3项 - 奇数 (灰色背景)&lt;/li&gt;
+    &lt;li&gt;第4项 - 偶数 (无背景)&lt;/li&gt;
+    &lt;li&gt;第5项 - 奇数 (灰色背景)&lt;/li&gt;
+    &lt;li&gt;第6项 - 偶数 (无背景)&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ```css
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     table {
       width: 100%;
       /* 合并表格边框 */
@@ -964,43 +981,43 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
     tr:nth-child(even) {
       background: #f0f0f0;
     }
-  </style>
-</head>
-<body>
-  <table>
-    <tr><td>第1行 - 奇数 (无背景)</td></tr>
-    <tr><td>第2行 - 偶数 (灰色背景)</td></tr>
-    <tr><td>第3行 - 奇数 (无背景)</td></tr>
-    <tr><td>第4行 - 偶数 (灰色背景)</td></tr>
-    <tr><td>第5行 - 奇数 (无背景)</td></tr>
-    <tr><td>第6行 - 偶数 (灰色背景)</td></tr>
-  </table>
-</body>
-</html>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;table&gt;
+    &lt;tr&gt;&lt;td&gt;第1行 - 奇数 (无背景)&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;第2行 - 偶数 (灰色背景)&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;第3行 - 奇数 (无背景)&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;第4行 - 偶数 (灰色背景)&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;第5行 - 奇数 (无背景)&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;第6行 - 偶数 (灰色背景)&lt;/td&gt;&lt;/tr&gt;
+  &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ```css
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     /* 给第2个li设置背景色 */
     li:nth-child(2) {
       background: #f0f0f0;
       padding: 5px;
     }
-  </style>
-</head>
-<body>
-  <ul>
-    <li>第1项 - 无背景</li>
-    <li>第2项 - 灰色背景（被选中）</li>
-    <li>第3项 - 无背景</li>
-    <li>第4项 - 无背景</li>
-    <li>第5项 - 无背景</li>
-  </ul>
-</body>
-</html>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;ul&gt;
+    &lt;li&gt;第1项 - 无背景&lt;/li&gt;
+    &lt;li&gt;第2项 - 灰色背景（被选中）&lt;/li&gt;
+    &lt;li&gt;第3项 - 无背景&lt;/li&gt;
+    &lt;li&gt;第4项 - 无背景&lt;/li&gt;
+    &lt;li&gt;第5项 - 无背景&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 **:nth-child(n) 选择父元素下第n个子元素（无视元素类型），而 ****:nth-of-type(n) ****选择父元素下同类型元素的第n个（仅匹配指定类型的元素）。**
@@ -1010,10 +1027,10 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 + **示例**：
 
 ```css
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     #tag div {
       padding: 10px;
       margin: 5px;
@@ -1024,9 +1041,9 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
       background: lightgreen;
       font-weight: bold;
     }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
 
   
     class="visible" (绿色背景)
@@ -1036,11 +1053,13 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
     class="hidden important" (无背景)
   
   
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 选择器优先级
 ### 单个选择器优先级比较
@@ -1062,23 +1081,23 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 + 如果复合选择器中的`class选择器`出现的次数相同，则比较`标签选择器`出现的次数，谁出现的次数多，则优先级更高，反之则优先级低。
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-<style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
   div.container { color: blue; }
   .container.box { color: green; }
   #main p.highlight { color: red; }
   .highlight { color: orange; }
   p { color: purple; }
-</style>
-</head>
-<body>
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   
     这段文字显示为红色
   
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 **记住口诀： ID > Class > 标签**，同级比较数量，就像打牌比大小！
@@ -1089,10 +1108,10 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 优先级相同时，则采用就近原则，选择最后出现的样式。
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-<style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
   /* 两个选择器优先级相同：(0,2,0) */
   .text.special {
     color: blue;
@@ -1101,26 +1120,28 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
   .special.text {
     color: red;  /* 这个生效，因为它在后面 */
   }
-</style>
-</head>
-<body>
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   这段文字显示为红色
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # CSS常用属性
 ## 边框样式
 ```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>边框样式</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+    &lt;title&gt;边框样式&lt;/title&gt;
+    &lt;style&gt;
       div {
         width: 300px;
         height: 300px;
@@ -1142,12 +1163,12 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
         /* 文本垂直居中 */
         line-height: 300px;
       }
-    </style>
-  </head>
-  <body>
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
     边框样式
-  </body>
-</html>
+  &lt;/body&gt;
+&lt;/html&gt;
 
 ```
 
@@ -1169,19 +1190,19 @@ CSS 允许应用纯色作为背景，也允许使用背景图像创建相当复�
 使用 background-color 属性为元素设置背景色，其默认值是 transparent 也就是“透明”的意思，可使用`颜色名称、RGB、十六进制数`来指定颜色。
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     .box {
         background-color: red;
     }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   这个div有红色背景
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ### background-image
@@ -1190,21 +1211,21 @@ CSS 允许应用纯色作为背景，也允许使用背景图像创建相当复�
 如果需要设置一个背景图像，需要为这个属性设置URL或设置一个图片路径。
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     .box {
         background-image: url("img/dogx.jpg");
         width: 600px;
         height: 600px;
     }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ### background-repeat
@@ -1216,10 +1237,10 @@ CSS 允许应用纯色作为背景，也允许使用背景图像创建相当复�
 + no-repeat 不重复平铺
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     .box {
         background-image: url("img/dogx.jpg");
         width: 600px;
@@ -1227,12 +1248,12 @@ CSS 允许应用纯色作为背景，也允许使用背景图像创建相当复�
         background-color: antiquewhite;
         background-repeat: no-repeat;
     }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ### background-position
@@ -1243,10 +1264,10 @@ CSS 允许应用纯色作为背景，也允许使用背景图像创建相当复�
 可以使用一些关键字：top、bottom、left、right 和 center，不能超过两个关键字，一个对应水平方向，另一个对应垂直方向。
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     .box {
         background-image: url("img/dogx.jpg");
         width: 600px;
@@ -1256,12 +1277,12 @@ CSS 允许应用纯色作为背景，也允许使用背景图像创建相当复�
         /* 左200px 上100px */
         background-position: 200px 100px;
     }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ### background-attachment
@@ -1271,23 +1292,25 @@ CSS 允许应用纯色作为背景，也允许使用背景图像创建相当复�
 + fixed 不滚动
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     body {
       height: 2000px;
       background-image: url("img/dogx.jpg");
       background-attachment: fixed;
     }
-  </style>
-</head>
-<body>
-</body>
-</html>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 文本属性
 CSS 文本属性可定义文本的外观。通过文本属性，可以改变文本的颜色，字符间距，对齐文本，装饰文本，对文本进行缩进等等。
@@ -1312,10 +1335,10 @@ opacity 用来设置透明度，默认值为1，1为不透明，0为完全透明
 
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     .title {
         /* 设置字体名字 */
         font-family: "宋体", "微软雅黑", Arial;
@@ -1326,12 +1349,12 @@ opacity 用来设置透明度，默认值为1，1为不透明，0为完全透明
         /* 设置字体风格 */
         font-style: italic;
     }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   这是一个带有样式的标题
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ### text-align
@@ -1346,10 +1369,10 @@ opacity 用来设置透明度，默认值为1，1为不透明，0为完全透明
 
 
 ```css
-<!doctype html>
-<html>
-  <head>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;style&gt;
       p {
         width: 300px;
         border: 1px solid #000;
@@ -1368,9 +1391,9 @@ opacity 用来设置透明度，默认值为1，1为不透明，0为完全透明
       .justify {
         text-align: justify;
       }
-    </style>
-  </head>
-  <body>
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
     这段文本左对齐
     这段文本居中对齐
     这段文本右对齐
@@ -1382,8 +1405,8 @@ opacity 用来设置透明度，默认值为1，1为不透明，0为完全透明
       看看这一行右侧是否比左对齐更整齐 Compare this with normal left alignment
       and you will notice the difference clearly
     
-  </body>
-</html>
+  &lt;/body&gt;
+&lt;/html&gt;
 
 ```
 
@@ -1404,10 +1427,10 @@ opacity 用来设置透明度，默认值为1，1为不透明，0为完全透明
 
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     p {
       font-size: 20px;
       margin: 10px;
@@ -1416,34 +1439,34 @@ opacity 用来设置透明度，默认值为1，1为不透明，0为完全透明
     .underline { text-decoration: underline; }
     .overline { text-decoration: overline; }
     .line-through { text-decoration: line-through; }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   这段文本没有装饰
   这段文本有下划线
   这段文本有上划线
   这段文本有删除线
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ### letter-spacing
 设置字与字之间的间距
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     .title {
         letter-spacing: 10px;
     }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   Hello World
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ### line-height行高
@@ -1452,10 +1475,10 @@ line-height 属性设置行间的距离（行高），属性值可以为数值�
 line-height妙用：当 line-height 的值等于容器高度时，文本会自然垂直居中。
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     .title {
         line-height: 80px;
         text-align: center;
@@ -1463,12 +1486,12 @@ line-height妙用：当 line-height 的值等于容器高度时，文本会自�
         background-color: lightblue;
         border: 1px solid #333;
     }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   这段文字垂直居中
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ### overflow 属性
@@ -1483,10 +1506,10 @@ line-height妙用：当 line-height 的值等于容器高度时，文本会自�
 overflow 属性规定当内容溢出元素框时发生的事情。
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     #tag > div {
       width: 200px;
       height: 100px;
@@ -1498,27 +1521,27 @@ overflow 属性规定当内容溢出元素框时发生的事情。
     .hidden { overflow: hidden; }
     .scroll { overflow: scroll; }
     .auto { overflow: auto; }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   
     这个div使用overflow: visible，内容超出部分会显示在框外。这里有很多文字会超出容器。这个div使用overflow: visible，内容超出部分会显示在框外。这里有很多文字会超出容器。
     这个div使用overflow: hidden，超出内容会被隐藏。这里有很多文字会超出容器。这个div使用overflow: hidden，超出内容会被隐藏。这里有很多文字会超出容器。
     这个div使用overflow: scroll，始终显示滚动条。这里有很多文字会超出容器。这个div使用overflow: scroll，始终显示滚动条。这里有很多文字会超出容器。
     这个div使用overflow: auto，只在需要时显示滚动条。这里有很多文字会超出容器。这个div使用overflow: auto，只在需要时显示滚动条。这里有很多文字会超出容器。
   
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ### 文本溢出显示省略号
 让溢出的文字以省略号显示。
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     .title {
         width: 5em; /* 设置容器宽度为5个字符宽度 */
         height: 1.4em; /* 设置容器高度为1.4行高 */
@@ -1528,12 +1551,12 @@ overflow 属性规定当内容溢出元素框时发生的事情。
         border: 1px solid #ccc; /* 添加边框便于观察 */
         padding: 5px; /* 内边距 */
     }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   这是一段很长的文本内容会被截断显示省略号
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ## 外边距与内边距
@@ -1542,13 +1565,13 @@ overflow 属性规定当内容溢出元素框时发生的事情。
 `**padding**`** 设置元素**内部**（内容区与边框之间）的内间距**，用于控制内容距离边框的远近。
 
 ```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>外边距与内边距</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+    &lt;title&gt;外边距与内边距&lt;/title&gt;
+    &lt;style&gt;
       .outer {
         width: 300px;
         height: 300px;
@@ -1562,14 +1585,14 @@ overflow 属性规定当内容溢出元素框时发生的事情。
         margin: 30px; /* 外边距 上 右 下 左 都是30px */
         padding: 30px; /* 内边距 上 右 下 左 都是30px */
       }
-    </style>
-  </head>
-  <body>
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
     
       test
     
-  </body>
-</html>
+  &lt;/body&gt;
+&lt;/html&gt;
 ```
 
 + `margin/padding`后面只有一个值时：上右下左都一样。
@@ -1591,12 +1614,14 @@ overflow 属性规定当内容溢出元素框时发生的事情。
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 复合样式
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     /* 复合样式示例：同时设置多个边框属性 */
     .box {
       width: 200px;
@@ -1615,12 +1640,12 @@ overflow 属性规定当内容溢出元素框时发生的事情。
       justify-content: center; /* 在主轴（水平方向）上让子元素居中【该属性需要在display:flex;前提下才能生效，也就是它专门为flex布局准备的，作用于flex容器内的flex子项（子div、子块级元素）】 */
       align-items: center; /* 在交叉轴（垂直方向）上让子元素居中 */
     }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   这是一个使用复合样式的盒子
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ## 列表属性
@@ -1634,10 +1659,10 @@ list-style-type，列表样式，类型属性值可以为：
 + none (无列表项标记，针对无序列表)
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     ul.disc { list-style-type: disc; }
     ul.circle { list-style-type: circle; }
     ul.square { list-style-type: square; }
@@ -1647,26 +1672,28 @@ list-style-type，列表样式，类型属性值可以为：
     ol.upper-roman { list-style-type: upper-roman; }
     ol.lower-alpha { list-style-type: lower-alpha; }
     ol.upper-alpha { list-style-type: upper-alpha; }
-  </style>
-</head>
-<body>
-  <h3>无序列表样式：</h3>
-  <ul class="disc"><li>默认黑圆点</li><li>项目二</li></ul>
-  <ul class="circle"><li>空心圆点</li><li>项目二</li></ul>
-  <ul class="square"><li>小黑方块</li><li>项目二</li></ul>
-  <ul class="none"><li>无标记</li><li>项目二</li></ul>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h3&gt;无序列表样式：&lt;/h3&gt;
+  &lt;ul class="disc"&gt;&lt;li&gt;默认黑圆点&lt;/li&gt;&lt;li&gt;项目二&lt;/li&gt;&lt;/ul&gt;
+  &lt;ul class="circle"&gt;&lt;li&gt;空心圆点&lt;/li&gt;&lt;li&gt;项目二&lt;/li&gt;&lt;/ul&gt;
+  &lt;ul class="square"&gt;&lt;li&gt;小黑方块&lt;/li&gt;&lt;li&gt;项目二&lt;/li&gt;&lt;/ul&gt;
+  &lt;ul class="none"&gt;&lt;li&gt;无标记&lt;/li&gt;&lt;li&gt;项目二&lt;/li&gt;&lt;/ul&gt;
 
-  <h3>有序列表样式：</h3>
-  <ol class="decimal"><li>数字排序</li><li>项目二</li></ol>
-  <ol class="lower-roman"><li>小写罗马数字</li><li>项目二</li></ol>
-  <ol class="upper-roman"><li>大写罗马数字</li><li>项目二</li></ol>
-  <ol class="lower-alpha"><li>小写字母</li><li>项目二</li></ol>
-  <ol class="upper-alpha"><li>大写字母</li><li>项目二</li></ol>
-</body>
-</html>
+  &lt;h3&gt;有序列表样式：&lt;/h3&gt;
+  &lt;ol class="decimal"&gt;&lt;li&gt;数字排序&lt;/li&gt;&lt;li&gt;项目二&lt;/li&gt;&lt;/ol&gt;
+  &lt;ol class="lower-roman"&gt;&lt;li&gt;小写罗马数字&lt;/li&gt;&lt;li&gt;项目二&lt;/li&gt;&lt;/ol&gt;
+  &lt;ol class="upper-roman"&gt;&lt;li&gt;大写罗马数字&lt;/li&gt;&lt;li&gt;项目二&lt;/li&gt;&lt;/ol&gt;
+  &lt;ol class="lower-alpha"&gt;&lt;li&gt;小写字母&lt;/li&gt;&lt;li&gt;项目二&lt;/li&gt;&lt;/ol&gt;
+  &lt;ol class="upper-alpha"&gt;&lt;li&gt;大写字母&lt;/li&gt;&lt;li&gt;项目二&lt;/li&gt;&lt;/ol&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # 元素的分类
 元素主要分为：块级元素、内联元素和内联块级元素。
@@ -1688,10 +1715,10 @@ list-style-type，列表样式，类型属性值可以为：
 通过`display:block`可以将元素显示设置为块级元素。如下的代码就是将`内联元素a`转成`块级元素`，从而使a元素具有块元素的特点：
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     a { 
       display: block; /* 把一个内联元素变成块级元素 */
       margin: 5px;
@@ -1700,17 +1727,19 @@ list-style-type，列表样式，类型属性值可以为：
       text-decoration: none;
       border: 1px solid #333;
     }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   [链接1 - 现在是块级元素](#)
   [链接2 - 独占一行](#)
   [链接3 - 可以设置宽高边距](#)
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 内联元素
 常见的行内元素有：**a，span** 等。
@@ -1729,25 +1758,25 @@ list-style-type，列表样式，类型属性值可以为：
 通过`display:inline`可以将元素显示设置为内联元素，如下的代码就是将块级元素div转成内联元素，从而使div元素具有内联元素的特点：
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     div { 
       display: inline;
       background: lightblue;
       margin: 5px;
       padding: 10px;
     }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   div1 - 现在是行内元素
   div2 - 不换行显示
   div3 - 宽度高度设置无效
   普通文本
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ## 内联块级元素
@@ -1762,10 +1791,10 @@ list-style-type，列表样式，类型属性值可以为：
 通过`display:inline-block`可以将元素设置为内联块级元素，如下的代码就是将块级元素div转成内联块级元素，从而使div元素具有内联块级元素的特点：
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     div { 
       display: inline-block;
       background: lightblue;
@@ -1774,18 +1803,20 @@ list-style-type，列表样式，类型属性值可以为：
       width: 100px;
       height: 50px;
     }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   div1
   div2
   div3
   普通文本
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 关于隐藏和显示
 在CSS中，`visibility`和`display`样式都可以设置元素的隐藏和显示：
@@ -1800,10 +1831,10 @@ list-style-type，列表样式，类型属性值可以为：
 它俩的区别是：`visibility`隐藏时，物理空间不会消失。`display`隐藏时，物理空间会消失。
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
     .box {
       width: 150px;
       height: 100px;
@@ -1817,19 +1848,21 @@ list-style-type，列表样式，类型属性值可以为：
     .hidden-display {
       display: none;
     }
-  </style>
-</head>
-<body>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   正常盒子1
   visibility: hidden (隐藏但占位)
   正常盒子2 - 上面有隐藏元素但位置保留
   display: none (完全隐藏)
   正常盒子3 - 上面隐藏元素不占位
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 #  CSS布局
 ## 文档流
@@ -1865,6 +1898,8 @@ list-style-type，列表样式，类型属性值可以为：
 
 ****
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 脱离文档流之 float 布局
 ### float 布局初体验
 下面代码体验一下用 float 和不用 float 的区别：
@@ -1874,10 +1909,10 @@ list-style-type，列表样式，类型属性值可以为：
 `**float: right;**`** 是相对于最近的块级父容器的内容区向右侧进行浮动。**
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-<style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
   .layout {
     width: 500px;
     border: 1px solid #ddd;
@@ -1895,23 +1930,23 @@ list-style-type，列表样式，类型属性值可以为：
     background: white;
     height: 200px;
   }
-</style>
-</head>
-<body>
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   
     
-      <h3>侧边栏</h3>
+      &lt;h3&gt;侧边栏&lt;/h3&gt;
       导航菜单
       分类列表
     
     
-      <h2>主要内容区域</h2>
+      &lt;h2&gt;主要内容区域&lt;/h2&gt;
       这是页面的主要内容，侧边栏通过float实现左浮动，形成两栏布局。
       在响应式布局流行之前，这种float布局是网页设计的标准做法。
     
   
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ### float 布局的高度塌陷问题
@@ -1924,10 +1959,10 @@ list-style-type，列表样式，类型属性值可以为：
 【示例】
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-<style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
   .parent {
     border: 3px solid red;
     padding: 10px;
@@ -1938,14 +1973,14 @@ list-style-type，列表样式，类型属性值可以为：
     height: 100px;
     background: lightblue;
   }
-</style>
-</head>
-<body>
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   
     浮动子元素
   
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ### 如何解决高度塌陷问题
@@ -1958,10 +1993,10 @@ list-style-type，列表样式，类型属性值可以为：
 存在高度塌陷问题：
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-<style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
   .parent {
     border: 3px solid red;
     margin: 20px;
@@ -1973,25 +2008,25 @@ list-style-type，列表样式，类型属性值可以为：
     background: lightblue;
     margin: 10px;
   }
-</style>
-</head>
-<body>
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   
     浮动元素1
     浮动元素2
   
   下面的内容会上移
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 解决高度塌陷问题：
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-<style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
   .parent {
     border: 3px solid red;
     margin: 20px;
@@ -2004,16 +2039,16 @@ list-style-type，列表样式，类型属性值可以为：
     background: lightblue;
     margin: 10px;
   }
-</style>
-</head>
-<body>
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   
     浮动元素1
     浮动元素2
   
   下面的内容正常显示
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 ### float 是半脱离文档流
@@ -2026,13 +2061,13 @@ list-style-type，列表样式，类型属性值可以为：
 如下代码：**无文字环绕**
 
 ```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>float布局</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+    &lt;title&gt;float布局&lt;/title&gt;
+    &lt;style&gt;
       #div1 {
         width: 300px;
         height: 300px;
@@ -2061,17 +2096,17 @@ list-style-type，列表样式，类型属性值可以为：
         background-color: rgb(207, 252, 6);
         border: 3px solid black;
       }
-    </style>
-  </head>
-  <body>
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
     
       div1
       div2
       div3(float)
       div4
     
-  </body>
-</html>
+  &lt;/body&gt;
+&lt;/html&gt;
 
 ```
 
@@ -2084,13 +2119,13 @@ list-style-type，列表样式，类型属性值可以为：
 如下代码：**有文字环绕**
 
 ```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+    &lt;title&gt;Document&lt;/title&gt;
+    &lt;style&gt;
       #div1 {
         width: 300px;
         height: 300px;
@@ -2119,9 +2154,9 @@ list-style-type，列表样式，类型属性值可以为：
         background-color: rgb(207, 252, 6);
         border: 3px solid black;
       }
-    </style>
-  </head>
-  <body>
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
     
       div1
       div2
@@ -2130,8 +2165,8 @@ list-style-type，列表样式，类型属性值可以为：
       文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字文字
       div4
     
-  </body>
-</html>
+  &lt;/body&gt;
+&lt;/html&gt;
 
 ```
 
@@ -2140,6 +2175,8 @@ list-style-type，列表样式，类型属性值可以为：
 ![](/images/e2e10962fe8fe92c.png)
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 脱离文档流之 position 布局
 ### position 属性值
@@ -2216,7 +2253,7 @@ position 属性有五个主要值：
   Absolute
   Fixed
 
-<style>
+&lt;style&gt;
   .container {
     position: relative;
     height: 300px;
@@ -2255,11 +2292,13 @@ position 属性有五个主要值：
     top: 20px;
     right: 30px;
   }
-</style>
+&lt;/style&gt;
 
 ```
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## z-index 层叠顺序
 ### 基本概念
@@ -2288,7 +2327,7 @@ z-index 属性控制定位元素在垂直于屏幕方向（z轴）上的堆叠�
   Box 2
   Box 3
 
-<style>
+&lt;style&gt;
   .container {
     position: relative;
     height: 200px;
@@ -2322,20 +2361,22 @@ z-index 属性控制定位元素在垂直于屏幕方向（z轴）上的堆叠�
     top: 80px;
     left: 80px;
   }
-</style>
+&lt;/style&gt;
 
 ```
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## Flex 布局
 flex 布局是用来代替 float 布局的。Flex布局更直观、更易控制，不需要处理浮动带来的布局塌陷问题。
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-<style>
+&lt;!DOCTYPE html>
+&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
   .container {
     /* 要使用flex布局，必须在父容器上设置display样式为flex */
     display: flex;
@@ -2346,16 +2387,16 @@ flex 布局是用来代替 float 布局的。Flex布局更直观、更易控制�
     margin: 5px;
     padding: 20px;
   }
-</style>
-</head>
-<body>
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
   
     项目1
     项目2
     项目3
   
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 实现这样一个效果：
@@ -2363,12 +2404,12 @@ flex 布局是用来代替 float 布局的。Flex布局更直观、更易控制�
 ![](/images/e10466a72266ade4.png)
 
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>ball</title>
-    <style>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;ball&lt;/title&gt;
+    &lt;style&gt;
         .container {
             /* 子元素会采用flex布局 */
             display: flex;
@@ -2407,14 +2448,14 @@ flex 布局是用来代替 float 布局的。Flex布局更直观、更易控制�
         .purple {
             background-color: purple;
         }
-    </style>
-</head>
-<body>
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
     
         1
         2
         3
     
-</body>
-</html>
+&lt;/body&gt;
+&lt;/html&gt;
 ```

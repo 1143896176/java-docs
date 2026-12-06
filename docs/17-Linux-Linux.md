@@ -3,6 +3,8 @@ title: "Linux"
 ---
 
 # 环境准备
+![](/images/95f67f0f8154959b.jpeg)
+
 ## Linux概述
 ### 常见的操作系统
 操作系统可以分为多种类型，包括但不限于以下几种：
@@ -234,6 +236,8 @@ Linux 操作系统的历史可以追溯到 1991 年，当时 Linus Torvalds（�
 + **KiTTY**：基于PuTTY的增强分支，增加了标签页等便捷功能。
 
 # 磁盘管理
+![](/images/95f67f0f8154959b.jpeg)
+
 ## windows和Linux磁盘管理的区别
 ### windows资源管理方式
 ![](/images/0b0ccd84094c66d4.png)
@@ -373,6 +377,8 @@ cd abc 切换到当前目录下的abc目录中
 清屏 
 
 # 文件管理 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 新建目录
 mkdir abc （mkdir是新建目录的命令，abc是一个目录名）
 
@@ -515,6 +521,8 @@ ls -i HelloWorld.java
 ![](/images/b59095e36f7b1280.png)
 
 # 软链接与硬链接
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 软链接
 软链接类似于windows操作系统中的快捷方式。
 
@@ -575,6 +583,8 @@ ln Hello.java Hello.java2
 
 
 # 文件压缩与解压缩
+![](/images/95f67f0f8154959b.jpeg)
+
 tar是在linux系统当中完成压缩和解压缩的命令。
 
 压缩后的文件又被称为**归档文件**。
@@ -622,6 +632,8 @@ tar -zxvf mytxt.tar.gz -C test【将mytxt.tar.gz压缩包解压到test目录】
 
 
 # 文件编辑vi & vim
+![](/images/95f67f0f8154959b.jpeg)
+
 ## vi与vim概述
 vi 和 vim 都是在 Linux 和 Unix 中常用的基于字符终端的文本编辑器。
 
@@ -687,6 +699,8 @@ x命令：命令行模式下，x命令会删除单个字符。
 a命令：在光标后面插入。
 
 # 系统命令
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 系统当前时间 
 date命令：
 
@@ -1151,7 +1165,7 @@ poweroff
 
 
 ```shell
-curl [options] <URL>
+curl [options] &lt;URL&gt;
 ```
 
 
@@ -1279,6 +1293,8 @@ netstat -nat | grep TIME_WAIT
 ```
 
 # 文件内容查看
+![](/images/95f67f0f8154959b.jpeg)
+
 ## cat命令
 语法：
 
@@ -1383,11 +1399,11 @@ more命令和cat命令的相同点和不同点：
 
 ```shell
 用法：
- more [选项] <文件>...
+ more [选项] &lt;文件&gt;...
 
 常用选项：
- -<number>  每个屏幕的行数
- +<number>  从行号开始显示文件
+ -&lt;number&gt;  每个屏幕的行数
+ +&lt;number&gt;  从行号开始显示文件
  +/  从匹配的位置前两行开始显示内容
  -p  以清除原内容的方式进行翻页。
  
@@ -1834,6 +1850,8 @@ Linux系统中超级用户是root，通过超级用户root可以创建其它的�
 + 用户的管理
 + 为用户主目录之外的目录授权
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 用户组的管理
 每个用户都有一个用户组，系统可以对一个用户组中的所有用户进行集中管理。
 
@@ -2073,6 +2091,8 @@ usermod -G dev xiaoming
 ```
 
 # 文件权限
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 文件权限概述
 Linux为了保证系统中每个文件的安全，引入了文件权限机制。针对于系统中的每一个文件Linux都可以提供精确的权限控制。它可以做到**不同的用户**对**同一个文件**具有不同的操作权利。而通常这个权利包括以下3个：
 
@@ -2260,6 +2280,8 @@ sudo chown -R userA:groupA /home/user/dir/
 注意，在使用 `chown` 命令时，需要有足够的权限才能修改文件或目录的拥有者和所属组。一般需要使用 `sudo` 命令或使用具有相应权限的用户来执行。
 
 # 软件的安装与卸载
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 软件安装方式概述
 CentOS安装软件的方式主要包括：
 
@@ -2674,6 +2696,8 @@ tail -f catalina.out
 ```
 
 # 将 web 应用部署到阿里云
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 注册阿里云账号
 [https://www.aliyun.com/](https://www.aliyun.com/)
 
@@ -2735,6 +2759,8 @@ systemctl restart firewalld.service
 
 # 虚拟机克隆完整步骤
 **只适合于 CentOS Stream10 的版本：**
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 设置母机
 为母机设置静态 IP：**母机设静态IP，是为了作为克隆的“模板”，确保克隆出来的每个子节点都在我们规划的IP段内，且集群通信稳定。**
@@ -2842,6 +2868,8 @@ ping -c 2 www.baidu.com
 如果需要再次克隆新的虚拟机，最好是基于母机进行再次克隆。
 
 # shell 编程（了解）
+![](/images/95f67f0f8154959b.jpeg)
+
 ## Linux系统结构
 Linux操作系统是一种开放源代码的类UNIX操作系统，它的结构分为内核、Shell和应用程序三个层次。
 

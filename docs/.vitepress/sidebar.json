@@ -1,5 +1,15 @@
 [
   {
+    "text": "00-开启",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "开启",
+        "link": "/00-开启-开启"
+      }
+    ]
+  },
+  {
     "text": "01-JavaSE",
     "collapsed": false,
     "items": [
@@ -74,12 +84,50 @@
     ]
   },
   {
+    "text": "01-JavaSE-测试",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Java基础语法测试",
+        "link": "/01-JavaSE-测试-Java基础语法测试"
+      },
+      {
+        "text": "Java面向对象和数组测试",
+        "link": "/01-JavaSE-测试-Java面向对象和数组测试"
+      },
+      {
+        "text": "Java面向对象和数组测试答案",
+        "link": "/01-JavaSE-测试-Java面向对象和数组测试答案"
+      },
+      {
+        "text": "JavaSE综合测试卷",
+        "link": "/01-JavaSE-测试-JavaSE综合测试卷"
+      },
+      {
+        "text": "JavaSE综合测试卷解析",
+        "link": "/01-JavaSE-测试-JavaSE综合测试卷解析"
+      },
+      {
+        "text": "五一假期作业",
+        "link": "/01-JavaSE-测试-五一假期作业"
+      },
+      {
+        "text": "集合小项目",
+        "link": "/01-JavaSE-测试-集合小项目"
+      }
+    ]
+  },
+  {
     "text": "02-MySQL",
     "collapsed": false,
     "items": [
       {
         "text": "MySQL",
         "link": "/02-MySQL-MySQL"
+      },
+      {
+        "text": "MySQL高级",
+        "link": "/02-MySQL-MySQL高级"
       }
     ]
   },
@@ -90,6 +138,20 @@
       {
         "text": "JDBC",
         "link": "/03-JDBC-JDBC"
+      }
+    ]
+  },
+  {
+    "text": "03-JDBC-测试",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "数据库综合测试",
+        "link": "/03-JDBC-测试-数据库综合测试"
+      },
+      {
+        "text": "数据库综合测试解析",
+        "link": "/03-JDBC-测试-数据库综合测试解析"
       }
     ]
   },
@@ -108,6 +170,16 @@
       {
         "text": "JavaScript(ES6)",
         "link": "/04-Web前端-JavaScript(ES6)"
+      }
+    ]
+  },
+  {
+    "text": "04-Web前端-测试",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Web前端基础综合测试",
+        "link": "/04-Web前端-测试-Web前端基础综合测试"
       }
     ]
   },
@@ -138,6 +210,16 @@
       {
         "text": "Ajax和axios",
         "link": "/07-Ajax和axios-Ajax和axios"
+      }
+    ]
+  },
+  {
+    "text": "06-JavaWeb-测试",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "JavaWeb综合测试",
+        "link": "/06-JavaWeb-测试-JavaWeb综合测试"
       }
     ]
   },
@@ -232,6 +314,16 @@
     ]
   },
   {
+    "text": "16-ElementPlus-测试",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "综合测试",
+        "link": "/16-ElementPlus-测试-综合测试"
+      }
+    ]
+  },
+  {
     "text": "17-Linux",
     "collapsed": false,
     "items": [
@@ -242,30 +334,234 @@
     ]
   },
   {
-    "text": "18-美年大健康项目",
+    "text": "18-Redis",
     "collapsed": false,
     "items": [
       {
-        "text": "集成MCP",
-        "link": "/18-美年大健康项目-集成MCP"
-      },
-      {
-        "text": "集成RAG",
-        "link": "/18-美年大健康项目-集成RAG"
+        "text": "Redis",
+        "link": "/18-Redis-Redis"
       }
     ]
   },
   {
-    "text": "19-数据库练级题库",
+    "text": "19-Docker",
     "collapsed": false,
     "items": [
       {
-        "text": "题目卷（v2 通用增强版）",
-        "link": "/19-数据库练级题库/题目卷"
+        "text": "Docker",
+        "link": "/19-Docker-Docker"
+      }
+    ]
+  },
+  {
+    "text": "20-Git",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Git和GitHub",
+        "link": "/20-Git-Git和GitHub"
+      }
+    ]
+  },
+  {
+    "text": "21-美年大健康项目",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "项目-1",
+        "link": "/21-美年大健康项目-项目-1"
       },
       {
-        "text": "答案详解卷（v2 通用增强版）",
-        "link": "/19-数据库练级题库/答案详解卷"
+        "text": "项目-2",
+        "link": "/21-美年大健康项目-项目-2"
+      },
+      {
+        "text": "项目-3",
+        "link": "/21-美年大健康项目-项目-3"
+      },
+      {
+        "text": "项目-4",
+        "link": "/21-美年大健康项目-项目-4"
+      },
+      {
+        "text": "项目-5",
+        "link": "/21-美年大健康项目-项目-5"
+      },
+      {
+        "text": "项目-6",
+        "link": "/21-美年大健康项目-项目-6"
+      },
+      {
+        "text": "项目-7",
+        "link": "/21-美年大健康项目-项目-7"
+      },
+      {
+        "text": "项目-8",
+        "link": "/21-美年大健康项目-项目-8"
+      },
+      {
+        "text": "项目-9",
+        "link": "/21-美年大健康项目-项目-9"
+      },
+      {
+        "text": "项目-10",
+        "link": "/21-美年大健康项目-项目-10"
+      },
+      {
+        "text": "项目-11",
+        "link": "/21-美年大健康项目-项目-11"
+      },
+      {
+        "text": "集成MCP",
+        "link": "/21-美年大健康项目-集成MCP"
+      },
+      {
+        "text": "集成RAG",
+        "link": "/21-美年大健康项目-集成RAG"
+      },
+      {
+        "text": "重点功能总结",
+        "link": "/21-美年大健康项目-重点功能总结"
+      }
+    ]
+  },
+  {
+    "text": "22-SpringCloud",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "系统架构演变",
+        "link": "/22-SpringCloud-系统架构演变"
+      },
+      {
+        "text": "Nacos",
+        "link": "/22-SpringCloud-Nacos"
+      },
+      {
+        "text": "OpenFeign",
+        "link": "/22-SpringCloud-OpenFeign"
+      },
+      {
+        "text": "Sentinel",
+        "link": "/22-SpringCloud-Sentinel"
+      },
+      {
+        "text": "Gateway",
+        "link": "/22-SpringCloud-Gateway"
+      },
+      {
+        "text": "Seata",
+        "link": "/22-SpringCloud-Seata"
+      }
+    ]
+  },
+  {
+    "text": "23-中间件",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Nginx",
+        "link": "/23-中间件-Nginx"
+      },
+      {
+        "text": "XXL-JOB",
+        "link": "/23-中间件-XXL-JOB"
+      },
+      {
+        "text": "RabbitMQ",
+        "link": "/23-中间件-RabbitMQ"
+      },
+      {
+        "text": "Kafka",
+        "link": "/23-中间件-Kafka"
+      },
+      {
+        "text": "Elasticsearch8",
+        "link": "/23-中间件-Elasticsearch8"
+      }
+    ]
+  },
+  {
+    "text": "24-安全",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Spring Security和OAuth2和JWT",
+        "link": "/24-安全-Spring-Security和OAuth2和JWT"
+      }
+    ]
+  },
+  {
+    "text": "25-运维",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "K8s和Jenkins",
+        "link": "/25-运维-K8s和Jenkins"
+      }
+    ]
+  },
+  {
+    "text": "26-智行代驾",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "代驾01",
+        "link": "/26-智行代驾-代驾01"
+      },
+      {
+        "text": "代驾02",
+        "link": "/26-智行代驾-代驾02"
+      },
+      {
+        "text": "代驾03",
+        "link": "/26-智行代驾-代驾03"
+      },
+      {
+        "text": "代驾04",
+        "link": "/26-智行代驾-代驾04"
+      },
+      {
+        "text": "代驾05",
+        "link": "/26-智行代驾-代驾05"
+      },
+      {
+        "text": "代驾06",
+        "link": "/26-智行代驾-代驾06"
+      },
+      {
+        "text": "代驾07",
+        "link": "/26-智行代驾-代驾07"
+      },
+      {
+        "text": "代驾08",
+        "link": "/26-智行代驾-代驾08"
+      }
+    ]
+  },
+  {
+    "text": "27-就业冲刺",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "JVM面试题",
+        "link": "/27-就业冲刺-JVM面试题"
+      },
+      {
+        "text": "并发编程面试题",
+        "link": "/27-就业冲刺-并发编程面试题"
+      },
+      {
+        "text": "DDD架构",
+        "link": "/27-就业冲刺-DDD架构"
+      },
+      {
+        "text": "高频面试题",
+        "link": "/27-就业冲刺-高频面试题"
+      },
+      {
+        "text": "简历书写与投递",
+        "link": "/27-就业冲刺-简历书写与投递"
       }
     ]
   }

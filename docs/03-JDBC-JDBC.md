@@ -2,6 +2,8 @@
 title: "JDBC"
 ---
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # 什么是JDBC
 JDBC（Java DataBase Connectivity）就是Java数据库连接，说白了就是用Java语言来操作数据库。原来我们操作数据库是在控制台使用SQL语句来操作数据库，JDBC是用Java语言向数据库发送SQL语句。
 
@@ -13,6 +15,8 @@ JDBC（Java DataBase Connectivity）就是Java数据库连接，说白了就是�
 JDBC是接口，而JDBC驱动才是接口的实现，没有驱动无法完成数据库连接！每个数据库厂商都有自己的驱动，用来连接自己公司的数据库。
 
 当然还有第三方公司专门为某一数据库提供驱动，这样的驱动往往不是开源免费的！
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # 模拟JDBC接口
 ## 接口在开发中的作用
@@ -120,6 +124,8 @@ public class Client{
 
 最终通过修改jdbc.properties配置文件即可做到数据库的切换。这样就完全做到了调用者和实现者的解耦合。调用者不需要关心实现者，实现者也不需要关心调用者。双方都是面向接口编程。这就是JDBC的本质：它就是一套接口。
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # 配置CLASSPATH
 经过上面内容的讲解，大家应该知道JDBC开发有三个角色的参与：
 
@@ -139,6 +145,8 @@ JDBC API帮助文档就在JDK的帮助文档当中。
 ![](/images/a16b4d8de74b4230.png)
 
 ![](/images/2bc996cb4f5d57a2.png)
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 驱动在哪
 驱动是JDBC接口的实现类，这些实现类是各大数据库厂家自己实现的，所以这些实现类的就需要去数据库厂商相关的网站上下载了。通常这些实现类被全部放到一个xxx.jar包中。下面演示一下mysql的驱动如何下载【下载mysql的驱动jar包】：
@@ -160,6 +168,8 @@ JDBC API帮助文档就在JDK的帮助文档当中。
 ![](/images/0061a92f591a2165.png)
 
 可以看到这个jar包中都是xxx.class文件，这就是JDBC接口的实现类。这个jar包就是连接mysql数据库的驱动。如果是oracle的驱动就需要去oracle的官网下载了。这里不再赘述。
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 如果使用文本编辑器开发
 如果使用文本编辑器开发，不使用集成开发环境的话，以上的jar包就需要手动配置到环境变量CLASSPATH当中，配置如下：
@@ -201,6 +211,8 @@ JDBC编程的步骤是很固定的，通常包含以下六步：
 + 第六步：释放资源
     - 释放资源可以避免资源的浪费。在 JDBC 编程中，每次使用完 Connection、Statement、ResultSet 等资源后，都需要显式地调用对应的 close() 方法来释放资源，避免资源的浪费。
     - 释放资源可以避免出现内存泄露问题。在 Java 中，当一个对象不再被引用时，会被 JVM 的垃圾回收机制进行回收。但是在 JDBC 编程中，如果不显式地释放资源，那么这些资源就不会被 JVM 的垃圾回收机制自动回收，从而导致内存泄露问题。
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # 数据的准备
 使用PowerDesigner设计用户表t_user。
@@ -305,6 +317,8 @@ Navicat for MySQL 是一款常用的 MySQL 数据库管理工具，提供了丰�
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 使用PowerDesigner进行物理数据建模
 打开PowerDesigner：
 
@@ -380,6 +394,8 @@ Navicat for MySQL 是一款常用的 MySQL 数据库管理工具，提供了丰�
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 使用PowerDesigner导出建表语句
 ![](/images/5f3a68e094c01f4f.png)
 
@@ -437,6 +453,8 @@ alter table t_user comment '用户表存储用户信息。';
 ![](/images/ae6c927ee8714c20.png)
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # JDBC完成新增操作
 新增操作就是让数据库执行insert语句。通过这个操作来学习一下JDBC编程的每一步。刚开始编写JDBC代码的时候，建议使用文本编辑器，先不借助任何IDE。
@@ -561,6 +579,8 @@ URL 在互联网中广泛应用，比如在浏览器中输入 URL 来访问网�
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ### JDBC连接MySQL时的URL格式
 JDBC URL 是在使用 JDBC 连接数据库时的一个 URL 字符串，它用来标识要连接的数据库的位置、认证信息和其他配置参数等。JDBC URL 的格式可以因数据库类型而异，但通常包括以下几个部分：
 
@@ -578,7 +598,7 @@ JDBC URL 是在使用 JDBC 连接数据库时的一个 URL 字符串，它用来
 
 
 ```text
-jdbc:mysql://<host>:/<database_name>?<connection_parameters>
+jdbc:mysql://&lt;host&gt;:/&lt;database_name&gt;?&lt;connection_parameters&gt;
 ```
 
 
@@ -653,6 +673,8 @@ jdbc:mysql://localhost:3306/jdbc?useUnicode=true&serverTimezone=Asia/Shanghai&us
 ```
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## JDBC编程第三步：获取数据库操作对象
 数据库操作对象是这个接口：java.sql.Statement。这个对象负责将SQL语句发送给数据库服务器，服务器接收到SQL后进行编译，然后执行SQL。
@@ -753,6 +775,8 @@ public class JDBCTest01 {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 
 
 ## JDBC编程第四步：执行SQL
@@ -822,6 +846,8 @@ public class JDBCTest01 {
 ![](/images/008238bcdd7706ef.png)
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## JDBC编程第六步：释放资源
 第五步去哪里了？第五步是处理查询结果集，以上操作不是select语句，所以第五步直接跳过，直接先看一下第六步释放资源。【后面学习查询语句的时候，再详细看第五步】
@@ -899,6 +925,8 @@ public class JDBCTest01 {
 ```
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # 注册驱动的常用方式
 上面在注册驱动的时候，执行了这样的代码：
@@ -1006,6 +1034,8 @@ public class JDBCTest02 {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 
 
 # JDBC 4.0后不用手动注册驱动（了解）
@@ -1074,6 +1104,8 @@ public class JDBCTest03 {
 **注意：虽然大部分情况下不需要进行手动注册驱动了，但在实际的开发中有些数据库驱动程序不支持自动发现功能，仍然需要手动注册。所以建议大家还是别省略了。**
 
 ****
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # 动态配置连接数据库的信息
 为了程序的通用性，为了切换数据库的时候不需要修改Java程序，为了符合OCP开闭原则，建议将连接数据库的信息配置到属性文件中，例如：
@@ -1163,6 +1195,8 @@ public class JDBCTest04 {
 以后要连接其他数据库，只要修改属性文件中的配置即可。
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # 获取连接的其他方式（了解）
 上面我们讲到了第一种获取连接的方式：
@@ -1268,6 +1302,8 @@ public class JDBCTest06 {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # JDBC完成修改操作
 修改操作就是执行update语句。仍然调用Statement接口的executeUpdate(sql)方法即可。
 
@@ -1352,6 +1388,8 @@ public class JDBCTest07 {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # JDBC完成删除操作
 删除操作就是执行delete语句。仍然调用Statement接口的executeUpdate(sql)方法即可。
 
@@ -1433,6 +1471,8 @@ public class JDBCTest08 {
 ![](/images/f8c99dd901015007.png)
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # JDBC的查询操作
 ResultSet 是 JDBC （Java 数据库连接） API 提供的接口，它用于表示 SQL 查询的结果集。ResultSet 对象中包含了查询结果的所有行，可以通过 next() 方法逐行地获取并处理每一行的数据。它最常用于执行 SELECT 语句查询出来的结果集。
@@ -1627,6 +1667,8 @@ ResultSet最终也是需要关闭的。**先关闭ResultSet，再关闭Statement
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 通过列名获取数据（以String类型获取）
 获取当前行的数据，不仅可以通过列下标获取，还可以通过查询结果的列名来获取，通常这种方式是被推荐的，因为可读性好。
 
@@ -1735,6 +1777,8 @@ public class JDBCTest10 {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 以指定的类型获取数据
 前面的程序可以看到，不管数据库表中是什么数据类型，都以String类型返回。当然，也能以指定类型返回。
 
@@ -1831,6 +1875,8 @@ public class JDBCTest11 {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 获取结果集的元数据信息（了解）
 ResultSetMetaData 是一个接口，用于描述 ResultSet 中的元数据信息，即查询结果集的结构信息，例如查询结果集中包含了哪些列，每个列的数据类型、长度、标识符等。
 
@@ -1925,6 +1971,8 @@ public class JDBCTest12 {
 在上面的代码中，我们首先创建了一个 Statement 对象，然后执行了一条 SQL 查询语句，生成了一个 ResultSet 对象。接下来，我们通过 ResultSet 对象的 getMetaData() 方法获取了 ResultSetMetaData 对象，进而获取了查询结果中列的信息并进行输出。需要注意的是，在进行列信息的获取时，列的编号从 1 开始计算。该示例代码将获取查询结果集中所有列名、数据类型以及长度等信息。
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # 获取新增行的主键值
 有很多表的主键字段值都是自增的，在某些特殊的业务环境下，当我们插入了新数据后，希望能够获取到这条新数据的主键值，应该如何获取呢？
@@ -2022,6 +2070,8 @@ public class JDBCTest13 {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # 使用IDEA工具编写JDBC程序
 ## 创建空的工程并设置JDK
 创建一个空的工程：mypro
@@ -2041,6 +2091,8 @@ public class JDBCTest13 {
 ![](/images/6413c35d098da7e8.png)
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 创建一个模块
 ![](/images/bcc82a222a02eed3.png)
@@ -2073,6 +2125,8 @@ public class JDBCTest13 {
 ![](/images/6e8bdbbdbc6b102d.png)
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 编写JDBC程序
 新建软件包：com.test.jdbc
@@ -2176,6 +2230,8 @@ password=123456
 ![](/images/83ccf1b1e9dd89e3.png)
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # SQL注入问题
 SQL注入问题说的是：用户输入的信息中含有SQL语句关键字，和程序中的SQL语句进行字符串拼接，导致程序中的SQL语句改变了原意。（SQL注入问题是一种系统安全问题）
@@ -2311,6 +2367,8 @@ select realname from t_user where name = 'aaa' and password = 'bbb' or '1'='1';
 把所有结果全部查到了，这是因为 '1'='1' 是恒成立的，并且使用的是 or 运算符，所以 or 前面的条件等于是没有的。这样就会把所有数据全部查到。而在程序中的判断逻辑是只要结果集中有数据，则表示登录成功。所以以上的输入方式最终的结果就是登录成功。你设想一下，如果这个系统是一个高级别保密系统，只有登录成功的人才有权限，那么这个系统是不是极其危险了。
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # 解决SQL注入问题
 导致SQL注入的根本原因是什么？只有找到真正的原因，问题才能得到解决。
@@ -2461,6 +2519,8 @@ public class JDBCTest03 {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # PreparedStatement的使用
 ## 新增操作
 需求：向 emp 表中插入这样一条记录：
@@ -2557,6 +2617,8 @@ public class JDBCTest04 {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 修改操作
 需求：将员工编号为8888的员工，姓名修改为李四，岗位修改为产品经理，月薪修改为5000.0，其他不变。
 
@@ -2628,6 +2690,8 @@ public class JDBCTest05 {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 删除操作
 需求：将员工编号为8888的删除。
 
@@ -2695,6 +2759,8 @@ public class JDBCTest06 {
 ![](/images/02c71e0adb99423a.png)
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 模糊查询
 需求：查询员工名字中第二个字母是 O 的。
@@ -2778,6 +2844,8 @@ pstmt.setString(1, "O");
 由于占位符 ? 被单引号包裹，因此这个占位符是无效的。
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 分页查询
 对于MySQL来说，通用的分页SQL语句：
@@ -2871,6 +2939,8 @@ public class JDBCTest08 {
 ![](/images/563c7aec67a41be8.png)
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## blob数据的插入和读取（了解）
 准备一张表：t_img，两个字段，一个id主键，一个img。
@@ -3054,6 +3124,8 @@ public class JDBCTest10 {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # JDBC批处理操作
 准备一张商品表：t_product
 
@@ -3136,6 +3208,8 @@ public class NoBatchTest {
 ![](/images/d1f8045c1911a214.png)
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 使用批处理
 使用批处理，向 t_product 表中插入一万条商品信息，并记录耗时！
@@ -3221,6 +3295,8 @@ public class BatchTest {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # DbUtils工具类的封装
 JDBC编程六步中，很多代码是重复出现的，可以为这些代码封装一个工具类。让JDBC代码变的更简洁。
 
@@ -3234,7 +3310,7 @@ import java.util.ResourceBundle;
  * ClassName: DbUtils
  * Description: JDBC工具类
  * Datetime: 2024/4/10 22:29
- * Author: 示例作者
+ * Author: 老杜@极课未来
  * Version: 1.0
  */
 public class DbUtils {
@@ -3302,6 +3378,8 @@ public class DbUtils {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # 什么是事务
 事务是一个完整的业务，在这个业务中需要多条DML语句共同联合才能完成，而事务可以保证多条DML语句同时成功或者同时失败，从而保证数据的安全。例如A账户向B账户转账一万，A账户减去一万(update)和B账户加上一万(update)，必须同时成功或者同时失败，才能保证数据是正确的。
 
@@ -3343,7 +3421,7 @@ import java.sql.SQLException;
  * ClassName: JDBCTest19
  * Description: 实现账户转账
  * Datetime: 2024/4/12 15:20
- * Author: 示例作者
+ * Author: 老杜@极课未来
  * Version: 1.0
  */
 public class JDBCTest19 {
@@ -3389,6 +3467,8 @@ public class JDBCTest19 {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## JDBC事务默认是自动提交的
 JDBC事务默认情况下是自动提交的，所谓的自动提交是指：只要执行一条DML语句则自动提交一次。测试一下，在以下代码位置添加断点：
 
@@ -3419,6 +3499,8 @@ JDBC事务默认情况下是自动提交的，所谓的自动提交是指：只�
 经过测试得知，丢失了一万元。
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 添加事务控制
 如何解决以上问题，分三步：
@@ -3523,6 +3605,8 @@ public class JDBCTest19 {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # 设置JDBC事务隔离级别
 对于 MySQL 数据库来说，通常不需要设置事务隔离级别，因为默认的可重复读基本上可以满足大部分的业务需求。如果需要完全避免幻读问题，可以设置事务的隔离级别，在JDBC程序中应该如何设置事务的隔离级别呢？代码如下：
 
@@ -3582,7 +3666,7 @@ import java.sql.Types;
  * ClassName: JDBCTest21
  * Description:
  * Datetime: 2024/4/12 17:42
- * Author: 示例作者
+ * Author: 老杜@极课未来
  * Version: 1.0
  */
 public class JDBCTest21 {
@@ -3702,6 +3786,8 @@ conn.close();
 上述代码中，可以根据实际情况适当修改存储过程名、参数传递方式、参数类型等内容。
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # 数据库表的准备
 ```sql
@@ -4108,6 +4194,8 @@ public class EmployeeSystem {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # 什么是DAO
 DAO是：Data Access Object，翻译为：数据访问对象。
 
@@ -4130,7 +4218,7 @@ package com.test.jdbc.beans;
  * ClassName: Employee
  * Description:
  * Datetime: 2024/4/14 23:32
- * Author: 示例作者
+ * Author: 老杜@极课未来
  * Version: 1.0
  */
 public class Employee {
@@ -4218,6 +4306,8 @@ public class Employee {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 定义EmployeeDao
 定义五个方法，分别完成五个功能：新增，修改，删除，查看一个，查看所有。
 
@@ -4238,7 +4328,7 @@ import java.util.List;
  * ClassName: EmployeeDao
  * Description:
  * Datetime: 2024/4/14 23:34
- * Author: 示例作者
+ * Author: 老杜@极课未来
  * Version: 1.0
  */
 public class EmployeeDao {
@@ -4357,8 +4447,8 @@ public class EmployeeDao {
      * 查询所有员工信息
      * @return 员工列表
      */
-    public List<Employee> selectAll(){
-        List<Employee> employees = new ArrayList<>();
+    public List&lt;Employee&gt; selectAll(){
+        List&lt;Employee&gt; employees = new ArrayList<>();
         Connection conn = null;
         PreparedStatement ps = null;
         ResultSet rs = null;
@@ -4389,6 +4479,8 @@ public class EmployeeDao {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # BaseDao的封装
 ```java
 package com.test.jdbc.dao;
@@ -4404,7 +4496,7 @@ import java.util.List;
  * ClassName: BaseDao
  * Description: 最基础的Dao，所有的Dao应该去继承该BaseDao
  * Datetime: 2024/4/15 11:08
- * Author: 示例作者
+ * Author: 老杜@极课未来
  * Version: 1.0
  */
 public class BaseDao {
@@ -4427,7 +4519,7 @@ public class BaseDao {
             // 给 ? 占位符传值
             if(params != null && params.length > 0){
                 // 有占位符 ?
-                for (int i = 0; i < params.length; i++) {
+                for (int i = 0; i &lt; params.length; i++) {
                     ps.setObject(i + 1, params[i]);
                 }
             }
@@ -4447,10 +4539,10 @@ public class BaseDao {
      * @param sql
      * @param params
      * @return
-     * @param <T>
+     * @param &lt;T&gt;
      */
-    public <T> List<T> executeQuery(Class<T> clazz, String sql, Object... params){
-        List<T> list = new ArrayList<>();
+    public &lt;T&gt; List&lt;T&gt; executeQuery(Class&lt;T&gt; clazz, String sql, Object... params){
+        List&lt;T&gt; list = new ArrayList<>();
         Connection conn = null;
         PreparedStatement ps = null;
         ResultSet rs = null;
@@ -4461,7 +4553,7 @@ public class BaseDao {
             ps = conn.prepareStatement(sql);
             // 给?传值
             if(params != null && params.length > 0){
-                for (int i = 0; i < params.length; i++) {
+                for (int i = 0; i &lt; params.length; i++) {
                     ps.setObject(i + 1, params[i]);
                 }
             }
@@ -4515,10 +4607,10 @@ public class BaseDao {
      * @param sql
      * @param params
      * @return
-     * @param <T>
+     * @param &lt;T&gt;
      */
-    public <T> T queryOne(Class<T> clazz, String sql, Object... params){
-        List<T> list = executeQuery(clazz, sql, params);
+    public &lt;T&gt; T queryOne(Class&lt;T&gt; clazz, String sql, Object... params){
+        List&lt;T&gt; list = executeQuery(clazz, sql, params);
         if(list == null || list.size() == 0){
             return null;
         }
@@ -4530,6 +4622,8 @@ public class BaseDao {
 ```
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # 连接池的理解
 ## 不使用连接池有啥问题
@@ -4595,6 +4689,8 @@ Connection对象是重量级对象，创建Connection对象就是建立两个进
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # 连接池的使用
 ## Druid的使用
 [https://github.com/alibaba/druid](https://github.com/alibaba/druid) 
@@ -4640,6 +4736,8 @@ Connection conn = dataSource.getConnection();
 仍然调用Connection的close()方法，但是这个close()方法并不是真正的关闭连接，只是将连接归还到连接池，让其称为空闲连接对象。这样其他线程可以继续使用该空闲连接。
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## HikariCP的使用
 Spring Boot 框架默认使用的就是这个连接池。

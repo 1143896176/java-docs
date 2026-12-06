@@ -334,18 +334,18 @@ RAG 可以让 AI 助手回答：
 在 `pom.xml` 中添加：
 
 ```xml
-<!-- RAG 核心依赖 -->
-<dependency>
-    <groupId>org.springframework.ai</groupId>
-    <artifactId>spring-ai-advisors-vector-store</artifactId>
-    <version>1.1.8</version>
-</dependency>
-<!-- 文档解析（支持 PDF、Word、TXT） -->
-<dependency>
-    <groupId>org.springframework.ai</groupId>
-    <artifactId>spring-ai-tika-document-reader</artifactId>
-    <version>1.1.8</version>
-</dependency>
+&lt;!-- RAG 核心依赖 --&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-ai-advisors-vector-store&lt;/artifactId&gt;
+    &lt;version&gt;1.1.8&lt;/version&gt;
+&lt;/dependency&gt;
+&lt;!-- 文档解析（支持 PDF、Word、TXT） --&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-ai-tika-document-reader&lt;/artifactId&gt;
+    &lt;version&gt;1.1.8&lt;/version&gt;
+&lt;/dependency&gt;
 ```
 
 ## 准备知识库文档
@@ -467,17 +467,17 @@ knowledge/
 7. 尿素氮（BUN）：正常 2.9-8.2 mmol/L。升高提示肾功能异常。
 8. 肌酐（Cr）：男性 57-97 μmol/L，女性 41-73 μmol/L。升高提示肾功能异常。
 9. 尿酸（UA）：男性 208-428 μmol/L，女性 155-357 μmol/L。升高提示痛风风险。
-10. 总胆固醇（TC）：正常 <5.2 mmol/L。升高提示心血管风险。
-11. 甘油三酯（TG）：正常 <1.7 mmol/L。升高提示高血脂。
+10. 总胆固醇（TC）：正常 &lt;5.2 mmol/L。升高提示心血管风险。
+11. 甘油三酯（TG）：正常 &lt;1.7 mmol/L。升高提示高血脂。
 12. 空腹血糖（GLU）：正常 3.9-6.1 mmol/L。升高提示糖尿病风险。
 
 【肿瘤标志物】
-1. 甲胎蛋白（AFP）：正常 <7 ng/mL。升高提示肝癌、生殖细胞肿瘤风险。
-2. 癌胚抗原（CEA）：正常 <5 ng/mL。升高提示消化道肿瘤、肺癌风险。
-3. 前列腺特异性抗原（PSA）：正常 <4 ng/mL。升高提示前列腺疾病风险。
-4. CA125：正常 <35 U/mL。升高提示卵巢癌风险。
-5. CA153：正常 <25 U/mL。升高提示乳腺癌风险。
-6. CA199：正常 <37 U/mL。升高提示胰腺癌、消化道肿瘤风险。
+1. 甲胎蛋白（AFP）：正常 &lt;7 ng/mL。升高提示肝癌、生殖细胞肿瘤风险。
+2. 癌胚抗原（CEA）：正常 &lt;5 ng/mL。升高提示消化道肿瘤、肺癌风险。
+3. 前列腺特异性抗原（PSA）：正常 &lt;4 ng/mL。升高提示前列腺疾病风险。
+4. CA125：正常 &lt;35 U/mL。升高提示卵巢癌风险。
+5. CA153：正常 &lt;25 U/mL。升高提示乳腺癌风险。
+6. CA199：正常 &lt;37 U/mL。升高提示胰腺癌、消化道肿瘤风险。
 
 【影像学检查】
 1. B超：利用超声波成像，无辐射，适合肝、胆、胰、脾、肾、甲状腺、心脏等检查。
@@ -572,12 +572,12 @@ A18：周一至周五 08:00-10:30（到院时间），周六日 08:00-11:00。�
    常见原因：细菌感染、炎症、应激反应、剧烈运动后。
    建议：结合症状判断，如有发热、咳嗽等感染症状，及时就医。
 
-2. 白细胞降低（<4.0×10^9/L）
+2. 白细胞降低（&lt;4.0×10^9/L）
    常见原因：病毒感染、药物影响、血液系统疾病。
    建议：复查血常规，必要时到血液科就诊。
 
 二、红细胞（RBC）与血红蛋白（HGB）异常
-1. 血红蛋白降低（男性<130g/L，女性<115g/L）
+1. 血红蛋白降低（男性&lt;130g/L，女性&lt;115g/L）
    提示：贫血。
    常见原因：缺铁性贫血、营养性贫血、慢性失血。
    建议：进一步查铁代谢、叶酸、维生素B12；调整饮食，多吃红肉、动物肝脏、深色蔬菜。
@@ -587,7 +587,7 @@ A18：周一至周五 08:00-10:30（到院时间），周六日 08:00-11:00。�
    建议：复查，必要时到血液科就诊。
 
 三、血小板（PLT）异常
-1. 血小板降低（<125×10^9/L）
+1. 血小板降低（&lt;125×10^9/L）
    常见原因：病毒感染、药物影响、免疫性血小板减少。
    建议：复查，避免剧烈运动，必要时就医。
 
@@ -626,19 +626,19 @@ A18：周一至周五 08:00-10:30（到院时间），周六日 08:00-11:00。�
 【血脂异常解读】
 
 1. 总胆固醇（TC）升高
-   正常 <5.2 mmol/L。升高提示动脉粥样硬化风险。
+   正常 &lt;5.2 mmol/L。升高提示动脉粥样硬化风险。
    建议：控制饮食，减少动物脂肪摄入，增加运动。
 
 2. 甘油三酯（TG）升高
-   正常 <1.7 mmol/L。升高与饮食、饮酒、肥胖相关。
+   正常 &lt;1.7 mmol/L。升高与饮食、饮酒、肥胖相关。
    建议：戒酒、控制主食、加强运动。
 
 3. 低密度脂蛋白（LDL-C）升高
-   正常 <3.4 mmol/L。是"坏胆固醇"，与心血管疾病密切相关。
+   正常 &lt;3.4 mmol/L。是"坏胆固醇"，与心血管疾病密切相关。
    建议：必要时在医生指导下服用他汀类药物。
 
 4. 高密度脂蛋白（HDL-C）降低
-   男性 <1.0 mmol/L，女性 <1.3 mmol/L 提示偏低。
+   男性 &lt;1.0 mmol/L，女性 &lt;1.3 mmol/L 提示偏低。
    是"好胆固醇"，偏低提示心血管风险。
 
 【血糖异常解读】
@@ -649,7 +649,7 @@ A18：周一至周五 08:00-10:30（到院时间），周六日 08:00-11:00。�
    建议：控制饮食、运动、必要时药物干预。
 
 2. 糖化血红蛋白（HbA1c）升高
-   正常 <6.0%。反映近3个月平均血糖水平。
+   正常 &lt;6.0%。反映近3个月平均血糖水平。
    ≥6.5% 提示糖尿病。
 
 【肿瘤标志物异常解读】
@@ -1231,7 +1231,7 @@ public class KnowledgeBaseService {
         }
 
         // chunk是：把长文档切分后得到的文本小块
-        List<Document> allChunks = new ArrayList<>();
+        List&lt;Document&gt; allChunks = new ArrayList<>();
 
         /**
          * 文档切分器（Builder 模式）
@@ -1258,12 +1258,12 @@ public class KnowledgeBaseService {
                 log.info("加载知识文件: {}", file.getName());
 
                 // TikaDocumentReader：能读 PDF、Word、TXT 等多种格式，
-                // 统一转成纯文本，输出 List<Document>
+                // 统一转成纯文本，输出 List&lt;Document&gt;
                 TikaDocumentReader reader = new TikaDocumentReader(new FileSystemResource(file));
-                List<Document> documents = reader.get();
+                List&lt;Document&gt; documents = reader.get();
 
                 // 把长文档切分成小块
-                List<Document> chunks = splitter.apply(documents);
+                List&lt;Document&gt; chunks = splitter.apply(documents);
 
                 // 给每个块打上"来源"标记，便于后续溯源
                 for (Document chunk : chunks) {
@@ -1384,7 +1384,7 @@ public class AiAssistantServiceImpl implements AiAssistantService {
      * 
      * 用于清理长时间不活跃的会话，避免内存无限增长。
      */
-    private final ConcurrentHashMap<String, Long> sessionActivity = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap&lt;String, Long&gt; sessionActivity = new ConcurrentHashMap<>();
 
     /**
      * 会话过期时间：30 分钟
@@ -1587,7 +1587,7 @@ public class KnowledgeController {
     @PostMapping("/add")
     @SaCheckPermission(value = {"ROOT", "KNOWLEDGE:UPDATE"}, mode = SaMode.OR)
     @Operation(summary = "添加知识文档")
-    public R add(@RequestBody Map<String, String> body) {
+    public R add(@RequestBody Map&lt;String, String&gt; body) {
         String content = body.get("content");
         String source = body.get("source");
         knowledgeBaseService.addDocument(content, source);

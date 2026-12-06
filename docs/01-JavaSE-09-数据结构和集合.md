@@ -2,6 +2,8 @@
 title: "09-数据结构和集合"
 ---
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # 集合概述
 ## 集合的介绍
 在软件开发和编程学习中，我们无时无刻不在与数据打交道，如何高效地组织与管理这些数据至关重要。通常，我们会使用“容器”来容纳和管理它们。实际上，**数组就是最基础的一种容器**，它可以存放对象或基本类型数据。
@@ -27,7 +29,7 @@ list.add(222);
 list.add(333);
 // 3.遍历数组
 // 3.1通过size()方法，获取元素个数
-for(int i = 0; i < list.size(); i++) {
+for(int i = 0; i &lt; list.size(); i++) {
 	// 3.2通过get(index)方法，获取元素的值
 	System.out.println(list.get(i));
 }
@@ -51,6 +53,8 @@ for(int i = 0; i < list.size(); i++) {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # Collection接口
 既然Collection接口是集合中的顶层接口，也就意味着Collection接口中定义的方法则实现类都可以使用。查询API，发现Collection接口中有很多操作集合的方法，那么这些方法都具体能做什么呢？
 
@@ -61,10 +65,10 @@ for(int i = 0; i < list.size(); i++) {
 | boolean add(E e); | 在集合末尾添加元素 |
 | boolean addAll(Collection<? extends E> c); | 将集合c中所有元素增加到当前集合的末尾 |
 | boolean remove(Object o); | 删除集合中的某个元素 |
-| boolean removeAll(Collection<?> c); | 移除两个集合都包含的元素（移除交集元素） |
-| boolean retainAll(Collection<?> c); | 保留两个集合都包含的元素（保留交集元素） |
+| boolean removeAll(Collection<?&gt; c); | 移除两个集合都包含的元素（移除交集元素） |
+| boolean retainAll(Collection<?&gt; c); | 保留两个集合都包含的元素（保留交集元素） |
 | boolean contains(Object o); | 判断集合中是否包含某个元素 |
-| boolean containsAll(Collection<?> c); | 判断当前集合中是否包含c集合中的所有元素 |
+| boolean containsAll(Collection<?&gt; c); | 判断当前集合中是否包含c集合中的所有元素 |
 | Object[] toArray(); | 把集合中元素转化成Object数组 |
 | void clear(); | 清除集合中的存储的所有元素 |
 | Iterator&lt;E&gt; iterator(); | 获得集合的迭代器（用于遍历集合） |
@@ -94,6 +98,8 @@ Object[] arr = coll.toArray(); // 数组中结果为：[222, 333]
 // 7.清除集合元素
 coll.clear(); // 清空后，集合元素为[]，代表没有元素
 ```
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # 集合的通用迭代
 从 Collection 的继承结构上可以看到，Collection 继承了 Iterable，表示所有的 Collection 都是可迭代的/可遍历的，那它如何遍历呢？首先你需要获取这个集合对象依赖的迭代器对象，怎么获取呢？
@@ -160,12 +166,12 @@ import java.util.Iterator;
 
 public class Test {
     public static void main(String[] args) {
-        Collection<String> c = new ArrayList<String>();
+        Collection&lt;String&gt; c = new ArrayList&lt;String&gt;();
         c.add("jack");
         c.add("lucy");
         c.add("jetty");
 
-        Iterator<String> it = c.iterator();
+        Iterator&lt;String&gt; it = c.iterator();
         while(it.hasNext()){
             String s = it.next();
         }
@@ -188,12 +194,12 @@ import java.util.Iterator;
 
 public class Test {
     public static void main(String[] args) {
-        Collection<String> c = new ArrayList<>();
+        Collection&lt;String&gt; c = new ArrayList<>();
         c.add("jack");
         c.add("lucy");
         c.add("jetty");
 
-        Iterator<String> it = c.iterator();
+        Iterator&lt;String&gt; it = c.iterator();
         while(it.hasNext()){
             String s = it.next();
         }
@@ -212,12 +218,12 @@ import java.util.Iterator;
 
 public class Test {
     public static void main(String[] args) {
-        Collection<String> c = new ArrayList<>();
+        Collection&lt;String&gt; c = new ArrayList<>();
         c.add("jack");
         c.add("lucy");
         c.add("jetty");
 
-        for(Iterator<String> it = c.iterator(); it.hasNext();){
+        for(Iterator&lt;String&gt; it = c.iterator(); it.hasNext();){
             String s = it.next();
         }
     }
@@ -235,7 +241,7 @@ import java.util.Collection;
 
 public class Test {
     public static void main(String[] args) {
-        Collection<String> c = new ArrayList<>();
+        Collection&lt;String&gt; c = new ArrayList<>();
         c.add("jack");
         c.add("lucy");
         c.add("jetty");
@@ -246,6 +252,8 @@ public class Test {
     }
 }
 ```
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # SequencedCollection 接口
 JDK21 新增，所有的有序集合都实现了这个接口。有序包括两种情况：
@@ -296,7 +304,7 @@ List接口继承于Collection接口，除了Collection接口提供的方法，Li
 public class Test01 {
     public static void main(String[] args) {
         // 把数组转化为List集合
-        List<Integer> list = Arrays.asList(new Integer[]{11, 22, 33});
+        List&lt;Integer&gt; list = Arrays.asList(new Integer[]{11, 22, 33});
         // 根据索引修改元素（没问题）
         list.set(1, 222);
         // 删除索引为1的元素（抛出UnsupportedOperationException异常）
@@ -313,6 +321,8 @@ public class Test01 {
 ```
 
 List接口常用的实现类有3个：ArrayList、LinkedList、Vector。
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## ArrayList类详解
 我们对 ArrayList 集合源码进行分析。
@@ -333,7 +343,7 @@ ArrayList集合的特点为：查询效率高，修改效率高，末尾元素�
 ArrayList类重要的两个属性：
 
 ```java
-public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAccess, Cloneable, java.io.Serializable{
+public class ArrayList&lt;E&gt; extends AbstractList&lt;E&gt; implements List&lt;E&gt;, RandomAccess, Cloneable, java.io.Serializable{
     // 向ArrayList集合中添加元素，就是加到这个数组中了。
     transient Object[] elementData;
     // 记录添加的元素的个数。而非容量。
@@ -347,7 +357,7 @@ public class ArrayList<E> extends AbstractList<E> implements List<E>, RandomAcce
 ArrayList 中提供了 3 个构造方法：
 
 ```java
-public class ArrayList<E>{
+public class ArrayList&lt;E&gt;{
     // 空数组
     private static final Object[] EMPTY_ELEMENTDATA = {};
     // 默认容量的空数组
@@ -400,11 +410,13 @@ public class ArrayList<E>{
 
 ```
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ### 添加元素方法
 添加元素的重载方法很多，我们这里重点分析： add(E e)方法
 
 ```java
-public class ArrayList<E> {
+public class ArrayList&lt;E&gt; {
     
     private static final int DEFAULT_CAPACITY = 10;
     
@@ -470,7 +482,7 @@ public class ArraysSupport {
         // 也就是：新容量 = 10 + Math.max(1, 5);
         // 新容量 = 15
         int prefLength = oldLength + Math.max(minGrowth, prefGrowth);
-        if (0 < prefLength && prefLength <= SOFT_MAX_ARRAY_LENGTH) {
+        if (0 &lt; prefLength && prefLength <= SOFT_MAX_ARRAY_LENGTH) {
             return prefLength;
         } else {
             // 异常处理
@@ -490,9 +502,11 @@ public class ArraysSupport {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ### 获取元素方法
 ```java
-public class ArrayList<E> {
+public class ArrayList&lt;E&gt; {
     public E get(int index) {
         // 先检查下标有没有越界
         Objects.checkIndex(index, size);
@@ -508,8 +522,8 @@ public class Objects {
 }
 
 public class Preconditions {
-    public static <X extends RuntimeException> int checkIndex(int index, int length,BiFunction<String, List<Number>, X> oobef) {
-        if (index < 0 || index >= length)
+    public static &lt;X extends RuntimeException&gt; int checkIndex(int index, int length,BiFunction&lt;String, List&lt;Number&gt;, X> oobef) {
+        if (index &lt; 0 || index >= length)
             throw outOfBoundsCheckIndex(oobef, index, length);
         return index;
     }
@@ -520,7 +534,7 @@ public class Preconditions {
 
 ### 修改元素方法
 ```java
-public class ArrayList<E> {
+public class ArrayList&lt;E&gt; {
     public E set(int index, E element) {
         // 先看看下标是否越界
         Objects.checkIndex(index, size);
@@ -537,7 +551,7 @@ public class ArrayList<E> {
 
 ### 插入元素方法
 ```java
-public class ArrayList<E> {
+public class ArrayList&lt;E&gt; {
     public void add(int index, E element) {
         // 检查下标是否越界
         rangeCheckForAdd(index);
@@ -564,7 +578,7 @@ public class ArrayList<E> {
 
 ### 删除元素方法
 ```java
-public class ArrayList<E> {
+public class ArrayList&lt;E&gt; {
     
     public E remove(int index) {
         // 检查下标是否越界
@@ -592,6 +606,8 @@ public class ArrayList<E> {
 ```
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 链式存储结构
 ### 单链表概述
@@ -642,6 +658,8 @@ public class ArrayList<E> {
 通过序号来插入节点，时间主要浪费在找正确的插入位置上，故时间复杂度为O(n)。但是，单论插入的操作，也就是无需考虑定位到插入节点的位置，那么插入操作的时间复杂度就是O(1)。
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ### 双链表概述
 **【双链表的定义】**
@@ -695,6 +713,8 @@ public class ArrayList<E> {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## LinkedList类详解
 ### LinkedList 是双向链表
 LinkedList集合底层采用双向链表实现的存储，也就意味着LinkedList集合采用的是链式存储结构。在双链表中，每个节点中都有两个指针，分别指向前一个节点（保存前一个节点的地址值）和后一个节点（保存后一个节点的地址值）。
@@ -717,6 +737,8 @@ LinkedList集合的特点为：查询效率低，增删效率高，线程不安�
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ### 增加的相关方法
 因为LinkedList类属于Deque接口的实现类，也就意味着LinkedList集合对比List接口新增了一些方法，这些新增的方法都是实现于Deque接口的方法，**用于模拟双向队列**，新增的部分方法如下。
 
@@ -732,18 +754,18 @@ LinkedList集合的特点为：查询效率低，增删效率高，线程不安�
 
 ### 节点类的分析
 ```java
-public class LinkedList<E> {
+public class LinkedList&lt;E&gt; {
     // 节点类是静态内部类
-    private static class Node<E> {
+    private static class Node&lt;E&gt; {
         // 节点上的数据
         E item;
         // 下一个节点的地址
-        Node<E> next;
+        Node&lt;E&gt; next;
         // 上一个节点的地址
-        Node<E> prev;
+        Node&lt;E&gt; prev;
 
         // 构造一个节点对象
-        Node(Node<E> prev, E element, Node<E> next) {
+        Node(Node&lt;E&gt; prev, E element, Node&lt;E&gt; next) {
             this.item = element;
             this.next = next;
             this.prev = prev;
@@ -756,13 +778,13 @@ public class LinkedList<E> {
 
 ### 属性分析
 ```java
-public class LinkedList<E> {
+public class LinkedList&lt;E&gt; {
     // 记录集合中元素的个数
     transient int size = 0;
     // 首节点
-    transient Node<E> first;
+    transient Node&lt;E&gt; first;
     // 尾节点
-    transient Node<E> last;
+    transient Node&lt;E&gt; last;
     // 构造方法
     public LinkedList() {
         // 创建一个空链表
@@ -775,7 +797,7 @@ public class LinkedList<E> {
 
 ### 添加元素方法
 ```java
-public class LinkedList<E>{
+public class LinkedList&lt;E&gt;{
     // 添加元素
     public boolean add(E e) {
         // 将元素添加到链表的末尾
@@ -785,9 +807,9 @@ public class LinkedList<E>{
     }
     void linkLast(E e) {
         // 将添加前的末尾节点保存一份
-        final Node<E> l = last;
+        final Node&lt;E&gt; l = last;
         // 创建一个新的节点作为末尾节点
-        final Node<E> newNode = new Node<>(l, e, null);
+        final Node&lt;E&gt; newNode = new Node<>(l, e, null);
         // 新的节点作为末尾节点
         last = newNode;
         if (l == null)
@@ -803,9 +825,11 @@ public class LinkedList<E>{
 }
 ```
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ### 获取元素方法
 ```java
-public class LinkedList<E> {
+public class LinkedList&lt;E&gt; {
     
     // 根据下标从链表上查找元素
     public E get(int index) {
@@ -814,19 +838,19 @@ public class LinkedList<E> {
         // 如果没有越界，就返回下标位置那个节点上存储的数据
         return node(index).item;
     }
-    Node<E> node(int index) {
+    Node&lt;E&gt; node(int index) {
         // 如果查找的元素在链表的左半部分，则从头节点开始找。
-        if (index < (size >> 1)) {
+        if (index &lt; (size >> 1)) {
             // 把第一个元素临时让x保存一下
-            Node<E> x = first;
+            Node&lt;E&gt; x = first;
             // 循环index次
-            for (int i = 0; i < index; i++)
+            for (int i = 0; i &lt; index; i++)
                 x = x.next;
             // 直接返回 x
             return x;
         } else {
             // 如果查找的元素在链表的右半部分，则从尾节点开始找。
-            Node<E> x = last;
+            Node&lt;E&gt; x = last;
             // 逆向遍历查找
             for (int i = size - 1; i > index; i--)
                 x = x.prev;
@@ -838,12 +862,12 @@ public class LinkedList<E> {
 
 ### 修改元素方法
 ```java
-public class LinkedList<E> {
+public class LinkedList&lt;E&gt; {
     public E set(int index, E element) {
         // 检查下标是否越界
         checkElementIndex(index);
         // 先找到要修改的元素
-        Node<E> x = node(index);
+        Node&lt;E&gt; x = node(index);
         // 先把要修改的值先保存一份，后面返回它
         E oldVal = x.item;
         // 修改
@@ -858,7 +882,7 @@ public class LinkedList<E> {
 
 ### 插入元素方法
 ```java
-public class LinkedList<E> {
+public class LinkedList&lt;E&gt; {
      public void add(int index, E element) {
         // 先检查下标是否合法
         checkPositionIndex(index);
@@ -870,11 +894,11 @@ public class LinkedList<E> {
             // 把新元素插到被查找的元素的前面
             linkBefore(element, node(index));
     }
-    void linkBefore(E e, Node<E> succ) {
+    void linkBefore(E e, Node&lt;E&gt; succ) {
         // 先把查找到的元素的上一个节点的内存地址保存一份
-        final Node<E> pred = succ.prev;
+        final Node&lt;E&gt; pred = succ.prev;
         // 创建新节点
-        final Node<E> newNode = new Node<>(pred, e, succ);
+        final Node&lt;E&gt; newNode = new Node<>(pred, e, succ);
         // 新节点作为查找到的节点的上一个节点
         succ.prev = newNode;
         // 如果是空链表
@@ -893,22 +917,24 @@ public class LinkedList<E> {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ### 删除元素方法
 ```java
-public class LinkedList<E> {
+public class LinkedList&lt;E&gt; {
     public E remove(int index) {
         // 检查下标是否越界
         checkElementIndex(index);
         // 查找到这个元素，断开连接（删除元素）
         return unlink(node(index));
     }
-    E unlink(Node<E> x) {
+    E unlink(Node&lt;E&gt; x) {
         // 要删除的数据留一份，最后要返回的
         final E element = x.item;
         // 保留住被删除节点的下一个节点的地址
-        final Node<E> next = x.next;
+        final Node&lt;E&gt; next = x.next;
         // 保留住被删除节点的上一个节点的地址
-        final Node<E> prev = x.prev;
+        final Node&lt;E&gt; prev = x.prev;
 
         // 如果要删除的是头节点
         if (prev == null) {
@@ -944,6 +970,8 @@ public class LinkedList<E> {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## Vector类详解
 ### Vector类概述
 Vector集合和ArrayList集合的用法几乎一模一样，底层都是采用了数组来存储集合中的元素。
@@ -974,19 +1002,21 @@ Vector集合和ArrayList集合的用法几乎一模一样，底层都是采用�
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ### Vector类演示
 ```java
 public class Test {
 	public static void main(String[] args) {
 		// 实例化一个Vector
-		Vector<String> vector = new Vector<String>();
+		Vector&lt;String&gt; vector = new Vector&lt;String&gt;();
 		// 添加元素，addElement()方法和add()方法类似
 		vector.addElement("java");
 		vector.addElement("HTML");
 		vector.addElement("JavaScript");
 		vector.addElement("CSS");
 		// 遍历集合, elements()方法类似于iterator()方法
-		Enumeration<String> elements = vector.elements();
+		Enumeration&lt;String&gt; elements = vector.elements();
 		while(elements.hasMoreElements()) {
 			System.out.println(elements.nextElement());
 		}
@@ -1002,6 +1032,8 @@ public class Test {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # 迭代器
 ## 演示并发修改异常
 **ConcurrentModificationException**
@@ -1014,13 +1046,13 @@ public class Test {
 
 ```java
 public static void main(String[] args) {
-    List<String> names = new ArrayList<>();
+    List&lt;String&gt; names = new ArrayList<>();
     names.add("1");
     names.add("2");
     names.add("3");
     names.add("4");
 
-    Iterator<String> it = names.iterator();
+    Iterator&lt;String&gt; it = names.iterator();
     while(it.hasNext()) {
         String name = it.next();
         if("2".equals(name)){
@@ -1038,13 +1070,13 @@ public static void main(String[] args) {
 
 ```java
 public static void main(String[] args) {
-    List<String> names = new ArrayList<>();
+    List&lt;String&gt; names = new ArrayList<>();
     names.add("1");
     names.add("2");
     names.add("3");
     names.add("4");
 
-    Iterator<String> it = names.iterator();
+    Iterator&lt;String&gt; it = names.iterator();
     while(it.hasNext()) {
         String name = it.next();
         if("2".equals(name)){
@@ -1091,6 +1123,8 @@ public static void main(String[] args) {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## Iterator和for-each的区别
 1. 使用for-each不但能遍历集合，还能遍历数组，但是使用Iterator只能遍历集合。
 2. 使用for-each遍历集合时不能删除元素，但是使用Iterator遍历集合时可以删除元素。
@@ -1127,13 +1161,13 @@ ListIterator接口继承于Iterator接口，因此ListIterator提供的功能比
 public class Test01 {
     public static void main(String[] args) {
         // 创建ArrayList集合
-        ArrayList<String> list = new ArrayList<>();
+        ArrayList&lt;String&gt; list = new ArrayList<>();
         // 添加元素
         list.add("aaa");
         list.add("bbb");
         list.add("ccc");
         // 获得迭代器，用于“从前往后”遍历集合
-        ListIterator<String> iterator = list.listIterator();
+        ListIterator&lt;String&gt; iterator = list.listIterator();
         // 如果存在下一个元素，则执行循环
         while(iterator.hasNext()) {
             // 获得集合中的下一个元素并输出
@@ -1151,13 +1185,13 @@ public class Test01 {
 public class Test01 {
     public static void main(String[] args) {
         // 创建ArrayList集合
-        ArrayList<String> list = new ArrayList<>();
+        ArrayList&lt;String&gt; list = new ArrayList<>();
         // 添加元素
         list.add("aaa");
         list.add("bbb");
         list.add("ccc");
         // 获得迭代器，用于“从后往前”遍历集合
-        ListIterator<String> iterator = list.listIterator(list.size());
+        ListIterator&lt;String&gt; iterator = list.listIterator(list.size());
         // 如果存在前一个元素，则执行循环
         while (iterator.hasPrevious()) {
             // 获得集合中的前一个元素并输出
@@ -1175,13 +1209,13 @@ public class Test01 {
 public class Test01 {
     public static void main(String[] args) {
         // 创建ArrayList集合
-        LinkedList<Integer> list = new LinkedList<Integer>();
+        LinkedList&lt;Integer&gt; list = new LinkedList&lt;Integer&gt;();
         // 添加元素
         list.add(10);
         list.add(20);
         list.add(30);
         // 获得迭代器，用于“从前往后”遍历集合
-        ListIterator<Integer> iterator = list.listIterator();
+        ListIterator&lt;Integer&gt; iterator = list.listIterator();
         // 如果还存在下一个元素，则执行循环
         while(iterator.hasNext()) {
             // 获得遍历出来的元素
@@ -1210,6 +1244,8 @@ public class Test01 {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # 队列（Queue）
 ## 队列的简介
 队列是一种特殊的线性表，特殊之处在于它只允许在表的前端（front）进行删除操作，而在表的后端（rear）进行插入操作，队列是一种操作受限制的线性表。进行插入操作（入口）的端称为队尾，进行删除操作（出口）的端称为队头。
@@ -1236,7 +1272,7 @@ LinkedList类属于Queue接口的实现类，在Queue接口中提供的方法可
 ```java
 public static void main(String[] args) {
     // 创建队列
-    Queue<Integer> queue = new LinkedList<>();
+    Queue&lt;Integer&gt; queue = new LinkedList<>();
     // 入队
     queue.offer(1);
     queue.offer(2);
@@ -1301,7 +1337,7 @@ front 和 rear在入队和出队操作中只增不减，因此 front 和 rear �
 ```java
 public static void main(String[] args) {
     // 创建双端队列
-    Deque<Integer> deque = new ArrayDeque<>();
+    Deque&lt;Integer&gt; deque = new ArrayDeque<>();
 
     // 队头进
     deque.offerFirst(1);
@@ -1330,6 +1366,8 @@ public static void main(String[] args) {
 ```
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ### 链表实现队列
 队列的核心操作是：
@@ -1360,7 +1398,7 @@ public static void main(String[] args) {
 ```java
 public static void main(String[] args) {
     // 创建双端队列
-    Deque<Integer> deque = new LinkedList<>();
+    Deque&lt;Integer&gt; deque = new LinkedList<>();
 
     // 队头进
     deque.offerFirst(1);
@@ -1413,7 +1451,7 @@ Java中提供了一个Stack类，可以用于表示栈。另外栈相关方法De
 public class Test01 {
     public static void main(String[] args) {
         // 创建LinkedList集合，用于实现栈
-        Deque<Integer> stack = new LinkedList<>();
+        Deque&lt;Integer&gt; stack = new LinkedList<>();
         // 入栈操作，在栈顶添加元素
         stack.push(111);
         stack.push(222);
@@ -1433,6 +1471,8 @@ public class Test01 {
 **作业：用数组模拟栈数据结构。（经常出现的面试题）**
 
 ****
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # Map接口
 ## Map接口介绍
@@ -1469,15 +1509,15 @@ Map接口中没有提供迭代器，想要遍历得到Map集合中的所有键�
 public class Test02 {
     public static void main(String[] args) {
         // 实例化HashMap集合
-        Map<Integer, String> map = new HashMap<>();
+        Map&lt;Integer, String&gt; map = new HashMap<>();
         // 添加键值对
         map.put(1024, "老张");
         map.put(9527, "卧龙");
         map.put(2048, "凤雏");
         // 获得Map中的所有key的Set集合。
-        Set<Integer> set = map.keySet();
+        Set&lt;Integer&gt; set = map.keySet();
         // 通过迭代器，遍历并获得Set集合中的所有元素
-        Iterator<Integer> iterator = set.iterator();
+        Iterator&lt;Integer&gt; iterator = set.iterator();
         while (iterator.hasNext()) {
             // 获得Set集合中存储的key，然后通过key获得value值
             Integer key = iterator.next();
@@ -1488,6 +1528,8 @@ public class Test02 {
 ```
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ### entrySet()方法
 在Map接口中，提供了“Set&lt;Map.Entry&lt;K, V&gt;> entrySet();”方法来遍历Map中的键值对。调用entrySet()方法，获得存储Map.Entry对象的Set集合，而Map.Entry对象存储就是Map集合中的键值对。
@@ -1500,19 +1542,19 @@ Map.Entry接口在java.util包中，它是定义在Map接口中的一个内部�
 public class Test02 {
     public static void main(String[] args) {
         // 实例化HashMap集合
-        Map<Integer, String> map = new HashMap<>();
+        Map&lt;Integer, String&gt; map = new HashMap<>();
         // 添加键值对
         map.put(1024, "老张");
         map.put(9527, "卧龙");
         map.put(2048, "凤雏");
         // 获得存储Map.Entry对象的Set集合
-        Set<Map.Entry<Integer, String>> set = map.entrySet();
+        Set&lt;Map.Entry&lt;Integer, String&gt;> set = map.entrySet();
         // 获得Set集合的迭代器，迭代出来的为Map.Entry对象
-        Iterator<Map.Entry<Integer, String>> iterator = set.iterator();
+        Iterator&lt;Map.Entry&lt;Integer, String&gt;> iterator = set.iterator();
         // 通过迭代器来遍历Set集合，从而获得Map.Entry对象
         while (iterator.hasNext()) {
             // 获得遍历出来的Map.Entry对象
-            Map.Entry<Integer, String> entry = iterator.next();
+            Map.Entry&lt;Integer, String&gt; entry = iterator.next();
             // 获得Entry对象存储的key和value
             System.out.println("key：" + entry.getKey() + " value：" + entry.getValue());
         }
@@ -1578,7 +1620,7 @@ public class Student {
 public class Test02 {
     public static void main(String[] args) {
         // 实例化HashMap对象
-        HashMap<Student, String> map = new HashMap<>();
+        HashMap&lt;Student, String&gt; map = new HashMap<>();
         // 添加键值对
         map.put(new Student("张三", 33), "天津");
         map.put(new Student("李四", 19), "天津");
@@ -1586,7 +1628,7 @@ public class Test02 {
         map.put(new Student("赵六", 28), "北京");
         map.put(new Student("赵六", 28), "上海"); // 覆盖北京的赵六
         // 遍历Map集合
-        Iterator<Student> iterator = map.keySet().iterator();
+        Iterator&lt;Student&gt; iterator = map.keySet().iterator();
         while (iterator.hasNext()) {
             Student stu = iterator.next();
             System.out.println("key:" + stu + " value:" + map.get(stu));
@@ -1609,6 +1651,8 @@ key:Student{name='赵六', age=28} value:上海
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ### 情况二：key为Java提供的类
 对于Java提供的类，因为默认已经重写了equals()方法和hashCode()方法，从而保证了key的唯一性。那么执行put()方法时，底层就会判断添加键值对的key是否重复（通过equals()方法判断），如果key发生了重复，那么默认就会执行覆盖操作。
 
@@ -1618,14 +1662,14 @@ key:Student{name='赵六', age=28} value:上海
 public class Test02 {
     public static void main(String[] args) {
         // 实例化HashMap对象
-        Map<String, Integer> map = new HashMap<>();
+        Map&lt;String, Integer&gt; map = new HashMap<>();
         // 添加键值对
         map.put("aa", 111);
         map.put("bb", 222);
         map.put("cc", 333);
         map.put("bb", 666); // 覆盖222这个value
         // 遍历Map集合
-        Iterator<String> iterator = map.keySet().iterator();
+        Iterator&lt;String&gt; iterator = map.keySet().iterator();
         while(iterator.hasNext()) {
             String key = iterator.next();
             System.out.println("key:" + key + " value:" + map.get(key));
@@ -1693,6 +1737,8 @@ key:cc value:333
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ### HashMap 重点方法分析
 #### 属性分析
 ![](/images/6eec9f71b84d7029.png)
@@ -1721,7 +1767,7 @@ public HashMap(Map<? extends K, ? extends V> m) {
     putMapEntries(m, false);
 }
 public HashMap(int initialCapacity, float loadFactor) {
-    if (initialCapacity < 0)
+    if (initialCapacity &lt; 0)
         throw new IllegalArgumentException("Illegal initial capacity: " +
                                            initialCapacity);
     if (initialCapacity > MAXIMUM_CAPACITY)
@@ -1748,7 +1794,7 @@ static final int tableSizeFor(int cap) {
     // -1 >>> 30，无符号右移左补0，因此最终结果是 00000000 00000000 00000000 00000011 （也就是3）
     int n = -1 >>> Integer.numberOfLeadingZeros(cap - 1);
     // 最后再 3 + 1，结果就是 4
-    return (n < 0) ? 1 : (n >= MAXIMUM_CAPACITY) ? MAXIMUM_CAPACITY : n + 1;
+    return (n &lt; 0) ? 1 : (n >= MAXIMUM_CAPACITY) ? MAXIMUM_CAPACITY : n + 1;
 }
 ```
 
@@ -1763,7 +1809,7 @@ static final int tableSizeFor(int cap) {
 final V putVal(int hash, K key, V value, boolean onlyIfAbsent,
                    boolean evict) {
         // 声明局部变量：哈希桶数组tab，当前节点p，数组长度n，索引位置i
-        Node<K,V>[] tab; Node<K,V> p; int n, i;
+        Node&lt;K,V&gt;[] tab; Node&lt;K,V&gt; p; int n, i;
 
         // 重点注意：通过无参数构造方法创建的HashMap是空的哈希表，第一次调用put方法时扩容，初始化容量16.
         // 步骤1：如果哈希表(table)为空或者长度为0，则进行初始化扩容
@@ -1779,7 +1825,7 @@ final V putVal(int hash, K key, V value, boolean onlyIfAbsent,
         else {
             // 重点注意：如果能执行这个分支，说明发生了哈希碰撞
             // 步骤3：如果数组该位置不为空（发生哈希碰撞）
-            Node<K,V> e; K k; // e用于记录找到的已存在key的节点
+            Node&lt;K,V&gt; e; K k; // e用于记录找到的已存在key的节点
 
             // 重点注意：先看看第一个节点是否和参数key重复，如果头节点是重复的，那么就不需要管底层是链表还是红黑树了。
             // 步骤3.1：检查第一个节点p的key是否与要插入的key相同
@@ -1791,7 +1837,7 @@ final V putVal(int hash, K key, V value, boolean onlyIfAbsent,
             else if (p instanceof TreeNode)
                 // 重点注意：程序执行到这里，就是红黑树了。走红黑树的添加规则。
                 // 如果是树节点，则调用红黑树的put方法，返回值e可能是找到的已存在节点或null
-                e = ((TreeNode<K,V>)p).putTreeVal(this, tab, hash, key, value);
+                e = ((TreeNode&lt;K,V&gt;)p).putTreeVal(this, tab, hash, key, value);
             else {
                 // 重点注意：程序能够走到说明是一个单向链表。
                 // 步骤3.3：否则，该位置是一个链表
@@ -1843,8 +1889,8 @@ final V putVal(int hash, K key, V value, boolean onlyIfAbsent,
 
 #### get 方法分析
 ```java
-final Node<K,V> getNode(Object key) {
-    Node<K,V>[] tab; Node<K,V> first, e; int n, hash; K k;
+final Node&lt;K,V&gt; getNode(Object key) {
+    Node&lt;K,V&gt;[] tab; Node&lt;K,V&gt; first, e; int n, hash; K k;
 
     // 重点注意：查找的第一件事也是先调用 hashCode方法得出hash值，然后进行 (n - 1) & hash
     // 1. 检查表不为空，并计算key所在的桶位置
@@ -1862,7 +1908,7 @@ final Node<K,V> getNode(Object key) {
         if ((e = first.next) != null) {
             // 3.1 如果是红黑树，调用树查找
             if (first instanceof TreeNode)
-                return ((TreeNode<K,V>)first).getTreeNode(hash, key);
+                return ((TreeNode&lt;K,V&gt;)first).getTreeNode(hash, key);
             
             // 3.2 如果是链表，遍历查找
             do {
@@ -1882,6 +1928,8 @@ final Node<K,V> getNode(Object key) {
 到此处，关于HashMap底层put()方法和get()方法的实现就讲解完毕，那么接下来我们来我们对HashMap集合进行总结。
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ### HashMap集合的总结
 #### JDK1.7 和JDK1.8的区别
@@ -1973,9 +2021,9 @@ HashMap 源码注释里的那串数字，就是把 λ=0.5,k=0,1,2…8_λ_=0.5,_k
 public class Test02 {
     public static void main(String[] args) {
         // 调用构造方法的实参为15，则底层的table数组空间长度为：16
-        HashMap<String, Integer> hashMap1 = new HashMap<>(15);
+        HashMap&lt;String, Integer&gt; hashMap1 = new HashMap<>(15);
         // 调用构造方法的实参为1000，则底层的table数组空间长度为：1024
-        HashMap<String, Integer> hashMap2 = new HashMap<>(1000);
+        HashMap&lt;String, Integer&gt; hashMap2 = new HashMap<>(1000);
     }
 }
 ```
@@ -2021,6 +2069,8 @@ public class Test {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ## LinkedHashMap类详解
 ### LinkedHashMap类概述
 LinkedHashMap类继承于HashMap类，在LinkedHashMap类中没有新增任何方法，它的底层采用“哈希表+链表”结构，能够保证元素存与取的顺序完全一致。
@@ -2063,14 +2113,14 @@ Entry extends Node {
 public class Test02 {
     public static void main(String[] args) {
         // 创建一个LinkedHashMap对象
-        LinkedHashMap<String, Integer> map = new LinkedHashMap<>();
+        LinkedHashMap&lt;String, Integer&gt; map = new LinkedHashMap<>();
         // 添加键值对
         map.put("xixi", 11);
         map.put("haha", 22);
         map.put("hehe", 33);
         map.put(null, 44);
         // 获得key的迭代器
-        Iterator<String> iterator = map.keySet().iterator();
+        Iterator&lt;String&gt; iterator = map.keySet().iterator();
         while (iterator.hasNext()) {
             // 获取key值
             String key = iterator.next();
@@ -2114,19 +2164,19 @@ Hashtable集合和HashMap集合用法几乎一模一样，它的底层依旧采�
 public class Test {
 	public static void main(String[] args) {
 		// 创建Hashtable对象
-		Hashtable<String, String> ht = new Hashtable<String, String>();
+		Hashtable&lt;String, String&gt; ht = new Hashtable&lt;String, String&gt;();
 		// 添加键值对
 		ht.put("cn", "China");
 		ht.put("jp", "Japan");
 		ht.put("us", "America");
 		// 遍历所有的key，keys()方法类似于keySet()方法
-		Enumeration<String> keys = ht.keys();
+		Enumeration&lt;String&gt; keys = ht.keys();
 		while(keys.hasMoreElements()) {
 			String key = keys.nextElement();
-			System.out.println(key + "-->" + ht.get(key));
+			System.out.println(key + "--&gt;" + ht.get(key));
 		}
 		// 遍历所有的value，elements()方法类似于values()方法
-		Enumeration<String> elements = ht.elements();
+		Enumeration&lt;String&gt; elements = ht.elements();
 		while(elements.hasMoreElements()) {
 			String element = elements.nextElement();
 			System.out.println("value: " + element);
@@ -2143,6 +2193,8 @@ public class Test {
 2. Hashtable：线程安全，效率低，不允许key或value为null。
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## Properties类的详解
 ### Properties类概述
@@ -2180,9 +2232,9 @@ public class Test02 {
         properties.setProperty("赵六", "北京");
         properties.setProperty("王五", "西安"); // 此处会覆盖上海的王五
         // 获得所有的key的Set集合
-        Set<String> set = properties.stringPropertyNames();
+        Set&lt;String&gt; set = properties.stringPropertyNames();
         // 通过迭代器来遍历Properties集合
-        Iterator<String> iterator = set.iterator();
+        Iterator&lt;String&gt; iterator = set.iterator();
         while (iterator.hasNext()) {
             String key = iterator.next();
             String value = properties.getProperty(key);
@@ -2244,6 +2296,8 @@ public class Test02 {
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ### 红黑二叉树
 红黑二叉树(简称：红黑树)，它首先是一棵二叉树，同时也是一棵自平衡的排序二叉树。
 
@@ -2297,6 +2351,8 @@ TreeMap中支持两种排序方式：
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ### 自然排序：Comparable接口
 要想实现TreeMap的自然排序，我们就采用无参构造方法来实例化TreeMap对象，TreeMap的无参构造方法如下：
 
@@ -2313,7 +2369,7 @@ TreeMap中支持两种排序方式：
 public class Test02 {
     public static void main(String[] args) {
         // 创建TreeMap集合（采用自然排序）
-        TreeMap<String, Integer> map = new TreeMap<String, Integer>();
+        TreeMap&lt;String, Integer&gt; map = new TreeMap&lt;String, Integer&gt;();
         // 添加键值对
         map.put("a", 11);
         map.put("d", 44);
@@ -2321,9 +2377,9 @@ public class Test02 {
         map.put("d", 55); // 会覆盖value值为44的键值对
         map.put("b", 22);
         // 遍历输出map中的键值对
-        Iterator<Map.Entry<String, Integer>> iterator = map.entrySet().iterator();
+        Iterator&lt;Map.Entry&lt;String, Integer&gt;> iterator = map.entrySet().iterator();
         while(iterator.hasNext()) {
-            Map.Entry<String, Integer> entry = iterator.next();
+            Map.Entry&lt;String, Integer&gt; entry = iterator.next();
             System.out.println("key:" + entry.getKey() + " value:" + entry.getValue());
         }
     }
@@ -2353,7 +2409,7 @@ key:d value:55
 /**
  * 学生类
  */
-public class Student implements Comparable<Student> {
+public class Student implements Comparable&lt;Student&gt; {
     // 实例变量
     private String name;
     private int age;
@@ -2396,7 +2452,7 @@ public class Student implements Comparable<Student> {
 public class Test02 {
     public static void main(String[] args) {
         // 创建TreeMap集合（采用自然排序）
-        Map<Student, String> map = new TreeMap<>();
+        Map&lt;Student, String&gt; map = new TreeMap<>();
         // 添加键值对
         map.put(new Student("张三", 38), "天津");
         map.put(new Student("李四", 20), "北京");
@@ -2404,7 +2460,7 @@ public class Test02 {
         map.put(new Student("赵六", 18), "南京");
         map.put(new Student("王五", 27), "上海"); // 此处会覆盖“北京”
         // 使用迭代器来遍历TreeMap集合
-        Iterator<Student> iterator = map.keySet().iterator();
+        Iterator&lt;Student&gt; iterator = map.keySet().iterator();
         while (iterator.hasNext()) {
             Student key = iterator.next();
             System.out.println("key:" + key + ", value:" + map.get(key));
@@ -2425,6 +2481,8 @@ key:Student{name='张三', age=38}, value:天津
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ###  定制排序：Comparator接口
 当我们采用自然排序的Comparable接口来实现排序时，那么每个类只能定义一种排序规则，如果某个类想实现多种排序规则，那么就必须采用定制排序的java.util.Comparator接口来实现。
 
@@ -2444,7 +2502,7 @@ key:Student{name='张三', age=38}, value:天津
 public class Test02 {
     public static void main(String[] args) {
         // 创建TreeMap集合（采用定制排序）
-        TreeMap<String, Integer> map = new TreeMap<>(new Comparator<String>() {
+        TreeMap&lt;String, Integer&gt; map = new TreeMap<>(new Comparator&lt;String&gt;() {
             /**
              * 按照降序执行排序
              */
@@ -2460,9 +2518,9 @@ public class Test02 {
         map.put("d", 55); // 会覆盖value值为44的键值对
         map.put("b", 22);
         // 遍历输出map中的键值对
-        Iterator<Map.Entry<String, Integer>> iterator = map.entrySet().iterator();
+        Iterator&lt;Map.Entry&lt;String, Integer&gt;> iterator = map.entrySet().iterator();
         while(iterator.hasNext()) {
-            Map.Entry<String, Integer> entry = iterator.next();
+            Map.Entry&lt;String, Integer&gt; entry = iterator.next();
             System.out.println("key:" + entry.getKey() + " value:" + entry.getValue());
         }
     }
@@ -2548,7 +2606,7 @@ public class Student {
 public class Test02 {
     public static void main(String[] args) {
         // 创建TreeMap集合（采用定制排序）
-        TreeMap<Student, String> map = new TreeMap<>(new Comparator<Student>() {
+        TreeMap&lt;Student, String&gt; map = new TreeMap<>(new Comparator&lt;Student&gt;() {
             /**
              * 按照学生年龄执行“降序”排序
              */
@@ -2564,7 +2622,7 @@ public class Test02 {
         map.put(new Student("赵六", 18, 59.5), "南京");
         map.put(new Student("王五", 27, 67.0), "上海"); // 此处会覆盖“北京”
         // 使用迭代器来遍历TreeMap集合
-        Iterator<Student> iterator = map.keySet().iterator();
+        Iterator&lt;Student&gt; iterator = map.keySet().iterator();
         while (iterator.hasNext()) {
             Student key = iterator.next();
             System.out.println("key:" + key + ", value:" + map.get(key));
@@ -2593,7 +2651,7 @@ key:Student{name='赵六', age=18, score=59.5}, value:南京
 public class Test02 {
     public static void main(String[] args) {
         // 创建TreeMap集合（采用定制排序）
-        TreeMap<Student, String> map = new TreeMap<>(new Comparator<Student>() {
+        TreeMap&lt;Student, String&gt; map = new TreeMap<>(new Comparator&lt;Student&gt;() {
             /**
              * 按照学生成绩执行“升序”排序
              */
@@ -2609,7 +2667,7 @@ public class Test02 {
         map.put(new Student("赵六", 18, 99.5), "南京");// 此处会覆盖“北京”
         map.put(new Student("王麻子", 27, 67.0), "上海");
         // 使用迭代器来遍历TreeMap集合
-        Iterator<Student> iterator = map.keySet().iterator();
+        Iterator&lt;Student&gt; iterator = map.keySet().iterator();
         while (iterator.hasNext()) {
             Student key = iterator.next();
             System.out.println("key:" + key + ", value:" + map.get(key));
@@ -2636,6 +2694,8 @@ key:Student{name='王五', age=27, score=100.0}, value:北京
 2. TreeMap的key不能为null，否则抛出java.lang.NullPointerException异常。
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 # Set接口
 ## Set接口介绍
@@ -2668,14 +2728,14 @@ HashSet类属于Set接口的实现类，在HashSet类中没有新增任何方法
 public class Test02 {
     public static void main(String[] args) {
         // 实例化HashSet集合
-        HashSet<String> set = new HashSet<String>();
+        HashSet&lt;String&gt; set = new HashSet&lt;String&gt;();
         // 添加元素
         set.add("aaa");
         set.add("bbb");
         set.add("ccc");
         set.add("bbb"); // 元素重复，添加失败。
         // 输出元素
-        Iterator<String> iterator = set.iterator();
+        Iterator&lt;String&gt; iterator = set.iterator();
         while (iterator.hasNext()) {
             System.out.println(iterator.next());
         }
@@ -2742,14 +2802,14 @@ public class Student {
 public class Test01 {
     public static void main(String[] args) {
         // 实例化HashSet集合
-        HashSet<Student> set = new HashSet<>();
+        HashSet&lt;Student&gt; set = new HashSet<>();
         // 添加元素
         set.add(new Student("张三", 23));
         set.add(new Student("王五", 33));
         set.add(new Student("李四", 28));
         set.add(new Student("王五", 33)); // 元素重复，添加失败
         // 使用迭代器遍历HashSet集合
-        Iterator<Student> iterator = set.iterator();
+        Iterator&lt;Student&gt; iterator = set.iterator();
         while(iterator.hasNext()) {
             Student stu = iterator.next();
             System.out.println(stu);
@@ -2768,6 +2828,8 @@ Student{name='李四', age=28}
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ### HashSet的面试题
 分析以下代码，然后思考输出的结果是什么，并且分析为什么会有这样的结果。
 
@@ -2777,7 +2839,7 @@ Student{name='李四', age=28}
 public class Test01 {
     public static void main(String[] args) {
         // 创建HashSet集合
-        HashSet<Student> set = new HashSet<>();
+        HashSet&lt;Student&gt; set = new HashSet<>();
         // 创建Student对象
         Student stu = new Student("张三", 18);
         // 添加元素
@@ -2823,6 +2885,8 @@ public class Test01 {
 
 
 总结：使用HashSet存储元素时，切记不要修改元素的实例变量值，使用HashMap存储键值对时，也切记不要修改key的实例变量值，否则就会产生一些额外问题。
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## LinkedHashSet类详解
 HashSet集合存储的元素不能重复，但是HashSet集合存储的元素却属于“无序”的，想要实现存储元素的“有序”，并且还要求存储的元素不能重复，那么该如何实现呢？
@@ -2873,14 +2937,14 @@ public class Student {
 public class Test01 {
     public static void main(String[] args) {
         // 实例化LinkedHashSet集合
-        LinkedHashSet<Student> set = new LinkedHashSet<>();
+        LinkedHashSet&lt;Student&gt; set = new LinkedHashSet<>();
         // 添加自定义对象
         set.add(new Student("张三", 23));
         set.add(new Student("李四", 28));
         set.add(new Student("王五", 33));
         set.add(new Student("李四", 28)); // 元素重复，添加失败
         // 输出set中的每个元素
-        Iterator<Student> iterator = set.iterator();
+        Iterator&lt;Student&gt; iterator = set.iterator();
         while(iterator.hasNext()) {
             Student stu = iterator.next();
             System.out.println(stu);
@@ -2898,6 +2962,8 @@ Student{name='李四', age=28}
 Student{name='王五', age=33}
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## TreeSet类详解
 ### TreeSet源码分析
@@ -2933,7 +2999,7 @@ NavigableMap是一个接口，而TreeMap类就属于NavigableMap接口的实现�
 public class Test02 {
     public static void main(String[] args) {
         // 实例化TreeSet集合（自然排序）
-        TreeSet<String> set = new TreeSet<>();
+        TreeSet&lt;String&gt; set = new TreeSet<>();
         // 添加元素
         set.add("cc");
         set.add("aa");
@@ -2941,7 +3007,7 @@ public class Test02 {
         set.add("dd");
         set.add("bb"); // 元素重复，添加失败
         // 遍历元素
-        Iterator<String> iterator = set.iterator();
+        Iterator&lt;String&gt; iterator = set.iterator();
         while(iterator.hasNext()) {
             System.out.println(iterator.next());
         }
@@ -2972,7 +3038,7 @@ HashSet集合存储的元素为自定义的类时，则在自定义类中必须�
 /**
  * 学生类
  */
-public class Student implements Comparable<Student> {
+public class Student implements Comparable&lt;Student&gt; {
     // 实例变量
     private String name;
     private int age;
@@ -3013,14 +3079,14 @@ public class Student implements Comparable<Student> {
 public class Test02 {
     public static void main(String[] args) {
         // 创建TreeSet集合（自然排序）
-        TreeSet<Student> set = new TreeSet<>();
+        TreeSet&lt;Student&gt; set = new TreeSet<>();
         // 添加键值对
         set.add(new Student("张三", 38));
         set.add(new Student("李四", 20));
         set.add(new Student("王五", 27));
         set.add(new Student("赵六", 20)); // 元素重复，添加失败
         // 遍历map
-        Iterator<Student> iterator = set.iterator();
+        Iterator&lt;Student&gt; iterator = set.iterator();
         while (iterator.hasNext()) {
             System.out.println(iterator.next());
         }
@@ -3036,6 +3102,8 @@ Student{name='王五', age=27}
 
 Student{name='张三', age=38}
 
+![](/images/95f67f0f8154959b.jpeg)
+
 ### 定制排序：Comparator接口
 要想实现TreeSet集合的定制排序，我们就采用有参构造方法来实例化TreeSet集合，TreeSet类的有参构造方法如下：
 
@@ -3049,7 +3117,7 @@ Student{name='张三', age=38}
 public class Test02 {
     public static void main(String[] args) {
         // 创建TreeSet集合（定制排序）
-        TreeSet<String> set = new TreeSet<>();
+        TreeSet&lt;String&gt; set = new TreeSet<>();
         // 添加元素
         set.add("cc");
         set.add("aa");
@@ -3057,7 +3125,7 @@ public class Test02 {
         set.add("bb");
         set.add("cc"); // 元素重复，添加失败
         // 遍历TreeSet集合
-        Iterator<String> iterator = set.iterator();
+        Iterator&lt;String&gt; iterator = set.iterator();
         while (iterator.hasNext()) {
             System.out.println(iterator.next());
         }
@@ -3131,7 +3199,7 @@ public class Student {
 public class Test01 {
     public static void main(String[] args) {
         // 实例化TreeSet集合（定制排序）
-        TreeSet<Student> set = new TreeSet<>(new Comparator<Student>() {
+        TreeSet&lt;Student&gt; set = new TreeSet<>(new Comparator&lt;Student&gt;() {
             /**
              * 按照年龄执行“降序”排序
              */
@@ -3146,7 +3214,7 @@ public class Test01 {
         set.add(new Student("李四", 28));
         set.add(new Student("王五", 33));  // 添加失败
         // 使用迭代器遍历HashSet集合
-        Iterator<Student> iterator = set.iterator();
+        Iterator&lt;Student&gt; iterator = set.iterator();
         while(iterator.hasNext()) {
             Student stu = iterator.next();
             System.out.println(stu);
@@ -3172,6 +3240,8 @@ Student{name='张三', age=23}
 
 
 
+![](/images/95f67f0f8154959b.jpeg)
+
 # Collections工具类
 java.util.Collections 类提供了对Set、List进行排序、填充、查找元素的辅助方法。
 
@@ -3188,7 +3258,7 @@ java.util.Collections 类提供了对Set、List进行排序、填充、查找元
 /**
  * 学生类
  */
-public class Student implements Comparable<Student> {
+public class Student implements Comparable&lt;Student&gt; {
     // 实例变量
     private String name;
     private int age;
@@ -3220,7 +3290,7 @@ public class Student implements Comparable<Student> {
 public class Test01 {
     public static void main(String[] args) {
         // 创建一个list对象
-        ArrayList<Student> list = new ArrayList<>();
+        ArrayList&lt;Student&gt; list = new ArrayList<>();
         // 添加学生对象
         list.add(new Student("张三", 18));
         list.add(new Student("李四", 31));
@@ -3230,7 +3300,7 @@ public class Test01 {
         // 按照学生年龄执行升序排序
         Collections.sort(list);
         // 遍历集合中的元素
-        Iterator<Student> iterator = list.iterator();
+        Iterator&lt;Student&gt; iterator = list.iterator();
         while (iterator.hasNext()) {
             System.out.println(iterator.next());
         }
@@ -3285,7 +3355,7 @@ public class Student {
 public class Test01 {
     public static void main(String[] args) {
         // 创建一个list对象
-        ArrayList<Student> list = new ArrayList<>();
+        ArrayList&lt;Student&gt; list = new ArrayList<>();
         // 添加学生对象
         list.add(new Student("张三", 18));
         list.add(new Student("李四", 31));
@@ -3293,14 +3363,14 @@ public class Test01 {
         list.add(new Student("赵六", 17));
         list.add(new Student("罗七", 28));
         // 按照学生年龄执行升序排序
-        Collections.sort(list, new Comparator<Student>() {
+        Collections.sort(list, new Comparator&lt;Student&gt;() {
             @Override
             public int compare(Student stu1, Student stu2) {
                 return Integer.compare(stu1.getAge(), stu2.getAge());
             }
         });
         // 遍历集合中的元素
-        Iterator<Student> iterator = list.iterator();
+        Iterator&lt;Student&gt; iterator = list.iterator();
         while (iterator.hasNext()) {
             System.out.println(iterator.next());
         }
@@ -3309,6 +3379,8 @@ public class Test01 {
 ```
 
 
+
+![](/images/95f67f0f8154959b.jpeg)
 
 ## 混排（shuffle）
 混排算法所做的正好与sort相反，它打乱在一个List中可能有的任何排列的踪迹，也是就是对元素进行随机排列。这个算法在实现一个碰运气的游戏中是非常有用的。例如，它可被用来混排代表一副牌的Card对象的一个List。
@@ -3319,7 +3391,7 @@ public class Test01 {
 public class Test03 {
     public static void main(String[] args) {
         // 实例化一个list集合
-        ArrayList<Integer> list = new ArrayList<>();
+        ArrayList&lt;Integer&gt; list = new ArrayList<>();
         // 添加元素
         for (int i = 1; i <= 10; i++) {
             list.add(i);
@@ -3327,7 +3399,7 @@ public class Test03 {
         // 随机排序
         Collections.shuffle(list);
         // 遍历集合
-        Iterator<Integer> iter = list.iterator();
+        Iterator&lt;Integer&gt; iter = list.iterator();
         while(iter.hasNext()) {
             System.out.println(iter.next());
         }
@@ -3344,7 +3416,7 @@ public class Test03 {
 public class Test04 {
     public static void main(String[] args) {
         // 实例化一个list集合
-        ArrayList<Integer> list = new ArrayList<>();
+        ArrayList&lt;Integer&gt; list = new ArrayList<>();
         // 添加元素
         for (int i = 1; i <= 10; i++) {
             list.add(i);
@@ -3352,7 +3424,7 @@ public class Test04 {
         // 反序排序
         Collections.reverse(list);
         // 遍历集合
-        Iterator<Integer> iter = list.iterator();
+        Iterator&lt;Integer&gt; iter = list.iterator();
         while(iter.hasNext()) {
             System.out.println(iter.next());
         }
@@ -3371,7 +3443,7 @@ public class Test04 {
 public class Test04 {
     public static void main(String[] args) {
         // 实例化一个list集合
-        ArrayList<Integer> list = new ArrayList<>();
+        ArrayList&lt;Integer&gt; list = new ArrayList<>();
         // 添加元素
         for (int i = 1; i <= 10; i++) {
             list.add(i);
@@ -3379,7 +3451,7 @@ public class Test04 {
         // 填充元素
         Collections.fill(list, 666);;
         // 遍历集合
-        Iterator<Integer> iter = list.iterator();
+        Iterator&lt;Integer&gt; iter = list.iterator();
         while(iter.hasNext()) {
             System.out.println(iter.next());
         }

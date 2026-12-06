@@ -3,6 +3,8 @@ title: "SpringBoot"
 ---
 
 # 认识Spring Boot
+![](/images/95f67f0f8154959b.jpeg)
+
 我们来看看官方是如何介绍的：
 
 [https://docs.spring.io/spring-boot/index.html](https://docs.spring.io/spring-boot/index.html)
@@ -36,6 +38,8 @@ Spring Boot的开箱即用和约定优于配置：
 + 约定优于配置：“约定优于配置”（Convention Over Configuration, CoC）是一种软件设计哲学，核心思想是通过提供一组合理的默认行为来减少配置的数量，从而简化开发流程。
 
 # First Spring Boot
+![](/images/95f67f0f8154959b.jpeg)
+
 需求：在浏览器上输入请求路径 http://localhost:8080/hello，在浏览器上显示 HelloWorld!
 
 使用**Spring Boot 开发web应用**，实现步骤如下：
@@ -68,13 +72,13 @@ Spring Boot4 要求JDK最低版本是17，建议 JDK 21
 ![](/images/3b57f700b67cca81.png)
 
 ```xml
-<!--继承Spring Boot4.1.0开源项目-->
-<!--通过继承 Spring Boot 官方提供的父项目（spring-boot-starter-parent）来获得一系列默认配置-->
-<!--以下这个构件，我们通常称为：Spring Boot 父级依赖管理/Spring Boot 基础父项目/Spring Boot 父POM-->
+&lt;!--继承Spring Boot4.1.0开源项目--&gt;
+&lt;!--通过继承 Spring Boot 官方提供的父项目（spring-boot-starter-parent）来获得一系列默认配置--&gt;
+&lt;!--以下这个构件，我们通常称为：Spring Boot 父级依赖管理/Spring Boot 基础父项目/Spring Boot 父POM--&gt;
 
-  <groupId>org.springframework.boot</groupId>
-  <artifactId>spring-boot-starter-parent</artifactId>
-  <version>4.1.0</version>
+  &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+  &lt;version&gt;4.1.0&lt;/version&gt;
 
 ```
 
@@ -94,13 +98,13 @@ Spring Boot4 要求JDK最低版本是17，建议 JDK 21
 在parent下立即添加如下配置，让Spring Boot项目具备开发web应用的依赖：
 
 ```xml
-<dependencies>
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-webmvc</artifactId>
-        <!--web启动器的版本version在父项目中使用dependencyManagement规定好了。不需要指定版本号-->
-    </dependency>
-</dependencies>
+&lt;dependencies&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-starter-webmvc&lt;/artifactId&gt;
+        &lt;!--web启动器的版本version在父项目中使用dependencyManagement规定好了。不需要指定版本号--&gt;
+    &lt;/dependency&gt;
+&lt;/dependencies&gt;
 ```
 
 
@@ -156,6 +160,8 @@ public class HelloController {
 ![](/images/98061c62fbdb9b9e.png)
 
 # 便捷的部署方式
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 打jar包运行
 Spring Boot提供了打包插件，可以将Spring Boot项目打包为**可执行 jar 包**。Web服务器（Tomcat）也会连同一块打入jar包中。只要电脑上安装了Java的运行环境（JDK），就可以启动Spring Boot项目。
 
@@ -168,14 +174,14 @@ Spring Boot提供了打包插件，可以将Spring Boot项目打包为**可执�
 根据官方文档指导，使用打包功能需要引入以下的插件：
 
 ```xml
-<build>
+&lt;build&gt;
 	
 		
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-maven-plugin</artifactId>
+			&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+			&lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
 		
 	
-</build>
+&lt;/build&gt;
 ```
 
 
@@ -240,6 +246,8 @@ SpringBoot的可执行jar包目录结构：
 
 
 # Spring Boot脚手架
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 什么是脚手架
 ### 软件开发中的脚手架
 在软件开发领域，“脚手架”指的是用于快速创建项目基本结构的工具或模板。它帮助开发者初始化项目，设置必要的目录结构、文件模板以及依赖项。 
@@ -330,57 +338,57 @@ Spring Initializr：[https://start.spring.io](https://start.spring.io)
 
 ### 脚手架生成的pom.xml文件
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-	<modelVersion>4.0.0</modelVersion>
+	&lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
 	
-		<groupId>org.springframework.boot</groupId>
-		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.5.8</version>
-		<relativePath/> <!-- lookup parent from repository -->
+		&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+		&lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+		&lt;version&gt;3.5.8&lt;/version&gt;
+		&lt;relativePath/&gt; &lt;!-- lookup parent from repository --&gt;
 	
-	<groupId>com.jkweilai</groupId>
-	<artifactId>sb3-02-use-spring-initializr</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
-	<name>sb3-02-use-spring-initializr</name>
-	<description>使用springboot官方提供的脚手架</description>
-	<url/>
-	<licenses>
-		<license/>
-	</licenses>
-	<developers>
-		<developer/>
-	</developers>
-	<scm>
-		<connection/>
-		<developerConnection/>
-		<tag/>
-		<url/>
-	</scm>
+	&lt;groupId&gt;com.jkweilai&lt;/groupId&gt;
+	&lt;artifactId&gt;sb3-02-use-spring-initializr&lt;/artifactId&gt;
+	&lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
+	&lt;name&gt;sb3-02-use-spring-initializr&lt;/name&gt;
+	&lt;description&gt;使用springboot官方提供的脚手架&lt;/description&gt;
+	&lt;url/&gt;
+	&lt;licenses&gt;
+		&lt;license/&gt;
+	&lt;/licenses&gt;
+	&lt;developers&gt;
+		&lt;developer/&gt;
+	&lt;/developers&gt;
+	&lt;scm&gt;
+		&lt;connection/&gt;
+		&lt;developerConnection/&gt;
+		&lt;tag/&gt;
+		&lt;url/&gt;
+	&lt;/scm&gt;
 	
-		<java.version>21</java.version>
+		&lt;java.version&gt;21&lt;/java.version&gt;
 	
-	<dependencies>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-web</artifactId>
-		</dependency>
+	&lt;dependencies&gt;
+		&lt;dependency&gt;
+			&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+			&lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+		&lt;/dependency&gt;
 
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-test</artifactId>
-			<scope>test</scope>
-		</dependency>
-	</dependencies>
+		&lt;dependency&gt;
+			&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+			&lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
+			&lt;scope&gt;test&lt;/scope&gt;
+		&lt;/dependency&gt;
+	&lt;/dependencies&gt;
 
-	<build>
+	&lt;build&gt;
 		
 			
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-maven-plugin</artifactId>
+				&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+				&lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
 			
 		
-	</build>
+	&lt;/build&gt;
 
 
 
@@ -424,34 +432,36 @@ Spring Initializr：[https://start.spring.io](https://start.spring.io)
 
 
 # 为何以继承方式引入SpringBoot
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 提出疑问
 以前我们在开发项目时，需要什么，引入对应的依赖就行，比如我们需要连接mysql数据，则引入mysql驱动的依赖，如下：
 
 ```xml
-<dependency>
-  <groupId>com.mysql</groupId>
-  <artifactId>mysql-connector-j</artifactId>
-  <version>8.3.0</version>
-</dependency>
+&lt;dependency&gt;
+  &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+  &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+  &lt;version&gt;8.3.0&lt;/version&gt;
+&lt;/dependency&gt;
 ```
 
 现在我们要使用SpringBoot框架，按说也应该采用依赖的方式将SpringBoot框架引入，如下：
 
 ```xml
-<dependency>
-  <groupId>org.springframework.boot</groupId>
-  <artifactId>spring-boot-starter-parent</artifactId>
-  <version>3.5.8</version>
-</dependency>
+&lt;dependency&gt;
+  &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+  &lt;version&gt;3.5.8&lt;/version&gt;
+&lt;/dependency&gt;
 ```
 
 但是SpringBoot官方推荐的不是直接引入依赖，而是采用继承的方式实现，如下：
 
 ```xml
 
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-parent</artifactId>
-    <version>3.5.8</version>
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+    &lt;version&gt;3.5.8&lt;/version&gt;
 
 ```
 
@@ -500,10 +510,10 @@ Spring Boot 框架的一个重要特性就是简化了项目依赖管理。它�
 开发者只需要在 `pom.xml` 文件中声明需要的依赖而不需要指定其版本号，因为 Spring Boot 已经为这些依赖指定了版本。例如，如果你需要使用mysql驱动，你只需要添加相应的依赖声明而不需要关心版本。
 
 ```xml
-<dependency>
-    <groupId>com.mysql</groupId>
-    <artifactId>mysql-connector-j</artifactId>
-</dependency>
+&lt;dependency&gt;
+    &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+    &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+&lt;/dependency&gt;
 ```
 
 2. **避免版本冲突**：  
@@ -522,10 +532,10 @@ Spring Boot 框架的一个重要特性就是简化了项目依赖管理。它�
 这样做就是采用SpringBoot指定版本的依赖：
 
 ```xml
-<dependency>
-    <groupId>com.mysql</groupId>
-    <artifactId>mysql-connector-j</artifactId>
-</dependency>
+&lt;dependency&gt;
+    &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+    &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+&lt;/dependency&gt;
 ```
 
 ![](/images/ebe15544afc60e32.png)
@@ -533,11 +543,11 @@ Spring Boot 框架的一个重要特性就是简化了项目依赖管理。它�
 这样做就是不采用SpringBoot指定版本的依赖：
 
 ```xml
-<dependency>
-    <groupId>com.mysql</groupId>
-    <artifactId>mysql-connector-j</artifactId>
-    <version>8.2.0</version>
-</dependency>
+&lt;dependency&gt;
+    &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+    &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+    &lt;version&gt;8.2.0&lt;/version&gt;
+&lt;/dependency&gt;
 ```
 
 ![](/images/25c93f43e8e4e5c3.png)
@@ -545,6 +555,8 @@ Spring Boot 框架的一个重要特性就是简化了项目依赖管理。它�
 
 
 # Starter-启动器
+![](/images/95f67f0f8154959b.jpeg)
+
 在 Spring Boot 中，启动器（Starter）本质上是一个简化依赖管理的概念。
 
 Spring Boot 的启动器本质上就是一组预定义的依赖集合，它们被组织成一个个 Maven的依赖，方便开发者快速集成特定的功能模块。
@@ -572,10 +584,10 @@ Spring Boot 的启动器本质上就是一组预定义的依赖集合，它们�
 假设你想创建一个基于 Spring MVC 的 RESTful Web 应用，你可以简单地将 `spring-boot-starter-web` 添加到你的项目中：
 
 ```xml
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-web</artifactId>
-</dependency>
+&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+&lt;/dependency&gt;
 ```
 
 当你添加这个依赖时，Spring Boot 会处理所有必要的细节，包括添加 Spring MVC 和 Tomcat 作为嵌入式 Servlet 容器，并且根据类路径上的内容进行适当的自动配置。如下图所示：
@@ -648,6 +660,8 @@ Spring Boot 的启动器本质上就是一组预定义的依赖集合，它们�
 
 
 # Spring Boot核心注解
+![](/images/95f67f0f8154959b.jpeg)
+
 创建一个新的模块，来学习Spring Boot核心注解：
 
 ![](/images/80540009c428edf6.png)
@@ -780,7 +794,7 @@ spring.datasource.password=123456
 这个注解的作用是：启动组件扫描功能，代替spring框架xml文件中这个配置：
 
 ```xml
-<context:component-scan base-package="com.jkweilai.sb305core"/>
+&lt;context:component-scan base-package="com.jkweilai.sb305core"/&gt;
 ```
 
 因此被`@SpringBootApplication`注解标注之后，会启动组件扫描功能，扫描的包是`主入口程序所在包及子包`，因此如果一个bean要纳入IoC容器的管理则必须放到主入口程序所在包及子包下。放到主入口程序所在包之外的话，扫描不到。测试一下：
@@ -841,6 +855,8 @@ public class UserController {
 `@SpringBootApplication(scanBasePackages = "com")`
 
 # Spring Boot的单元测试
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 不使用单元测试怎么调用service
 ### 创建模块
 使用脚手架创建sb3-06-test模块，不添加任何启动器：
@@ -898,11 +914,11 @@ public class Sb306TestApplication {
 当然，如果要使用单元测试，需要引入单元测试启动器，如果使用脚手架创建SpringBoot项目，这个test启动器会自动引入：
 
 ```xml
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-test</artifactId>
-    <scope>test</scope>
-</dependency>
+&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
+    &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;
 ```
 
 ### @SpringBootTest注解
@@ -944,6 +960,8 @@ class Sb306TestApplicationTests {
 
 
 # 外部化配置
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 什么是外部化配置
 外部化配置是指：将`配置信息`存储在`应用程序代码`之外的地方（不把配置打到 jar 包/war 包中，就是外部化配置）。这样`配置信息`可以独立于代码进行管理。这样方便了配置的修改，并且修改后不需要重新编译代码，也不需要重新部署项目。
 
@@ -1809,7 +1827,7 @@ import java.util.Map;
 public class CollectionConfig {
     private String[] names;
     private List products;
-    private Map<String, Vip> vips;
+    private Map&lt;String, Vip&gt; vips;
 
     @Override
     public String toString() {
@@ -1836,11 +1854,11 @@ public class CollectionConfig {
         this.products = products;
     }
 
-    public Map<String, Vip> getVips() {
+    public Map&lt;String, Vip&gt; getVips() {
         return vips;
     }
 
-    public void setVips(Map<String, Vip> vips) {
+    public void setVips(Map&lt;String, Vip&gt; vips) {
         this.vips = vips;
     }
 }
@@ -2177,15 +2195,15 @@ public class Person {
 在`resources`目录下新建`applicationContext.xml`配置文件：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<beans xmlns="http://www.springframework.org/schema/beans"
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
-    <bean id="person" class="com.jkweilai.sb307externalconfig.bean.Person">
+    &lt;bean id="person" class="com.jkweilai.sb307externalconfig.bean.Person"&gt;
         
         
-    </bean>
-</beans>
+    &lt;/bean&gt;
+&lt;/beans&gt;
 ```
 
 在SpringBoot主入口类上添加@ImportResource进行资源导入，这样`applicationContext.xml`文件中的Bean将会纳入IoC容器的管理：
@@ -2275,15 +2293,17 @@ public class SomeBean {
 通过这种方式，你可以根据环境的不同灵活地配置你的应用程序。`Environment`是一个非常有用的工具，它可以帮助你管理各种类型的配置信息，并根据不同的运行时条件做出相应的调整。
 
 # Spring Boot中如何进行AOP的开发
+![](/images/95f67f0f8154959b.jpeg)
+
 ## Spring Boot AOP概述
 Spring Boot的AOP编程和Spring框架中AOP编程的唯一区别是：引入依赖的方式不同。其他内容完全一样。Spring Boot中AOP编程需要引入aop启动器：
 
 ```xml
-<!--aop启动器-->
-<dependency>
-  <groupId>org.springframework.boot</groupId>
-  <artifactId>spring-boot-starter-aop</artifactId>
-</dependency>
+&lt;!--aop启动器--&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-boot-starter-aop&lt;/artifactId&gt;
+&lt;/dependency&gt;
 ```
 
 ![](/images/f750522115289237.png)
@@ -2302,20 +2322,20 @@ Spring Boot的AOP编程和Spring框架中AOP编程的唯一区别是：引入依
 项目名：sb3-08-aop
 
 ```xml
-<!--aop启动器-->
-<dependency>
-  <groupId>org.springframework.boot</groupId>
-  <artifactId>spring-boot-starter-aop</artifactId>
-</dependency>
+&lt;!--aop启动器--&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-boot-starter-aop&lt;/artifactId&gt;
+&lt;/dependency&gt;
 ```
 
 如果使用 springboot 版本是 4+，请引入以下依赖：
 
 ```xml
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-aspectj</artifactId>
-</dependency>
+&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-aspectj&lt;/artifactId&gt;
+&lt;/dependency&gt;
 ```
 
 ### 编写service并提供方法
@@ -2393,9 +2413,9 @@ public class LogAspect {
         // 追加方法参数
         log.append("(");
         Object[] args = joinPoint.getArgs();
-        for (int i = 0; i < args.length; i++) {
+        for (int i = 0; i &lt; args.length; i++) {
             log.append(args[i]);
-            if(i < args.length - 1) {
+            if(i &lt; args.length - 1) {
                 log.append(",");
             }
         }
@@ -2442,6 +2462,8 @@ class Sb308AopApplicationTests {
 
 
 # 整合持久层框架MyBatis
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 准备数据库表及数据
 创建数据库：springboot
 
@@ -2496,18 +2518,18 @@ select * from t_vip;
 依赖如下：
 
 ```xml
-<!--mybatis的启动器-->
-<dependency>
-    <groupId>org.mybatis.spring.boot</groupId>
-    <artifactId>mybatis-spring-boot-starter</artifactId>
-    <version>3.0.3</version>
-</dependency>
-<!--mysql的驱动依赖-->
-<dependency>
-    <groupId>com.mysql</groupId>
-    <artifactId>mysql-connector-j</artifactId>
-    <scope>runtime</scope>
-</dependency>
+&lt;!--mybatis的启动器--&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.mybatis.spring.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;mybatis-spring-boot-starter&lt;/artifactId&gt;
+    &lt;version&gt;3.0.3&lt;/version&gt;
+&lt;/dependency&gt;
+&lt;!--mysql的驱动依赖--&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+    &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+    &lt;scope&gt;runtime&lt;/scope&gt;
+&lt;/dependency&gt;
 ```
 
 **注意，之前也提到过：**
@@ -2663,7 +2685,7 @@ public interface VipMapper {
      * 获取所有会员信息
      * @return
      */
-    List<Vip> selectAll();
+    List&lt;Vip&gt; selectAll();
 }
 ```
 
@@ -2701,25 +2723,25 @@ public interface VipMapper {
 接下来就是编写SQL语句了，最终`VipMapper.xml`文件的配置如下：
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
-<mapper namespace="com.jkweilai.sb305springbootmybatis.repository.VipMapper">
-    <insert id="insert">
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+&lt;mapper namespace="com.jkweilai.sb305springbootmybatis.repository.VipMapper"&gt;
+    &lt;insert id="insert"&gt;
         insert into t_vip(id,name,card_number,birth) values(null,#{name},#{cardNumber},#{birth})
-    </insert>
-    <update id="update">
+    &lt;/insert&gt;
+    &lt;update id="update"&gt;
         update t_vip set name=#{name},card_number=#{cardNumber},birth=#{birth} where id=#{id}
-    </update>
-    <delete id="deleteById">
+    &lt;/update&gt;
+    &lt;delete id="deleteById"&gt;
         delete from t_vip where id = #{id}
-    </delete>
-    <select id="selectById" resultType="com.jkweilai.sb305springbootmybatis.entity.Vip">
+    &lt;/delete&gt;
+    &lt;select id="selectById" resultType="com.jkweilai.sb305springbootmybatis.entity.Vip"&gt;
         select * from t_vip where id=#{id}
-    </select>
-    <select id="selectAll" resultType="com.jkweilai.sb305springbootmybatis.entity.Vip">
+    &lt;/select&gt;
+    &lt;select id="selectAll" resultType="com.jkweilai.sb305springbootmybatis.entity.Vip"&gt;
         select * from t_vip
-    </select>
-</mapper>
+    &lt;/select&gt;
+&lt;/mapper&gt;
 ```
 
 ## 添加Mapper的扫描
@@ -2840,18 +2862,18 @@ public class Sb305SpringbootMybatisApplication {
         Vip newVip = new Vip("杰克", "1234567892", "1999-11-10");
         vipMapper.insert(newVip);
         // 查询所有会员信息
-        List<Vip> vips = vipMapper.selectAll();
+        List&lt;Vip&gt; vips = vipMapper.selectAll();
         System.out.println(vips);
         // 修改会员信息
         vip.setName("zhangsan");
         vipMapper.update(vip);
         // 查询所有会员信息
-        List<Vip> vips2 = vipMapper.selectAll();
+        List&lt;Vip&gt; vips2 = vipMapper.selectAll();
         System.out.println(vips2);
         // 删除会员信息
         vipMapper.deleteById(1L);
         // 查询所有会员信息
-        List<Vip> vips3 = vipMapper.selectAll();
+        List&lt;Vip&gt; vips3 = vipMapper.selectAll();
         System.out.println(vips3);
         // 关闭Spring上下文
         applicationContext.close();
@@ -2901,6 +2923,8 @@ logging.level.com.jkweilai.demo.mapper=DEBUG
 2. **Lombok 只在编译阶段起作用，因此不影响程序的执行效率。**
 3. **可以通过查看字节码，看看 Lombok 都帮我们生成了什么。**
 
+![](/images/95f67f0f8154959b.jpeg)
+
 Lombok 是一个 Java 库，它可以通过注解的方式减少 Java 代码中的样板代码。Lombok 自动为你生成构造函数、getter、setter、equals、hashCode、toString 方法等，从而避免了手动编写这些重复性的代码。这不仅减少了出错的机会，还让代码看起来更加简洁。
 
 
@@ -2923,7 +2947,7 @@ public class com.jkweilai.lomboktest.entity.User {
   public com.jkweilai.lomboktest.entity.User();
     Code:
        0: aload_0
-       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       1: invokespecial #1                  // Method java/lang/Object."&lt;init&gt;":()V
        4: return
 
   public java.lang.String getName();
@@ -3056,11 +3080,11 @@ public class com.jkweilai.lomboktest.entity.User {
 在 Maven 的 `pom.xml` 文件中添加 Lombok 依赖：
 
 ```xml
-<dependency>
-    <groupId>org.projectlombok</groupId>
-    <artifactId>lombok</artifactId>
-    <optional>true</optional>
-</dependency>
+&lt;dependency&gt;
+    &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
+    &lt;artifactId&gt;lombok&lt;/artifactId&gt;
+    &lt;optional&gt;true&lt;/optional&gt;
+&lt;/dependency&gt;
 ```
 
 ### 使用 Lombok 注解
@@ -3318,7 +3342,7 @@ public class Person {
     private Integer age;
     private String email;
     @Singular("addPhone")
-    private List<String> phones;
+    private List&lt;String&gt; phones;
 
     public static void main(String[] args) {
         Person person = Person.builder()
@@ -3370,6 +3394,8 @@ public class LombokLog {
 ```
 
 # MyBatis逆向生成
+![](/images/95f67f0f8154959b.jpeg)
+
 MyBatis逆向工程：使用IDEA插件可以根据数据库表的设计逆向生成MyBatis的Mapper接口 与 MapperXML文件。
 
 ## 安装插件`free mybatis tools`
@@ -3473,6 +3499,8 @@ public class Sb306SpringbootMybatisGeneratorApplication {
 
 
 # 整合SpringMVC（SSM整合）
+![](/images/95f67f0f8154959b.jpeg)
+
 SSM整合：Spring + SpringMVC + MyBatis
 
 Spring Boot项目本身就是基于Spring框架实现的。因此SSM整合时，只需要在整合MyBatis框架之后，引入`web启动器`即可完成SSM整合。
@@ -3613,6 +3641,8 @@ public class VipController {
 
 
 # 自动配置概述
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 体验自动配置
 Spring Boot 框架的两大核心特性可以概括为“启动器”（Starter）和“自动配置”（Auto-configuration）。
 
@@ -3628,8 +3658,8 @@ Spring Boot 提供了一系列的 Starter，每个启动器都是一组**预定�
 **以前 Spring 集成 mybatis 要写这么多配置：**
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<beans xmlns="http://www.springframework.org/schema/beans"
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
        xmlns:tx="http://www.springframework.org/schema/tx"
@@ -3641,39 +3671,39 @@ Spring Boot 提供了一系列的 Starter，每个启动器都是一组**预定�
         http://www.springframework.org/schema/tx
         http://www.springframework.org/schema/tx/spring-tx.xsd">
 
-    <!-- 数据源配置 -->
-    <bean id="dataSource" class="org.apache.commons.dbcp2.BasicDataSource">
+    &lt;!-- 数据源配置 --&gt;
+    &lt;bean id="dataSource" class="org.apache.commons.dbcp2.BasicDataSource"&gt;
         
         
         
         
-    </bean>
+    &lt;/bean&gt;
 
-    <!-- SqlSessionFactory -->
-    <bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean">
+    &lt;!-- SqlSessionFactory --&gt;
+    &lt;bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean"&gt;
         
         
         
-    </bean>
+    &lt;/bean&gt;
 
-    <!-- Mapper 扫描器 -->
-    <bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
+    &lt;!-- Mapper 扫描器 --&gt;
+    &lt;bean class="org.mybatis.spring.mapper.MapperScannerConfigurer"&gt;
         
         
-    </bean>
+    &lt;/bean&gt;
 
-    <!-- 事务管理器 -->
-    <bean id="transactionManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+    &lt;!-- 事务管理器 --&gt;
+    &lt;bean id="transactionManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager"&gt;
         
-    </bean>
+    &lt;/bean&gt;
 
-    <!-- 开启事务注解 -->
-    <tx:annotation-driven transaction-manager="transactionManager"/>
+    &lt;!-- 开启事务注解 --&gt;
+    &lt;tx:annotation-driven transaction-manager="transactionManager"/&gt;
 
-    <!-- 扫描 service 层的包 -->
-    <context:component-scan base-package="com.example.service"/>
+    &lt;!-- 扫描 service 层的包 --&gt;
+    &lt;context:component-scan base-package="com.example.service"/&gt;
 
-</beans>
+&lt;/beans&gt;
 ```
 
 
@@ -3792,10 +3822,10 @@ org.springframework.aop.config.internalAutoProxyCreator
 引入web启动器：
 
 ```xml
-<dependency>
-  <groupId>org.springframework.boot</groupId>
-  <artifactId>spring-boot-starter-web</artifactId>
-</dependency>
+&lt;dependency&gt;
+  &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+&lt;/dependency&gt;
 ```
 
 可以发现，ioc容器中注册的bean总数量为`165`个：
@@ -4120,6 +4150,8 @@ public class MyConfig {
 以上程序自行测试！
 
 # 自动配置实现原理
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 自动配置类的三个来源
 1. 以前配置是写在 XML 文件中的，现在的配置都是配置类。一个配置类对应一套配置。springboot 通过加载配置类来加载该配置。
 2. 一个 springboot 项目的配置类在哪？来源有三个
@@ -4177,9 +4209,9 @@ protected AutoConfigurationEntry getAutoConfigurationEntry(AnnotationMetadata an
     }
     AnnotationAttributes attributes = getAttributes(annotationMetadata);
     // 这一行代码读取了150多个自动配置类的类名（从这一行代码进入，可以看到读取的是哪个配置文件）
-    List<String> configurations = getCandidateConfigurations(annotationMetadata, attributes);
+    List&lt;String&gt; configurations = getCandidateConfigurations(annotationMetadata, attributes);
     configurations = removeDuplicates(configurations);
-    Set<String> exclusions = getExclusions(annotationMetadata, attributes);
+    Set&lt;String&gt; exclusions = getExclusions(annotationMetadata, attributes);
     checkExcludedClasses(configurations, exclusions);
     configurations.removeAll(exclusions);
     configurations = getConfigurationClassFilter().filter(configurations);
@@ -4193,11 +4225,11 @@ protected AutoConfigurationEntry getAutoConfigurationEntry(AnnotationMetadata an
 继续进入当前类的另一个方法：`getCandidateConfigurations`
 
 ```java
-protected List<String> getCandidateConfigurations(AnnotationMetadata metadata, AnnotationAttributes attributes) {
+protected List&lt;String&gt; getCandidateConfigurations(AnnotationMetadata metadata, AnnotationAttributes attributes) {
     // 这个load方法就是用来加载配置文件中的150多个自动配置类的类名的。
     ImportCandidates importCandidates = ImportCandidates.load(this.autoConfigurationAnnotation,
             getBeanClassLoader());
-    List<String> configurations = importCandidates.getCandidates();
+    List&lt;String&gt; configurations = importCandidates.getCandidates();
     Assert.state(!CollectionUtils.isEmpty(configurations),
             "No auto configuration classes found in " + "META-INF/spring/"
                     + this.autoConfigurationAnnotation.getName() + ".imports. If you "
@@ -4211,13 +4243,13 @@ protected List<String> getCandidateConfigurations(AnnotationMetadata metadata, A
 继续进入 `ImportCandidates`类 `load`方法：
 
 ```java
-public static ImportCandidates load(Class<?> annotation, ClassLoader classLoader) {
+public static ImportCandidates load(Class<?&gt; annotation, ClassLoader classLoader) {
     Assert.notNull(annotation, "'annotation' must not be null");
     ClassLoader classLoaderToUse = decideClassloader(classLoader);
     // 从location变量可以捕捉到是从 META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports 文件中加载的。
     String location = String.format(LOCATION, annotation.getName());
-    Enumeration<URL> urls = findUrlsInClasspath(classLoaderToUse, location);
-    List<String> importCandidates = new ArrayList<>();
+    Enumeration&lt;URL&gt; urls = findUrlsInClasspath(classLoaderToUse, location);
+    List&lt;String&gt; importCandidates = new ArrayList<>();
     while (urls.hasMoreElements()) {
         URL url = urls.nextElement();
         importCandidates.addAll(readCandidateConfigurations(url));
@@ -4239,9 +4271,9 @@ protected AutoConfigurationEntry getAutoConfigurationEntry(AnnotationMetadata an
         return EMPTY_ENTRY;
     }
     AnnotationAttributes attributes = getAttributes(annotationMetadata);
-    List<String> configurations = getCandidateConfigurations(annotationMetadata, attributes);
+    List&lt;String&gt; configurations = getCandidateConfigurations(annotationMetadata, attributes);
     configurations = removeDuplicates(configurations);
-    Set<String> exclusions = getExclusions(annotationMetadata, attributes);
+    Set&lt;String&gt; exclusions = getExclusions(annotationMetadata, attributes);
     checkExcludedClasses(configurations, exclusions);
     configurations.removeAll(exclusions);
     configurations = getConfigurationClassFilter().filter(configurations);
@@ -4273,7 +4305,7 @@ attributes = {
 
 ### 获取候选配置
 ```java
-List<String> configurations = getCandidateConfigurations(annotationMetadata, attributes);
+List&lt;String&gt; configurations = getCandidateConfigurations(annotationMetadata, attributes);
 ```
 
 **作用**：从 `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` 文件加载所有自动配置类。
@@ -4287,7 +4319,7 @@ configurations = removeDuplicates(configurations);
 
 ### 获取排除项
 ```java
-Set<String> exclusions = getExclusions(annotationMetadata, attributes);
+Set&lt;String&gt; exclusions = getExclusions(annotationMetadata, attributes);
 ```
 
 **作用**：收集所有要排除的配置类。（这里的排除只是排除掉程序员在编码阶段指定的要排除的类，并不是通过条件注解进行过滤。）
@@ -4357,9 +4389,9 @@ protected AutoConfigurationEntry getAutoConfigurationEntry(AnnotationMetadata an
         return EMPTY_ENTRY;
     }
     AnnotationAttributes attributes = getAttributes(annotationMetadata);
-    List<String> configurations = getCandidateConfigurations(annotationMetadata, attributes);
+    List&lt;String&gt; configurations = getCandidateConfigurations(annotationMetadata, attributes);
     configurations = removeDuplicates(configurations);
-    Set<String> exclusions = getExclusions(annotationMetadata, attributes);
+    Set&lt;String&gt; exclusions = getExclusions(annotationMetadata, attributes);
     checkExcludedClasses(configurations, exclusions);
     configurations.removeAll(exclusions);
     // 这个就是最核心的步骤：根据条件注解进行过滤，底层3个过滤器都会起作用。
@@ -4372,13 +4404,13 @@ protected AutoConfigurationEntry getAutoConfigurationEntry(AnnotationMetadata an
 进入 `filter`方法：
 
 ```java
-List<String> filter(List<String> configurations) {
+List&lt;String&gt; filter(List&lt;String&gt; configurations) {
     long startTime = System.nanoTime();
     String[] candidates = StringUtils.toStringArray(configurations);
     boolean skipped = false;
     for (AutoConfigurationImportFilter filter : this.filters) {
         boolean[] match = filter.match(candidates, this.autoConfigurationMetadata);
-        for (int i = 0; i < match.length; i++) {
+        for (int i = 0; i &lt; match.length; i++) {
             if (!match[i]) {
                 candidates[i] = null;
                 skipped = true;
@@ -4388,7 +4420,7 @@ List<String> filter(List<String> configurations) {
     if (!skipped) {
         return configurations;
     }
-    List<String> result = new ArrayList<>(candidates.length);
+    List&lt;String&gt; result = new ArrayList<>(candidates.length);
     for (String candidate : candidates) {
         if (candidate != null) {
             result.add(candidate);
@@ -4408,7 +4440,7 @@ List<String> filter(List<String> configurations) {
 ```java
 for (AutoConfigurationImportFilter filter : this.filters) {
     boolean[] match = filter.match(candidates, this.autoConfigurationMetadata);
-    for (int i = 0; i < match.length; i++) {
+    for (int i = 0; i &lt; match.length; i++) {
         if (!match[i]) {
             candidates[i] = null;
             skipped = true;
@@ -4440,6 +4472,8 @@ boolean[] match = filter.match(candidates, this.autoConfigurationMetadata);
 **思考：****为什么要把 914 个条件放到一个属性文件中？这些条件不应该都在自动配置类上吗？直接通过反射读取 156 个配置类动态获取配置类上的条件不行吗？答案是：不行，原因是效率太低。**
 
 # Web 中的核心配置类概述
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 共 27 个自动配置类
 **如果是 web 开发，最终会留下 27 个自动配置类：**
 
@@ -4537,6 +4571,8 @@ boolean[] match = filter.match(candidates, this.autoConfigurationMetadata);
 + **配置**：`server.ssl.*`
 
 # Web自动配置都默认配置了什么
+![](/images/95f67f0f8154959b.jpeg)
+
 **查看官方文档：**
 
 ![](/images/b6faaec9a67b08ad.png)
@@ -4587,6 +4623,8 @@ boolean[] match = filter.match(candidates, this.autoConfigurationMetadata);
     - **如果 springboot 中没有提供对应的配置，你想扩展怎么办？编写类实现**`**WebMvcConfigurer**`**接口+**`**@Configuration**`** 类，重写对应的方法。**
 
 # WebMvcAutoConfiguration 源码解释
+![](/images/95f67f0f8154959b.jpeg)
+
 ## WebMvc自动配置是否生效的条件
 ```java
 // 先加载这几个类，然后再加载WebMvcAutoConfiguration
@@ -4664,9 +4702,9 @@ public interface WebMvcConfigurer {
     // 用于定制 Spring MVC 解析视图的方式，以确定如何将控制器返回的视图名称转换为实际的视图资源。
     default void configureViewResolvers(ViewResolverRegistry registry) {}
     // 用于定制 Spring MVC 如何处理 HTTP 请求和响应的数据格式，包括 JSON、XML 等内容类型的转换
-    default void configureMessageConverters(List<HttpMessageConverter<?>> converters) {}
+    default void configureMessageConverters(List&lt;HttpMessageConverter<?&gt;> converters) {}
     // 用于定制 Spring MVC 如何处理控制器方法中发生的异常，并提供相应的错误处理逻辑。
-    default void configureHandlerExceptionResolvers(List<HandlerExceptionResolver> resolvers) {}
+    default void configureHandlerExceptionResolvers(List&lt;HandlerExceptionResolver&gt; resolvers) {}
 
     // 用于定制 Spring MVC 如何处理数据的格式化和解析，例如日期、数值等类型的对象的输入和输出格式。
     default void addFormatters(FormatterRegistry registry) {}
@@ -4679,14 +4717,14 @@ public interface WebMvcConfigurer {
     // 用于快速定义简单的 URL 到视图的映射，而无需编写完整的控制器类和方法。
     default void addViewControllers(ViewControllerRegistry registry) {}
     // 用于定制 Spring MVC 如何解析控制器方法中的参数，包括如何从请求中获取并转换参数值。
-    default void addArgumentResolvers(List<HandlerMethodArgumentResolver> resolvers) {}
+    default void addArgumentResolvers(List&lt;HandlerMethodArgumentResolver&gt; resolvers) {}
     // 用于定制 Spring MVC 如何处理控制器方法的返回值，包括如何将返回值转换为实际的 HTTP 响应。
-    default void addReturnValueHandlers(List<HandlerMethodReturnValueHandler> handlers) {}
+    default void addReturnValueHandlers(List&lt;HandlerMethodReturnValueHandler&gt; handlers) {}
 
     // 用于定制 Spring MVC 如何处理 HTTP 请求和响应的数据格式，允许你添加或调整默认的消息转换器，以支持特定的数据格式。
-    default void extendMessageConverters(List<HttpMessageConverter<?>> converters) {}
+    default void extendMessageConverters(List&lt;HttpMessageConverter<?&gt;> converters) {}
     // 用于定制 Spring MVC 如何处理控制器方法中抛出的异常，允许你添加额外的异常处理逻辑。
-    default void extendHandlerExceptionResolvers(List<HandlerExceptionResolver> resolvers) {}
+    default void extendHandlerExceptionResolvers(List&lt;HandlerExceptionResolver&gt; resolvers) {}
 }
 ```
 
@@ -4735,6 +4773,8 @@ public interface WebMvcConfigurer {
 **总结：**`**Adapter**`** 提供基础配置，并通过 **`**@Import**`** 把 **`**EnableWebMvcConfiguration**`** 拉进来提供高级配置，两者共同组成 SpringBoot 的默认 MVC 配置。**
 
 # 自动配置中的静态资源处理
+![](/images/95f67f0f8154959b.jpeg)
+
 web站点中的静态资源指的是：js、css、图片、webjars 等。
 
 webjars 是：**将前端资源（如jQuery、Bootstrap）打包成Java的JAR包，通过Maven依赖管理，像引入Java库一样引入前端库，****现代开发中很少这样用，了解即可****。**
@@ -4815,11 +4855,11 @@ WebJars官网：[https://www.webjars.org/](https://www.webjars.org/)
 在官网上可以找到某个webjars的maven依赖，将依赖加入到SpringBoot项目中，例如我们添加vue的依赖：
 
 ```xml
-<dependency>
-    <groupId>org.webjars.npm</groupId>
-    <artifactId>vue</artifactId>
-    <version>3.5.12</version>
-</dependency>
+&lt;dependency&gt;
+    &lt;groupId&gt;org.webjars.npm&lt;/groupId&gt;
+    &lt;artifactId&gt;vue&lt;/artifactId&gt;
+    &lt;version&gt;3.5.12&lt;/version&gt;
+&lt;/dependency&gt;
 ```
 
 如下图表示加入成功：
@@ -5034,6 +5074,8 @@ web站点没有提供`favicon.ico`时：
 
 
 # Web 的手动配置(静态资源处理)
+![](/images/95f67f0f8154959b.jpeg)
+
 **手动配置 web 包括两种方式：**
 
 + 第一种：配置文件方式（**实际开发中，经常通过这种方式改变默认配置**）
@@ -5248,6 +5290,8 @@ public class WebConfig2 {
 这说明拦截器生效。
 
 # web请求的路径匹配
+![](/images/95f67f0f8154959b.jpeg)
+
 在 SpringBoot 的 web 应用中，web 的请求路径仍然支持模糊匹配，默认支持两种主要的路径匹配策略：
 
 + Ant风格路径匹配 (AntPathMatcher)【传统方式，现代开发几乎不用】
@@ -5281,6 +5325,8 @@ public String path(HttpServletRequest request, @PathVariable String path){
 ![](/images/b535003ae579877f.png)
 
 # 内容协商
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 对内容协商的理解
 内容协商机制是指服务器根据客户端的请求来决定返回资源的最佳表示形式。
 
@@ -5349,10 +5395,10 @@ public class UserController {
 第一步：引入一个依赖（这个是必须的。）
 
 ```xml
-<dependency>
-  <groupId>com.fasterxml.jackson.dataformat</groupId>
-  <artifactId>jackson-dataformat-xml</artifactId>
-</dependency>
+&lt;dependency&gt;
+  &lt;groupId&gt;com.fasterxml.jackson.dataformat&lt;/groupId&gt;
+  &lt;artifactId&gt;jackson-dataformat-xml&lt;/artifactId&gt;
+&lt;/dependency&gt;
 ```
 
 第二步：在实体类上添加一个注解：不是必须的，如果要定制 XML 根节点的名字，可以使用它。
@@ -5462,10 +5508,10 @@ WebMvcAutoConfiguration.EnableWebMvcConfiguration extends **DelegatingWebMvcConf
 任何一个能够处理yaml格式数据的库都可以，这里选择使用`jackson`的库，因为它既可以处理json，xml，又可以处理yaml。
 
 ```xml
-<dependency>
-  <groupId>com.fasterxml.jackson.dataformat</groupId>
-  <artifactId>jackson-dataformat-yaml</artifactId>
-</dependency>
+&lt;dependency&gt;
+  &lt;groupId&gt;com.fasterxml.jackson.dataformat&lt;/groupId&gt;
+  &lt;artifactId&gt;jackson-dataformat-yaml&lt;/artifactId&gt;
+&lt;/dependency&gt;
 ```
 
 
@@ -5529,7 +5575,7 @@ import org.springframework.http.converter.HttpMessageNotWritableException;
 import java.io.IOException;
 import java.nio.charset.Charset;
 
-public class YamlHttpMessageConverter extends AbstractHttpMessageConverter<Object> {
+public class YamlHttpMessageConverter extends AbstractHttpMessageConverter&lt;Object&gt; {
 
     private ObjectMapper objectMapper = new ObjectMapper(new YAMLFactory().disable(YAMLGenerator.Feature.WRITE_DOC_START_MARKER));
 
@@ -5539,14 +5585,14 @@ public class YamlHttpMessageConverter extends AbstractHttpMessageConverter<Objec
     }
 
     @Override
-    protected boolean supports(Class<?> clazz) {
+    protected boolean supports(Class<?&gt; clazz) {
         // 表示User类型的数据支持yaml，其他类型不支持
         return User.class.isAssignableFrom(clazz);
     }
 
     // 处理 @RequestBody（将提交的yaml格式数据转换为java对象）
     @Override
-    protected Object readInternal(Class<?> clazz, HttpInputMessage inputMessage) throws IOException, HttpMessageNotReadableException {
+    protected Object readInternal(Class<?&gt; clazz, HttpInputMessage inputMessage) throws IOException, HttpMessageNotReadableException {
         return null;
     }
 
@@ -5574,7 +5620,7 @@ import java.util.List;
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
     @Override
-    public void configureMessageConverters(List<HttpMessageConverter<?>> converters) {
+    public void configureMessageConverters(List&lt;HttpMessageConverter<?&gt;> converters) {
         converters.add(new YamlHttpMessageConverter());
     }
 }
@@ -5587,6 +5633,8 @@ public class WebConfig implements WebMvcConfigurer {
 
 
 # SpringBoot整合Thymeleaf
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 传统web应用和前后端分离
 如果你是做前后端分离的项目，这一章节的内容将用不上。
 
@@ -5626,10 +5674,10 @@ public class WebConfig implements WebMvcConfigurer {
 **第一步：**引入thymeleaf启动器
 
 ```xml
-<dependency>
-  <groupId>org.springframework.boot</groupId>
-  <artifactId>spring-boot-starter-thymeleaf</artifactId>
-</dependency>
+&lt;dependency&gt;
+  &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-boot-starter-thymeleaf&lt;/artifactId&gt;
+&lt;/dependency&gt;
 ```
 
 **第二步：**编写配置文件，指定前缀和后缀（**默认不配置就是以下配置**）
@@ -5668,16 +5716,16 @@ public class HelloController {
 **第四步：**编写thymeleaf模板页面
 
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>hello, thymeleaf</title>
-</head>
-<body>
-<h1>hello,</h1>
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;hello, thymeleaf&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;hello,&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 启动服务器，测试地址为：http://localhost:8080/h
@@ -5711,6 +5759,8 @@ public class WebMvcConfig implements WebMvcConfigurer {
 **前提：**你需要将 `a.html`放到 `classpath:/templates/`目录下。
 
 # 异常处理
+![](/images/95f67f0f8154959b.jpeg)
+
 在controller层如果程序出现了异常，并且这个异常未被捕获，springboot提供的异常处理机制将生效。
 
 SpringMVC + Spring Boot 提供异常处理机制主要是为了提高应用的健壮性和用户体验。它的好处包括：
@@ -5875,6 +5925,8 @@ server.error.include-message=always
 3. 建议提供`classpath:/templates/error.html`来处理通用错误。
 
 # 国际化（了解）
+![](/images/95f67f0f8154959b.jpeg)
+
 在Spring Boot中实现国际化（i18n）是一个常见的需求，它允许应用程序根据用户的语言和地区偏好显示不同的文本。
 
 ## 实现国际化
@@ -5913,16 +5965,16 @@ welcome.message=Bienvenue dans notre application !
 语法格式为：#{welcome.message}
 
 ```html
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-<h1 th:text="#{welcome.message}"></h1>
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;html lang="en" xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Title&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1 th:text="#{welcome.message}"&gt;&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 **测试1：浏览器默认的语言环境是中文时**
@@ -5979,6 +6031,8 @@ public class MyController {
 ```
 
 # 定制web容器
+![](/images/95f67f0f8154959b.jpeg)
+
 ## web服务器切换为jetty
 springboot默认嵌入的web服务器是Tomcat，如何切换到jetty服务器？
 
@@ -5987,22 +6041,22 @@ springboot默认嵌入的web服务器是Tomcat，如何切换到jetty服务器�
 **修改 **`pom.xml`** 文件**：在 `pom.xml` 中，确保你使用 `spring-boot-starter-web` 并排除 Tomcat，然后添加 Jetty 依赖。
 
 ```xml
-<!-- 排除 Tomcat -->
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-web</artifactId>
-    <exclusions>
-        <exclusion>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-tomcat</artifactId>
-        </exclusion>
-    </exclusions>
-</dependency>
-<!-- 添加 Jetty 依赖 -->
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-jetty</artifactId>
-</dependency>
+&lt;!-- 排除 Tomcat --&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+    &lt;exclusions&gt;
+        &lt;exclusion&gt;
+            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-boot-starter-tomcat&lt;/artifactId&gt;
+        &lt;/exclusion&gt;
+    &lt;/exclusions&gt;
+&lt;/dependency&gt;
+&lt;!-- 添加 Jetty 依赖 --&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-jetty&lt;/artifactId&gt;
+&lt;/dependency&gt;
 
 ```
 
@@ -6082,6 +6136,8 @@ server.tomcat.basedir=.
 ```
 
 # logo设置（了解）
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 关闭logo图标
 ### 配置方式
 ```properties
@@ -6125,15 +6181,17 @@ new SpringApplicationBuilder()
 获取图标粘贴到`banner.txt`文件中运行程序即可。
 
 # PageHelper整合
+![](/images/95f67f0f8154959b.jpeg)
+
 官网地址：[https://pagehelper.github.io/](https://pagehelper.github.io/)
 
 ## 引入依赖
 ```xml
-<dependency>
-    <groupId>com.github.pagehelper</groupId>
-    <artifactId>pagehelper-spring-boot-starter</artifactId>
-    <version>2.1.0</version>
-</dependency>
+&lt;dependency&gt;
+    &lt;groupId&gt;com.github.pagehelper&lt;/groupId&gt;
+    &lt;artifactId&gt;pagehelper-spring-boot-starter&lt;/artifactId&gt;
+    &lt;version&gt;2.1.0&lt;/version&gt;
+&lt;/dependency&gt;
 ```
 
 ## 编写代码
@@ -6144,19 +6202,21 @@ public class VipController {
     private VipService vipService;
     
     @GetMapping("/list/{pageNo}")
-    public PageInfo<Vip> list(@PathVariable("pageNo") Integer pageNo) {
+    public PageInfo&lt;Vip&gt; list(@PathVariable("pageNo") Integer pageNo) {
         // 1.设置当前页码和每页显示的记录条数
         PageHelper.startPage(pageNo, Constant.PAGE_SIZE);
         // 2.获取数据（PageHelper会自动给SQL语句添加limit）
-        List<Vip> vips = vipService.findAll();
+        List&lt;Vip&gt; vips = vipService.findAll();
         // 3.将分页数据封装到PageInfo
-        PageInfo<Vip> vipPageInfo = new PageInfo<>(vips);
+        PageInfo&lt;Vip&gt; vipPageInfo = new PageInfo<>(vips);
         return vipPageInfo;
     }
 }
 ```
 
 # web层响应结果封装
+![](/images/95f67f0f8154959b.jpeg)
+
 对于前后端分离的系统来说，为了降低沟通成本，我们有必要给前端系统开发人员返回统一格式的JSON数据。多数开发团队一般都会封装一个`R`对象来解决统一响应格式的问题。
 
 ## 封装R对象
@@ -6165,23 +6225,23 @@ public class VipController {
 @AllArgsConstructor
 @Data
 @Builder
-public class R<T> {
+public class R&lt;T&gt; {
 
     private int code; // 响应的状态码
     private String msg; // 响应的消息
     private T data; // 响应的数据体
 
     // 用于构建成功的响应，不携带数据
-    public static <T> R<T> OK() {
-        return R.<T>builder()
+    public static &lt;T&gt; R&lt;T&gt; OK() {
+        return R.&lt;T&gt;builder()
                 .code(200)
                 .msg("成功")
                 .build();
     }
 
     // 用于构建成功的响应，携带数据
-    public static <T> R<T> OK(T data) {
-        return R.<T>builder()
+    public static &lt;T&gt; R&lt;T&gt; OK(T data) {
+        return R.&lt;T&gt;builder()
                 .code(200)
                 .msg("成功")
                 .data(data)
@@ -6189,16 +6249,16 @@ public class R<T> {
     }
 
     // 用于构建成功的响应，自定义消息，不携带数据
-    public static <T> R<T> OK(String msg) {
-        return R.<T>builder()
+    public static &lt;T&gt; R&lt;T&gt; OK(String msg) {
+        return R.&lt;T&gt;builder()
                 .code(200)
                 .msg(msg)
                 .build();
     }
 
     // 用于构建成功的响应，自定义消息，携带数据
-    public static <T> R<T> OK(String msg, T data) {
-        return R.<T>builder()
+    public static &lt;T&gt; R&lt;T&gt; OK(String msg, T data) {
+        return R.&lt;T&gt;builder()
                 .code(200)
                 .msg(msg)
                 .data(data)
@@ -6206,16 +6266,16 @@ public class R<T> {
     }
 
     // 用于构建失败的响应，不带任何参数，默认状态码为400，消息为"失败"
-    public static <T> R<T> FAIL() {
-        return R.<T>builder()
+    public static &lt;T&gt; R&lt;T&gt; FAIL() {
+        return R.&lt;T&gt;builder()
                 .code(400)
                 .msg("失败")
                 .build();
     }
 
     // 用于构建失败的响应，自定义状态码和消息
-    public static <T> R<T> FAIL(int code, String msg) {
-        return R.<T>builder()
+    public static &lt;T&gt; R&lt;T&gt; FAIL(int code, String msg) {
+        return R.&lt;T&gt;builder()
                 .code(code)
                 .msg(msg)
                 .build();
@@ -6262,23 +6322,23 @@ public enum CodeEnum {
 @AllArgsConstructor
 @Data
 @Builder
-public class R<T> {
+public class R&lt;T&gt; {
 
     private int code; // 响应的状态码
     private String msg; // 响应的消息
     private T data; // 响应的数据体
 
     // 用于构建成功的响应，不携带数据
-    public static <T> R<T> OK() {
-        return R.<T>builder()
+    public static &lt;T&gt; R&lt;T&gt; OK() {
+        return R.&lt;T&gt;builder()
                 .code(CodeEnum.OK.getCode())
                 .msg(CodeEnum.OK.getMsg())
                 .build();
     }
 
     // 用于构建成功的响应，携带数据
-    public static <T> R<T> OK(T data) {
-        return R.<T>builder()
+    public static &lt;T&gt; R&lt;T&gt; OK(T data) {
+        return R.&lt;T&gt;builder()
                 .code(CodeEnum.OK.getCode())
                 .msg(CodeEnum.OK.getMsg())
                 .data(data)
@@ -6286,16 +6346,16 @@ public class R<T> {
     }
 
     // 用于构建失败的响应，不带任何参数，默认状态码为400，消息为"失败"
-    public static <T> R<T> FAIL() {
-        return R.<T>builder()
+    public static &lt;T&gt; R&lt;T&gt; FAIL() {
+        return R.&lt;T&gt;builder()
                 .code(CodeEnum.FAIL.getCode())
                 .msg(CodeEnum.FAIL.getMsg())
                 .build();
     }
 
     // 用于构建失败的响应，自定义状态码和消息
-    public static <T> R<T> FAIL(CodeEnum codeEnum) {
-        return R.<T>builder()
+    public static &lt;T&gt; R&lt;T&gt; FAIL(CodeEnum codeEnum) {
+        return R.&lt;T&gt;builder()
                 .code(codeEnum.getCode())
                 .msg(codeEnum.getMsg())
                 .build();
@@ -6305,6 +6365,8 @@ public class R<T> {
 ```
 
 # 事务管理
+![](/images/95f67f0f8154959b.jpeg)
+
 SpringBoot中的事务管理仍然使用的Spring框架中的事务管理机制，在代码实现上更为简单了。不需要手动配置事务管理器，SpringBoot自动配置完成了。我们只需要使用`@Transactional`注解标注需要控制事务的方法即可。以下代码是在SpringBoot框架中进行的事务控制：
 
 ```java
@@ -6318,7 +6380,7 @@ public class AccountServiceImpl implements AccountService {
     @Override
     public void transfer(String fromActNo, String toActNo, double money) {
         Account fromAct = accountMapper.selectByActNo(fromActNo);
-        if(fromAct.getBalance() < money){
+        if(fromAct.getBalance() &lt; money){
             throw new TransferException("余额不足");
         }
         Account toAct = accountMapper.selectByActNo(toActNo);
@@ -6339,6 +6401,8 @@ public class AccountServiceImpl implements AccountService {
 我们只需要在需要控制事务的方法上，或者类上，使用`@Transactional`注解进行标注即可。然后事务的特性和之前Spring中是完全相同的。最重要的是其他的配置我们一律是不需要的。
 
 # SpringBoot打war包
+![](/images/95f67f0f8154959b.jpeg)
+
 第一步：将打包方式设置为war
 
 ```xml
@@ -6348,17 +6412,17 @@ war
 第二步：排除内嵌tomcat
 
 ```xml
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-web</artifactId>
-    <!--内嵌的tomcat服务器排除掉-->
-    <exclusions>
-        <exclusion>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-tomcat</artifactId>
-        </exclusion>
-    </exclusions>
-</dependency>
+&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+    &lt;!--内嵌的tomcat服务器排除掉--&gt;
+    &lt;exclusions&gt;
+        &lt;exclusion&gt;
+            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-boot-starter-tomcat&lt;/artifactId&gt;
+        &lt;/exclusion&gt;
+    &lt;/exclusions&gt;
+&lt;/dependency&gt;
 ```
 
 
@@ -6366,12 +6430,12 @@ war
 第三步：添加servlet api依赖（引入tomcat，但scope设置为provided，这样这个tomcat服务器就不会打入war包了）
 
 ```xml
-<!--额外添加一个tomcat服务器，实际上是为了添加servlet api。scope设置为provided表示这个不会被打入war包当中。-->
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-tomcat</artifactId>
-    <scope>provided</scope>
-</dependency>
+&lt;!--额外添加一个tomcat服务器，实际上是为了添加servlet api。scope设置为provided表示这个不会被打入war包当中。--&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-tomcat&lt;/artifactId&gt;
+    &lt;scope&gt;provided&lt;/scope&gt;
+&lt;/dependency&gt;
 ```
 
 第四步：修改主类
@@ -6403,6 +6467,8 @@ public class SpringBoot24TransactionApplication extends SpringBootServletInitial
 第六步：配置tomcat环境，将war包放入到webapps目录下，启动tomcat服务器，并访问。
 
 # SpringBoot的日志处理
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 日志概述
 日志记录是关键的软件实践，用于捕捉运行时信息、警告和错误等数据，帮助开发、测试和运维人员理解应用行为、定位问题及优化性能。
 
@@ -6601,6 +6667,8 @@ logging.logback.rollingpolicy.file-name-pattern=${LOG_FILE}.%d{yyyy-MM-dd}.%i.gz
 ```
 
 # Spring Task 定时任务
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 定时任务技术概述
 Spring Task 是 Spring 框架内置的轻量级定时任务工具，配置简单，适合中小型项目或对定时任务需求不复杂的场景，Spring Boot 的自动配置进一步简化了使用。
 
@@ -6952,6 +7020,8 @@ cron 表达式由**六个**或**七个**字段组成，每个字段之间用**�
 ```
 
 # SpringBoot 异步方法
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 异步方法的作用
 **异步方法的作用是将耗时操作放到后台线程执行，避免阻塞主线程，提高系统吞吐量和响应速度。**
 
@@ -7166,6 +7236,8 @@ public class MyTask {
 4. **生产环境一定要配置合理的线程池参数和拒绝策略**
 
 # Bean Validation
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 什么是 Bean Validation
 **Bean Validation** 是一个 Java 规范，使用注解的方式对 Java Bean 进行声明式验证，**是 Jakarta EE 的一部分**。
 
@@ -7218,10 +7290,10 @@ Spring Boot 自动集成了 Bean Validation 标准规范（JSR 380）及其参�
 ## 在 SpringBoot 中的使用
 ### 第一步：引入启动器
 ```xml
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-validation</artifactId>
-</dependency>
+&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-validation&lt;/artifactId&gt;
+&lt;/dependency&gt;
 ```
 
 ### 第二步：编写 DTO
@@ -7303,10 +7375,10 @@ import java.util.Map;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<Map<String, Object>> handleValidationException(MethodArgumentNotValidException ex) {
+    public ResponseEntity&lt;Map&lt;String, Object&gt;> handleValidationException(MethodArgumentNotValidException ex) {
 
-        Map<String, Object> errors = new HashMap<>();
-        Map<String, String> fieldErrors = new HashMap<>();
+        Map&lt;String, Object&gt; errors = new HashMap<>();
+        Map&lt;String, String&gt; fieldErrors = new HashMap<>();
 
         // 提取字段错误信息
         ex.getBindingResult().getFieldErrors().forEach(error -> {
@@ -7397,7 +7469,7 @@ public class GlobalExceptionHandler {
 @PostMapping("/users")
 @Operation(summary = "创建用户")
 @ApiResponse(responseCode = "201", description = "创建成功")
-public R<UserDTO> createUser(@Valid @RequestBody UserDTO dto) {
+public R&lt;UserDTO&gt; createUser(@Valid @RequestBody UserDTO dto) {
     // 业务逻辑
 }
 ```
@@ -7455,18 +7527,18 @@ public R<UserDTO> createUser(@Valid @RequestBody UserDTO dto) {
 在`pom.xml`中添加以下依赖：
 
 ```xml
-<!-- Knife4j OpenAPI3 -->
-<dependency>
-    <groupId>com.github.xiaoymin</groupId>
-    <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
-    <version>4.5.0</version>
-</dependency>
+&lt;!-- Knife4j OpenAPI3 --&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;com.github.xiaoymin&lt;/groupId&gt;
+    &lt;artifactId&gt;knife4j-openapi3-jakarta-spring-boot-starter&lt;/artifactId&gt;
+    &lt;version&gt;4.5.0&lt;/version&gt;
+&lt;/dependency&gt;
 
-<!-- Validation -->
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-validation</artifactId>
-</dependency>
+&lt;!-- Validation --&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-validation&lt;/artifactId&gt;
+&lt;/dependency&gt;
 ```
 
 ### 编写 Knife4j配置
@@ -7512,8 +7584,8 @@ public class Knife4jConfig {
                         .description("用户信息管理接口文档")
                         .version("1.0.0")
                         .contact(new Contact()
-                                .name("示例作者")
-                                .email("example@example.com")
+                                .name("老杜")
+                                .email("dujubin@126.com")
                                 .url("http://localhost:8080")));
     }
 }
@@ -7608,7 +7680,7 @@ import lombok.Data;
 
 @Data
 @Schema(description = "统一响应结果")
-public class Result<T> {
+public class Result&lt;T&gt; {
 
     @Schema(description = "状态码", example = "200")
     private Integer code;
@@ -7623,8 +7695,8 @@ public class Result<T> {
     private Long timestamp;
 
     // 成功响应
-    public static <T> Result<T> success(T data) {
-        Result<T> result = new Result<>();
+    public static &lt;T&gt; Result&lt;T&gt; success(T data) {
+        Result&lt;T&gt; result = new Result<>();
         result.setCode(200);
         result.setMessage("操作成功");
         result.setData(data);
@@ -7632,23 +7704,23 @@ public class Result<T> {
         return result;
     }
 
-    public static <T> Result<T> success(T data, String message) {
-        Result<T> result = success(data);
+    public static &lt;T&gt; Result&lt;T&gt; success(T data, String message) {
+        Result&lt;T&gt; result = success(data);
         result.setMessage(message);
         return result;
     }
 
     // 失败响应
-    public static <T> Result<T> error(String message) {
-        Result<T> result = new Result<>();
+    public static &lt;T&gt; Result&lt;T&gt; error(String message) {
+        Result&lt;T&gt; result = new Result<>();
         result.setCode(500);
         result.setMessage(message);
         result.setTimestamp(System.currentTimeMillis());
         return result;
     }
 
-    public static <T> Result<T> error(Integer code, String message) {
-        Result<T> result = new Result<>();
+    public static &lt;T&gt; Result&lt;T&gt; error(Integer code, String message) {
+        Result&lt;T&gt; result = new Result<>();
         result.setCode(code);
         result.setMessage(message);
         result.setTimestamp(System.currentTimeMillis());
@@ -7656,7 +7728,7 @@ public class Result<T> {
     }
 
     // 无数据成功
-    public static <T> Result<T> success() {
+    public static &lt;T&gt; Result&lt;T&gt; success() {
         return success(null);
     }
 }
@@ -7695,12 +7767,12 @@ public interface UserService {
     /**
      * 查询所有用户
      */
-    List<User> getAllUsers();
+    List&lt;User&gt; getAllUsers();
 
     /**
      * 根据用户名查询用户
      */
-    List<User> getUsersByUsername(String username);
+    List&lt;User&gt; getUsersByUsername(String username);
 }
 ```
 
@@ -7722,7 +7794,7 @@ import java.util.concurrent.atomic.AtomicLong;
 public class UserServiceImpl implements UserService {
 
     // 使用ConcurrentHashMap模拟数据存储
-    private ConcurrentHashMap<Long, User> userMap = new ConcurrentHashMap<>();
+    private ConcurrentHashMap&lt;Long, User&gt; userMap = new ConcurrentHashMap<>();
 
     // 使用AtomicLong生成ID
     // 自动维护一个线程安全的自增id。
@@ -7818,13 +7890,13 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public List<User> getAllUsers() {
+    public List&lt;User&gt; getAllUsers() {
         return new ArrayList<>(userMap.values());
     }
 
     @Override
-    public List<User> getUsersByUsername(String username) {
-        List<User> result = new ArrayList<>();
+    public List&lt;User&gt; getUsersByUsername(String username) {
+        List&lt;User&gt; result = new ArrayList<>();
         for (User user : userMap.values()) {
             if (user.getUsername().contains(username)) {
                 result.add(user);
@@ -7863,7 +7935,7 @@ public class UserController {
     @PostMapping
     // 为API接口添加详细的描述信息，包括接口摘要和详细说明
     @Operation(summary = "创建用户", description = "添加一个新用户")
-    public Result<User> createUser(
+    public Result&lt;User&gt; createUser(
             // 描述API接口中的单个参数，包括参数说明、是否必需、示例值等信息
             @Parameter(description = "用户信息", required = true)
             @Valid @RequestBody User user) {
@@ -7873,7 +7945,7 @@ public class UserController {
 
     @PutMapping
     @Operation(summary = "更新用户", description = "更新用户信息")
-    public Result<User> updateUser(
+    public Result&lt;User&gt; updateUser(
             @Parameter(description = "用户信息", required = true)
             @Valid @RequestBody User user) {
         User updatedUser = userService.updateUser(user);
@@ -7882,7 +7954,7 @@ public class UserController {
 
     @DeleteMapping("/{id}")
     @Operation(summary = "删除用户", description = "根据ID删除用户")
-    public Result<Void> deleteUser(
+    public Result&lt;Void&gt; deleteUser(
             @Parameter(description = "用户ID", required = true, example = "1")
             @PathVariable Long id) {
         boolean success = userService.deleteUser(id);
@@ -7895,7 +7967,7 @@ public class UserController {
 
     @GetMapping("/{id}")
     @Operation(summary = "获取用户详情", description = "根据ID查询用户")
-    public Result<User> getUserById(
+    public Result&lt;User&gt; getUserById(
             @Parameter(description = "用户ID", required = true, example = "1")
             @PathVariable Long id) {
         User user = userService.getUserById(id);
@@ -7908,17 +7980,17 @@ public class UserController {
 
     @GetMapping
     @Operation(summary = "获取所有用户", description = "查询所有用户列表")
-    public Result<List<User>> getAllUsers() {
-        List<User> users = userService.getAllUsers();
+    public Result&lt;List&lt;User&gt;> getAllUsers() {
+        List&lt;User&gt; users = userService.getAllUsers();
         return Result.success(users);
     }
 
     @GetMapping("/search")
     @Operation(summary = "搜索用户", description = "根据用户名搜索用户")
-    public Result<List<User>> searchUsers(
+    public Result&lt;List&lt;User&gt;> searchUsers(
             @Parameter(description = "用户名关键字", required = true, example = "张三")
             @RequestParam String username) {
-        List<User> users = userService.getUsersByUsername(username);
+        List&lt;User&gt; users = userService.getUsersByUsername(username);
         return Result.success(users);
     }
 }
@@ -7947,16 +8019,16 @@ public class GlobalExceptionHandler {
     /**
      * 处理 @RequestBody 参数校验异常
      *
-     * @PostMapping public Result<User> createUser(
+     * @PostMapping public Result&lt;User&gt; createUser(
      * @Valid @RequestBody User user  // 这个注解触发的异常
      * )
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public Result<Void> handleMethodArgumentNotValidException(MethodArgumentNotValidException e) {
+    public Result&lt;Void&gt; handleMethodArgumentNotValidException(MethodArgumentNotValidException e) {
         // 获取所有字段校验错误列表
-        List<FieldError> fieldErrors = e.getBindingResult().getFieldErrors();
+        List&lt;FieldError&gt; fieldErrors = e.getBindingResult().getFieldErrors();
         // 创建列表用于存储所有错误提示信息
-        List<String> errorMessages = new ArrayList<>();
+        List&lt;String&gt; errorMessages = new ArrayList<>();
         // 遍历每个字段校验错误
         for (FieldError fieldError : fieldErrors) {
             // 获取校验注解中定义的错误提示信息
@@ -7971,11 +8043,11 @@ public class GlobalExceptionHandler {
      * 处理普通表单参数绑定异常,这个异常和校验框架无关。
      */
     @ExceptionHandler(BindException.class)
-    public Result<Void> handleBindException(BindException e) {
+    public Result&lt;Void&gt; handleBindException(BindException e) {
         // 获取所有字段校验错误列表
-        List<FieldError> fieldErrors = e.getBindingResult().getFieldErrors();
+        List&lt;FieldError&gt; fieldErrors = e.getBindingResult().getFieldErrors();
         // 创建列表存储所有错误信息
-        List<String> errorMessages = new ArrayList<>();
+        List&lt;String&gt; errorMessages = new ArrayList<>();
         // 遍历每个字段错误，提取错误提示信息
         for (FieldError fieldError : fieldErrors) {
             String errorMessage = fieldError.getDefaultMessage();
@@ -7988,19 +8060,19 @@ public class GlobalExceptionHandler {
     /**
      * 处理 @RequestParam/@PathVariable 参数校验异常
      *
-     * @GetMapping("/{id}") public Result<User> getUser(
+     * @GetMapping("/{id}") public Result&lt;User&gt; getUser(
      * @PathVariable @Min(1) Long id,  // 这个注解触发的异常
      * @RequestParam @NotBlank String name  // 这个注解触发的异常
      * )
      */
     @ExceptionHandler(ConstraintViolationException.class)
-    public Result<Void> handleConstraintViolationException(ConstraintViolationException e) {
+    public Result&lt;Void&gt; handleConstraintViolationException(ConstraintViolationException e) {
         // 获取所有校验失败的约束违规信息集合
-        Set<ConstraintViolation<?>> violations = e.getConstraintViolations();
+        Set&lt;ConstraintViolation<?&gt;> violations = e.getConstraintViolations();
         // 创建列表用于存储所有错误信息
-        List<String> errorMessages = new ArrayList<>();
+        List&lt;String&gt; errorMessages = new ArrayList<>();
         // 遍历每个违规信息，提取错误提示
-        for (ConstraintViolation<?> violation : violations) {
+        for (ConstraintViolation<?&gt; violation : violations) {
             // 获取校验注解中的message信息，如"用户名不能为空"
             errorMessages.add(violation.getMessage());
         }
@@ -8014,7 +8086,7 @@ public class GlobalExceptionHandler {
      * 处理运行时异常
      */
     @ExceptionHandler(RuntimeException.class)
-    public Result<Void> handleRuntimeException(RuntimeException e) {
+    public Result&lt;Void&gt; handleRuntimeException(RuntimeException e) {
         return Result.error(e.getMessage());
     }
 
@@ -8022,7 +8094,7 @@ public class GlobalExceptionHandler {
      * 处理其他异常
      */
     @ExceptionHandler(Exception.class)
-    public Result<Void> handleException(Exception e) {
+    public Result&lt;Void&gt; handleException(Exception e) {
         return Result.error("系统异常: " + e.getMessage());
     }
 }

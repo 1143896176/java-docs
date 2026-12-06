@@ -3,11 +3,15 @@ title: "TypeScript"
 ---
 
 # TypeScript 简介
+![](/images/95f67f0f8154959b.jpeg)
+
 TypeScript 是**微软开发**的一种开源编程语言，它是 JavaScript 的一个超集（不是新语言，而是超集），添加了可选的静态类型系统。"**超集（Superset）**" 意味着 TypeScript **包含 JavaScript 的所有功能**，并在其基础上进行了扩展。TypeScript **没有引入与 JavaScript 冲突的语法**，而是通过 **渐进增强** 的方式扩展功能。开发者可以 **逐步迁移**，从纯 JavaScript 慢慢添加 TypeScript 特性（比如先加**类型注解**，再引入接口和泛型）。
 
 ![](/images/0d698101138e94b7.png)
 
 # JavaScript 的困扰
+![](/images/95f67f0f8154959b.jpeg)
+
 JavaScript 的困扰不仅限于以下提到的 4 个。
 
 ## 不清不楚的数据类型
@@ -66,6 +70,8 @@ TypeScript 文件扩展名通常以 `.ts`结尾。在 ts 文件中编写以上�
 提示：如果提示信息不是中文的，可以在 VS Code 中安装简体中文插件：`**Chinese (Simplified) Language Pack for Visual Studio Code**`
 
 # TypeScript 存在的核心原因
+![](/images/95f67f0f8154959b.jpeg)
+
 TypeScript 的核心价值在于 **解决 JavaScript 在大型项目中的致命缺陷**，以下是其不可替代的 **核心原因**：
 
 ## 静态类型系统
@@ -210,6 +216,8 @@ let password: string = 'admin123';
 **一句话总结：**TypeScript 的核心价值是 **通过类型系统在开发阶段提前拦截错误，同时显著提升代码的可读性、可维护性和协作效率**，尤其适合长期迭代的中大型项目。
 
 # TypeScript 的编译和运行
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 安装 Node.js
 安装了 Node.js 环境后，就可以直接**使用 npm 包管理器**来安装和管理软件包了！
 
@@ -222,8 +230,8 @@ let password: string = 'admin123';
 **例如：使用 npm 安装软件包**
 
 ```bash
-npm install <包名>       # 本地安装（当前项目）
-npm install -g <包名>    # 全局安装（整个系统）
+npm install &lt;包名&gt;       # 本地安装（当前项目）
+npm install -g &lt;包名&gt;    # 全局安装（整个系统）
 ```
 
 **疑问？****浏览器能够运行 javascript 代码，是因为浏览器内置了 node.js 吗？不是的，它们是两个完全不同的运行方式。浏览器是一个沙盒环境，安全性限制严格，浏览器是无法访问文件系统、进程等操作系统资源的。**
@@ -431,6 +439,8 @@ Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 ![](/images/2c84834016784635.png)
 
 # 类型声明
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 类型声明语法
 ```typescript
 // 类型声明
@@ -539,6 +549,8 @@ isTrue = false;  // 错误
 ```
 
 # 类型自动推断
+![](/images/95f67f0f8154959b.jpeg)
+
 **TypeScript 根据你写的值、上下文和内置的类型定义，自动推导出变量和参数最精确的类型，让你不用每次都手动写****类型注解****。**
 
 ## 基础类型推断
@@ -634,6 +646,8 @@ let colors = ["red", "green"] as const;
 TypeScript 团队在[官方风格指南](https://github.com/microsoft/TypeScript/wiki/Coding-guidelines)中明确指出：**"对于公共API，总是显式编写类型注解；对于私有实现，可以酌情依赖类型推断。"**
 
 # TypeScript 中的数据类型
+![](/images/95f67f0f8154959b.jpeg)
+
 ## ts 中有哪些数据类型
 TypeScript 支持 JavaScript 中所有数据类型，额外还扩展一些类型：
 
@@ -788,7 +802,7 @@ if(typeof a === 'string'){
 let x: unknown;
 x = "hello";
 let y: string = x as string; // 断言第一种写法
-let z: string = <string>x; // 断言第二种写法
+let z: string = &lt;string&gt;x; // 断言第二种写法
 
 console.log(y.toUpperCase());
 console.log(z.toUpperCase());
@@ -831,7 +845,7 @@ x = "abc";
 //console.log(x.toUpperCase());
 
 // 你需要这样做
-console.log((<string>x).toUpperCase());
+console.log((&lt;string&gt;x).toUpperCase());
 // 或者这样做才能编译通过
 console.log((x as string).toUpperCase());
 ```
@@ -1168,7 +1182,7 @@ arr2 = [1, 2, 3, 4, 5];
 
 // 字符串数组
 // 也可以采用泛型语法，后面再说泛型。
-let arr3: Array<string>;
+let arr3: Array&lt;string&gt;;
 arr3 = ['cat', 'dog', 'fish'];
 ```
 
@@ -2018,18 +2032,20 @@ ff.swim();
 ```
 
 # 泛型
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 泛型函数
 当一个函数在定义的时候无法确定参数的类型，需要调用者来决定参数类型的时候，可以使用泛型机制。例如以下代码：
 
 ```typescript
 // 泛型函数
-function print<T>(info: T){
+function print&lt;T&gt;(info: T){
     console.log(info);
 }
 
 // 调用者指定参数的类型
-print<number>(100);
-print<string>('hello');
+print&lt;number&gt;(100);
+print&lt;string&gt;('hello');
 ```
 
 
@@ -2038,13 +2054,13 @@ print<string>('hello');
 
 ```typescript
 // 函数泛型
-function print<T,E>(info: T, time: E){
+function print&lt;T,E&gt;(info: T, time: E){
     console.log(info, time);
 }
 
 // 调用者指定参数的类型
-print<number, string>(100, '2000-10-11 10:11:12');
-print<string, string>('hello', '2000-10-11 10:11:22');
+print&lt;number, string&gt;(100, '2000-10-11 10:11:12');
+print&lt;string, string&gt;('hello', '2000-10-11 10:11:22');
 ```
 
 
@@ -2053,13 +2069,13 @@ print<string, string>('hello', '2000-10-11 10:11:22');
 
 ```typescript
 // 函数泛型
-function print<T,E>(info: T, time: E): T | E{
+function print&lt;T,E&gt;(info: T, time: E): T | E{
     return Math.random() > 0.5 ? info : time;
 }
 
 // 调用者指定参数的类型
-console.log(print<number, string>(100, '2000-10-11 10:11:12'));
-console.log(print<string, string>('hello', '2000-10-11 10:11:22'));
+console.log(print&lt;number, string&gt;(100, '2000-10-11 10:11:12'));
+console.log(print&lt;string, string&gt;('hello', '2000-10-11 10:11:22'));
 ```
 
 ## 泛型接口
@@ -2067,21 +2083,21 @@ console.log(print<string, string>('hello', '2000-10-11 10:11:22'));
 
 ```typescript
 // 泛型接口
-interface UserInterface<T> {
+interface UserInterface&lt;T&gt; {
     name: string;
     age: number;
     other: T;
 }
 
 // 创建对象1
-let user: UserInterface<number> = {
+let user: UserInterface&lt;number&gt; = {
     name: 'jack',
     age: 20,
     other: 110
 };
 
 // 创建对象2
-let user2: UserInterface<string> = {
+let user2: UserInterface&lt;string&gt; = {
     name: 'lucy',
     age: 30,
     other: '高等级用户'
@@ -2094,7 +2110,7 @@ let user2: UserInterface<string> = {
 
 ```typescript
 // 泛型接口
-interface UserInterface<T> {
+interface UserInterface&lt;T&gt; {
     name: string;
     age: number;
     other: T;
@@ -2108,7 +2124,7 @@ type Address = {
 };
 
 // 创建对象（使用自定义类型）
-let user: UserInterface<Address> = {
+let user: UserInterface&lt;Address&gt; = {
     name: 'jack',
     age: 20,
     other: {
@@ -2124,7 +2140,7 @@ let user: UserInterface<Address> = {
 
 ```typescript
 // 泛型类
-class Student<T> {
+class Student&lt;T&gt; {
     constructor(public name: string, public age: number, public other: T){}
 
     detail(){
@@ -2133,11 +2149,13 @@ class Student<T> {
 }
 
 // 创建对象
-let student: Student<string> = new Student('jack', 30, '优秀学生');
+let student: Student&lt;string&gt; = new Student('jack', 30, '优秀学生');
 student.detail();
 ```
 
 # 类型定义文件
+![](/images/95f67f0f8154959b.jpeg)
+
 **类型定义文件**是 ts 中的一种特殊文件，通常以 `.d.ts`作为扩展名，作用是为现有的 javascript 代码提供类型信息，让 ts 能够在使用这些 javascript 库或模块时进行类型检查和提示。
 
 **注意：以下所有文件放到同一个目录中，另外将 **`**tsconfig.json**`**配置文件中的 **`**"noEmitOnError": false,**`**设置为 false：有语法错误也编译。**
@@ -2171,18 +2189,18 @@ console.log(mul(1, 2));
 以上的 `index.ts`编译生成 `index.js`，这个时候编写 `index.html`，在 `index.html`中引入 `index.js`，代码如下：
 
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <!--注意，使用模块化的话type必须设置为module-->
-    <script type="module" src="./index.js"></script>
-</body>
-</html>
+&lt;!DOCTYPE html>
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Document&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!--注意，使用模块化的话type必须设置为module--&gt;
+    &lt;script type="module" src="./index.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 ```
 
 
@@ -2216,6 +2234,8 @@ export {add, mul}
 ![](/images/8f52ba51d4fc7737.png)
 
 # 装饰器
+![](/images/95f67f0f8154959b.jpeg)
+
 ## 什么是装饰器
 1. 装饰器本身是一种**特殊的函数**，它可以对：类、属性、方法、参数进行扩展，同时让代码更加简洁。
 2. 装饰器从 2015 年 ES6 中被提出。
@@ -2497,7 +2517,7 @@ test(User);
 type Constructor = new (...args: any[]) => {};
 
 // 装饰器
-function LogTime<T extends Constructor>(target: T){
+function LogTime&lt;T extends Constructor&gt;(target: T){
     return class extends target{
         // 新扩展的属性
         createdTime: Date;
@@ -2575,7 +2595,7 @@ function LogInfo(count: number){
     // 返回一个装饰器
     return function(target: Function){
         target.prototype.introduce = function(){
-            for(let i = 0; i < count; i++){
+            for(let i = 0; i &lt; count; i++){
                 console.log(`我叫${this.name}，今年${this.age}岁了！`);
             }
         }
@@ -2652,7 +2672,7 @@ function DecoratorToString(target: Function){
 
 // 装饰器
 type Constructor = new (...args: any[]) => {};
-function LogTime<T extends Constructor>(target: T){
+function LogTime&lt;T extends Constructor&gt;(target: T){
     return class extends target{
         createdTime: Date;
         constructor(...args: any[]){
@@ -2669,7 +2689,7 @@ function LogTime<T extends Constructor>(target: T){
 function LogInfo(count: number){
     return function(target: Function){
         target.prototype.introduce = function(){
-            for(let i = 0; i < count; i++){
+            for(let i = 0; i &lt; count; i++){
                 console.log(`我叫${this.name}，今年${this.age}岁了！`);
             }
         }
@@ -2907,7 +2927,7 @@ console.log(user.name);
 ```typescript
 // 访问器装饰器
 // 关键点：只有被accessor关键字修饰的属性才可以使用这种装饰器哦。
-function AccessorDecorator(target: ClassAccessorDecoratorTarget<User, string>, context: ClassAccessorDecoratorContext){
+function AccessorDecorator(target: ClassAccessorDecoratorTarget&lt;User, string&gt;, context: ClassAccessorDecoratorContext){
   console.log(target);
   console.log(context);
 }
@@ -2957,7 +2977,7 @@ class User {
 通过访问器装饰器实现拦截或修改属性的访问行为：
 
 ```typescript
-function Uppercase(target: ClassAccessorDecoratorTarget<User,string>, context: ClassAccessorDecoratorContext){
+function Uppercase(target: ClassAccessorDecoratorTarget&lt;User,string&gt;, context: ClassAccessorDecoratorContext){
   // 访问器装饰器可以返回一个对象，用来完全替代getter和setter的行为
   return {
     // this.name 时执行
