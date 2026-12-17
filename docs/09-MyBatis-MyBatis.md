@@ -46,7 +46,7 @@ int count = ps.executeUpdate();
 // ......
 ```
 
-****
+---
 
 **手动封装结果集，太麻烦了。**
 
@@ -146,7 +146,7 @@ MyBatis 中文文档地址：[https://mybatis.org/mybatis-3/zh_CN/index.html](ht
 
 ## MyBatis入门程序开发步骤
 ### 初始化数据库表
-**创建数据库 **`mybatis`
+<strong>创建数据库</strong>`mybatis`
 
 ![](/images/50c98863757fb8fe.png)
 
@@ -698,7 +698,7 @@ public void testInsertCarByPOJO(){
 
 
 
-**直接告诉大家一个结论：`#{}`里写什么？**
+<strong>直接告诉大家一个结论：`#{}`里写什么？</strong>
 
 + 假如我们写的是 `#{name}`，那么 mybatis 会先调用 `getName()`方法来获取数据，如果没有 `getName()`方法，则去对象中找有没有 `name`字段，如果有 `name`字段，则直接获取该字段的值。如果没有 `getName()`方法，类中也没有 `name`字段，最终会报错。
 
@@ -1327,7 +1327,7 @@ mapper标签用来指定SQL映射文件的路径，包含多种指定方式，�
 </mappers>
 ```
 
-**重点注意事项：以上test目录需要在resources目录下新建，默认情况下在java目录下的xml文件将不会编译到`target/classes`目录下，除非pom.xml做一些配置，例如：**
+<strong>重点注意事项：以上test目录需要在resources目录下新建，默认情况下在java目录下的xml文件将不会编译到`target/classes`目录下，除非pom.xml做一些配置，例如：</strong>
 
 ```xml
 <build>
@@ -1383,7 +1383,7 @@ mapper标签用来指定SQL映射文件的路径，包含多种指定方式，�
 
 **WEB应用的名称：**
 
-+ bank****
++ bank
 
 ## 需求描述
 ![](/images/ae7bc2b70796e99e.png)
@@ -2118,8 +2118,8 @@ AccountDao accountDao = (AccountDao)sqlSession.getMapper(AccountDao.class);
 # MyBatis小技巧
 
 ## `#{}`和`${}`
-+ `#{}`：是**参数占位符**，MyBatis 会将其替换为 `?`，并通过 PreparedStatement 安全地设置参数。能有效**防止 SQL 注入**。
-+ `${}`：是**字符串替换**，MyBatis 会将其内容直接**拼接**到 SQL 语句中。**存在 SQL 注入风险**。
++ <strong>`#{}`</strong>：是**参数占位符**，MyBatis 会将其替换为 `?`，并通过 PreparedStatement 安全地设置参数。能有效**防止 SQL 注入**。
++ <strong>`${}`</strong>：是**字符串替换**，MyBatis 会将其内容直接**拼接**到 SQL 语句中。**存在 SQL 注入风险**。
 
 
 
@@ -2563,7 +2563,7 @@ public void testInsertUseGeneratedKeys(){
 
 # MyBatis参数处理
 
-**MyBatis参数处理指的是，在MyBatis当中都有哪些方式可以给SQL语句的占位符`#{}`传值？通常有以下几种方式：**
+<strong>MyBatis参数处理指的是，在MyBatis当中都有哪些方式可以给SQL语句的占位符`#{}`传值？通常有以下几种方式：</strong>
 
 1. **单个简单类型参数**
 2. **Map参数**
@@ -2757,7 +2757,7 @@ Student selectById(Long id);
 
 
 
-`_parameter`**不是唯一的解决办法，使用 `@Param` 注解也可以解决**
+`_parameter`<strong>不是唯一的解决办法，使用 `@Param` 注解也可以解决</strong>
 
 更好的解决方案是使用 `@Param` 注解：
 
@@ -2947,7 +2947,7 @@ map.put("param2", sex);
 // 其本质就是#{map集合的key}
 ```
 
-注意：**使用mybatis****3.4.2之前的版本时：要用#{0}和#{1}这种形式。**
+注意：**使用mybatis3.4.2之前的版本时：要用#{0}和#{1}这种形式。**
 
 ## @Param注解（命名参数）
 可以不用arg0 arg1 param1 param2吗？这个map集合的key我们自定义可以吗？当然可以。使用@Param注解即可。这样可以增强可读性。
@@ -4490,7 +4490,7 @@ List<Student> selectByCid(Integer cid);
 一对多延迟加载机制和多对一是一样的。同样是通过两种方式：
 
 + 第一种：fetchType="lazy"
-+ 第二种：修改全局的配置setting，**lazyLoadingEnabled=true，**如果开启全局延迟加载，想让某个sql不使用延迟加载：fetchType="eager"
++ 第二种：修改全局的配置setting，<strong>lazyLoadingEnabled=true，</strong>如果开启全局延迟加载，想让某个sql不使用延迟加载：fetchType="eager"
 
 # MyBatis的缓存
 
@@ -4504,7 +4504,7 @@ mybatis缓存包括：
 
 + 一级缓存：将查询到的数据存储到SqlSession中。
 + 二级缓存：将查询到的数据存储到SqlSessionFactory中。
-+ 或者集成其它第三方的缓存：比如EhCache【Java语言开发的】、Memcache【C语言开发的】、**Redis【C语言开发的】**等。
++ 或者集成其它第三方的缓存：比如EhCache【Java语言开发的】、Memcache【C语言开发的】、<strong>Redis【C语言开发的】</strong>等。
 
 **缓存只针对于DQL语句，也就是说缓存机制只对应select语句。**
 

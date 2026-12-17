@@ -40,9 +40,9 @@ _持久化型_：如 RocksDB（支持长期存储）。
 
 ![](/images/05a0f7cf1f08885a.png)
 
-**优点：**查询**单个用户**的全部信息极快，因为一次磁盘读取就能拿到整行。
+<strong>优点：</strong>查询**单个用户**的全部信息极快，因为一次磁盘读取就能拿到整行。
 
-**缺点：**如果想做一个分析，比如“**计算全国用户的平均年龄**”，数据库必须**扫描整张表**，把每一行（连同姓名、城市、职业等无关字段）都从磁盘读进内存，再挑出“年龄”这一列来计算。大量I/O被浪费在读取无关数据上。
+<strong>缺点：</strong>如果想做一个分析，比如“**计算全国用户的平均年龄**”，数据库必须**扫描整张表**，把每一行（连同姓名、城市、职业等无关字段）都从磁盘读进内存，再挑出“年龄”这一列来计算。大量I/O被浪费在读取无关数据上。
 
 
 
@@ -50,9 +50,9 @@ _持久化型_：如 RocksDB（支持长期存储）。
 
 ![](/images/8a35ec93e25f14b9.png)
 
-**优点：**进行上面那个“**计算平均年龄**”的分析时，数据库**只需要读取`年龄`这一个列文件**，极大地减少了I/O，计算速度飙升。
+<strong>优点：</strong>进行上面那个“**计算平均年龄**”的分析时，数据库<strong>只需要读取`年龄`这一个列文件</strong>，极大地减少了I/O，计算速度飙升。
 
-**缺点：**查询“用户ID=1的全部信息”反而变慢，因为它需要从多个列文件中分别读取数据再拼装起来。
+<strong>缺点：</strong>查询“用户ID=1的全部信息”反而变慢，因为它需要从多个列文件中分别读取数据再拼装起来。
 
 #### 图数据库：如 Neo4j（处理复杂关系网络）。
 图数据库 = 用“节点”和“边”存储关系，直接映射现实世界的网络结构
@@ -90,7 +90,7 @@ Redis（REmote DIctionary Server）是由**Salvatore Sanfilippo**（网名**anti
 Redis 的典型应用场景，包括但不限于：缓存、会话存储、排行榜、分布式锁等。
 
 ### 缓存（Cache）
-****将热点数据（高频访问）存储在内存中，减少对磁盘数据库（MySQL）的访问
+将热点数据（高频访问）存储在内存中，减少对磁盘数据库（MySQL）的访问
 
 ### 会话存储（Session Storage）
 **核心作用**：集中管理用户会话（Session），支持分布式服务
@@ -107,7 +107,7 @@ Redis 的典型应用场景，包括但不限于：缓存、会话存储、排�
 
 分布式锁：**解决的是跨进程、跨机器的资源竞争问题。分布式锁是一种在分布式系统中，让多个进程/机器能够互斥地访问共享资源的协调机制。**
 
-**Redis 可以实现分布式锁。**防止重复提交、秒杀库存扣减，都需要用到分布式锁。
+<strong>Redis 可以实现分布式锁。</strong>防止重复提交、秒杀库存扣减，都需要用到分布式锁。
 
 ## Redis特点
 1. Redis以key-value方式将数据存储在内存中（缓存中）。
@@ -125,7 +125,7 @@ Redis 的典型应用场景，包括但不限于：缓存、会话存储、排�
 
 Redis 官方在 3.2 版本 之后已不再支持 windows。因此我们将在Linux中安装Redis。
 
-以下演示在`CentOS Stream 10`版本上安装`redis 7.4.2`版本。
+以下演示在<strong>`CentOS Stream 10`</strong>版本上安装<strong>`redis 7.4.2`</strong>版本。
 
 
 
@@ -151,9 +151,9 @@ wget https://download.redis.io/releases/redis-7.4.2.tar.gz
 ### 第二步：安装C编译器和 C++编译器
 Redis是C语言实现的，因此编译Redis源码需要C语言编译器。(新版本 redis 也用了 C++动态链接库，因此也需要安装 C++编译器。)
 
-**测试 `gcc` 编译器是否可以用**：`gcc --version`
+<strong>测试 `gcc` 编译器是否可以用</strong>：`gcc --version`
 
-**测试 `g++`编译器是否可以用：**`g++ --version`
+<strong>测试 `g++`编译器是否可以用：</strong>`g++ --version`
 
 ### 第三步：编译Redis源码
 解压源码：tar -zxvf redis-7.4.2.tar.gz
@@ -257,7 +257,7 @@ WARNING Memory overcommit must be enabled! Without it, a background save or repl
 sysctl vm.overcommit_memory=1
 ```
 
-`1`**表示内核不再进行检查**。只要程序申请内存，内核就一律回答“好的，给你”
+<strong>`1`表示内核不再进行检查</strong>。只要程序申请内存，内核就一律回答“好的，给你”
 
 ## Redis默认数据库数量
 1. Redis默认数据库数量是16个（index：0 ~ 15）
@@ -330,7 +330,7 @@ Redis 是一个高性能的内存数据库，它的核心设计采用了 **单�
 > **为什么单线程还这么快？**
 >
 > + Redis 的数据都在内存中，操作速度极快。
-> + 通过** I/O 多路复用**处理大量网络连接。
+> + 通过<strong>I/O 多路复用</strong>处理大量网络连接。
 >
 
 ## I/O 多路复用（处理高并发连接）
@@ -340,7 +340,7 @@ Redis 是一个高性能的内存数据库，它的核心设计采用了 **单�
     - Redis不会主动去轮询每个客户端，如果去轮询的话，就属于采用`阻塞I/O`的设计方案，这样CPU的压力非常大，非常影响性能。
     - 单线程同时监听多个客户端连接，当某个连接有数据到达时触发事件处理，而非轮询阻塞。
     - 类似于餐厅服务员（单线程）同时照看多个餐桌（客户端），谁需要点菜就过去服务，而不是每一个桌都去问一下。
-    - **I/O 多路复用本质上是通过 ****Linux 系统内部****提供的 ****epoll 机制+非阻塞 socket**** 实现的。**
+    - **I/O 多路复用本质上是通过 Linux 系统内部提供的 epoll 机制+非阻塞 socket 实现的。**
     - **epoll（Event Poll）：事件通知机制。**
     - **非阻塞 Socket：调用完 read/write 立即返回，不会阻塞主线程，需要配合事件通知机制（epoll）来实现。比喻：比如你发完微信后立即去干别的，而不是一直盯着微信等回信，对方回信之后自然会通过手机铃声通知你。**
 + **优点**：
@@ -376,7 +376,7 @@ Redis 是一个高性能的内存数据库，它的核心设计采用了 **单�
 + Redis 的核心是单线程的，但通过 I/O 多路复用支持高并发。
 + 多线程辅助是锦上添花，不是推翻单线程设计。
 
-# **Redis的常用数据类型**
+# <strong>Redis的常用数据类型</strong>
 
 1. redis数据类型说的是value的数据类型。**key永远都是string类型**。
 2. value不同的数据类型，对应不同的数据结构。
@@ -418,7 +418,7 @@ Redis 是一个高性能的内存数据库，它的核心设计采用了 **单�
 | incrby &lt;key&gt; increment | **只支持整数字符串**，以指定步长递增。 |
 | decr &lt;key&gt; | **只支持整数字符串**，递减1。 |
 | decrby &lt;key&gt; increment | **只支持整数字符串**，以指定步长递减。 |
-| incrbyfloat &lt;key&gt; increment | ****以指定步长递增，支持浮点数操作。 |
+| incrbyfloat &lt;key&gt; increment | 以指定步长递增，支持浮点数操作。 |
 | append &lt;key&gt; &lt;value&gt; | 在原数据后面追加 |
 | strlen &lt;key&gt; | 获取数据的长度 |
 | object encoding &lt;key&gt; | Redis 的一个调试命令，用于查看指定 key 的底层存储编码（即 Redis 内部使用的数据结构类型）。它可以帮助开发者优化内存使用或排查性能问题。 |
@@ -529,9 +529,9 @@ rpoplpush：source列表右弹，destination列表左压。 |
 **Redis官方提供的Java客户端有两个：**
 
 + Jedis：**Jedis是同步阻塞的，实例线程不安全，需要配合连接池使用**
-+ Lettuce：**基于Netty NIO，实例线程安全，支持同步、异步和响应式编程，在高并发下性能更优。（****SpringBoot 默认集成了 Spring Data Redis，Spring Data Redis 框架底层默认使用的是**Lettuce******）**
++ Lettuce：基于Netty NIO，实例线程安全，支持同步、异步和响应式编程，在高并发下性能更优。（SpringBoot 默认集成了 Spring Data Redis，Spring Data Redis 框架底层默认使用的是 **Lettuce**）
 
-****
+---
 
 **Jedis 官网和指南：**[**https://redis.github.io/jedis/**](https://redis.github.io/jedis/)
 
@@ -964,14 +964,14 @@ jedis.set("key", "value");
 
 一般通过压测工具（如JMeter）模拟请求统计得出。  
 
-****
+---
 
 **连接池大小**：
 
 + 计算公式：`maxTotal ≈ QPS × avg_query_time(ms) / 1000`
 + 例如：QPS=1000，平均查询时间=10ms → `maxTotal ≈ 10`（这样的话，10 个连接理论上可以保证 10ms 内处理 1000 个查询）
 
-**安全系数：以上公式计算的是最小值。实际情况下需要考虑****安全系数****。****它是来应付突发情况的。**
+**安全系数：以上公式计算的是最小值。实际情况下需要考虑安全系数。它是来应付突发情况的。**
 
 + **Redis连接池安全系数建议1.2-1.5倍，数据库连接池建议2-3倍，因为数据库连接创建成本更高、需要更多缓冲。**
 
@@ -990,10 +990,10 @@ Redis ACL (**Access Control List**) 是 Redis 6.0 引入的访问控制系统，
 ## 什么是 Redis ACL
 Redis ACL 允许你：
 
-+ 定义多个用户，每个用户有独立的密码（**以前 Redis 只有一个 `default`用户**）
++ 定义多个用户，每个用户有独立的密码（<strong>以前 Redis 只有一个 `default`用户</strong>）
 + 为每个用户分配特定的命令权限
 + 控制用户对特定键的访问，例如执行 `ACL SETUSER username ~order:* ~product:*`，用户只能访问以 "order:" 或 "product:" 开头的键
-    - `~`** 符号表示"键模式匹配"的权限前缀**
+    - <strong>`~` 符号表示"键模式匹配"的权限前缀</strong>
 
 ## 如何开启 ACL
 1. **Redis 6.0+ 默认支持** ACL，但默认只有一个默认用户：default
@@ -1009,7 +1009,7 @@ aclfile /etc/redis/users.acl
 
 然后创建对应的 ACL 文件：**touch /etc/redis/users.acl**
 
-3. **重启 Redis服务（****修改配置文件一定要重启 redis 服务****）之后用以下命令**：
+3. **重启 Redis服务（修改配置文件一定要重启 redis 服务）之后用以下命令**：
 
 使用 `ACL SETUSER` 命令创建用户【这一步必须做：如果不做，default 用户将会以无密码的形式使用】：
 
@@ -1203,7 +1203,7 @@ CA机构验证**证书签名请求中的**域名所有权 合法有效，用他�
 
 2. 营业执照申请下来挂到店里，等于是放到 Redis服务器的某个目录中。
 3. 然后 `java` 客户端内置了根证书（用它来验证营业执照真伪），jdk安装之后jdk的目录中就自带了根证书。【**JAVA_HOME\lib\security\cacerts**】
-4. 当java客户端发送数据给redis服务器的时候，java客户端会使用根证书**验证 Redis 服务器内部****证书**的真伪，如果验证失败，立即中断连接。
+4. 当java客户端发送数据给redis服务器的时候，java客户端会使用根证书**验证 Redis 服务器内部证书**的真伪，如果验证失败，立即中断连接。
 5. 如果验证通过，建立加密通道进行通信（加密的实现是：java 客户端和 Redis 服务器商量好一个暗号，按照这个暗号进行数据传输。即使窃听了也没事）
 
 ### 安装Redis7时的注意事项
@@ -1240,7 +1240,7 @@ cd utils
 
 
 
-**第二步**：‌在Redis的配置文件中添加以下内容：**把配置文件中的 `port 6379`注释掉，然后添加以下配置**
+**第二步**：‌在Redis的配置文件中添加以下内容：<strong>把配置文件中的 `port 6379`注释掉，然后添加以下配置</strong>
 
 ```shell
 port 0            # port 0 表示完全禁用非加密的普通端口
@@ -1261,7 +1261,7 @@ redis-server /etc/redis.conf
 
 
 
-**第四步**：将redis证书导入Java信任库：**使用 `Windows PowerShell`，并且使用管理员身份打开**
+**第四步**：将redis证书导入Java信任库：<strong>使用 `Windows PowerShell`，并且使用管理员身份打开</strong>
 
 1. 将生成的 `/root/redis-7.4.2/utils/tests/tls/redis.crt` 文件从centos系统中传送到windows环境下，放到 IDEA 项目的resources目录下。并拷贝该文件的绝对路径。
 2. 使用**管理员身份**启动dos命令窗口，执行以下命令：
@@ -1274,7 +1274,7 @@ keytool.exe -importcert -file /path/redis.crt -alias redis-tls-cert -keystore "J
 
 
 
-**注意：当你开启了 SSL 之后，使用 `redis-cli`再次登录 redis 的时候和之前的方式就不同了：**
+<strong>注意：当你开启了 SSL 之后，使用 `redis-cli`再次登录 redis 的时候和之前的方式就不同了：</strong>
 
 ```shell
 redis-cli --tls -u redis://default:123456@localhost:6379 --insecure
@@ -1390,7 +1390,7 @@ public class RedisConfig {
 | **Spring Data REST** | 自动将 Repository 暴露为 REST API |
 
 
-****
+---
 
 **RedisTemplate 设计了两层 API：**
 
@@ -1766,7 +1766,7 @@ appenddirname "appendonlydir"
     - **混合持久化**就是**用RDB格式存“老数据”快照（base.rdb），用AOF格式存“新变动”日志（incr.aof），重启时先读快照再补日志，实现又快又全的恢复**。
 + **分段滚动更新**：  
     - “分段”体现在将完整数据**拆成基础快照(base.rdb)和增量日志(incr.aof)两个文件**；
-    - “滚动”体现在通过 **原子式的 切换清单(manifest)**来版本升级，像翻书一样无感更替。
+    - “滚动”体现在通过 <strong>原子式的 切换清单(manifest)</strong>来版本升级，像翻书一样无感更替。
 
 
 
@@ -1778,13 +1778,13 @@ appenddirname "appendonlydir"
 3. **触发 AOF 重写**：  
     - 创建新的 `base.rdb`（当前数据快照）和新的 `incr.aof`，更新 `manifest`。
 
-****
+---
 
 #### 生产环境建议
 + **不要手动删除文件**：依赖 Redis 自动管理（通过 `manifest` 维护）。  
 + **备份策略**：同时备份 `appendonlydir/` 整个目录（需包含 `manifest` 文件）。
 
-****
+---
 
 #### 与传统 AOF 的对比
 | **特性** | **旧版 AOF（单文件）** | **Redis 7.0+ AOF（多文件）** |
@@ -1852,7 +1852,7 @@ RDB 默认就是开启的，如果要关闭，添加 `save ""`配置。但生产
 
 + **重启加载时**：Redis 会**优先加载 AOF 文件**（因为 AOF 记录更完整），仅当 AOF 关闭或文件不存在时才会加载 RDB。  
 
-**(3) ****注意事项**
+**(3) 注意事项**
 
 + **磁盘空间**：同时开启会占用更多存储（需监控 `dir` 目录）。  
 + **性能影响**：RDB 的 `BGSAVE` 和 AOF 的 `BGREWRITEAOF` **不会同时运行**（Redis 内部有任务调度机制）。
@@ -2190,11 +2190,11 @@ public class RedisConfig {
 
 ```
 
-1. `RedisCacheConfiguration.defaultCacheConfig()`：创建一个默认的缓存配置构建器。
-2. `.entryTtl(Duration.ofMinutes(30))`：设置缓存数据的**生存时间（TTL）为30分钟**，30分钟后缓存自动失效。
-3. `.serializeKeysWith(...new StringRedisSerializer())`：指定**缓存Key**使用**字符串**方式序列化（存为普通文本）。
-4. `.serializeValuesWith(...new GenericJackson2JsonRedisSerializer())`：指定**缓存Value**使用 **JSON格式** 序列化（存为JSON字符串，方便阅读且支持复杂对象）。
-5. `.disableCachingNullValues()`：**禁止缓存null值**。当查询结果为空时，不将该null值存入Redis
+1. <strong>`RedisCacheConfiguration.defaultCacheConfig()`</strong>：创建一个默认的缓存配置构建器。
+2. <strong>`.entryTtl(Duration.ofMinutes(30))`</strong>：设置缓存数据的**生存时间（TTL）为30分钟**，30分钟后缓存自动失效。
+3. <strong>`.serializeKeysWith(...new StringRedisSerializer())`</strong>：指定**缓存Key**使用**字符串**方式序列化（存为普通文本）。
+4. <strong>`.serializeValuesWith(...new GenericJackson2JsonRedisSerializer())`</strong>：指定**缓存Value**使用 **JSON格式** 序列化（存为JSON字符串，方便阅读且支持复杂对象）。
+5. <strong>`.disableCachingNullValues()`</strong>：**禁止缓存null值**。当查询结果为空时，不将该null值存入Redis
 
 
 
@@ -2292,7 +2292,7 @@ curl -X DELETE http://localhost:8080/product/1
 主从复制指将一个Redis服务器（主节点）的数据复制到其他Redis服务器（从节点）。主节点负责**写操作**，从节点同步主节点数据并支持**读操作**。
 
 ## 主从复制有啥用
-**读写分离：主节点写，从节点读。  **
+<strong>读写分离：主节点写，从节点读。</strong>
 
 **容灾恢复：主节点故障后，从节点可升级为主节点。**
 
@@ -2511,7 +2511,7 @@ sentinel parallel-syncs mymaster 1
     - `quorum`：确认  **主服务器不可达**  所需的哨兵数量，如果是2表示至少有两个哨兵认为主服务器挂了，哨兵们才会认为主服务器挂了，然后开始商量换一个新主机。
 + `sentinel down-after-milliseconds`：主服务器无响应多少毫秒后认为其下线
 + `sentinel failover-timeout`：故障转移超时时间
-+ `sentinel parallel-syncs`：故障转移后**同时****进行同步**的从服务器数量
++ `sentinel parallel-syncs`：故障转移后**同时进行同步**的从服务器数量
 + `daemonize`：以守护进程方式运行
 + `logfile`：日志文件路径
 
@@ -2635,7 +2635,7 @@ EXEC
 2. **性能优化** - 减少网络往返时间
 
 ## RedisTemplate 代码中使用事务
-**实现事务的代码示例： **
+<strong>实现事务的代码示例：</strong>
 
 ```java
 public void basicTransaction() {
@@ -2737,7 +2737,7 @@ redisTemplate.execute((RedisOperations ops) -> {
 
 Lua 脚本可以编写 if else 逻辑语句、循环语句等，可实现复杂的业务逻辑，并且**在 Lua 脚本从开始执行到执行结束**，这个期间，其他客户端是无法打扰的。可以轻松实现原子性效果。
 
-利用Lua脚本将多个Redis命令打包，在服务端原子性地执行，尤其适合**秒杀、抢购、****扣减库存**等需要保证数据一致性的高并发场景。
+利用Lua脚本将多个Redis命令打包，在服务端原子性地执行，尤其适合**秒杀、抢购、扣减库存**等需要保证数据一致性的高并发场景。
 
 官方文档警告：**Lua 脚本里不要写死循环或耗时操作**，否则会阻塞整个 Redis。
 
@@ -2789,7 +2789,7 @@ redis.call('DECRBY', key, num)
 return 1        -- 扣减成功
 ```
 
-1. `KEYS[1]`**和 `ARGV[1]`什么意思？例如：**`EVAL "return {KEYS[1], KEYS[2], ARGV[1], ARGV[2]}" 2 name age 18 male`
+1. `KEYS[1]`<strong>和 `ARGV[1]`什么意思？例如：</strong>`EVAL "return {KEYS[1], KEYS[2], ARGV[1], ARGV[2]}" 2 name age 18 male`
     1. 2 代表两个 key，第一个 key 是：name，第二个 key 是：age。key 参数使用 `KEYS[1]`语法来获取。
     2. 后面的 18 和 male 都是普通参数，普通参数使用 `ARGV[1]`语法来获取。
 2. `tonumber`**是什么？**
@@ -2923,7 +2923,7 @@ GET stock   # 返回 "5"
 ```
 
 # Redis 的其他类型（扩展）
-Redis 所有类型的值**在内存中最终都以字节数组（byte[]）的形式存在**，但不同类型**采用不同的数据结构**来 **组织 **和 **操作 **这些字节数组
+Redis 所有类型的值**在内存中最终都以字节数组（byte[]）的形式存在**，但不同类型**采用不同的数据结构**来 **组织** 和 **操作** 这些字节数组
 
 Redis 共有 9 种数据类型，除已学习的 string、list、hash、set、zset 外，还有 Bitmaps、HyperLogLog、Geospatial、Stream。
 
@@ -2936,10 +2936,10 @@ Redis 共有 9 种数据类型，除已学习的 string、list、hash、set、zs
 + **zset** 底层为压缩列表或跳跃表 + 哈希表；
 + **Bitmaps** 并非独立类型，本质是对 **String（SDS）** 的位操作扩展，底层仍为 SDS；
 + **HyperLogLog** 并非独立类型，它是基于 **String（SDS）** 实现的编码扩展，内容经过特殊编码，用于基数估算统计。
-+ **Geospatial** 并非独立类型，本质是基于 **zset** 实现的，底层为跳跃表 + 哈希表；
-+ **Stream** **是独立类型**，底层为 **listpack + rax（基数树）**
++ <strong>Geospatial</strong> 并非独立类型，本质是基于 **zset** 实现的，底层为跳跃表 + 哈希表；
++ <strong>Stream</strong> <strong>是独立类型</strong>，底层为 <strong>listpack + rax（基数树）</strong>
 
-**面试题：Redis 能不能存储图片？**Redis 可以存储图片，在 java 程序中现将图片转换成字节数组。直接存储。
+<strong>面试题：Redis 能不能存储图片？</strong>Redis 可以存储图片，在 java 程序中现将图片转换成字节数组。直接存储。
 
 ## Bitmaps（位图）
 你可以把它看做底层是一个二进制位数组。也就是说直接存的是二进制形式。但 type 命令的执行结果显示 string。
@@ -3030,19 +3030,19 @@ HyperLogLog 的核心作用：用极小空间（~12KB）估算海量数据中不
 
 **UV 统计：UV = 独立访客数（Unique Visitors）,UV 就是"有多少个不同的人来过"，一个人来100次也只算1次。**
 
-****
+---
 
 **还有一个 PV，PV = 页面浏览量（Page Views）**
 
 **PV 就是"页面被打开的总次数"，刷新一次页面就+1。**
 
-****
+---
 
 **PV = 10+5+3+1 = 19次（总访问量）**
 
 **UV = 4人（A、B、C、D四个不同的人）**
 
-****
+---
 
 **PV 的统计很简单：使用单个计数器即可完成。**
 
@@ -3141,7 +3141,7 @@ GET pv:20240101
 
 实际开发中，我们一般会使用**消息队列中间件**来实现消息队列。
 
-## **Geospatial**
+## <strong>Geospatial</strong>
 **“地图钉  上的计算器”**
 
 + **地图钉**：用来存储地理位置（经纬度坐标），就像在地图上扎钉子做标记。

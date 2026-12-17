@@ -4,7 +4,7 @@ title: "Vue3"
 
 # Vue3 简介
 
-1. Vue 3 是当前最新的主要版本，是一个用于构建用户界面的**渐进式 JavaScript 框架（****你可以从简单的页面交互开始，按需逐步引入更复杂的特性和工具，最终构建完整的现代化应用****）**，由**尤雨溪（Evan You）**和团队开发。
+1. Vue 3 是当前最新的主要版本，是一个用于构建用户界面的**渐进式 JavaScript 框架（你可以从简单的页面交互开始，按需逐步引入更复杂的特性和工具，最终构建完整的现代化应用）**，由**尤雨溪（Evan You）**和团队开发。
 2. 2020 年 9 月 18 日 Vue.js 正式发布 3.0 版本，代号 One Piece 海贼王。
 3. 经历了 4800+次提交、40+个 RFC（"提案请求"，用于讨论 Vue 3 新特性或重大变更的设计文档）、600+次 PR（"代码合并请求"）、300+贡献者。
 4. 截止 2026 年 7 月，最新稳定版本为 3.5.40【可以通过这个命令查看当下最新稳定版：npm show vue version】
@@ -25,7 +25,7 @@ title: "Vue3"
 1. **Teleport**
     - 将组件渲染到 DOM 树任意位置（如 `body` 下的模态框），解决 `z-index` 和布局层级问题。
 2. **Fragments**
-    - 支持模板多根节点，无需额外包裹 `<font style="color:rgb(64, 64, 64);background-color:rgb(236, 236, 236);"></font>`（减少冗余 DOM 层级）。
+    - 支持模板多根节点，无需额外包裹 ``（减少冗余 DOM 层级）。
 3. **Suspense**
     - **Suspense 就像一个“加载状态的占位壳”**——当组件里某个数据还在异步请求（比如调接口）时，你提前在壳里放个“加载中”的提示，等数据回来后再自动显示真实内容，不用自己写一堆 `loading` 变量去控制。**把“数据没到时显示啥”和“数据到了显示啥”分开写，Suspense 帮你自动切换。**
 4. **自定义渲染器**
@@ -53,7 +53,7 @@ title: "Vue3"
 + Vue3 支持现代浏览器。  
 + Vue3 提供迁移构建（`@vue/compat`），帮助我们的项目从 Vue 2 平滑升级。
 
-****
+---
 
 Vue 3 在性能、开发体验和扩展性上大幅提升，尤其适合复杂应用和 TypeScript 项目，同时保持低学习曲线的传统优势。对于新项目，建议直接使用 Vue 3；旧项目可评估迁移成本逐步升级。
 
@@ -145,7 +145,7 @@ npm config set registry https://registry.npmmirror.com
 ```
 
 ### 创建 Vue3 项目
-**下载并执行 `create-vue` 脚手架，通过脚手架立即创建项目。****注意：`create-vue`是 vite 提供的脚手架，它并不是 vite。**
+<strong>下载并执行 `create-vue` 脚手架，通过脚手架立即创建项目。注意：`create-vue`是 vite 提供的脚手架，它并不是 vite。</strong>
 
 ![](/images/2712f188d7367779.png)
 
@@ -230,7 +230,7 @@ npm run build
 ### 安装图标主题插件（可选）
 为了让工程中的目录和文件图标显示的时候比较舒服，可以选择安装这个插件：
 
-+ `Material Icon Theme`
++ <strong>`Material Icon Theme`</strong>
 
 安装后的效果如下：
 
@@ -283,13 +283,13 @@ import App from './App.vue';
 createApp(App).mount('#app');
 ```
 
-****
+---
 
 **编译的时候可能出现以下错误提示信息：**
 
 ![](/images/63e322306f398ad8.png)
 
-**找到 `env.d.ts`文件，添加如下配置：**
+<strong>找到 `env.d.ts`文件，添加如下配置：</strong>
 
 ```typescript
 /// <reference types="vite/client" />
@@ -352,7 +352,7 @@ npm run dev
 
 Vue.js Devtools 是 Vue.js 官方提供的浏览器开发者工具插件，用于调试和优化 Vue.js 应用程序。它帮助开发者更直观地查看、分析和修改 Vue 组件的状态、事件、路由和性能。
 
-**注意哦：最新版的 Vite+create-vue 脚手架创建的 Vue 项目自带 `DevTools`，无需额外安装了。**
+<strong>注意哦：最新版的 Vite+create-vue 脚手架创建的 Vue 项目自带 `DevTools`，无需额外安装了。</strong>
 
 ## 正常安装
 **下载步骤如下**：
@@ -503,9 +503,9 @@ setup 是 Vue3 **组合式 API** 的**核心入口函数（几乎所有组合式
 setup 函数的返回值可以是：
 
 1. 可以返回一个对象
-    1. `setup` 返回的对象会暴露给模板（`<font style="color:rgb(64, 64, 64);background-color:rgb(236, 236, 236);"><template></font>`）使用，模板可以直接访问对象的属性和方法。
+    1. <strong>`setup`</strong> 返回的对象会暴露给模板（<strong>`<template>`</strong>）使用，模板可以直接访问对象的属性和方法。
 2. 也可以返回一个渲染函数
-    1. 如果 `setup` 直接返回一个**渲染函数**，则组件的 `<font style="color:rgb(64, 64, 64);background-color:rgb(236, 236, 236);"><template></font>` 会被**完全忽略**，渲染函数的输出会直接替代模板内容。
+    1. 如果 <strong>`setup`</strong> 直接返回一个**渲染函数**，则组件的 <strong>`<template>`</strong> 会被**完全忽略**，渲染函数的输出会直接替代模板内容。
 
 
 
@@ -578,7 +578,7 @@ return () => '箭头函数渲染内容';
 
 
 
-**也可以安装一个插件，让以上两个 `script`合并成一个 `script`：**
+<strong>也可以安装一个插件，让以上两个 `script`合并成一个 `script`：</strong>
 
 ```bash
 npm install vite-plugin-vue-setup-extend@latest -D
@@ -729,10 +729,10 @@ export default defineConfig({
 ## ref 实现基本类型数据的响应式
 **知识点列表：**
 
-1. **原始类型实现响应式的语法是：使用 vue 框架提供的 ref 函数进行包裹，例如：`let username = ref("jack");`，`username`具有响应式。**
-2. `ref()`**会将原始类型转换为 `RefImpl`对象。因此以上的 `username`变量是一个 `RefImpl`对象。**
-3. **原始类型数据被放到了 `RefImpl`对象的 `value`属性上，如果在脚本中需要修改 `username`，语法是：**`username.value`
-4. **在模板的插值语法中不需要 `.value`，因为插值语法底层会自动 **`.value`
+1. <strong>原始类型实现响应式的语法是：使用 vue 框架提供的 ref 函数进行包裹，例如：`let username = ref("jack");`，`username`具有响应式。</strong>
+2. `ref()`<strong>会将原始类型转换为 `RefImpl`对象。因此以上的 `username`变量是一个 `RefImpl`对象。</strong>
+3. <strong>原始类型数据被放到了 `RefImpl`对象的 `value`属性上，如果在脚本中需要修改 `username`，语法是：</strong>`username.value`
+4. <strong>在模板的插值语法中不需要 `.value`，因为插值语法底层会自动</strong> `.value`
 
 
 
@@ -744,9 +744,9 @@ export default defineConfig({
 
 
 
-**该对象中的 value 属性上存放了基本类型数据。因此在 `JS`代码中一旦需要使用到这个数据，你需要使用 `.value`属性操作该数据。**
+<strong>该对象中的 value 属性上存放了基本类型数据。因此在 `JS`代码中一旦需要使用到这个数据，你需要使用 `.value`属性操作该数据。</strong>
 
-**但需要引起注意的是：在模板 `template`中使用插值语法 `{{}}`时不需要 `.value`，因为 vue 在这里会自动 `.value`。**
+<strong>但需要引起注意的是：在模板 `template`中使用插值语法 `{{}}`时不需要 `.value`，因为 vue 在这里会自动 `.value`。</strong>
 
 
 
@@ -801,17 +801,17 @@ export default defineConfig({
 **注意：**
 
 + 在 TS 中，如果要导入一个类型的话，需要在类型前面添加 `type`关键字。
-+ `ref`** 本身是“单向”的（数据→视图），它只负责数据变化时更新页面；要实现“双向”（视图→数据），需要在 ref 基础之上配合 `v-model` 才行。**
-+ `ref`**也可以应用在对象上，应用在对象上时，需要 `.value`来获取对象，然后再 `.`的方式访问属性。**
++ <strong>`ref` 本身是“单向”的（数据→视图），它只负责数据变化时更新页面；要实现“双向”（视图→数据），需要在 ref 基础之上配合 `v-model` 才行。</strong>
++ <strong>`ref`也可以应用在对象上，应用在对象上时，需要 `.value`来获取对象，然后再 `.`的方式访问属性。</strong>
 
 ## reactive 实现对象类型数据的响应式
 **知识点列表：**
 
-1. **如果一个对象要实现响应式效果，需要使用 vue 框架提供的 `reactive()`函数进行包裹。**
-2. **底层实现原理是使用了 JS 内置的 `Proxy`实现的，通过控制台输出可以看到。**
-3. **被 `reactive()`函数包裹的响应式对象默认支持深层次响应式。**
-4. `reactive()`**只能应用在****对象/数组****上，不能应用在****原始类型****上。**
-+ `reactive`** 本身也是“单向”的（数据→视图），它只负责数据变化时更新页面；要实现“双向”（视图→数据），需要在 `reactive` 基础之上配合 `v-model` 才行。**
+1. <strong>如果一个对象要实现响应式效果，需要使用 vue 框架提供的 `reactive()`函数进行包裹。</strong>
+2. <strong>底层实现原理是使用了 JS 内置的 `Proxy`实现的，通过控制台输出可以看到。</strong>
+3. <strong>被 `reactive()`函数包裹的响应式对象默认支持深层次响应式。</strong>
+4. `reactive()`<strong>只能应用在对象/数组上，不能应用在原始类型上。</strong>
++ <strong>`reactive` 本身也是“单向”的（数据→视图），它只负责数据变化时更新页面；要实现“双向”（视图→数据），需要在 `reactive` 基础之上配合 `v-model` 才行。</strong>
 
 
 
@@ -898,7 +898,7 @@ export default defineConfig({
 
 通过测试可以看到，响应式对象的深层次属性也是支持响应式的。
 
-**注意：`reactive`无法处理基本类型数据的响应式，只能处理****对象/数组****类型的数据。**
+<strong>注意：`reactive`无法处理基本类型数据的响应式，只能处理对象/数组类型的数据。</strong>
 
 ## v-bind 指令
 `v-bind` 是 Vue 中最常用的指令之一，它用于**动态绑定 HTML 属性到 Vue 实例的数据上**。
@@ -918,7 +918,7 @@ export default defineConfig({
 
 在这个例子中，`src` 属性会被绑定到 Vue 实例的 `imageSrc` 数据属性上。
 
-`v-bind`** 的值是 JavaScript 表达式，所以可以直接写变量名或简单表达式。**
+<strong>`v-bind` 的值是 JavaScript 表达式，所以可以直接写变量名或简单表达式。</strong>
 
 ### 绑定字符串
 ```vue
@@ -949,10 +949,10 @@ export default defineConfig({
 **知识点列表：**
 
 1. `:class="[activeClass, errorClass]"`**这是 Vue 中提供的语法。**
-2. **Vue 对 `class`属性有特殊处理，如果 `activeClass` 和 `errorClass` 两个变量都有值**
+2. <strong>Vue 对 `class`属性有特殊处理，如果 `activeClass` 和 `errorClass` 两个变量都有值</strong>
     1. **渲染结果是：**`class="active text-danger"`
-3. **如果不是 `class`属性，而是随意一个属性，例如 `abc`属性，如果 `activeClass` 和 `errorClass` 两个变量都有值**
-    1. **渲染结果是：`abc="active,text-danger"`，一般这种用法意义不大。**
+3. <strong>如果不是 `class`属性，而是随意一个属性，例如 `abc`属性，如果 `activeClass` 和 `errorClass` 两个变量都有值</strong>
+    1. <strong>渲染结果是：`abc="active,text-danger"`，一般这种用法意义不大。</strong>
 
 ```vue
 <template>
@@ -1007,7 +1007,7 @@ export default defineConfig({
 **知识点列表：**
 
 1. `:class="{ 'active': isActive, 'text-danger': hasError }"`**在 Vue 中也进行了特殊处理，属于 Vue 的语法。**
-2. **如果 `isActive` 和 `hasError` 都是 true，则最终渲染结果：**`class="active text-danger"`
+2. <strong>如果 `isActive` 和 `hasError` 都是 true，则最终渲染结果：</strong>`class="active text-danger"`
 
 ```vue
 <template>
@@ -1159,13 +1159,13 @@ export default defineConfig({
 Vue 项目为我们准备了两个位置存放静态资源：
 
 + **第一个位置**：`public` 目录
-    - `public`** 目录的文件“原封不动”复制到打包目录**
-    - `public`** 放“固定不变”的文件（如 favicon.ico）**
+    - <strong>`public` 目录的文件“原封不动”复制到打包目录</strong>
+    - <strong>`public` 放“固定不变”的文件（如 favicon.ico）</strong>
 + **第二个位置**：`src/assets`目录
-    - `src/assets`** 目录的文件会经过 Vite 编译优化（加哈希、压缩等）**
-    - `src/assets`** 放“需要被代码引用”的项目图片/样式。**
+    - <strong>`src/assets` 目录的文件会经过 Vite 编译优化（加哈希、压缩等）</strong>
+    - <strong>`src/assets` 放“需要被代码引用”的项目图片/样式。</strong>
 
-****
+---
 
 **以上两个位置的静态资源的引入方式不同，代码如下：**
 
@@ -1237,7 +1237,7 @@ Vue 项目为我们准备了两个位置存放静态资源：
 </script>
 ```
 
-**注意：不是 `v-model:value`，而是 `v-model`。**
+<strong>注意：不是 `v-model:value`，而是 `v-model`。</strong>
 
 ## v-for 指令
 ### 什么是 v-for
@@ -1270,7 +1270,7 @@ Vue 项目为我们准备了两个位置存放静态资源：
 + `items` 是源数据数组
 + `item` 是被迭代的数组元素的别名
 
-**重要的 `key`属性**：在使用 `v-for` 时，你应该始终提供一个唯一的 `key` 属性：
+<strong>重要的 `key`属性</strong>：在使用 `v-for` 时，你应该始终提供一个唯一的 `key` 属性：
 
 + 帮助 Vue 识别节点，提高性能
 + 避免一些潜在的渲染问题
@@ -1374,13 +1374,13 @@ Vue 项目为我们准备了两个位置存放静态资源：
 
 Vue 能够检测到以下数组方法并触发视图更新：
 
-+ `push()`：在数组**末尾**添加一个或多个元素
-+ `pop()`：删除并返回数组的**最后一个**元素
-+ `shift()`：删除并返回数组的**第一个**元素
-+ `unshift()`：在数组**开头**添加一个或多个元素
-+ `splice()`：在指定位置**删除/替换/添加**元素（功能最强大）
-+ `sort()`：对数组元素进行**排序**（默认按字符串Unicode排序）
-+ `reverse()`：将数组元素**顺序反转**
++ <strong>`push()`</strong>：在数组**末尾**添加一个或多个元素
++ <strong>`pop()`</strong>：删除并返回数组的**最后一个**元素
++ <strong>`shift()`</strong>：删除并返回数组的**第一个**元素
++ <strong>`unshift()`</strong>：在数组**开头**添加一个或多个元素
++ <strong>`splice()`</strong>：在指定位置**删除/替换/添加**元素（功能最强大）
++ <strong>`sort()`</strong>：对数组元素进行**排序**（默认按字符串Unicode排序）
++ <strong>`reverse()`</strong>：将数组元素**顺序反转**
 
 这些方法都会**直接修改原数组**，在 Vue 中使用时能触发响应式更新。
 
@@ -1533,7 +1533,7 @@ Vue 能够检测到以下数组方法并触发视图更新：
 
 
 
-**使用原则：`ref`和 `reactive`应该如何选择？**
+<strong>使用原则：`ref`和 `reactive`应该如何选择？</strong>
 
 1. 如果需要一个基本类型数据的响应式，必须使用 ref
 2. 如果需要一个响应式对象，但层次不深，ref 和 reactive 都可以。
@@ -1561,7 +1561,7 @@ console.log(username, age);
 ```
 
 ### toRefs
-`toRefs`** **函数将一个响应式对象（reactive 对象）转换为一个新对象，新对象的每个属性都是 ref 的，虽然是新对象，但是该新对象的每个 ref 属性仍然连接到**原始响应式对象**。主要用途：**解构时保持响应性**。
+<strong>`toRefs`</strong> 函数将一个响应式对象（reactive 对象）转换为一个新对象，新对象的每个属性都是 ref 的，虽然是新对象，但是该新对象的每个 ref 属性仍然连接到**原始响应式对象**。主要用途：**解构时保持响应性**。
 
 默认情况下，一个 reactive 对象解构之后，生成的每个变量不具备响应性，示例代码：
 
@@ -1626,7 +1626,7 @@ console.log(username, age);
 ```
 
 ### toRef
-`toRef` 函数为响应式对象（reactive 对象）的某个特定属性创建一个 ref 引用，这个 ref 会与原属性保持同步的响应式连接。主要用途：**在需要将响应式对象的单个属性作为 ref 传递时保持响应性**。
+<strong>`toRef`</strong> 函数为响应式对象（reactive 对象）的某个特定属性创建一个 ref 引用，这个 ref 会与原属性保持同步的响应式连接。主要用途：**在需要将响应式对象的单个属性作为 ref 传递时保持响应性**。
 
 示例代码：
 
@@ -2074,8 +2074,8 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
 
 **默认情况下：**
 
-1. **监视`ref(0)`时，监视的是 0 这个数字的变化，只要数字变化就能监视到。**
-2. **监视 `ref({name:"jack", age: 20})`，监视的是 `{name:"jack", age: 20}`对象有没有变成新对象。如果要监视对象中的 `name`和 `age`属性的需要开启深度监视。**
+1. <strong>监视`ref(0)`时，监视的是 0 这个数字的变化，只要数字变化就能监视到。</strong>
+2. <strong>监视 `ref({name:"jack", age: 20})`，监视的是 `{name:"jack", age: 20}`对象有没有变成新对象。如果要监视对象中的 `name`和 `age`属性的需要开启深度监视。</strong>
 
 
 
@@ -2280,7 +2280,7 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
 3. 如果是  **修改姓名**、**修改年龄**  newVal 和 oldVal 两个引用保存的对象地址不变，因此指向的是同一个对象，因此如上图，newVal 和 oldVal 打印结果相同，都指向了更新后的效果。
 
 ### 开启立即监视
-**配置项 `immediate: true`开启之后，会开启立即监视，页面加载完毕立即监视一次。**
+<strong>配置项 `immediate: true`开启之后，会开启立即监视，页面加载完毕立即监视一次。</strong>
 
 ```vue
 <template>
@@ -2338,7 +2338,7 @@ Vue 推崇将逻辑（JavaScript）与视图（模板）分离，这种字符串
 ## 监视 reactive 定义的对象数据
 reactive 只能定义对象类型的数据，不能定义基本类型的数据。
 
-**重点：监视 reactive 定义的对象数据时，默认开启深度监视，通过 `deep: false`可以将深度监视关闭。关闭深度监视后，对象的顶层属性仍然能监视到，非顶层属性无法监视到。如果你只需要监视对象的顶层属性，建议关闭深度监视，这样能够提高效率。**
+<strong>重点：监视 reactive 定义的对象数据时，默认开启深度监视，通过 `deep: false`可以将深度监视关闭。关闭深度监视后，对象的顶层属性仍然能监视到，非顶层属性无法监视到。如果你只需要监视对象的顶层属性，建议关闭深度监视，这样能够提高效率。</strong>
 
 ```vue
 <template>
@@ -2689,7 +2689,7 @@ vue3 官方说过，watch 只能监视以下四种数据：
 
 现代的开发方式都是 SPA 单网页应用。我们之前虽然编写了 `App.vue`和 `Person.vue`两个文件，但最终渲染的时候都会渲染到同一个 html 文件中，因此在 Vue 组件中标记一个元素的时候尽量不要使用 `id`属性，因为不同的 Vue 组件中可能会出现相同的 `id`，会因此产生覆盖和干扰。此时：标签的 `ref`属性就用上了。
 
-**另外 `ref`属性还可以完成一个重要的任务：子组件向父组件传递数据。并且当子组件向父组件暴露响应式数据时，在父组件中是可以修改这个响应式数据的。**
+<strong>另外 `ref`属性还可以完成一个重要的任务：子组件向父组件传递数据。并且当子组件向父组件暴露响应式数据时，在父组件中是可以修改这个响应式数据的。</strong>
 
 ## 普通标签上使用 ref
 `Person.vue`子组件代码如下：
@@ -2762,11 +2762,11 @@ vue3 官方说过，watch 只能监视以下四种数据：
 
 **底层是如何区分的？实现原理是什么？**
 
-**每个 `ref` 在组件实例化时，都会创建独立的 DOM 引用，通过组件实例的作用域隔离，同名 `ref` 互不干扰。**
+<strong>每个 `ref` 在组件实例化时，都会创建独立的 DOM 引用，通过组件实例的作用域隔离，同名 `ref` 互不干扰。</strong>
 
-****
+---
 
-**另外需要特别注意的是：****只有在页面渲染之后，脚本中的`myDiv`才会有值。渲染前脚本中的 `myDiv`是 undefined。**
+<strong>另外需要特别注意的是：只有在页面渲染之后，脚本中的`myDiv`才会有值。渲染前脚本中的 `myDiv`是 undefined。</strong>
 
 ## 组件标签上使用 ref
 组件标签上也可以使用 `ref`属性。
@@ -2812,13 +2812,13 @@ vue3 官方说过，watch 只能监视以下四种数据：
 </style>
 ```
 
-**通过以上的代码我们就可以在父组件中获取到子组件的实例了。`personInstance`就是子组件对象。**
+<strong>通过以上的代码我们就可以在父组件中获取到子组件的实例了。`personInstance`就是子组件对象。</strong>
 
-****
+---
 
 **获取子组件实例干什么呢？**
 
-+ **只要是子组件使用 `defineExpose`对外暴露的数据或者函数，在父组件中都可以通过子组件实例对象来访问这些数据和函数。**
++ <strong>只要是子组件使用 `defineExpose`对外暴露的数据或者函数，在父组件中都可以通过子组件实例对象来访问这些数据和函数。</strong>
 
 ## defineExpose
 子组件实例上的数据如何暴露给父组件，可以在子组件中使用 `defineExpose`，代码如下：
@@ -2898,10 +2898,10 @@ vue3 官方说过，watch 只能监视以下四种数据：
 
 # props
 
-`props`** 的核心作用：父组件 → 子组件单向传递数据**
+<strong>`props` 的核心作用：父组件 → 子组件单向传递数据</strong>
 
 + **父组件**通过组件标签的属性（props）向子组件传递数据（静态或动态）。
-+ **子组件**通过 `defineProps` 接收数据，但不能直接修改（单向数据流）。
++ **子组件**通过 <strong>`defineProps`</strong> 接收数据，但不能直接修改（单向数据流）。
 
 ## 传递静态数据
 父组件中的代码
@@ -3279,7 +3279,7 @@ Vue3 的生命周期：指的是组件从出生到死亡的整个过程。
 
 使用 `devtools`操作布尔值，让其显示和隐藏，然后观察 HTML 源码的变化：
 
-**对 `v-if`的测试：**
+<strong>对 `v-if`的测试：</strong>
 
 ![](/images/4006149e01ceb4ad.png)
 
@@ -3295,7 +3295,7 @@ Vue3 的生命周期：指的是组件从出生到死亡的整个过程。
 
 
 
-**对 `v-show`的测试：**
+<strong>对 `v-show`的测试：</strong>
 
 √ 去掉前的 HTML 源码如下：
 
@@ -3949,7 +3949,7 @@ src/
 └── main.ts
 ```
 
-**重点注意事项：现代的企业级项目中，一般组件要放到 `components`目录下，路由组件要放到 `views/pages`目录下。另外路由组件的文件名建议以 `View`结尾，大家尽量遵循这个规范。**
+<strong>重点注意事项：现代的企业级项目中，一般组件要放到 `components`目录下，路由组件要放到 `views/pages`目录下。另外路由组件的文件名建议以 `View`结尾，大家尽量遵循这个规范。</strong>
 
 ### 安装必要的依赖
 ```bash
@@ -4254,7 +4254,7 @@ app.mount('#app')
 ### history 模式
 **优点：URL **更加美观，路径中不带有 `#`，更接近传统网站的 **URL**。
 
-**缺点：**后期项目上线，需要服务器端配合处理路径问题，否则刷新会有 404 的错误。（**浏览器刷新时会把 `/about` 路径发给服务器，但服务器上根本没有这个文件，所以返回 404**）
+**缺点：**后期项目上线，需要服务器端配合处理路径问题，否则刷新会有 404 的错误。（<strong>浏览器刷新时会把 `/about` 路径发给服务器，但服务器上根本没有这个文件，所以返回 404</strong>）
 
 代码实现：
 
@@ -4740,7 +4740,7 @@ nav a.active {
 
 **需要引起你注意的是：**
 
-1. **如果使用 params 参数，`:to`后面的对象的属性中不能使用 path，必须使用 name。**
+1. <strong>如果使用 params 参数，`:to`后面的对象的属性中不能使用 path，必须使用 name。</strong>
 2. **使用 params 参数时，不能传递数组或对象。**
 
 
@@ -5014,7 +5014,7 @@ nav a.active {
 # Pinia
 **什么时候使用 Pinia？当数据需要在多个不相关的组件间共享时。**
 
-**Pinia 和 Hooks 代码很像，他们的区别如下：****Pinia 管理的是"跨组件共享的状态"，Hooks 封装的是"可复用的逻辑"。**
+**Pinia 和 Hooks 代码很像，他们的区别如下：Pinia 管理的是"跨组件共享的状态"，Hooks 封装的是"可复用的逻辑"。**
 
 | **维度** | **Pinia** | **Hooks** |
 | --- | --- | --- |
@@ -5539,7 +5539,7 @@ select, button{
 ```
 
 ### $subscribe 的使用
-在 Pinia 中，`$subscribe` 方法是用来订阅 store 状态变化的。它的回调函数接收两个参数：`mutate` 和 `state`。
+在 Pinia 中，<strong>`$subscribe` 方法是用来订阅 store 状态变化的。它的回调函数接收两个参数：`mutate` 和 `state`</strong>。
 
 **mutate 参数**：这是一个包含变更信息的对象
 
@@ -5702,8 +5702,8 @@ app.mount('#app');
 2. 毒鸡汤接口地址：[https://api.shadiao.pro/du](https://api.shadiao.pro/du)
 3. **连续解构赋值+重命名语法：**`{data:{data:{text:content}}}`
     1. **冒号的作用：赋值操作。**
-    2. `let {username: uname} = person;`**这个代码则表示将 `person.username`值赋值给 `uname`变量。**
-    3. **最后的重命名为 `content`其本质上也是赋值操作。**
+    2. `let {username: uname} = person;`<strong>这个代码则表示将 `person.username`值赋值给 `uname`变量。</strong>
+    3. <strong>最后的重命名为 `content`其本质上也是赋值操作。</strong>
 
 
 
@@ -6273,8 +6273,8 @@ props 是组件通信中使用较多的一种方式，适合于：父子之间�
 ## mitt
 ### mitt 概述
 1. `mitt`可以完成任意组件之间的通信。推荐仅在需要**全局事件**时使用 `mitt`。
-2. ****`mitt（微型事件总线）`：微型事件总线，超轻量级（仅 200 bytes），专为 Vue 3 或现代 JS 设计。无依赖，支持 TypeScript。Vue 3 中替代 Event Bus 的首选方案。
-3. **mitt 的实现原理**：用一个 `Map` 存储**事件名**和对应的**回调函数**列表，通过 `.on()` 订阅时存入回调，`.emit()` 发布时遍历执行对应回调，`.off()` 移除指定回调，本质是 **发布-订阅模式的极简实现**。（核心代码约 20 行，无依赖，直接操作 Map 和数组完成事件管理。）
+2. `mitt（微型事件总线）`：微型事件总线，超轻量级（仅 200 bytes），专为 Vue 3 或现代 JS 设计。无依赖，支持 TypeScript。Vue 3 中替代 Event Bus 的首选方案。
+3. **mitt 的实现原理**：用一个 <strong>`Map`</strong> 存储**事件名**和对应的**回调函数**列表，通过 <strong>`.on()`</strong> 订阅时存入回调，<strong>`.emit()`</strong> 发布时遍历执行对应回调，<strong>`.off()`</strong> 移除指定回调，本质是 **发布-订阅模式的极简实现**。（核心代码约 20 行，无依赖，直接操作 Map 和数组完成事件管理。）
 
 ### 安装 mitt
 ```bash
@@ -6812,7 +6812,7 @@ button {
 ## 插槽
 插槽包括：默认插槽、具名插槽、作用域插槽。
 
-当父组件需要向子组件**动态注入自定义内容或结构**（如HTML片段、组件等）时，使用插槽（`<font style="color:rgb(64, 64, 64);background-color:rgb(236, 236, 236);"><slot></font>`）。
+当父组件需要向子组件**动态注入自定义内容或结构**（如HTML片段、组件等）时，使用插槽（<strong>`<slot>`</strong>）。
 
 **常见场景举例**：
 
@@ -7155,7 +7155,7 @@ h2 {
 :::success
 官方描述：
 
-通过 `shallowRef()`和 `shallowReactive()`可以绕开深度响应，浅层式 API 创建的状态只在其顶层是响应式的，对所有深层的对象不会做任何处理，避免了对每一个内部属性做响应式所带来的性能成本，这让属性的访问更快，可提升性能。
+通过 <strong>`shallowRef()`</strong>和 <strong>`shallowReactive()`</strong>可以绕开深度响应，浅层式 API 创建的状态只在其顶层是响应式的，对所有深层的对象不会做任何处理，避免了对每一个内部属性做响应式所带来的性能成本，这让属性的访问更快，可提升性能。
 
 :::
 
@@ -7404,7 +7404,7 @@ button {
 
 ## toRaw 与 markRaw
 ### toRaw
-`toRaw`可以获取响应式对象对应的原始对象。使用场景：在需要将响应式对象传递给非 Vue 的库或外部系统时，使用 `toRaw`可以确保它们收到的是普通对象。`toRaw`**只能作用于 `reactive`的对象，对 `ref`无效。**
+`toRaw`可以获取响应式对象对应的原始对象。使用场景：在需要将响应式对象传递给非 Vue 的库或外部系统时，使用 `toRaw`可以确保它们收到的是普通对象。<strong>`toRaw`只能作用于 `reactive`的对象，对 `ref`无效。</strong>
 
 ```vue
 <template>
@@ -7755,7 +7755,7 @@ img {
 
 因为 **Vue 的渲染机制要求组件在渲染前必须准备好所有数据**。当你在 `setup` 里用了 `await`，组件就变成了“等数据来了才能渲染”的状态（即异步组件），但父组件默认是按“同步渲染”的方式去加载子组件的——它不知道要等，直接就去渲染了，发现子组件还没准备好，结果就啥也出不来了。
 
-而 `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);"><Suspense></font>` 的作用，就是专门告诉父组件：“**这个子组件需要等一会儿，你先显示个占位符，等它准备好了再把它显示出来**”。**如果不想用 &lt;Suspense&gt;，改用 onMounted 生命周期钩子发起请求也可以解决。**
+而 `<Suspense>` 的作用，就是专门告诉父组件：“**这个子组件需要等一会儿，你先显示个占位符，等它准备好了再把它显示出来**”。**如果不想用 &lt;Suspense&gt;，改用 onMounted 生命周期钩子发起请求也可以解决。**
 
 ### 使用 Suspense
 在 `App`组件中使用 `Suspense`组件，代码如下：

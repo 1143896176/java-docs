@@ -6,9 +6,9 @@ title: "K8s和Jenkins"
 K8s 中文文档：[https://kubernetes.io/zh-cn/docs/concepts/overview/](https://kubernetes.io/zh-cn/docs/concepts/overview/)
 
 ## K8s 是什么
-K8s 是一个开源的“容器编排平台”，用来**自动管理  "打包在 docker 容器"  **里的应用程序（**比如 Nginx 容器、Tomcat 容器，或者自己编写的 SpringBoot 项目打包成 Docker 镜像创建的容器**）。
+K8s 是一个开源的“容器编排平台”，用来**自动管理  "打包在 docker 容器"**  里的应用程序（**比如 Nginx 容器、Tomcat 容器，或者自己编写的 SpringBoot 项目打包成 Docker 镜像创建的容器**）。
 
-**把你写好的程序（容器）扔给它，告诉它“我想跑多少个实例、需要多少资源（CPU 和内存）”，剩下的部署、扩缩容、故障重启、分配网络存储，K8s 都会自动完成。**从“零散部署”迈向“自动化运维”。
+<strong>把你写好的程序（容器）扔给它，告诉它“我想跑多少个实例、需要多少资源（CPU 和内存）”，剩下的部署、扩缩容、故障重启、分配网络存储，K8s 都会自动完成。</strong>从“零散部署”迈向“自动化运维”。
 
 ## K8s 的历史背景
 ![](/images/6e66331e64731bb9.png)
@@ -27,7 +27,7 @@ K8s 是一个开源的“容器编排平台”，用来**自动管理  "打包�
 3. **服务发现与网络很麻烦**
     - 容器 A 怎么找到容器 B？如果直接依赖 B 的 IP，B 重启后 IP 变了，所有写死这个 IP 的地方都得改配置。
     - Nacos 也可以做服务发现，和 K8s Service【服务发现】，不会混乱吗？**Nacos 与 Kubernetes Service 可以共存，但在同一次服务调用中，“找可用实例”的职责必须明确二选一，不能两者同时插手。**
-    - **国内常见的实现方式：在 ****K8s 集群内****优先用 K8s Service 做服务发现，Nacos 仅保留配置中心角色；**
+    - **国内常见的实现方式：在 K8s 集群内优先用 K8s Service 做服务发现，Nacos 仅保留配置中心角色；**
 4. **资源利用率低**
     - 有的服务器 CPU 跑满，有的服务器空闲，但无法自动平衡。
 
@@ -55,7 +55,7 @@ K8s 把这些都自动化了。你只需要描述“最终状态”（例如：�
 
 注：控制面通常部署在专用节点上（**专门用来跑控制面组件、不调度业务 Pod 的机器**），也可以由云厂商托管。
 
-****
+---
 
 **类比理解：**
 
@@ -154,7 +154,7 @@ Kubernetes 集群一般有两种部署方案：**单控制平面（一主多从�
 
 **或者按照下面步骤进行操作：**
 
-**第一阶段：**克隆前准备（在 master 上执行）
+<strong>第一阶段：</strong>克隆前准备（在 master 上执行）
 
 ```bash
 # 1. 清理 machine-id（保证克隆后每台机器的系统 ID 唯一）
@@ -180,9 +180,9 @@ poweroff
 
 **第三阶段：启动并配置 node1 和 node2**
 
-******重要：** 必须先启动 `master`，然后再启动 `node1` 和 `node2`。
+**重要：** 必须先启动 `master`，然后再启动 `node1` 和 `node2`。
 
-**针对 `node1` 的配置：**  
+<strong>针对 `node1` 的配置：</strong>  
 启动 `node1`，登录 root 账号。
 
 ```bash
@@ -203,7 +203,7 @@ nmcli connection up ens33
 ip a
 ```
 
-**针对 `node2` 的配置：**  
+<strong>针对 `node2` 的配置：</strong>  
 启动 `node2`，登录 root 账号。
 
 ```bash
@@ -234,7 +234,7 @@ cat >> /etc/hosts <<EOF
 EOF
 ```
 
-**测试：**在 `master` 终端输入 `ping node1` 和 `ping node2`，能通即可。你的基础环境已经完全就绪。
+<strong>测试：</strong>在 `master` 终端输入 `ping node1` 和 `ping node2`，能通即可。你的基础环境已经完全就绪。
 
 ## 准备好容器运行时 `containerd`
 在早期的 Kubernetes（1.24 版本之前）中，K8s 主要通过一个名为 `dockershim` 的内置组件来直接调用 Docker。
@@ -300,7 +300,7 @@ server = "https://registry.k8s.io"
 EOF
 ```
 
-**第二步：****生成并修改 containerd 主配置**  
+**第二步：生成并修改 containerd 主配置**  
 新版 K8s 强制要求 containerd 使用 `systemd` 作为 Cgroup 驱动，并需要指定镜像加速路径。我们直接生成一份标准配置并修改：
 
 ```bash
@@ -503,7 +503,7 @@ sudo dnf install -y kubelet kubeadm kubectl
 sudo systemctl enable kubelet
 ```
 
-> ******重要提示：**  
+> **重要提示：**  
 安装完成后，此时 **不需要**（也**不能**）执行 `systemctl start kubelet`。因为集群还没初始化，kubelet 此时找不到配置文件，会反复报错重启，这是**完全正常的现象**。等我们后面在 master 节点执行 `kubeadm init` 之后，它才会真正运转起来。
 >
 
@@ -549,12 +549,12 @@ sudo kubeadm init \
   --pod-network-cidr=10.244.0.0/16
 ```
 
-+ `sudo kubeadm init`：一键初始化集群的“大脑”（控制面），自动生成证书并拉起核心组件。
-+ `--apiserver-advertise-address=192.168.48.200`：指定 Master 节点的真实 IP，让其他节点能找到它。
-+ `--image-repository=registry.aliyuncs.com/google_containers`：指定阿里云镜像源，防止从国外拉取组件镜像时卡死。
-+ `--kubernetes-version=v1.30.0`：锁定当前安装的 K8s 版本。
-+ `--service-cidr=10.96.0.0/12`：分配 K8s 内部 Service（虚拟服务）的 IP 网段。
-+ `--pod-network-cidr=10.244.0.0/16`：分配所有 Pod（容器）的内部通信网段，必须与后续安装的网络插件匹配。
++ <strong>`sudo kubeadm init`</strong>：一键初始化集群的“大脑”（控制面），自动生成证书并拉起核心组件。
++ <strong>`--apiserver-advertise-address=192.168.48.200`</strong>：指定 Master 节点的真实 IP，让其他节点能找到它。
++ <strong>`--image-repository=registry.aliyuncs.com/google_containers`</strong>：指定阿里云镜像源，防止从国外拉取组件镜像时卡死。
++ <strong>`--kubernetes-version=v1.30.0`</strong>：锁定当前安装的 K8s 版本。
++ <strong>`--service-cidr=10.96.0.0/12`</strong>：分配 K8s 内部 Service（虚拟服务）的 IP 网段。
++ <strong>`--pod-network-cidr=10.244.0.0/16`</strong>：分配所有 Pod（容器）的内部通信网段，必须与后续安装的网络插件匹配。
 
 _结果类似下图：_
 
@@ -592,7 +592,7 @@ __
 kubeadm token create --print-join-command
 ```
 
-拿到“暗号”后，请在 `node1` 和 `node2` 上**分别**执行以下两步：
+拿到“暗号”后，请在 <strong>`node1`</strong> 和 <strong>`node2`</strong> 上**分别**执行以下两步：
 
 **第 1 步：执行加入集群的命令**
 
@@ -605,13 +605,13 @@ kubeadm join 192.168.48.200:6443 --token <你的token> \
 
 **第 2 步：回 master 验货**
 
-在 `node1` 和 `node2` 都执行完之后，回到你的 `master` 节点，执行：
+在 `node1` 和 `node2` 都执行完之后，回到你的 <strong>`master`</strong> 节点，执行：
 
 ```shell
 kubectl get nodes
 ```
 
-**为什么状态还是 `NotReady`？**
+<strong>为什么状态还是 `NotReady`？</strong>
 
 ![](/images/c5f0f13152b1fec9.png)  
 这是因为你还没有在集群里安装**网络插件（CNI）**。节点之间网络不通，K8s 就不敢把业务（Pod）调度上去。
@@ -623,7 +623,7 @@ kubectl get nodes
 
 由于国内网络环境无法直接拉取 `ghcr.io` 上的 Flannel 官方镜像，我们使用 DaoCloud 的代理源来完成安装。
 
-**在 `master` 节点执行：**
+<strong>在 `master` 节点执行：</strong>
 
 ```bash
 # 1. 下载 Flannel 官方 YAML 文件
@@ -654,7 +654,7 @@ _(注：等待三个 _`kube-flannel-ds-xxxxx`_ 的 Pod 全部变为 _`Running`_ 
 kubectl get nodes
 ```
 
-******常见问题：master 节点一直是 NotReady**  
+**常见问题：master 节点一直是 NotReady**  
 如果发现 node1 和 node2 已经 Ready，但 master 节点一直 NotReady。这是因为 K8s 默认不允许业务 Pod（包括网络插件）调度到 Master 节点。  
 执行以下命令，去掉 master 节点的限制，它就会恢复 Ready：
 
@@ -664,7 +664,7 @@ kubectl taint nodes master node-role.kubernetes.io/control-plane:NoSchedule-
 
 只要三个节点的 `STATUS` 都变成了 `Ready`，说明集群网络已彻底打通，K8s 集群搭建大功告成！
 
-## **kubectl 的常用操作**
+## <strong>kubectl 的常用操作</strong>
 + `kubectl get node`：查看集群里有哪些节点以及它们是否就绪。
 + `kubectl get pod -A`：列出所有命名空间下的 Pod 及基本状态。
 + `kubectl get pod -A -o wide`：在列表基础上多显示 Pod 所在节点、IP 等详细信息。
@@ -679,7 +679,7 @@ kubectl taint nodes master node-role.kubernetes.io/control-plane:NoSchedule-
 > Kubernetes Dashboard 项目已归档，官方推荐使用 **Headlamp** 作为替代。Headlamp 由 Kubernetes SIG UI 维护，支持多集群管理、插件扩展等特性。
 >
 
-**在 `master` 节点执行以下所有操作。**
+<strong>在 `master` 节点执行以下所有操作。</strong>
 
 **步骤 1：安装 Helm**
 
@@ -778,7 +778,7 @@ kubectl get svc -n kube-system my-headlamp
 > 如果 Pod 中的数据需要持久化，Kubernetes 还提供了**存储资源**。这样就能把数据独立于 Pod 的生命周期之外存放到外部（比如云硬盘、NFS 等），即使 Pod 被删除或重启，数据也不会丢失。
 >
 
-****
+---
 
 **Kubernetes** 中一切皆资源，常用资源如下：
 
@@ -799,7 +799,7 @@ kubectl get svc -n kube-system my-headlamp
 |  | secrets |  | 存储机密信息（如密码、Token、证书）。数据在 etcd 中存储，比 ConfigMap 更安全。 |
 
 
-****
+---
 
 **Kubernetes 中用于操作和管理各种资源的常用命令如下：**
 
@@ -1272,7 +1272,7 @@ kubectl delete deployment myredis1
 ```
 
 ### 故障转移
-****当某个 Node 节点突然宕机时，Deployment 会自动把该节点上的 Pod 迁移到其他健康节点上，保证业务不中断。
+当某个 Node 节点突然宕机时，Deployment 会自动把该节点上的 Pod 迁移到其他健康节点上，保证业务不中断。
 
 **第一步：准备现场**  
 在 `master` 节点创建一个 3 副本的 Deployment，并查看 Pod 的分布：
@@ -1416,11 +1416,11 @@ kubectl create deployment my-dep --image=nginx --replicas=3
 
 
 
-**修改一下 `my-dep` 这 3 个 Pod 的 Nginx 首页内容，进入到控制台修改：**
+<strong>修改一下 `my-dep` 这 3 个 Pod 的 Nginx 首页内容，进入到控制台修改：</strong>
 
 ![](/images/69d7d26b0cbbfe5a.png)
 
-****
+---
 
 **分别执行：**
 
@@ -1438,7 +1438,7 @@ echo nginx3 > /usr/share/nginx/html/index.html
 
 
 ### 暴露 Service：ClusterIP（集群内部访问）
-`ClusterIP`** **是 Service 默认的类型（你不指定时默认就是这个类型）。它分配的是一个只能在 K8s **集群内部**访问的虚拟 IP。外部网络无法直接访问。
+`ClusterIP` 是 Service 默认的类型（你不指定时默认就是这个类型）。它分配的是一个只能在 K8s **集群内部**访问的虚拟 IP。外部网络无法直接访问。
 
 **1. 命令创建**
 
@@ -1459,7 +1459,7 @@ curl 10.105.241.117:8000
 ```
 
 ### NodePort（集群外部访问）
-****在 ClusterIP 的基础上，在每个 Node 节点上绑定一个物理端口（30000-32767）。这样，集群外部的用户就可以通过 `<任意节点IP>:<NodePort>` 访问到服务。
+在 ClusterIP 的基础上，在每个 Node 节点上绑定一个物理端口（30000-32767）。这样，集群外部的用户就可以通过 `<任意节点IP>:<NodePort>` 访问到服务。
 
 **1. 命令创建**
 
@@ -1550,7 +1550,7 @@ kubectl delete deployment my-dep
 ```
 
 ## 一个 Service 下的 Pod 必须一模一样吗
-从**底层机制**来说：**不是的。** Service 并不关心 Pod 里具体跑的是什么代码，它只认**“标签（Label）”**。只要 Pod 身上贴着 Service 指定的标签（比如 `app: my-dep`），Service 就会把流量分发给它。
+从**底层机制**来说：**不是的。** Service 并不关心 Pod 里具体跑的是什么代码，它只认<strong>“标签（Label）”</strong>。只要 Pod 身上贴着 Service 指定的标签（比如 `app: my-dep`），Service 就会把流量分发给它。
 
 但在**实际业务场景**中，情况分为两类：
 
@@ -1602,9 +1602,9 @@ Service 下的 Pod 在业务上通常一样；而 **Deployment 下的 Pod，从�
 1. **Ingress（规则）**：它只是写在 YAML 里的静态配置（比如“把 `http://192.168.48.200/order` 转给订单服务”）。它自己没有任何处理网络流量的能力。
 2. **Ingress Controller（执行者）**：也就是我们安装的 `ingress-nginx`。它本质上是一个跑在集群里的 Nginx 程序，它时刻盯着 K8s 里的 Ingress 规则，一旦发现规则更新，就会自动把规则翻译成 Nginx 的配置文件并重载，真正去处理外部的网络流量。
 
-****
+---
 
-**准备 **`Ingress Controller` **配置文件**  
+**准备** `Ingress Controller` **配置文件**  
 新建文件 `vi ingress-deploy.yaml`，粘贴以下**官方推荐**的适配新版本 K8s 的精简配置：
 
 [https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.15.1/deploy/static/provider/baremetal/deploy.yaml](https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.15.1/deploy/static/provider/baremetal/deploy.yaml)
@@ -1809,7 +1809,7 @@ kubectl get pod,svc -n ingress-nginx
 
 ![](/images/72697bd4258429f0.png)
 
-这个 `10.104.253.135` 是 K8s 分配给 `ingress-nginx-controller` 这个 Service 的 **ClusterIP（集群内部虚拟 IP），**它是集群内部的“调度中心”。集群里的其他 Pod 如果想找 Ingress 办事，直接用这个 IP 就行。我们在 windows 上不能 ping 这个 IP，不能用。我们用`192.168.48.200:30971`
+这个 `10.104.253.135` 是 K8s 分配给 `ingress-nginx-controller` 这个 Service 的 <strong>ClusterIP（集群内部虚拟 IP）</strong>，它是集群内部的“调度中心”。集群里的其他 Pod 如果想找 Ingress 办事，直接用这个 IP 就行。我们在 windows 上不能 ping 这个 IP，不能用。我们用<strong>`192.168.48.200:30971`</strong>
 
 
 
@@ -2364,7 +2364,7 @@ curl
 + **PVC（Persistent Volume Claim，持久卷申明）**：由开发人员（或应用）发起的一个“申请单”，比如“我需要 1GB 的读写空间”。
 + **关系**：Pod 绑定 PVC，PVC 去找符合条件的 PV 进行绑定。这样 Pod 就不需要关心底层存储到底是什么（是 NFS、云盘还是本地磁盘）。
 
-****
+---
 
 **1. 创建 PV 池（管理员操作）**
 
@@ -2642,7 +2642,7 @@ kubectl exec -it redis -- redis-cli
 ```
 
 ### Secret
-****ConfigMap 只能存放明文配置。如果 Redis 的连接密码、数据库账号、API 密钥等敏感信息也放在 ConfigMap 里，任何有权限查看集群的人都能直接看到明文，非常不安全。
+ConfigMap 只能存放明文配置。如果 Redis 的连接密码、数据库账号、API 密钥等敏感信息也放在 ConfigMap 里，任何有权限查看集群的人都能直接看到明文，非常不安全。
 
 **Secret（机密）** 就是 K8s 专门用来解决这个问题的资源，它用于存储密码、Token、证书等敏感数据。
 
@@ -3443,9 +3443,9 @@ Jenkins 是一款开源的、可扩展的 **持续集成与持续交付（CI/CD�
 ## 环境准备：在 master 节点安装 JDK 21、Maven 和 Git
 **为什么在 master 上安装 JDK？** 因为 Jenkins 本身需要 JVM 才能运行，同时 Maven 打包 SpringBoot 项目时也需要调用这个 JDK 21 来完成代码编译。
 
-**为什么在 master 上安装 Maven？**因为 Jenkins 需要调用 Maven 来执行 mvn package 命令，把 SpringBoot 项目的源代码编译并打包成最终的 jar 包。
+<strong>为什么在 master 上安装 Maven？</strong>因为 Jenkins 需要调用 Maven 来执行 mvn package 命令，把 SpringBoot 项目的源代码编译并打包成最终的 jar 包。
 
-**为什么在 master 上安装 Git？**因为 Jenkins 在执行流水线时，需要亲自从 Gitee 拉取最新代码，底层必须依赖服务器上的 Git 软件。
+<strong>为什么在 master 上安装 Git？</strong>因为 Jenkins 在执行流水线时，需要亲自从 Gitee 拉取最新代码，底层必须依赖服务器上的 Git 软件。
 
 ### 安装 JDK 21 (Temurin)
 ```bash
@@ -3634,7 +3634,7 @@ ssh root@node2 "hostname"
 ```
 
 ### 在 IDEA 中编写 Jenkinsfile
-在 `micro-k8s-demo` 的**项目根目录**下，新建一个名为 `Jenkinsfile`（无后缀）的文件。将以下完整内容粘贴进去，**仅需修改 `GIT_URL` 为你的仓库地址**，另外，新建文件后建议 IDEA 中安装插件：
+在 `micro-k8s-demo` 的**项目根目录**下，新建一个名为 `Jenkinsfile`（无后缀）的文件。将以下完整内容粘贴进去，<strong>仅需修改 `GIT_URL` 为你的仓库地址</strong>，另外，新建文件后建议 IDEA 中安装插件：
 
 ![](/images/243130e3d7f804da.png)
 
@@ -3726,9 +3726,9 @@ pipeline {
 ```
 
 ### 将代码推送到 Gitee
-**确保 `Jenkinsfile` 和之前写好的 `deploy-all.yaml` 都在项目根目录。**
+<strong>确保 `Jenkinsfile` 和之前写好的 `deploy-all.yaml` 都在项目根目录。</strong>
 
-**为什么 `deploy-all.yaml`也要放到项目根路径下？**
+<strong>为什么 `deploy-all.yaml`也要放到项目根路径下？</strong>
 
 因为Jenkins流水线在执行最后一步部署时，运行 `kubectl apply -f deploy-all.yaml` 命令是在项目根目录下寻找该文件的，放这里是为了让流水线能直接抓取并应用配置。
 

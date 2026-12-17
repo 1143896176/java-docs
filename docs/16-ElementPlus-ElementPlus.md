@@ -184,7 +184,7 @@ for(const [key, component] of Object.entries(ElementPlusIconsVue)){
 }
 ```
 
-**第一：遍历数组推荐用 **`for...of`
+<strong>第一：遍历数组推荐用</strong>`for...of`
 
 **第二：**`Object.entries()`
 
@@ -428,7 +428,7 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 
 **EP 组件库中也可以通过下面方式来设置样式：**
 
-**第一种：**最常用的方式（使用 EP 组件库内置的 CSS 变量）
+<strong>第一种：</strong>最常用的方式（使用 EP 组件库内置的 CSS 变量）
 
 ```vue
 <template>
@@ -457,7 +457,7 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 
 
 
-**第二种：**使用组件自带的样式属性：官方文档中的每一个组件都提供了属性的使用说明。
+<strong>第二种：</strong>使用组件自带的样式属性：官方文档中的每一个组件都提供了属性的使用说明。
 
 ```vue
 <template>
@@ -1419,7 +1419,7 @@ const fetchData = () => {
 ![](/images/e85631145324ec3f.png)
 
 # 按需导入+自动导入
-**按需导入是指****只导入****项目中实际用到的组件，而不是导入整个 Element Plus 库，这样可以显著减小打包体积。**
+**按需导入是指只导入项目中实际用到的组件，而不是导入整个 Element Plus 库，这样可以显著减小打包体积。**
 
 **另外，以下我们也设置了自动导入，这样在开发中也不需要手动编写 import 语句了。**
 
@@ -1482,7 +1482,7 @@ export default defineConfig({
 
 ```
 
-3. 使用图标时，前缀需要添加：`i-ep-`或 `IEp`或 `iEp`（`i-ep-`** 是 `unplugin-icons` 的约定前缀。**固定写法，不过可以修改以上的配置来设置前缀）
+3. 使用图标时，前缀需要添加：`i-ep-`或 `IEp`或 `iEp`（<strong>`i-ep-` 是 `unplugin-icons` 的约定前缀。</strong>固定写法，不过可以修改以上的配置来设置前缀）
 
 ```vue
 <template>

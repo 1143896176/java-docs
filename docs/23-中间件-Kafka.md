@@ -42,7 +42,7 @@ Kafka 官网（Apeche 的顶级开源项目）：[https://kafka.apache.org/](htt
     - **活动追踪就是“窥探”用户在你的网站或App上的一举一动，并把它们记录下来，目的是为了后续分析用户喜好、优化产品体验和进行精准推荐。**
     - 当时领英就是有太多这样的“一举一动”需要实时记录下来并传给后端的分析系统，所以才催生了Kafka来解决这个**海量数据传输**的难题。
 + **当时他们面临的问题是**：数据源太多，处理系统也太多，传统的消息队列性能跟不上，导致数据堵塞和处理延迟。
-+ **如今 Kafka **已成为**大数据和实时计算领域**最核心的基础组件之一。
++ **如今 Kafka** 已成为**大数据和实时计算领域**最核心的基础组件之一。
 + **“消息队列”只是Kafka功能的一个子集，更准确地说，Kafka是一个分布式的流数据平台。（**流数据就像一条永不间断的直播弹幕，数据是实时、连续、一条条地涌过来的。传统开发中的数据库中的数据不是流数据，它不是源源不断的。Kafka 可以接收源源不断的数据。**）**
 
 ## Kafka 是什么语言开发的
@@ -103,7 +103,7 @@ mv kafka_2.13-3.8.0 /app/kafka/
 ### Kafka 的基础工作机制
 ![](/images/95de6bfcb5548fa1.png)
 
-**Topic 是 Kafka 的核心机制之一，**可以把 Topic 理解为 Kafka 的 **“数据流”** 或 **“消息类别”**，它是消息发布的逻辑载体。(**物理载体是分区**)
+<strong>Topic 是 Kafka 的核心机制之一，</strong>可以把 Topic 理解为 Kafka 的 **“数据流”** 或 **“消息类别”**，它是消息发布的逻辑载体。(**物理载体是分区**)
 
 **生产端将消息发到 Topic，消费端从 Topic 上消费。**
 
@@ -125,7 +125,7 @@ mv kafka_2.13-3.8.0 /app/kafka/
 ![](/images/7e5643309073d3ce.png)
 
 ### 启动 Kafka 自带的 zookeeper
-**传统启动 Kafka **的方式是需要依赖 zookeeper 的，在 Kafka 中已经内置了 zookeeper，启动 Kafka 时需要先启动 zookeeper。
+<strong>传统启动 Kafka</strong>的方式是需要依赖 zookeeper 的，在 Kafka 中已经内置了 zookeeper，启动 Kafka 时需要先启动 zookeeper。
 
 进入 Kafka 的 bin 目录：
 
@@ -187,7 +187,7 @@ cd /app/kafka/kafka_2.13-3.8.0/bin
 
 Broker 是 Kafka 的核心服务进程，负责接收生产者消息、存储到磁盘、并响应消费者读取请求。
 
-****
+---
 
 命令的具体参数怎么使用，可以通过以下命令查看帮助：
 
@@ -287,7 +287,7 @@ cd /app/kafka/kafka_2.13-3.8.0/bin
 
 **从 test 主题的 0 号分区，直接消费从偏移量 2 开始的消息。**
 
-`partition`**是分区。分区是真实存储消息的物理空间。`Topic`是逻辑空间。**
+<strong>`partition`是分区。分区是真实存储消息的物理空间。`Topic`是逻辑空间。</strong>
 
 **默认情况下分区的数量是 1 个。**
 
@@ -339,7 +339,7 @@ cd /app/kafka/kafka_2.13-3.8.0/bin
 ## 理解 Kafka 的集群工作机制
 对于处理海量数据的 Kafka 来说，集群是必备。Kafka 集群主要解决什么问题？
 
-**第一：**消息太多（海量消息），需要分开保存，因为单机肯定存不下。
+<strong>第一：</strong>消息太多（海量消息），需要分开保存，因为单机肯定存不下。
 
 **第二：**Kafka 对稳定性要求很高，但是现实中服务**不可能都稳定**，那么 Kafka 可以通过集群方式整体对外提供稳定的服务。
 
@@ -347,7 +347,7 @@ cd /app/kafka/kafka_2.13-3.8.0/bin
 
 **Kafka 集群原理图如下：**
 
-**Broker 是什么？**Kafka集群中的一个独立服务器节点
+<strong>Broker 是什么？</strong>Kafka集群中的一个独立服务器节点
 
 ![](/images/e27130e7f14c6c2b.png)
 
@@ -359,7 +359,7 @@ cd /app/kafka/kafka_2.13-3.8.0/bin
 
 **Kafka 集群原理：**
 
-1. 消息太多，一台机器存不下，分开存，**同一个 Topic **主题的消息分开存储到不同的 Broker 的 partition 上。
+1. 消息太多，一台机器存不下，分开存，<strong>同一个 Topic</strong>主题的消息分开存储到不同的 Broker 的 partition 上。
 2. 如何保证服务整体稳定性的，将当前 Broker 中的 partition 进行备份，将备份存储到其他的 Broker 中。
 3. Kafka集群中的Broker是通过**ZooKeeper**来相互感知和协调的。
 
@@ -416,7 +416,7 @@ tar -zxvf apache-zookeeper-3.9.4-bin.tar.gz
 mkdir -p /app/zookeeper
 ```
 
-**将解压之后的`zookeeper`移动到`/app/zookeeper`目录下：**
+<strong>将解压之后的`zookeeper`移动到`/app/zookeeper`目录下：</strong>
 
 ```shell
 mv apache-zookeeper-3.9.4-bin /app/zookeeper
@@ -511,7 +511,7 @@ bin/zkServer.sh --config conf start
 到此为止 zookeeper 集群搭建完毕。
 
 ## 搭建 Kafka 集群
-**将 kafka 的安装包上传到母机到 `~/tools`目录下：**
+<strong>将 kafka 的安装包上传到母机到 `~/tools`目录下：</strong>
 
 ![](/images/e2715c511d603414.png)
 
@@ -576,7 +576,7 @@ jps
 
 **到此母机上的 kafka 就启动成功了。**
 
-****
+---
 
 **在 clone1 和 clone2 机器上创建目录：**
 
@@ -660,9 +660,9 @@ jps
 
 
 
-**Kafka 集群的搭建原理：给每台 broker 分配唯一的 `broker.id`，让它们都连上同一个 ZooKeeper（或同一组 ZK 集群），Kafka 就会自动组成集群。**
+<strong>Kafka 集群的搭建原理：给每台 broker 分配唯一的 `broker.id`，让它们都连上同一个 ZooKeeper（或同一组 ZK 集群），Kafka 就会自动组成集群。</strong>
 
-****
+---
 
 到此为止 kafka 的集群就搭建完毕了。
 
@@ -716,7 +716,7 @@ bin/kafka-topics.sh --bootstrap-server master:9092 --describe --topic disTopic
 
 
 
-**在 `clone1`机器上启动生产者，进行消息的生产：**
+<strong>在 `clone1`机器上启动生产者，进行消息的生产：</strong>
 
 ```shell
 bin/kafka-console-producer.sh --bootstrap-server clone1:9092 --topic disTopic
@@ -726,7 +726,7 @@ bin/kafka-console-producer.sh --bootstrap-server clone1:9092 --topic disTopic
 
 
 
-**在 `clone2`机器上启动消费者组进行消费：**
+<strong>在 `clone2`机器上启动消费者组进行消费：</strong>
 
 ```shell
 bin/kafka-console-consumer.sh --bootstrap-server clone2:9092 --topic disTopic --group testGroup
@@ -734,7 +734,7 @@ bin/kafka-console-consumer.sh --bootstrap-server clone2:9092 --topic disTopic --
 
 
 
-**在 `master`机器上查看消费者组的消费情况：**
+<strong>在 `master`机器上查看消费者组的消费情况：</strong>
 
 ```shell
 bin/kafka-consumer-groups.sh --bootstrap-server master:9092 --describe --group testGroup
@@ -865,7 +865,7 @@ public class Producer1 {
 ```
 
 ## 安装 IDEA Kafka 插件
-**插件作用：**在 IDEA 里直接连接和管理 Kafka 集群，不用离开 IDE 就能生产、消费消息并查看主题和消费者组状态。
+<strong>插件作用：</strong>在 IDEA 里直接连接和管理 Kafka 集群，不用离开 IDE 就能生产、消费消息并查看主题和消费者组状态。
 
 ![](/images/c05bb63e5d70bc78.png)
 
@@ -954,7 +954,7 @@ public class Consumer1 {
 
 
 
-**以下配置****当下****先不需要了解：**
+**以下配置当下先不需要了解：**
 
 **生产者配置：**
 
@@ -1018,14 +1018,14 @@ props.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG, 500);
 
 ![](/images/6d8427fec4843476.png)
 
-# **Kafka 消费者端的工作机制**
+# <strong>Kafka 消费者端的工作机制</strong>
 Kafka 的设计精髓在于：网络可能不稳定，服务也可能随时崩溃，在这种情况下 Kafka 依然可以保证高并发、高吞吐。要想理解它是怎么做到的，就需要学习它的客户端工作机制。
 
 ## 消费者分组消费机制
 在Kafka中，消息的消费进度是通过**消费者组**机制来管理的。其核心设计如下：
 
 1. **Offset的归属维度**：
-    - Offset 是**分区级别的**。具体而言，Kafka会为每个 `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);"><消费者组, 主题, 分区></font>` 的组合独立维护一个偏移量（Offset）。
+    - Offset 是**分区级别的**。具体而言，Kafka会为每个 `<消费者组, 主题, 分区>` 的组合独立维护一个偏移量（Offset）。
     - **一个消费者组为其所消费的每一个分区分别维护一个独立的Offset**，不是整个组共享一个单一的Offset。
 2. **Kafka 的消费机制只有一套，但从两个角度看，表现出两种特性：**
     - **组与组之间 → 像发布-订阅**：每个消费者组有自己独立的 offset，所以同一条消息可以被多个组分别消费，互不影响。
@@ -1056,7 +1056,7 @@ props.put(ConsumerConfig.GROUP_ID_CONFIG, GROUP_ID);
 `group.id`**的用途：**
 
 + **用来标识消费者组**：这是消费者组的全局唯一标识符。所有属于同一个组的消费者必须设置相同`group.id`
-+ **使用了 `group.id`，就能够启用消费者组的功能**：只有设置了`group.id`，消费者才能使用。这是一个必须的配置。不是可选的。
++ <strong>使用了 `group.id`，就能够启用消费者组的功能</strong>：只有设置了`group.id`，消费者才能使用。这是一个必须的配置。不是可选的。
 
 ## 关于 `group.instance.id`配置
 **先理解重平衡（Rebalance）**：消费者组内**重新分配 partition** 的过程。
@@ -1084,7 +1084,7 @@ props.put(ConsumerConfig.GROUP_ID_CONFIG, GROUP_ID);
 public static final String GROUP_INSTANCE_ID_CONFIG = CommonClientConfigs.GROUP_INSTANCE_ID_CONFIG;
 ```
 
-`group.instance.id`** 是给消费者起的一个名字，不是必须配，但配了能避免重平衡风暴。**
+<strong>`group.instance.id` 是给消费者起的一个名字，不是必须配，但配了能避免重平衡风暴。</strong>
 
 1. **不配名字（动态成员）**：消费者挂了重启后，Kafka 会把它当**新成员**，于是触发一次重平衡，让组内所有消费者重新分配分区。如果频繁重启，就会频繁重平衡——这就是**重平衡风暴**。
 2. **配了名字（静态成员）**：相当于给消费者起了个固定名字。**如果它短暂挂了，只要在超时时间内重启回来**，Kafka 会认出它是**老成员**，把原来分给它的分区**原样还给它**，不再触发重平衡。这样就避免了重平衡风暴。
@@ -1159,7 +1159,7 @@ props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
 
 
 
-**第一种****数据库方案：利用唯一约束异常实现"插入成功=首次处理，插入失败=重复消息"**
+**第一种数据库方案：利用唯一约束异常实现"插入成功=首次处理，插入失败=重复消息"**
 
 ```java
 @Component
@@ -1225,7 +1225,7 @@ public boolean processWithIdempotent(String messageId, String data) {
 ```
 
 # 生产者的拦截器机制
-**生产者拦截器：消息发送前自动完成****加工、监控、审计****这些重复工作，让开发人员专注业务逻辑。**
+**生产者拦截器：消息发送前自动完成加工、监控、审计这些重复工作，让开发人员专注业务逻辑。**
 
 + **加工**：自动加 TraceID、时间戳，脱敏敏感数据，转换格式
 + **监控**：自动统计成功率、计算延迟，超阈值自动告警
@@ -1290,7 +1290,7 @@ public class MyProducerInterceptor implements ProducerInterceptor<String, String
 
 ```
 
-****
+---
 
 **编写生产者时配置拦截器：配置拦截器只需要一行代码即可。**
 
@@ -1744,7 +1744,7 @@ public class UserConsumer {
 
 
 
-**编写`Partitioner`接口实现类：**
+<strong>编写`Partitioner`接口实现类：</strong>
 
 ```java
 package com.jkweilai.kafka;
@@ -1785,7 +1785,7 @@ public class MyPartitioner implements Partitioner {
 
 
 
-**在生产端编写程序的时候指定`PARTITIONER_CLASS_CONFIG`配置：**
+<strong>在生产端编写程序的时候指定`PARTITIONER_CLASS_CONFIG`配置：</strong>
 
 ```java
 package com.jkweilai.kafka;
@@ -1874,7 +1874,7 @@ public class Producer1 {
 
 **规则只说了“一个分区只能给一个消费者”，但没规定“具体怎么分”。** 不同分法效果不同，这就是分配策略要决定的事。
 
-****
+---
 
 这个也是通过一个配置来指定的，找到 `ConsumerConfig`类中的 `PARTITION_ASSIGNMENT_STRATEGY_CONFIG`配置。该配置说明如下：
 
@@ -1900,7 +1900,7 @@ public class Producer1 {
 
 
 
-**第二种策略：**RoundRobinAssignor 分配策略：轮询策略
+<strong>第二种策略：</strong>RoundRobinAssignor 分配策略：轮询策略
 
 所有主题（所有的 topic）的所有分区一个一个轮流发到每个人手里。
 
@@ -1933,7 +1933,7 @@ public class Producer1 {
 
 
 
-**第三种策略：**StickyAssignor 分配策略：粘性策略
+<strong>第三种策略：</strong>StickyAssignor 分配策略：粘性策略
 
 假设有 4 个消费者，12 个分区
 
@@ -2025,7 +2025,7 @@ linger.ms = 5分钟       // 最多等5分钟
 → 打包成1箱（10个），发出！  
 → 剩下3个继续等
 
-**第四步：**时间到了也必须发
+<strong>第四步：</strong>时间到了也必须发
 
 ```text
 下午：北京货架只有3个玩具（不满10个）
@@ -2122,26 +2122,26 @@ buffer.memory = 32MB
 ![](/images/74c46b6e0bfe2284.png)
 
 ## 配置中三种策略的应用场景
-**1. `acks=0`：最大吞吐量模式**
+<strong>1. `acks=0`：最大吞吐量模式</strong>
 
 + 心态：“发了就行，不管了”。【只管发，不管收没收到】
 + 场景：适用于日志采集、实时指标上报等允许极少量数据丢失，但对吞吐量和延迟要求极高的场景。例如，网站点击流分析，丢几条数据不影响整体趋势。
 
-**2. `acks=1`：默认的均衡模式**
+<strong>2. `acks=1`：默认的均衡模式</strong>
 
 + 心态：“只要老大（Leader）收到就行”。【确保 Leader Partition 收到就行，其他副本同步成功没，不关心。】
 + 场景：这是 Kafka 的默认设置。适用于大多数业务场景，在可靠性和性能之间取得了良好平衡。需要能容忍在 Leader 副本瞬间故障且未完成同步时的极小概率数据丢失。
 
-3.** `acks=all`：最高可靠性模式**
+3. <strong>`acks=all`：最高可靠性模式</strong>
 
-+ 心态：“所有**靠谱的兄弟**（ISR副本）都收到才行”。**注意：`all`并不是所有的副本**，副本的数量是可以在 Broker 端通过 `min.insync.replicas`进行配置的。
++ 心态：“所有**靠谱的兄弟**（ISR副本）都收到才行”。<strong>注意：`all`并不是所有的副本</strong>，副本的数量是可以在 Broker 端通过 `min.insync.replicas`进行配置的。
 + **follower** = 所有从副本。**ISR** = follower 中**没掉队、跟 leader 保持同步**的那部分（+ leader 本身）
 + 场景：适用于金融交易、关键业务状态变更等对数据零丢失有严格要求的场景。这也是启用幂等性和事务性Producer 的必需前提。
 
 ## 重要关联概念
 1. ISR：`acks=all` 中的 “all” 指的是所有 “In-Sync Replicas”，即与 Leader 保持同步的副本集合，而不是所有副本。
-2. 幂等性：为了防止消息在重试时重复写入，可以启用幂等性。具体配置为：`enable.idempotence=true`。 **启用幂等性必须设置 **`acks=all`。
-3. `min.insync.replicas`：它定义了 `acks=all` 时**最少需要多少个 ISR 副本确认写入成功**，低于这个数生产者就会收到异常，用来在可靠性和可用性之间做权衡。在Kafka 的 `server.properties` 文件中进行配置：
+2. 幂等性：为了防止消息在重试时重复写入，可以启用幂等性。具体配置为：`enable.idempotence=true`。 <strong>启用幂等性必须设置</strong>`acks=all`。
+3. `min.insync.replicas`：它定义了 `acks=all` 时**最少需要多少个 ISR 副本确认写入成功**，低于这个数生产者就会收到异常，用来在可靠性和可用性之间做权衡。在Kafka 的 <strong>`server.properties`</strong> 文件中进行配置：
 
 ```properties
 min.insync.replicas=2
@@ -2149,17 +2149,17 @@ min.insync.replicas=2
 
 
 
-`acks` 策略是 Kafka 生产者在“发了不管”、“老大确认”和“全体靠谱兄弟确认”三种可靠性级别间的选择，直接决定了消息的持久化保证等级。 选择哪种策略，取决于你的业务对** 数据丢失的容忍度** 与 **系统吞吐量/延迟的要求**。
+`acks` 策略是 Kafka 生产者在“发了不管”、“老大确认”和“全体靠谱兄弟确认”三种可靠性级别间的选择，直接决定了消息的持久化保证等级。 选择哪种策略，取决于你的业务对<strong>数据丢失的容忍度</strong> 与 **系统吞吐量/延迟的要求**。
 
 
 
 ## ACKS 机制返回了什么
-**API 层面，ACKS 机制的返回结果就是**** `RecordMetadata` ****对象**，具体通过两种方式拿到：
+<strong>API 层面，ACKS 机制的返回结果就是 `RecordMetadata` 对象</strong>，具体通过两种方式拿到：
 
 1. **同步**：`Future.get()` → 返回 `RecordMetadata`
 2. **异步**：`send(record, callback)` → 回调参数里带 `RecordMetadata`（成功）或 `Exception`（失败）
 
-`RecordMetadata`** ****里包含什么**（即确认回来的信息）：
+<strong>`RecordMetadata` 里包含什么</strong>（即确认回来的信息）：
 
 + `topic` — 消息发到哪个 topic
 + `partition` — 发到哪个分区
@@ -2169,7 +2169,7 @@ min.insync.replicas=2
 
 **一句话总结**：
 
-ACKS 机制在 API 层返回的就是一个封装了消息写入位置和元数据的 `RecordMetadata`——拿到它，就说明 broker 已按 `acks` 级别确认写入成功。如果拿不到自然会抛异常，抛异常则代表 **broker 未按 `acks` 级别确认写入成功**
+ACKS 机制在 API 层返回的就是一个封装了消息写入位置和元数据的 `RecordMetadata`——拿到它，就说明 broker 已按 `acks` 级别确认写入成功。如果拿不到自然会抛异常，抛异常则代表 <strong>broker 未按 `acks` 级别确认写入成功</strong>
 
 ## ACKS 相关面试题
 ### 请解释 Kafka 生产者 `acks` 参数的含义及其三种配置的区别
@@ -2184,7 +2184,7 @@ ACKS 机制在 API 层返回的就是一个封装了消息写入位置和元数�
 不能 100% 保证，但在合理配置下可提供最强保证。关键限制因素有三：
 
 1. **ISR 会动态缩水**：`acks=all` 只等待当前 ISR 列表里的副本。副本滞后或宕机都会被踢出 ISR，当 ISR 缩到只剩 Leader 时，`acks=all` 实际退化成 `acks=1`，保护大打折扣。
-2. `min.insync.replicas`** ****是配套前提**：这是 Broker 端参数，定义了 `acks=all` 生效时所需的最少 ISR 数量。若 ISR 数量低于此值，生产者会收到 `NotEnoughReplicasException`，写入失败，需要应用层处理。
+2. <strong>`min.insync.replicas` 是配套前提</strong>：这是 Broker 端参数，定义了 `acks=all` 生效时所需的最少 ISR 数量。若 ISR 数量低于此值，生产者会收到 `NotEnoughReplicasException`，写入失败，需要应用层处理。
 3. **确认不等于落盘**：副本确认只表示数据写入了操作系统页缓存，并未 `fsync` 到磁盘。若整机断电，页缓存中的数据仍可能丢失。
 
 ### 如果设置了 `acks=all`，但某个 Follower 副本同步很慢，会发生什么？
@@ -2209,9 +2209,9 @@ ACKS 机制在 API 层返回的就是一个封装了消息写入位置和元数�
 
 # 生产者发消息的幂等性问题
 ## 什么是幂等性和非幂等性
-**幂等性：**当我疯狂按电梯的关门键时，电梯门只关闭一次。（也就是 Kafka 的生产者端重复发送消息时，Broker 只保留一份消息。）
+<strong>幂等性：</strong>当我疯狂按电梯的关门键时，电梯门只关闭一次。（也就是 Kafka 的生产者端重复发送消息时，Broker 只保留一份消息。）
 
-**非幂等性：**当我按电梯的关门键 5 次，电梯门就关闭 5 次。
+<strong>非幂等性：</strong>当我按电梯的关门键 5 次，电梯门就关闭 5 次。
 
 
 
@@ -2252,13 +2252,13 @@ props.put("enable.idempotence", "true");  // 一行搞定
 ```
 
 + 面试官想听：你知道它自动设置了哪些关键参数。
-1. `enable.idempotence=true`  
+1. <strong>`enable.idempotence=true`</strong>  
 → 开启后，同样的消息发多次，Broker只存一次。
-2. `acks=all`（自动设置）  
+2. <strong>`acks=all`</strong>（自动设置）  
 → 必须等所有“靠谱副本”都确认，幂等性才安全。
-3. `retries=Integer.MAX_VALUE`（自动设置）  
+3. <strong>`retries=Integer.MAX_VALUE`</strong>（自动设置）  
 → 无限重试，直到成功，保证消息不因临时故障丢失。
-4. `max.in.flight.requests.per.connection=5`（自动设置）  
+4. <strong>`max.in.flight.requests.per.connection=5`</strong>（自动设置）  
 → 允许同时发5个请求不排队，提升吞吐但保证单分区内顺序不乱。（**允许同一个Producer向同一个Broker连接同时“在途”5个请求**）
 
 ```text
@@ -2283,7 +2283,7 @@ props.put("enable.idempotence", "true");  // 一行搞定
         * 如果 `新序列号 > 最后序列号 + 1` → 乱序，抛异常
 
 ### 为什么幂等性必须配 `acks=all`？
-****防止Leader挂掉后，序列号状态丢失导致去重逻辑混乱。
+防止Leader挂掉后，序列号状态丢失导致去重逻辑混乱。
 
 ### 幂等性有哪些限制？
 **必答四点**：

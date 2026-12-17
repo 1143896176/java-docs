@@ -9,7 +9,7 @@ title: "Nacos"
 4. Nacos 的作用：注册中心和配置中心。
 5. Nacos 作为注册中心的话，核心功能包括：
     1. 服务注册：**服务上线**的时候发送消息到注册中心，注册中心会自动将**该服务**以及**该服务对应的 IP:Port** 等信息保存到 **服务-IP** 列表中。服务下线的时候，注册中心会将该服务在 **服务-IP** 列表中的记录移除。
-    2. 服务发现：**service-order** 服务调用** service-product **服务的时候，**service-order **服务会去注册中心查找可用的 **service-product **服务。
+    2. 服务发现：**service-order** 服务调用<strong>service-product</strong>服务的时候，<strong>service-order</strong>服务会去注册中心查找可用的 <strong>service-product</strong>服务。
 
 ![](/images/15ca93cd7db12c1b.png)
 
@@ -30,7 +30,7 @@ title: "Nacos"
 startup.cmd -m standalone
 ```
 
-****
+---
 
 **第一次启动时，你会遇到：**
 
@@ -40,7 +40,7 @@ startup.cmd -m standalone
 
 **原始密钥长度不得低于 32 个字符**，且必须是 **Base64 编码**的字符串。
 
-**我这里输入的是：**`VGhpc0lzTXlOYWNvc1NlY3JldEtleUZvckxvY2FsRGV2MTIzNDU2Nzg5MDE=`，大家随意，先搞一个随机的长度至少是 32 位的字符串，然后进行 base64 编码即可。**填入并回车后**：
+<strong>我这里输入的是：`VGhpc0lzTXlOYWNvc1NlY3JldEtleUZvckxvY2FsRGV2MTIzNDU2Nzg5MDE=`</strong>，大家随意，先搞一个随机的长度至少是 32 位的字符串，然后进行 base64 编码即可。**填入并回车后**：
 
 ![](/images/6af73b0334e8da5b.png)
 
@@ -48,7 +48,7 @@ startup.cmd -m standalone
 
 ![](/images/f400089f8ef377b0.png)
 
-这是 Nacos 在让你输入**服务端身份标识的 Value，**随便起一个名字就行：`security`，**填入并回车后**：
+这是 Nacos 在让你输入<strong>服务端身份标识的 Value，</strong>随便起一个名字就行：`security`，**填入并回车后**：
 
 ![](/images/cbeb22a9483dcae7.png)
 
@@ -61,7 +61,7 @@ startup.cmd -m standalone
 
 
 
-**如果你觉得 nacos 控制台的端口 8080 占用了你的 Tomcat 服务器端口，可以在 `application.properties`当中进行配置来改变端口：**
+<strong>如果你觉得 nacos 控制台的端口 8080 占用了你的 Tomcat 服务器端口，可以在 `application.properties`当中进行配置来改变端口：</strong>
 
 ```properties
 nacos.console.port=8081
@@ -69,7 +69,7 @@ nacos.console.port=8081
 
 
 
-**如果在 dos 命令窗口中设置失败，可以直接修改 `conf/application.properties`如下：**
+<strong>如果在 dos 命令窗口中设置失败，可以直接修改 `conf/application.properties`如下：</strong>
 
 ![](/images/be2ab20b9906e28b.png)
 
@@ -88,7 +88,7 @@ nacos.console.port=8081
 ## 服务注册
 服务注册可按照以下步骤进行：
 
-**第一步：微服务作为 web 项目（在 `service-order`微服务中操作）**
+<strong>第一步：微服务作为 web 项目（在 `service-order`微服务中操作）</strong>
 
 引入 web 依赖，如下图：
 
@@ -191,7 +191,7 @@ public class OrderMainApplication {
 }
 ```
 
-**从 Spring Cloud Edgware 版本（2017年发布）开始，`@EnableDiscoveryClient` 注解就成为可选的了，只要引入服务发现依赖就会自动启用，现在这个注解主要是为了代码可读性和兼容性而保留。**
+<strong>从 Spring Cloud Edgware 版本（2017年发布）开始，`@EnableDiscoveryClient` 注解就成为可选的了，只要引入服务发现依赖就会自动启用，现在这个注解主要是为了代码可读性和兼容性而保留。</strong>
 
 
 
@@ -245,7 +245,7 @@ public class DiscoveryTest {
 
 
 
-**第五步：调用 `DiscoveryClient`的 API 获取服务列表**
+<strong>第五步：调用 `DiscoveryClient`的 API 获取服务列表</strong>
 
 ```java
 package com.jkweilai.order;
@@ -649,7 +649,7 @@ public class Order {
 
 **第四步：将之前商品服务和订单服务中编写 Order 和 Product 删除**
 
-****
+---
 
 **第五步：在 jike-services 的 pom 中引入 model**
 
@@ -845,7 +845,7 @@ public class OrderServiceImpl implements OrderService {
 
 ### 负载均衡的远程调用
 #### 第一种方式
-**第一步：在 `service-order`中引入 `spring-cloud-starter-loadbalancer`依赖**
+<strong>第一步：在 `service-order`中引入 `spring-cloud-starter-loadbalancer`依赖</strong>
 
 ```xml
 <!--引入负载均衡的依赖-->
@@ -855,7 +855,7 @@ public class OrderServiceImpl implements OrderService {
 </dependency>
 ```
 
-**第二步：注入 `LoadBalancerClient`对象代替 **`DiscoveryClient`
+<strong>第二步：注入 `LoadBalancerClient`对象代替</strong> `DiscoveryClient`
 
 ```java
 package com.jkweilai.order.service.impl;
@@ -1066,7 +1066,7 @@ Nacos 客户端为了提高服务发现的效率，会将已发现的服务缓�
 + **健康检查**：
     - 客户端定时心跳上报，自动剔除宕机节点（防止调用失效实例）。 这里的客户端是 Nacos 客户端，我们的 Java 微服务程序（**Spring Cloud Alibaba Nacos客户端**） 
 + **静态化降级**：
-    - **微服务（Java程序）在发现Nacos不可用时，自动切换到自己配置的备用名单。**本地配置静态服务列表（如 `hosts` 或硬编码 IP）。
+    - <strong>微服务（Java程序）在发现Nacos不可用时，自动切换到自己配置的备用名单。</strong>本地配置静态服务列表（如 `hosts` 或硬编码 IP）。
 
 **一句话总结**
 

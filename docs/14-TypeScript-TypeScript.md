@@ -89,7 +89,7 @@ obj.undefinedMethod();       // 方法不存在
 
 **怎么理解静态类型检查？**
 
-在代码运行**前**进行类型检查，发现代码错误和不合理之处，减少运行时异常出现的几率，这种检查被称为**静态类型检查**。它是 TypeScript 的核心。简而言之就是把**运行时的错误前置**。同样的功能，TypeScript 的代码量要大于 JavaScript，但由于 TypeScript 代码结构更加清晰，在后期代码的维护中 TypeScript** 远胜于** JavaScript。
+在代码运行**前**进行类型检查，发现代码错误和不合理之处，减少运行时异常出现的几率，这种检查被称为**静态类型检查**。它是 TypeScript 的核心。简而言之就是把**运行时的错误前置**。同样的功能，TypeScript 的代码量要大于 JavaScript，但由于 TypeScript 代码结构更加清晰，在后期代码的维护中 TypeScript<strong>远胜于</strong> JavaScript。
 
 
 
@@ -97,7 +97,7 @@ obj.undefinedMethod();       // 方法不存在
 
 + JavaScript=**动态类型**（运行时检查）+**弱类型**（允许隐式转换，例如：`let result = "10" - 5;`）
 + TypeScript=**静态类型**（编译时检查）+**弱类型**（运行时依然允许隐式转换）
-    - **TypeScript 引入了编译阶段，`tsc`是 `ts`的编译器，`tsc` 在编译报错后，****默认****情况下依然会正常生成 `.js` 文件**。
+    - <strong>TypeScript 引入了编译阶段，`tsc`是 `ts`的编译器，`tsc` 在编译报错后，默认情况下依然会正常生成 `.js` 文件</strong>。
 + Java=**静态类型**（编译时检查）+**强类型**（不允许隐式转换）
 
 
@@ -124,7 +124,7 @@ let n: number = 10;
 
 
 
-**什么是智能重构？**例如以下代码，当你选择 `username`并且按 `F2`键重命名的时候，相关联的 `username`会一并修改：
+<strong>什么是智能重构？</strong>例如以下代码，当你选择 `username`并且按 `F2`键重命名的时候，相关联的 `username`会一并修改：
 
 ```typescript
 interface User{
@@ -137,7 +137,7 @@ const user2 = { username: 'lucy' }; // 这里不会。
 
 
 
-**什么是接口约束？**以下代码中对象就实现了接口。保证了对象的数据结构，避免隐藏的 any 漏洞。
+<strong>什么是接口约束？</strong>以下代码中对象就实现了接口。保证了对象的数据结构，避免隐藏的 any 漏洞。
 
 ```typescript
 interface User{
@@ -210,7 +210,7 @@ let password: string = 'admin123';
 
 
 
-**一句话总结：**TypeScript 的核心价值是 **通过类型系统在开发阶段提前拦截错误，同时显著提升代码的可读性、可维护性和协作效率**，尤其适合长期迭代的中大型项目。
+<strong>一句话总结：</strong>TypeScript 的核心价值是 **通过类型系统在开发阶段提前拦截错误，同时显著提升代码的可读性、可维护性和协作效率**，尤其适合长期迭代的中大型项目。
 
 # TypeScript 的编译和运行
 
@@ -230,7 +230,7 @@ npm install <包名>       # 本地安装（当前项目）
 npm install -g <包名>    # 全局安装（整个系统）
 ```
 
-**疑问？****浏览器能够运行 javascript 代码，是因为浏览器内置了 node.js 吗？不是的，它们是两个完全不同的运行方式。浏览器是一个沙盒环境，安全性限制严格，浏览器是无法访问文件系统、进程等操作系统资源的。**
+**疑问？浏览器能够运行 javascript 代码，是因为浏览器内置了 node.js 吗？不是的，它们是两个完全不同的运行方式。浏览器是一个沙盒环境，安全性限制严格，浏览器是无法访问文件系统、进程等操作系统资源的。**
 
 
 
@@ -265,7 +265,7 @@ npm install -g <包名>    # 全局安装（整个系统）
 **实际场景**：你想找一个日期格式化工具
 
 1. 访问 [npmjs.com](https://www.npmjs.com/) → 搜索 dayjs。
-2. 复制安装命令：`npm i dayjs`（注意：安装时当前目录会自动生成 `**node_modules`目录，下载的依赖就存在这个目录下，另外在`node_modules`目录之外生成了两个文件 :`package.json`和 `package-lock.json`，其中 `package.json`文件中描述了当前项目中引入了哪些依赖以及依赖的版本范围，例如下图中的 `^1.11.19`表示此项目允许的依赖版本为 `1.x.x`，`package-lock.json`中描述了当前项目使用该依赖时具体引入的精确版本。npm 在执行 `npm install`时，先找 `package-lock.json`文件，如果有精确版本号就安装精确版本号的，如果没有则找 `package.json**`**计算出兼容版本号，自动联网下载安装）**
+2. 复制安装命令：`npm i dayjs<strong>`（注意：安装时当前目录会自动生成 `node_modules`目录，下载的依赖就存在这个目录下，另外在`node_modules`目录之外生成了两个文件 :`package.json`和 `package-lock.json`，其中 `package.json`文件中描述了当前项目中引入了哪些依赖以及依赖的版本范围，例如下图中的 `^1.11.19`表示此项目允许的依赖版本为 `1.x.x`，`package-lock.json`中描述了当前项目使用该依赖时具体引入的精确版本。npm 在执行 `npm install`时，先找 `package-lock.json`文件，如果有精确版本号就安装精确版本号的，如果没有则找 `package.json</strong>`**计算出兼容版本号，自动联网下载安装）**
 3. 在 js 代码中使用：
 
 ```javascript
@@ -341,10 +341,10 @@ node hello.js
 
 **作用：**
 
-1. **创建**** **`tsconfig.json`  
+1. <strong>创建 `tsconfig.json`</strong>  
 在当前目录生成一个默认的 TypeScript 配置文件，用于定义编译选项、文件包含规则等。
 2. **初始化 TypeScript 项目**  
-标记当前目录为 TypeScript 项目的根目录，后续的 `tsc` 命令会依据该文件的配置进行编译。
+标记当前目录为 TypeScript 项目的根目录，后续的 <strong>`tsc`</strong> 命令会依据该文件的配置进行编译。
 
 
 
@@ -375,7 +375,7 @@ tsconfig.json 文件内容：
 
 | **配置项** | **作用** |
 | --- | --- |
-| `"target": "es6"` | 编译后的 JavaScript 目标版本（如 es5、es6、es2015 等）。 |
+| <strong>`"target": "es6"`</strong> | 编译后的 JavaScript 目标版本（如 es5、es6、es2015 等）。 |
 | `"module": "es2015"` | 指定模块系统（如 `commonjs`、`es2015`等）。
 `commonjs`**:**
 导出的语法：module.exports = { ... }
@@ -384,15 +384,15 @@ tsconfig.json 文件内容：
 导出的语法：export const func = () => {}
 导入的语法：import { func } from 'lib'
 未来趋势（ES 标准） |
-| `"strict": true` | 启用所有严格类型检查（推荐开启）。 |
-| `"outDir": "./dist"` | 指定编译后的 JS 文件输出目录（默认是注释掉的，需手动取消注释）。 |
+| <strong>`"strict": true`</strong> | 启用所有严格类型检查（推荐开启）。 |
+| <strong>`"outDir": "./dist"`</strong> | 指定编译后的 JS 文件输出目录（默认是注释掉的，需手动取消注释）。 |
 | `"rootDir": "./src"` | 指定 TypeScript 源文件目录（默认是注释掉的，需手动取消注释）。
-**设置 outDir 和 rootDir 后，执行 `tsc`命令会直接将编译的结果输出 `./dist`目录下。注意：使用 `tsc` 命令时后面不要写具体的 `ts`文件名。** |
+<strong>设置 outDir 和 rootDir 后，执行 `tsc`命令会直接将编译的结果输出 `./dist`目录下。注意：使用 `tsc` 命令时后面不要写具体的 `ts`文件名。</strong> |
 
 
 
 
-**注意：本课程要求将 `target`设置为 `es6`，将 `module`设置为 `es2015`。**
+<strong>注意：本课程要求将 `target`设置为 `es6`，将 `module`设置为 `es2015`。</strong>
 
 ### tsc --watch
 ```bash
@@ -401,13 +401,13 @@ tsc --watch
 
 ![](/images/4f6445e9bddef727.png)
 
-`tsc --watch`（或简写为 `tsc -w`）是 TypeScript 编译器提供的一个**实时监控并自动编译**的命令。
+<strong>`tsc --watch`</strong>（或简写为 <strong>`tsc -w`</strong>）是 TypeScript 编译器提供的一个**实时监控并自动编译**的命令。
 
-启动后，`tsc` 会持续监视你的 TypeScript 文件（如 `.ts`、`.tsx`），当文件内容被修改并保存时，**自动重新编译**为 JavaScript。仅重新编译修改过的文件（提升速度）。
+启动后，<strong>`tsc`</strong> 会持续监视你的 TypeScript 文件（如 <strong>`.ts`</strong>、<strong>`.tsx`</strong>），当文件内容被修改并保存时，**自动重新编译**为 JavaScript。仅重新编译修改过的文件（提升速度）。
 
 
 
-**注意：**`tsc --watch 具体目录或文件`通过这种语法可以监控某些具体的目录或具体的文件。
+<strong>注意：`tsc --watch 具体目录或文件`</strong>通过这种语法可以监控某些具体的目录或具体的文件。
 
 
 
@@ -517,7 +517,7 @@ console.log(result);
 ```
 
 ## 字面量类型
-在 TypeScript 中，变量可以直接使用**字面量类型(literal types)**作为其类型。这是 TypeScript 强大的类型系统特性之一。TypeScript 支持以下字面量类型：
+在 TypeScript 中，变量可以直接使用<strong>字面量类型(literal types)</strong>作为其类型。这是 TypeScript 强大的类型系统特性之一。TypeScript 支持以下字面量类型：
 
 1. **字符串字面量类型**
 
@@ -545,7 +545,7 @@ isTrue = false;  // 错误
 
 # 类型自动推断
 
-**TypeScript 根据你写的值、上下文和内置的类型定义，自动推导出变量和参数最精确的类型，让你不用每次都手动写****类型注解****。**
+**TypeScript 根据你写的值、上下文和内置的类型定义，自动推导出变量和参数最精确的类型，让你不用每次都手动写类型注解。**
 
 ## 基础类型推断
 ### 变量初始化推断
@@ -558,7 +558,7 @@ let arr = [1, 2, 3]; // 推断为 number[]
 
 
 
-以下代码验证了 **const 声明的 str **被 TypeScript 自动推断为字面量类型：
+以下代码验证了 **const 声明的 str** 被 TypeScript 自动推断为字面量类型：
 
 ```typescript
 // 注意：是const定义的常量
@@ -573,8 +573,8 @@ let userCode: UserCode = '101';
 
 **关于 typeof 运算符：**
 
-1. **typeof **运算符如果出现在“**类型位置（凡是编译后都会消失的位置都是类型位置）**”，则属于 `TypeScript`中的运算符。它的作用是做类型查询。属于编译阶段的运算符，运行阶段不起作用。可以通过查看编译后生成的 js 文件来验证这一点。
-    1. **类型位置就是所有“写在 `:`、`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);"><></font>`、`type`、`interface`、`extends` 这些 TS 语法结构里，且编译成 JS 后会完全消失”的代码区域。**
+1. <strong>typeof</strong>运算符如果出现在“**类型位置（凡是编译后都会消失的位置都是类型位置）**”，则属于 `TypeScript`中的运算符。它的作用是做类型查询。属于编译阶段的运算符，运行阶段不起作用。可以通过查看编译后生成的 js 文件来验证这一点。
+    1. <strong>类型位置就是所有“写在 `:`、</strong>`<strong><>`、`type`、`interface`、`extends</strong>` **这些 TS 语法结构里，且编译成 JS 后会完全消失”的代码区域。**
 2. **typeof** 运算符如果出现在“**值位置（值位置编译后不会消失）**”，则属于 `JavaScript`中的运算符。它的作用是在运行阶段动态获取某个值的类型。
 
 
@@ -753,7 +753,7 @@ unknown 的含义是：未知类型。
 
 
 
-**unkown 可以理解为一个类型安全的 any，****适用于：它将来是一个具体的类型，但是声明变量的时候还不确定类型时使用它**
+**unkown 可以理解为一个类型安全的 any，适用于：它将来是一个具体的类型，但是声明变量的时候还不确定类型时使用它**
 
 ```typescript
 let a: unknown;
@@ -807,7 +807,7 @@ console.log(z.toUpperCase());
 
 它仅仅是开发者告诉 TypeScript 编译器：“我知道这个值的类型是什么，请按我声明的类型处理”。如果断言错误，可能会导致**后续代码**运行时错误。
 
-****
+---
 
 **何时使用类型断言？**
 
@@ -844,7 +844,7 @@ console.log((x as string).toUpperCase());
 ```
 
 ## ts 特殊类型之 never
-`never` 类型表示那些永远不会存在的值。`undefined`、`null`、`''`、`0` 都不行。
+<strong>`never`</strong> 类型表示那些永远不会存在的值。`undefined`、`null`、`''`、`0` 都不行。
 
 
 
@@ -980,7 +980,7 @@ function sayHello(username: string): void{
 
 
 
-**当一个函数的返回值类型设置为 `void`和设置为 `undefined`有什么本质上的区别？**
+<strong>当一个函数的返回值类型设置为 `void`和设置为 `undefined`有什么本质上的区别？</strong>
 
 + 如果返回值类型设置为 void 表示这个方法结束的时候不返回任何值。
 + 如果返回值类型设置为 undefined 表示这个方法结束的时候必须返回 undefined 值。
@@ -1459,7 +1459,7 @@ gender = 'f';
 ```
 
 ### 交叉类型
-交叉类型（`&`）将多个类型合并为一个类型，新类型将包含**所有原类型的属性**。
+交叉类型（<strong>`&`</strong>）将多个类型合并为一个类型，新类型将包含**所有原类型的属性**。
 
 ```typescript
 // A类型
@@ -2149,7 +2149,7 @@ student.detail();
 
 **类型定义文件**是 ts 中的一种特殊文件，通常以 `.d.ts`作为扩展名，作用是为现有的 javascript 代码提供类型信息，让 ts 能够在使用这些 javascript 库或模块时进行类型检查和提示。
 
-**注意：以下所有文件放到同一个目录中，另外将 `tsconfig.json`配置文件中的 `"noEmitOnError": false,`设置为 false：有语法错误也编译。**
+<strong>注意：以下所有文件放到同一个目录中，另外将 `tsconfig.json`配置文件中的 `"noEmitOnError": false,`设置为 false：有语法错误也编译。</strong>
 
 ## ts 中引入 js 文件
 ts 中可以引入 js 文件。示例如下：
@@ -2318,9 +2318,9 @@ console.log(user.toString());
 
 
 
-**番外篇：**关于 `Object.seal()`简单说一下：**禁止新增/删除属性**：密封后的对象无法添加新属性，也无法删除现有属性。例如以下代码：
+<strong>番外篇：</strong>关于 <strong>`Object.seal()`</strong>简单说一下：**禁止新增/删除属性**：密封后的对象无法添加新属性，也无法删除现有属性。例如以下代码：
 
-在没有使用 `Object.seal()`方法之前，对象是可以动态添加属性的，如下：
+在没有使用 <strong>`Object.seal()`</strong>方法之前，对象是可以动态添加属性的，如下：
 
 ```typescript
 // 定义类
@@ -2483,10 +2483,10 @@ test(User);
 
 ![](/images/d385a2cba5953755.png)
 
-`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">function LogTime<T extends Constructor>(target: T){}</font>` → **保留具体类的完整类型信息**  
+`function LogTime<T extends Constructor>(target: T){}` → **保留具体类的完整类型信息**  
 `function LogTime(target: Constructor){}` → **只知道是构造函数，丢失具体类信息**
 
-****
+---
 
 执行结果如下：
 
@@ -2543,7 +2543,7 @@ console.log(user.getCreatedTime());
 ```
 
 ## 装饰器工厂
-装饰器工厂：返回**装饰器函数**的**函数。**可以为装饰器添加参数，可以更灵活的控制装饰器的行为。
+装饰器工厂：返回**装饰器函数**的<strong>函数。</strong>可以为装饰器添加参数，可以更灵活的控制装饰器的行为。
 
 需求：定义一个装饰器工厂 `LogInfo`，实现 Person 实例可以调用 introduce 方法，且 introduce 中输出内容的次数由 LogInfo 接收的参数决定。
 

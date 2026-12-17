@@ -2,7 +2,7 @@
 title: "Java基础语法测试"
 ---
 
-### **Java基础阶段考核试卷**
+### <strong>Java基础阶段考核试卷</strong>
 **满分：100分 考试时间：90分钟**
 
 #### 一、选择题（共10题，每题3分，共30分）
@@ -54,13 +54,13 @@ B. |
 C. &&  
 D. ^
 
-**7. 关于`switch`语句，以下说法正确的是（ ）。**  
+<strong>7. 关于`switch`语句，以下说法正确的是（ ）。</strong>  
 A. `switch`语句后的表达式可以是`float`类型  
 B. `case`后面的值可以是变量  
 C. 如果所有`case`都不匹配，且没有`default`分支，程序会报错  
 D. 在JDK7之后，`switch`支持`String`类型
 
-**8. 阅读下面的方法重载代码，`test`方法会被调用的是（ ）。**
+<strong>8. 阅读下面的方法重载代码，`test`方法会被调用的是（ ）。</strong>
 
 ```java
 public static void test(double a, int b) { System.out.println("A"); }
@@ -105,7 +105,7 @@ D. 可以使用`java.util.ArrayList`而不需要显式导入，因为它属于`j
 3. **请阐述**`break`、`continue`、`return`**这三个跳转语句在循环体内的作用区别。**
 4. **什么是方法重载？构成方法重载的三个必要条件是什么？**
 
-#### 三、**编程题（共 2 题，每题 25 分，共50分）**
+#### 三、<strong>编程题（共 2 题，每题 25 分，共50分）</strong>
 **1. 数字反转与回文数判断**
 
 编写一个Java程序，要求如下：

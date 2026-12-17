@@ -49,7 +49,7 @@ Maven 是目前最流行的自动化构建工具，对于生产环境下多框�
 ### 依赖管理
 对jar包的统一管理，Maven提供中央仓库，私服，本地仓库解决jar包的依赖和相关依赖的下载。
 
-如下图所示：包括蓝、黄两个部分分别对应着[**依赖关系**](https://www.zhihu.com/search?q=%E4%BE%9D%E8%B5%96%E5%85%B3%E7%B3%BB&search_source=Entity&hybrid_search_source=Entity&hybrid_search_extra=%7B%22sourceType%22%3A%22answer%22%2C%22sourceId%22%3A2811089619%7D)**和****项目构建**两大核心功能。
+如下图所示：包括蓝、黄两个部分分别对应着[**依赖关系**](https://www.zhihu.com/search?q=%E4%BE%9D%E8%B5%96%E5%85%B3%E7%B3%BB&search_source=Entity&hybrid_search_source=Entity&hybrid_search_extra=%7B%22sourceType%22%3A%22answer%22%2C%22sourceId%22%3A2811089619%7D)**和项目构建**两大核心功能。
 
 ![](/images/f6915a71a262cfc2.png)
 
@@ -203,7 +203,7 @@ maven中使用三个标签来唯一定位jar资源。项目的唯一名称，创
 
 
 
-我们依赖的jar包它从哪儿获取呢？从仓库中获取的。在Maven中，任何一个依赖、插件或者项目构建的输出，都可以称之为**构件（Artifact）**。**Maven 核心程序仅仅定义了自动化构建项目的生命周期，但具体的构建工作是由特定的构件完成的。**而且为了提高构建的效率和构件复用，maven把所有的构件统一存储在某一个位置，这个位置就叫做仓库。
+我们依赖的jar包它从哪儿获取呢？从仓库中获取的。在Maven中，任何一个依赖、插件或者项目构建的输出，都可以称之为**构件（Artifact）**。<strong>Maven 核心程序仅仅定义了自动化构建项目的生命周期，但具体的构建工作是由特定的构件完成的。</strong>而且为了提高构建的效率和构件复用，maven把所有的构件统一存储在某一个位置，这个位置就叫做仓库。
 
 ### 本地仓库
 本地仓库，存在于当前电脑上，默认存放在`~\.m2\repository`中，为本机上所有的Maven工程服务。也可以通过Maven的配置文件`MAVEN_HOME/conf/settings.xml`修改本地仓库所在的目录。
@@ -266,7 +266,7 @@ Maven 提供三个核心生命周期，每个生命周期包含多个阶段：
 **注意：某阶段执行时，前面所有的阶段会全部执行一遍。** |
 | `clean` | 清理构建产物 | `pre-clean` → `clean` → `post-clean`
 + `pre-clean`： **大扫除之前**的准备工作。（很少用，比如发个通知说“我要开始删了！”）
-+ `clean`： **核心阶段**，就是**动手删除**** `target` ****文件夹**。
++ `clean`： **核心阶段**，就是<strong>动手删除 `target` 文件夹</strong>。
 + `post-clean`： **大扫除之后**的收尾工作。（很少用，比如记录一下“我删完了”） |
 | `site` | 生成文档和报告（本质上就是执行 javadoc 命令） | `pre-site` → `site` → `post-site` → `site-deploy`
 site 就是给你的项目自动创建一个“产品说明书网站”。
@@ -290,9 +290,9 @@ site 就是给你的项目自动创建一个“产品说明书网站”。
 #### 默认绑定（内置）
 Maven 为核心阶段预绑定了常用插件。例如：
 
-+ `compile`** 阶段** → `maven-compiler-plugin:compile`（编译代码）  
-+ `test`** 阶段** → `maven-surefire-plugin:test`（运行单元测试）  
-+ `package`** 阶段** → `maven-jar-plugin:jar`（打包为 JAR 文件）
++ `compile`<strong>阶段</strong> → `maven-compiler-plugin:compile`（编译代码）  
++ `test`<strong>阶段</strong> → `maven-surefire-plugin:test`（运行单元测试）  
++ `package`<strong>阶段</strong> → `maven-jar-plugin:jar`（打包为 JAR 文件）
 
 #### 自定义绑定（用户配置）
 用户可以在 `pom.xml` 中覆盖默认绑定或添加新插件。例如：
@@ -333,7 +333,7 @@ Maven 有 **3 个内置生命周期**，每个生命周期包含多个阶段，�
 **用途**：编译、测试、打包、部署项目。  
 **核心阶段（按顺序执行）**：  
 
-| **命令（`mvn `）** | **作用** |
+| <strong>命令（`mvn `）</strong> | **作用** |
 | --- | --- |
 | `validate` | 验证项目配置是否正确（如 `pom.xml` 是否合法）。 |
 | `compile` | 编译项目的主代码（生成 `target/classes`）。 |
@@ -666,7 +666,7 @@ public class HelloTest {
 #### 手动创建目录
 ![](/images/f4ef34b60417c4dd.png)
 
-**对于当前 IDEA 版本来说，经过测试，这个目录的名字必须是 `webapp`才能识别。**
+<strong>对于当前 IDEA 版本来说，经过测试，这个目录的名字必须是 `webapp`才能识别。</strong>
 
 #### 提供web.xml配置
 ```xml
@@ -828,7 +828,7 @@ Maven的依赖构件包含一个依赖范围的属性。这个属性描述的是
 ### import
 仅用于 `<dependencyManagement>`，表示从另一个 POM 中导入依赖管理配置。
 
-以下配置的作用是：将 `spring-boot-dependencies` 这个 POM 文件中 `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);"><dependencyManagement></font>` 里的所有依赖配置**导入**到当前项目的 `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);"><dependencyManagement></font>` 中
+以下配置的作用是：将 `spring-boot-dependencies` 这个 POM 文件中 `<dependencyManagement>` 里的所有依赖配置**导入**到当前项目的 `<dependencyManagement>` 中
 
 ```xml
 <dependencyManagement>
@@ -992,13 +992,13 @@ Maven的依赖构件包含一个依赖范围的属性。这个属性描述的是
 Maven可以通过以下途径解决依赖冲突。
 
 #### 版本锁定
-在 Maven 的父工程中，`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);"><dependencyManagement></font>` 的核心作用是进行**依赖版本的统一锁定**。它可以集中管理所有子项目共用的依赖及其版本号，从而确保整个项目体系使用的依赖是一致的。
+在 Maven 的父工程中，`<dependencyManagement>` 的核心作用是进行**依赖版本的统一锁定**。它可以集中管理所有子项目共用的依赖及其版本号，从而确保整个项目体系使用的依赖是一致的。
 
-需要明确的是，`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);"><dependencyManagement></font>` 仅仅是一个**声明**，它本身并不会实际引入这些依赖。
+需要明确的是，`<dependencyManagement>` 仅仅是一个**声明**，它本身并不会实际引入这些依赖。
 
 只有当子项目中**显式地声明**了某个依赖时，该依赖才会被真正引入。此时：
 
-+ **如果子项目没有指定版本号**，Maven 会自动使用父工程在 `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);"><dependencyManagement></font>` 中锁定的版本。
++ **如果子项目没有指定版本号**，Maven 会自动使用父工程在 `<dependencyManagement>` 中锁定的版本。
 + **如果子项目明确指定了版本号**，则会以子项目自己指定的版本为准，**覆盖**掉父工程中锁定的版本。
 
 
@@ -1805,7 +1805,7 @@ Maven 在设计时，借鉴了 Java 面向对象中的继承思想，提出了 P
 
 
 
-**总结：通过继承可以实现子工程沿用父工程的配置。大大减少重复设置。 **
+**总结：通过继承可以实现子工程沿用父工程的配置。大大减少重复设置。** 
 
 ## 什么是Maven的聚合
 **一键构建**：通过聚合项目POM的&lt;modules&gt;配置，可以一次性构建所有子模块（不用挨个进目录执行命令）
@@ -1831,7 +1831,7 @@ Maven 在设计时，借鉴了 Java 面向对象中的继承思想，提出了 P
 
 
 
-**什么是`纯聚合项目`，什么是`非纯聚合项目`？**
+<strong>什么是`纯聚合项目`，什么是`非纯聚合项目`？</strong>
 
 + **纯聚合项目**：项目中只有一个`pom.xml`，其他的都没有，并且在`pom.xml`文件中只编写了`<modules></modules>`标签，如下：
 
@@ -2096,12 +2096,12 @@ url从这里拿：
 ![](/images/f296fe83f4a69565.png)
 
 #### 观察私服对应仓库变化
-+ release项目部署：项目 pom.xml 中需要这样配置 `<font style="color:#080808;background-color:#ffffff;"><version>1.0-RELEASE</version></font>`，以 `RELEASE`结尾。
++ release项目部署：项目 pom.xml 中需要这样配置 `<version>1.0-RELEASE</version>`，以 `RELEASE`结尾。
 
 ![](/images/e90132d3961a62eb.png)
 
 
 
-+ snapshot项目部署：项目 pom.xml 中需要这样配置 `<font style="color:#080808;background-color:#ffffff;"><version>1.0-SNAPSHOT</version></font>`，以 `SNAPSHOT` 结尾。
++ snapshot项目部署：项目 pom.xml 中需要这样配置 `<version>1.0-SNAPSHOT</version>`，以 `SNAPSHOT` 结尾。
 
 ![](/images/1ff2d2f62e44b608.png)

@@ -27,11 +27,11 @@ Sentinel 提供了一个易操作的控制台，运维人员在控制台上可�
 ## Sentinel 架构
 ![](/images/3d7c5e70387da0e0.png)
 
-1. 每个服务中都有很多资源，这个资源可能是** web 接口、一个方法、一个远程调用**。
+1. 每个服务中都有很多资源，这个资源可能是<strong>web 接口、一个方法、一个远程调用</strong>。
 2. 每个服务中都可以引入一个 `Sentinel Client`，这些客户端可以连接上 **Sentinel 控制台**。
 3. 运维人员在 **Sentinel 控制台**上可以对每个资源进行规则的定义，比如**限流规则，熔断降级规则**等，定义的这些规则也可以存储到** Nacos、Zookeeper **等**注册中心**或**内存**（内存中的服务重启后会失效）。
 4. 当这些规则发生了变更，**Sentinel 控制台**还会自动把这些变更的规则推送给每一个微服务。
-5. **当我们每一次访问某个特定资源时，Sentinel Client 会检查针对该资源定义的规则（如限流、熔断等），判断当前请求是否违反这些规则。**没有违背则放行，违背了则拒绝服务。通过这种手段来保护服务。
+5. <strong>当我们每一次访问某个特定资源时，Sentinel Client 会检查针对该资源定义的规则（如限流、熔断等），判断当前请求是否违反这些规则。</strong>没有违背则放行，违背了则拒绝服务。通过这种手段来保护服务。
 
 ## 资源与规则
 **和我们程序员有关的是两个：**
@@ -724,7 +724,7 @@ public class OrderServiceImpl implements OrderService {
 ## 流控规则之阈值类型
 ![](/images/75341ca315f8679e.png)
 
-****
+---
 
 **资源名**：资源名有多种情况，可能是 Web 接口，可能是@SentinelResource标注的资源，也可能是OpenFeign的远程调用资源，还可以是某一段代码。
 
@@ -741,7 +741,7 @@ public class OrderServiceImpl implements OrderService {
     - 如果每个请求耗时1秒，理论上最大QPS仍是10；但如果每个请求耗时100毫秒，实际QPS可达100（因为线程快速释放）。
     - **适合场景**：保护资源（例如数据库连接池只有10个连接）。
 
-****
+---
 
 **是否集群模式**：如果勾选是，表示在集群模式下进行统计。
 
@@ -757,7 +757,7 @@ public class OrderServiceImpl implements OrderService {
 
 **失败退化**：开启集群模式之后，有一个失败退化的选项
 
-**它的作用是：****集群限流失败时，自动回归单机限流模式（单机阈值和集群阈值的值相同）**，避免全局限流失效导致系统被压垮，属于容错保护机制。
+**它的作用是：集群限流失败时，自动回归单机限流模式（单机阈值和集群阈值的值相同）**，避免全局限流失效导致系统被压垮，属于容错保护机制。
 
 ## 流控规则之流控模式
 ### 流控模式的作用
@@ -785,7 +785,7 @@ public class OrderServiceImpl implements OrderService {
 ### 链路模式
 **可以做到针对性限流**：用户普通下单操作不受流量控制，用户秒杀下单时受流量控制。要实现这种细粒度流控，可以使用链路模式。
 
-**我们添加一个秒杀的接口来测试一下，找到 `OrderController`，添加秒杀下单的 API 接口：**
+<strong>我们添加一个秒杀的接口来测试一下，找到 `OrderController`，添加秒杀下单的 API 接口：</strong>
 
 ```java
 // 普通下单
@@ -813,12 +813,12 @@ spring:
       web-context-unify: false
 ```
 
-**当 `web-context-unify: true`（默认）**
+<strong>当 `web-context-unify: true`（默认）</strong>
 
 + 所有 Web 请求的上下文（如URL）会被合并为一个统一的资源名。
 + 链路限流可能失效：因为不同入口的请求被合并后，无法区分调用来源。
 
-**当 **`web-context-unify: false`
+<strong>当 `web-context-unify: false`</strong>
 
 + 保留原始请求的独立上下文，每个URL和方法会被视为独立资源。
 + 链路限流生效的必要条件：只有关闭上下文合并，才能通过 `@SentinelResource` 标记的入口资源区分调用链路。
@@ -879,17 +879,17 @@ spring:
     }
 ```
 
-第二步：在** 读资源 **上设置流控规则
+第二步：在 **读资源** 上设置流控规则
 
 ![](/images/0d479b90ca3b85fd.png)
 
 ![](/images/45bc72fcedb49495.png)
 
-**当 `/write` 接口达到限流阈值（QPS超过1）时，`/read` 接口访问时立即失败。**
+<strong>当 `/write` 接口达到限流阈值（QPS超过1）时，`/read` 接口访问时立即失败。</strong>
 
 
 
-**测试：打开两个浏览器窗口（****两个窗口你需要在 1 秒内快速完成切换才能测试出效果****）**
+**测试：打开两个浏览器窗口（两个窗口你需要在 1 秒内快速完成切换才能测试出效果）**
 
 1. http://localhost:8000/read
 2. http://localhost:8000/write
@@ -930,7 +930,7 @@ spring:
 
 **接下来，我们使用 Apipost 来测试一下：**
 
-**第一步：`OrderController`中引入日志，方便后续的观察**
+<strong>第一步：`OrderController`中引入日志，方便后续的观察</strong>
 
 ![](/images/f31f50cf6d4e249a.png)
 
@@ -938,7 +938,7 @@ spring:
 
 
 
-**第二步：改造之前自定义的 `MyBlockExceptionHandler`，添加响应码 429，让 Apipost 工具能够快速识别出请求是成功了还是失败了。**
+<strong>第二步：改造之前自定义的 `MyBlockExceptionHandler`，添加响应码 429，让 Apipost 工具能够快速识别出请求是成功了还是失败了。</strong>
 
 ```java
 package com.jkweilai.order.exception;
@@ -984,7 +984,7 @@ public class MyBlockExceptionHandler implements BlockExceptionHandler {
 
 **第四步：使用 Apipost 进行压测**
 
-+ 调试：在 **调试 **面板的 **后执行操作 **中添加断言**，断言 200** 是响应正常的，其它状态码表示失败。
++ 调试：在 <strong>调试</strong>面板的 **后执行操作 **中添加断言**，断言 200** 是响应正常的，其它状态码表示失败。
 
 ![](/images/f7af35ee6bf98382.png)
 
@@ -1091,8 +1091,8 @@ Warm Up方式，即**预热/冷启动**方式。当系统长期处于低水位�
 **关键点：**
 
 1. 尽量对**不稳定的弱依赖服务**调用进行熔断降级。
-    1. **不稳定：**在调用过程中表现出响应超时、错误率飙升或连接失败等不可预测的异常状态。
-    2. **弱依赖：**即使该服务完全不可用，核心业务主流程依然能够继续运行，只是会损失部分非核心功能或体验的服务。
+    1. <strong>不稳定：</strong>在调用过程中表现出响应超时、错误率飙升或连接失败等不可预测的异常状态。
+    2. <strong>弱依赖：</strong>即使该服务完全不可用，核心业务主流程依然能够继续运行，只是会损失部分非核心功能或体验的服务。
 2. 熔断降级是为了切断不稳定调用。
 3. 快速返回不积压。
 4. 避免雪崩效应。
@@ -1102,7 +1102,7 @@ Warm Up方式，即**预热/冷启动**方式。当系统长期处于低水位�
 **熔断降级底层是通过熔断器来实现的。**
 
 ### 熔断器的工作状态
-**熔断器：**又叫断路器，可以想象成一个电源开关。它有 3 种工作状态：
+<strong>熔断器：</strong>又叫断路器，可以想象成一个电源开关。它有 3 种工作状态：
 
 1. 闭合：A 服务**能**够正常调用 B 服务，状态为闭合。
 2. 打开：A 服务**不能**够正常调用 B 服务，状态为打开。
@@ -1150,7 +1150,7 @@ Warm Up方式，即**预热/冷启动**方式。当系统长期处于低水位�
 ### 熔断策略之慢调用比例
 **慢调用比例**一般是配置 **远程调用（Open Feign）** 的熔断策略。
 
-下面我们来配置一下 **订单服务远程调用商品服务 **的熔断策略。注意：是在调用端配置，也就是在订单服务中进行策略的配置。如下：
+下面我们来配置一下 <strong>订单服务远程调用商品服务</strong>的熔断策略。注意：是在调用端配置，也就是在订单服务中进行策略的配置。如下：
 
 ![](/images/7ef9536c9eb89949.png)
 
@@ -1183,7 +1183,7 @@ Warm Up方式，即**预热/冷启动**方式。当系统长期处于低水位�
 
 ![](/images/a2b70dbde98a1cbd.png)
 
-**半开状态下的时候，只要请求的响应时长超过设定的 1 秒，则会立即熔断，****就不需要凑够5次请求了。**
+**半开状态下的时候，只要请求的响应时长超过设定的 1 秒，则会立即熔断，就不需要凑够5次请求了。**
 
 ### 熔断策略之异常比例
 首先我们先来看，当远程调用时发生了异常，没有熔断机制的时候，会是怎样的？
@@ -1258,7 +1258,7 @@ Warm Up方式，即**预热/冷启动**方式。当系统长期处于低水位�
 
 
 
-所谓的** 热点参数限流 **指的是：专门细粒度的针对某个带有特定参数的资源进行限流。
+所谓的<strong>热点参数限流</strong>指的是：专门细粒度的针对某个带有特定参数的资源进行限流。
 
 例如：你可以对 `http://localhost:8000/api/product?id=110`进行限流，表示当 `id=110`时被限流，`id=其他值`不限流。
 
@@ -1278,7 +1278,7 @@ Warm Up方式，即**预热/冷启动**方式。当系统长期处于低水位�
 2. 1 号用户是会员，为了提高会员的体验，对于 1 号用户不限流。（userId=1 的用户不限流）
 3. 订单 id 是 666 的，不允许访问
 
-以上的 3 个需求的完成，都可以使用 **热点参数限流 **来完成。
+以上的 3 个需求的完成，都可以使用 <strong>热点参数限流</strong>来完成。
 
 
 
@@ -1321,8 +1321,8 @@ public Order seckillFallback(String orderId, String userId, BlockException e) {
 
 **注意：**
 
-1. `@SentinelResource`**的 `fallback`是一个方法的名字，字符串形式。**
-2. **一般这个 `fallback` 的方法写在同一个类中。但也可以写到其他类中，如果写到其他类中，需要使用 `fallbackClass`属性来指定类。**
+1. `@SentinelResource`<strong>的 `fallback`是一个方法的名字，字符串形式。</strong>
+2. <strong>一般这个 `fallback` 的方法写在同一个类中。但也可以写到其他类中，如果写到其他类中，需要使用 `fallbackClass`属性来指定类。</strong>
 
 
 
@@ -1425,7 +1425,7 @@ public Order seckillFallback(String orderId, String userId, BlockException e) {
 
 
 
-**如果你坚持将兜底方法的第三个参数写为：`BlockException`，请在资源埋点时使用 `blockHandler`，如下：**
+<strong>如果你坚持将兜底方法的第三个参数写为：`BlockException`，请在资源埋点时使用 `blockHandler`，如下：</strong>
 
 ![](/images/90f5052a344ce7b3.png)
 
@@ -1545,7 +1545,7 @@ Sentinel在服务重启时规则丢失的根本原因是：**默认情况下，S
 ### 下载 `Hccake/Sentinel`
 [https://github.com/Hccake/Sentinel](https://github.com/Hccake/Sentinel)
 
-第三方开发者 **Hccake** 基于阿里官方 Sentinel 源码 fork 出来的一个改造版，不是阿里官方发布的。改造的是 **Sentinel Dashboard（控制台）.**官方原版 Dashboard 的问题是：你在控制台改规则，规则只推到微服务内存，**不会写回 Nacos**，重启就丢。Hccake 这个版本把 Dashboard 的持久化逻辑改成了 **以 Nacos 作为规则的唯一存储。为了兼容 `Spring Cloud Alibaba 2025.0.0.0`，我们找到 `1.8`分支并下载 `ZIP`：**
+第三方开发者 **Hccake** 基于阿里官方 Sentinel 源码 fork 出来的一个改造版，不是阿里官方发布的。改造的是 <strong>Sentinel Dashboard（控制台）.</strong>官方原版 Dashboard 的问题是：你在控制台改规则，规则只推到微服务内存，**不会写回 Nacos**，重启就丢。Hccake 这个版本把 Dashboard 的持久化逻辑改成了 <strong>以 Nacos 作为规则的唯一存储。为了兼容 `Spring Cloud Alibaba 2025.0.0.0`，我们找到 `1.8`分支并下载 `ZIP`：</strong>
 
 ![](/images/e1d2c9a78887fdd1.png)
 
@@ -1567,7 +1567,7 @@ mvn clean package -DskipTests
 ![](/images/07fef2b03988327d.png)
 
 ### 我们的微服务项目添加配置
-**1. 在 `jike-services/pom.xml` 加依赖**：
+<strong>1. 在 `jike-services/pom.xml` 加依赖</strong>：
 
 ```xml
 <dependency>
@@ -1576,7 +1576,7 @@ mvn clean package -DskipTests
 </dependency>
 ```
 
-**2. 在 `service-order` 的 `application.yml` 中，`spring.cloud.sentinel` 下添加如下配置**：
+<strong>2. 在 `service-order` 的 `application.yml` 中，`spring.cloud.sentinel` 下添加如下配置</strong>：
 
 ```yaml
       datasource:
@@ -1607,7 +1607,7 @@ mvn clean package -DskipTests
 
 
 
-**在改版的 sentinel 源码中决定 `dataId`的类是：**`com.alibaba.csp.sentinel.dashboard.rule.nacos.NacosConfigConstants`
+<strong>在改版的 sentinel 源码中决定</strong> `dataId`<strong>的类是：`com.alibaba.csp.sentinel.dashboard.rule.nacos.NacosConfigConstants`</strong>
 
 ```java
 public static final String FLOW_DATA_ID_POSTFIX = "-flow-rules";
@@ -1619,7 +1619,7 @@ public static final String PARAM_FLOW_DATA_ID_POSTFIX = "-param-rules";
 
 
 
-**在改版的 sentinel 源码中决定 `groupId` 的类是：**`com.alibaba.csp.sentinel.dashboard.config.NacosProperties`
+**在改版的 sentinel 源码中决定** <strong>`groupId`</strong> <strong>的类是：`com.alibaba.csp.sentinel.dashboard.config.NacosProperties`</strong>
 
 ```java
 private String groupId = "SENTINEL_GROUP";

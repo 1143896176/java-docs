@@ -8,7 +8,7 @@ title: "集成RAG"
 
 **MCP 让 AI 能"操作"系统（查订单、下单、预约），RAG 让 AI 能"回答"知识（体检须知、医学术语），一个管做事，一个管答题。**
 
-****
+---
 
 **通俗的比喻：**
 
@@ -18,7 +18,7 @@ title: "集成RAG"
 ## RAG 是一种技术架构
 MCP 是一种标准的通信协议，**RAG 是一种技术架构，不是协议**。
 
-"架构"这个词听起来很玄，其实就是**"各个部件怎么组合、怎么协作"**的意思。
+"架构"这个词听起来很玄，其实就是<strong>"各个部件怎么组合、怎么协作"</strong>的意思。
 
 RAG 之所以叫"技术架构"，是因为它规定了**几个部件怎么配合**：
 
@@ -131,11 +131,11 @@ RAG 之所以叫"技术架构"，是因为它规定了**几个部件怎么配合
 ## 五个核心部件如下
 | **编号** | **部件** | **作用** | **属于哪一阶段** |
 | --- | --- | --- | --- |
-| **1** | **Embedding 模型** | 把文本转成向量 | 离线 + 在线都用 |
-| **2** | **向量数据库** | 存储向量、检索相似内容 | 离线存 / 在线查 |
-| **3** | **提示词模板** | 把检索结果和问题拼成增强提示词 | 在线 |
-| **4** | **大模型** | 基于增强提示词生成回答 | 在线 |
-| **5** | **文档加载器 + 切分器** | 把原始文档读进来、切成小块 | 离线 |
+| **1** | <strong>Embedding 模型</strong> | 把文本转成向量 | 离线 + 在线都用 |
+| **2** | <strong>向量数据库</strong> | 存储向量、检索相似内容 | 离线存 / 在线查 |
+| **3** | <strong>提示词模板</strong> | 把检索结果和问题拼成增强提示词 | 在线 |
+| **4** | <strong>大模型</strong> | 基于增强提示词生成回答 | 在线 |
+| **5** | <strong>文档加载器 + 切分器</strong> | 把原始文档读进来、切成小块 | 离线 |
 
 
 ```text
@@ -156,7 +156,7 @@ RAG 之所以叫"技术架构"，是因为它规定了**几个部件怎么配合
 【4】大模型 → 基于增强提示词生成回答
 ```
 
-## **文档加载器 + 切分器**
+## <strong>文档加载器 + 切分器</strong>
 ### 为什么需要"文档加载器"
 **原始文档格式五花八门，你的知识库可能是：**
 
@@ -193,7 +193,7 @@ Word 文件 → [文档加载器] → 纯文本 "体检报告 5 天寄出..."
 | GPT-5 | 128K token |
 
 
-****
+---
 
 **问题 2：向量库检索需要"小块"**
 
@@ -217,7 +217,7 @@ RAG 的核心是"检索最相似的文本"。**如果整篇文章存成一个向
 | **太小** | 语义不完整，检索到的句子缺上下文 |
 
 
-## **Embedding 模型**
+## <strong>Embedding 模型</strong>
 ### Embedding 是什么
 **Embedding 翻译为"嵌入【把文字"嵌"到向量空间里的动作】"，工程里更常说"向量化"——指把文字转成一串数字（向量）的过程。**
 
@@ -256,7 +256,7 @@ RAG 的核心是"检索最相似的文本"。**如果整篇文章存成一个向
 输出：(0.21, 0.83, -0.15, ..., 0.42)   ← 512 个数字
 ```
 
-****
+---
 
 **核心特点如下：**
 
@@ -267,9 +267,9 @@ RAG 的核心是"检索最相似的文本"。**如果整篇文章存成一个向
 | **可以跨语言** | "苹果" 和 "apple" 向量也接近 |
 
 
-**"苹果" 和 "apple" 向量接近，是因为 Embedding 模型在多语言语料上训练过，学到了这两个词指的是同一个概念，所以把它们映射到向量空间里相近的位置。****模型训练**** = 喂数据 + 让模型试错 + 根据错误调整参数，反复几百万次。**
+**"苹果" 和 "apple" 向量接近，是因为 Embedding 模型在多语言语料上训练过，学到了这两个词指的是同一个概念，所以把它们映射到向量空间里相近的位置。模型训练 = 喂数据 + 让模型试错 + 根据错误调整参数，反复几百万次。**
 
-****
+---
 
 **常见的 Embedding 模型如下：**
 
@@ -281,11 +281,11 @@ RAG 的核心是"检索最相似的文本"。**如果整篇文章存成一个向
 | **text-embedding-3-small** | OpenAI | 效果好但需代理 |
 
 
-**DeepSeek 确实不带 Embedding 模型，我们这里选择****阿里百炼大模型****。**
+**DeepSeek 确实不带 Embedding 模型，我们这里选择阿里百炼大模型。**
 
 
 
-## **向量数据库**
+## <strong>向量数据库</strong>
 **向量数据库的核心是"相似度检索"——在百万级向量里毫秒级找到最像的那几条，这是普通数据库做不到的。**
 
 **常见向量数据库包括两种：专用型、扩展型**
@@ -300,13 +300,13 @@ RAG 的核心是"检索最相似的文本"。**如果整篇文章存成一个向
 | **Chroma** | **专用型** | 轻量嵌入式，适合开发/原型 |
 
 
-## **提示词模板**
+## <strong>提示词模板</strong>
 **提示词模板是"拼接器"——把检索到的资料和用户问题按固定格式拼成一段完整的提示词，让大模型知道"基于这些资料回答问题"。**
 
-## **大模型**
+## <strong>大模型</strong>
 **大模型在 RAG 里负责"最后一步"——把检索到的资料和用户问题一起读进去，生成最终的自然语言回答。**
 
-**我们项目中选择使用 `deepseek`。**
+<strong>我们项目中选择使用 `deepseek`。</strong>
 
 # 项目中哪些功能需要 RAG
 ## 当前 AI 健康助手的能力边界
@@ -1134,7 +1134,7 @@ public class RagConfig {
 
 
 
-**获取 `api-key`进行如下配置：**
+<strong>获取 `api-key`进行如下配置：</strong>
 
 ```yaml
 spring:
@@ -1156,8 +1156,8 @@ spring:
 
 | **类名** | **作用** | **官方 API 文档地址** |
 | --- | --- | --- |
-| `TikaDocumentReader` | 读取 PDF/Word/TXT 等文档 | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/reader/tika/TikaDocumentReader.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/reader/tika/TikaDocumentReader.html) |
-| `TokenTextSplitter` | 把长文档切成小块 (chunk) | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/transformer/splitter/TokenTextSplitter.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/transformer/splitter/TokenTextSplitter.html) |
+| <strong>`TikaDocumentReader`</strong> | 读取 PDF/Word/TXT 等文档 | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/reader/tika/TikaDocumentReader.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/reader/tika/TikaDocumentReader.html) |
+| <strong>`TokenTextSplitter`</strong> | 把长文档切成小块 (chunk) | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/transformer/splitter/TokenTextSplitter.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/transformer/splitter/TokenTextSplitter.html) |
 | `VectorStore` | 向量库操作接口（增删查） | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/vectorstore/VectorStore.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/vectorstore/VectorStore.html)
   |
 

@@ -1244,11 +1244,11 @@ public class BufferedCharDemo {
 
 
 # 转换流
-**InputStreamReader（专门负责解码）：将字节输入流（InputStream）按指定字符集****解码****为字符输入流（Reader）。**
+**InputStreamReader（专门负责解码）：将字节输入流（InputStream）按指定字符集解码为字符输入流（Reader）。**
 
-**OutputStreamWriter（专门负责编码）: 将字符输出流（Writer）按指定字符集****编码****为字节输出流（OutputStream）。**
+**OutputStreamWriter（专门负责编码）: 将字符输出流（Writer）按指定字符集编码为字节输出流（OutputStream）。**
 
-**以上这两个****转换流****都属于****字符流****。它们都是为字符专门设计的。**
+**以上这两个转换流都属于字符流。它们都是为字符专门设计的。**
 
 ## 转换流概述
 ### 编码引出的问题
@@ -1510,7 +1510,7 @@ bw.newLine();
 bw.flush(); // 不能忘！
 ```
 
-****
+---
 
 **说白了就是：JDK那帮大神知道咱们程序员懒，不爱处理各种麻烦事，所以就搞了个打印流来帮咱们：**
 
@@ -1521,7 +1521,7 @@ bw.flush(); // 不能忘！
 
 **这样咱们就能专心写业务代码，不用在输出这种小事上浪费时间了！**
 
-****
+---
 
 
 ## PrintStream
@@ -1529,7 +1529,7 @@ bw.flush(); // 不能忘！
 ![](/images/036ba3c41732b6e5.png)
 
 1. **可以看到 PrintStream 是一个处理流。对节点流 OutputStream 进行了功能增强。**
-2. **只有调用构造方法时，传递了 autoFlush 为 true 时，****每遇到换行符时就会自动刷新一次****。（没有遇到换行符就不会自动刷新）**
+2. **只有调用构造方法时，传递了 autoFlush 为 true 时，每遇到换行符时就会自动刷新一次。（没有遇到换行符就不会自动刷新）**
 3. **没有 autoFlush 参数的不支持自动刷新。**
 
 ### 常用方法
@@ -1633,14 +1633,14 @@ public class PrintWriterDemo {
 
 
 
-**另外 PrintWriter 也是自动刷新，在创建 PrintWriter 对象时，通过构造方法 `autoFlush` 指定自动刷新。当执行以下方法时会自动刷新：**
+<strong>另外 PrintWriter 也是自动刷新，在创建 PrintWriter 对象时，通过构造方法 `autoFlush` 指定自动刷新。当执行以下方法时会自动刷新：</strong>
 
-1. `println()`** 系列方法**
+1. <strong>`println()` 系列方法</strong>
     - `println()`
     - `println(String x)`
     - `println(int x)`
     - `println(boolean x)` 等所有重载版本
-2. `printf()`** ****和**** `format()` ****方法**
+2. <strong>`printf()` 和 `format()` 方法</strong>
     - 当格式化输出时会自动刷新
     - `printf()`和 `format()`方法都是格式化输出，它俩完全一样，因为 `printf()`底层就是 `format()`实现的。
 
@@ -2177,7 +2177,7 @@ java.io.InvalidClassException: com.jkweilai.object.Student; local class incompat
 
 ![](/images/a1842f18f8efe041.png)
 
-**然后当你让一个类实现 `Serializable`接口时，IDEA 会自动报警告，然后在警告位置 `alt + enter`自动生成。**
+<strong>然后当你让一个类实现 `Serializable`接口时，IDEA 会自动报警告，然后在警告位置 `alt + enter`自动生成。</strong>
 
 
 

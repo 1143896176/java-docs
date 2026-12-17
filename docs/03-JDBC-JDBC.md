@@ -27,7 +27,7 @@ Java中接口的作用主要有以下几个方面：
 
 总的来说，Java中的接口可以让我们通过规范来编写更加标准和灵活的代码，使得代码易于维护和扩展，并通过多态的特性来提高代码的重用性和可读性。**Java接口在使用场景中，一定是存在两个角色的，一个是接口的调用者，一个是接口的实现者，接口的出现让调用者和实现者解耦合了。**
 
-****
+---
 
 ## 编写程序模拟JDBC接口
 **接口的制定者**：SUN公司负责制定的
@@ -135,7 +135,7 @@ public class Client{
 
 
 ## JDBC接口在哪
-JDBC接口在JDK中。对应的包是：**java.sql.*;**
+JDBC接口在JDK中。对应的包是：**java.sql.\*;**
 
 JDBC API帮助文档就在JDK的帮助文档当中。
 
@@ -1088,7 +1088,7 @@ public class JDBCTest03 {
 
 **注意：虽然大部分情况下不需要进行手动注册驱动了，但在实际的开发中有些数据库驱动程序不支持自动发现功能，仍然需要手动注册。所以建议大家还是别省略了。**
 
-****
+---
 
 
 # 动态配置连接数据库的信息
@@ -2824,7 +2824,7 @@ pstmt.setString(1, "O");
 
 第3页：limit 6, 3
 
-**第pageNo页：limit (pageNo - 1)*pageSize, pageSize**
+**第pageNo页：limit (pageNo - 1)\*pageSize, pageSize**
 
 需求：查询所有员工姓名，每页显示3条(pageSize)，显示第2页(pageNo)。
 
@@ -3177,7 +3177,7 @@ public class NoBatchTest {
 ## 使用批处理
 使用批处理，向 t_product 表中插入一万条商品信息，并记录耗时！
 
-**注意：启用批处理需要在URL后面添加这个的参数：****rewriteBatchedStatements=true**
+**注意：启用批处理需要在URL后面添加这个的参数：rewriteBatchedStatements=true**
 
 ![](/images/fac996c35930b2dc.png)
 
@@ -4140,14 +4140,14 @@ public class EmployeeSystem {
 
 
 
-**关于以上代码中的 `Scanner`，为什么要在 `nextXxx()`方法后面添加 `nextLine()`方法？**
+<strong>关于以上代码中的 `Scanner`，为什么要在 `nextXxx()`方法后面添加 `nextLine()`方法？</strong>
 
-+ **首先你要知道 `nextLine()`方法是干啥的？**
-    - **该方法的作用是为了读取一个完整的行，例如用户输入 `abc`回车，实际上用户输入的是 `abc\n`，那么 `nextLine()`方法可以将 `abc\n`都读取到，读到了一个完整行。**
-+ **什么时候需要加 `scanner.nextLine()`？**
-    - **当 `nextInt()` / `nextDouble()` / `next()` 后面跟着的是 `nextLine()` 时，中间必须加一个 `nextLine()` 吃掉遗留的换行符。当用户输入 `123`并回车，实际上输入的内容是 `123\n`，`nextInt()`方法只能读取到 `123`，因此在缓冲区还会残留一个 `\n`，如果此时紧接着调用 `nextLine()`方法，该方法只会吃掉缓存中残留的换行符，返回一个空字符串。**
++ <strong>首先你要知道 `nextLine()`方法是干啥的？</strong>
+    - <strong>该方法的作用是为了读取一个完整的行，例如用户输入 `abc`回车，实际上用户输入的是 `abc\n`，那么 `nextLine()`方法可以将 `abc\n`都读取到，读到了一个完整行。</strong>
++ <strong>什么时候需要加 `scanner.nextLine()`？</strong>
+    - <strong>当 `nextInt()` / `nextDouble()` / `next()` 后面跟着的是 `nextLine()` 时，中间必须加一个 `nextLine()` 吃掉遗留的换行符。当用户输入 `123`并回车，实际上输入的内容是 `123\n`，`nextInt()`方法只能读取到 `123`，因此在缓冲区还会残留一个 `\n`，如果此时紧接着调用 `nextLine()`方法，该方法只会吃掉缓存中残留的换行符，返回一个空字符串。</strong>
 + **什么时候不需要？**
-    - **当 `nextInt()` / `nextDouble()` / `next()` 后面跟着的还是 `nextInt()` / `nextDouble()` / `next()` 时，不需要。因为 `nextXxx()`方法在执行时会自动跳过它前面的空白和换行符。**
+    - <strong>当 `nextInt()` / `nextDouble()` / `next()` 后面跟着的还是 `nextInt()` / `nextDouble()` / `next()` 时，不需要。因为 `nextXxx()`方法在执行时会自动跳过它前面的空白和换行符。</strong>
 
 
 
@@ -4714,7 +4714,7 @@ minimumIdle=5
 maximumPoolSize=20
 ```
 
-****
+---
 
 **第三步：编写代码，从连接池中获取连接**
 

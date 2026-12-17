@@ -10,7 +10,7 @@ title: "Elasticsearch8"
 
 **Elasticsearch是近实时的搜索与分析引擎，核心功能是能够快速、灵活地在大规模数据中定位和洞察信息。**
 
-****
+---
 
 你可以把它理解为一个为数据打造的“超级搜索引擎”，它不仅像百度、谷歌一样能进行全文检索，还能胜任复杂的统计分析（如实时计算网站的访问量趋势、热门商品等），并且天生支持分布式部署，可以处理海量数据。
 
@@ -35,7 +35,7 @@ title: "Elasticsearch8"
 所以，**Elasticsearch 的本质，就是帮你把杂乱的数据瞬间整理好，并让你能用各种方式（搜索、筛选、统计）闪电般地找到你想要的信息。**
 
 ## Elastic Stack 是什么
-**Elastic Stack（曾用名 ****ELK**** Stack）是一套由 Elastic 公司开发的开源软件集合，专为**实时搜索、分析和可视化**任何类型的数据而设计**。
+**Elastic Stack（曾用名 ELK Stack）是一套由 Elastic 公司开发的开源软件集合，专为**实时搜索、分析和可视化**任何类型的数据而设计**。
 
 你可以把它理解为一套功能强大的“**数据流水线工厂**”：
 
@@ -95,13 +95,13 @@ Elasticsearch完全采用RESTful风格的HTTP API进行所有操作，并使用J
 
 虽然都是数据的“一条”，但Elasticsearch的文档有两大特色：
 
-1. **它是灵活的JSON**：不像MySQL表的行必须严格符合预先定义的列，一个索引里的不同文档可以有不同的字段。例如，一个**“商品”索引库**里，有的文档有`折扣`字段，有的可以没有。
+1. **它是灵活的JSON**：不像MySQL表的行必须严格符合预先定义的列，一个索引里的不同文档可以有不同的字段。例如，一个<strong>“商品”索引库</strong>里，有的文档有`折扣`字段，有的可以没有。
 2. **它是为搜索而生的**：文档存入后，会**被倒排索引**化，这让它能进行毫秒级的全文检索和复杂分析，这是与MySQL存储“一条记录”最本质的区别。
 
 ## ES 中的两个重要类型-text/keyword
-在Elasticsearch中，`text`** 和 `keyword` 是两种最重要、最核心的字符串字段类型**。
+在Elasticsearch中，<strong>`text` 和 `keyword` 是两种最重要、最核心的字符串字段类型</strong>。
 
-`text`**和 `keyword`类型的字段都可以创建倒排索引，`text`会分词，`keyword`不会分词。**
+<strong>`text`和 `keyword`类型的字段都可以创建倒排索引，`text`会分词，`keyword`不会分词。</strong>
 
 
 
@@ -127,14 +127,14 @@ Elasticsearch完全采用RESTful风格的HTTP API进行所有操作，并使用J
 
 数据库中的字段有数据类型，那么在 Elasticsearch 中的 JSON 文档的字段也有数据类型，其中 text 和 keyword 都代表字符串类型，但它们的区别如下：
 
-+ `text`** 类型：用于“全文检索”**。字段内容会被分词。（当一个字段是需要参与全文检索的，那么这个字段数据类型要定义为 text 类型。）
-+ `keyword`** 类型：用于“精确匹配”。**字段内容会被视为一个不可分割的整体。
++ `text`<strong>类型：用于“全文检索”</strong>。字段内容会被分词。（当一个字段是需要参与全文检索的，那么这个字段数据类型要定义为 text 类型。）
++ `keyword`<strong>类型：用于“精确匹配”。</strong>字段内容会被视为一个不可分割的整体。
 
-****
+---
 
 **对比一下：**
 
-| **特性** | `text`** 类型** | `keyword`** 类型** |
+| **特性** | `text`<strong>类型</strong> | `keyword`<strong>类型</strong> |
 | --- | --- | --- |
 | **核心用途** | **全文检索 (Full-text Search)** | **精确值匹配、排序、聚合** |
 | **是否分词** | **是**。会将句子拆分成独立的单词（词元）。 | **否**。将整个字符串视为一个完整、不可分割的单位。 |
@@ -144,7 +144,7 @@ Elasticsearch完全采用RESTful风格的HTTP API进行所有操作，并使用J
 | **是否可聚合** | 通常不可以。 | **可以**，例如统计每个品牌出现了多少次。 |
 
 
-****
+---
 
 **一个具体的例子**
 
@@ -196,7 +196,7 @@ Elasticsearch完全采用RESTful风格的HTTP API进行所有操作，并使用J
 + **操作**：`ID(1) -> 内容(“我爱北京天安门”)`
 + **优点**：通过ID查找**极快**（类似数组下标访问）。
 
-****
+---
 
 **痛点：**如果想**搜索内容里包含“天安门”的文档**，只能做全表扫描——逐行检查文档1和文档2的内容是否包含“天安门”。这在海量数据下是不可行的。
 
@@ -225,7 +225,7 @@ Elasticsearch 会先对内容**分词**（中文需要分词器），然后构�
 
 **当搜索“天安门”时**：Elasticsearch 不再扫描文档，而是**直接去倒排索引里查“天安门”**，瞬间得到结果 `[1, 2]`（文档1和文档2），并可以计算相关性后返回。这就是它“毫秒级搜索”的秘密。
 
-**倒排索引的本质：在 ES 中通过****词条****找文档 ID。**
+**倒排索引的本质：在 ES 中通过词条找文档 ID。**
 
 ### 存储与查询的基本原理
 **倒排索引与正排索引配合完成搜索的两次查询原理：**
@@ -234,7 +234,7 @@ Elasticsearch 会先对内容**分词**（中文需要分词器），然后构�
 
 **原理描述：**
 
-1. **假设 ES 中索引库当中的某个文档的 name 字段类型是 text，并且 **`index: true`
+1. <strong>假设 ES 中索引库当中的某个文档的 name 字段类型是 text，并且</strong>`index: true`
 2. **这样 name 字段中的内容就会分词，并且 name 字段会自动创建倒排索引**
 3. **假设搜索时通过 name 字段进行搜索，用户输入的搜索词也会先进行分词，然后走 name 字段的倒排索引**
 4. **这样就快速通过词条找到对应的文档 ID 了（这个过程就是倒排索引起作用）**
@@ -268,13 +268,13 @@ Elasticsearch 会先对内容**分词**（中文需要分词器），然后构�
 
 | **目录/文件** | **一句话核心功能简介** |
 | --- | --- |
-| `bin/` | 存放**可执行文件**，包括启动脚本（`elasticsearch`）、插件管理工具（`elasticsearch-plugin`）等。 |
-| `config/` | 存放**配置文件**，最重要的 `elasticsearch.yml`（主配置）和 `jvm.options`（JVM参数）就在此。 |
-| `jdk/` | 这是 **7.x版本的一个特点**：内嵌了OpenJDK，用于保证环境一致性，让你无需单独安装Java。 |
-| `lib/` | 存放Elasticsearch运行所需的**所有Java类库（JAR文件）**。 |
-| `logs/` | 存放**运行时日志文件**（如 `elasticsearch.log`），是排查问题的首要查看地点。 |
-| `modules/` | 存放Elasticsearch的**核心功能模块**（如网络、索引、搜索模块），不允许用户修改。 |
-| `plugins/` | 存放**用户安装的插件**（如IK分词器），每个插件都会有一个独立的子目录。 |
+| <strong>`bin/`</strong> | 存放**可执行文件**，包括启动脚本（`elasticsearch`）、插件管理工具（`elasticsearch-plugin`）等。 |
+| <strong>`config/`</strong> | 存放**配置文件**，最重要的 `elasticsearch.yml`（主配置）和 `jvm.options`（JVM参数）就在此。 |
+| <strong>`jdk/`</strong> | 这是 **7.x版本的一个特点**：内嵌了OpenJDK，用于保证环境一致性，让你无需单独安装Java。 |
+| <strong>`lib/`</strong> | 存放Elasticsearch运行所需的**所有Java类库（JAR文件）**。 |
+| <strong>`logs/`</strong> | 存放**运行时日志文件**（如 `elasticsearch.log`），是排查问题的首要查看地点。 |
+| <strong>`modules/`</strong> | 存放Elasticsearch的**核心功能模块**（如网络、索引、搜索模块），不允许用户修改。 |
+| <strong>`plugins/`</strong> | 存放**用户安装的插件**（如IK分词器），每个插件都会有一个独立的子目录。 |
 
 
 ### 建议的 JVM 堆内存
@@ -282,7 +282,7 @@ Elasticsearch 是 Java 语言实现的，运行时会比较占用 JVM 的堆内�
 
 
 
-**在 `elasticsearch-8.19.21\config\jvm.options` 文件里配置为：**
+<strong>在 `elasticsearch-8.19.21\config\jvm.options` 文件里配置为：</strong>
 
 ```text
 -Xms1g
@@ -308,16 +308,16 @@ Elasticsearch 从 **7.0 版本**开始内置 JDK，目录如下：
 如果你不想让它使用内置的 JDK，可以自己手动配置 `ES_JAVA_HOME`环境变量，我们这里就不配置了。
 
 ### 关闭安全认证
-ES 8.x **默认开启安全认证，为了便于快速上手，建议把安全认证先关闭。找到 `elasticsearch-8.19.21\config\elasticsearch.yml`，在文件末尾添加如下配置：**
+ES 8.x <strong>默认开启安全认证，为了便于快速上手，建议把安全认证先关闭。找到 `elasticsearch-8.19.21\config\elasticsearch.yml`，在文件末尾添加如下配置：</strong>
 
 ```yaml
 xpack.security.enabled: false
 ```
 
 ### 启动 ES
-**双击 `bin`目录下的 `elasticsearch.bat`批处理文件，启动**
+<strong>双击 `bin`目录下的 `elasticsearch.bat`批处理文件，启动</strong>
 
-**启动之后，你会在控制台上看到两个端口：`9300`和 **`9200`
+<strong>启动之后，你会在控制台上看到两个端口：`9300`和</strong> `9200`
 
 ![](/images/1cbe3996a8b0baa6.png)
 
@@ -366,7 +366,7 @@ xpack.security.enabled: false
 
 Kibana 的 `encryptedSavedObjects`、`security`、`reporting` 三个加密密钥没在 `kibana.yml` 里显式配置，Kibana 只能每次启动随机生成临时密钥，**导致**依赖加密的一些功能（告警、Actions、Streams 等）被禁用并报错。
 
-****
+---
 
 **配置加密密钥**（解决启动时的 500 错误）
 
@@ -405,7 +405,7 @@ xpack.reporting.encryptionKey: "生成的字符串"
 ### Kibana 中 Dev Tools 的使用
 ![](/images/8f77cdb8fb1a0c77.png)
 
-在 Kibana DevTools 里，**不要带 **`http://localhost:9200`，直接写路径就行
+在 Kibana DevTools 里，<strong>不要带 `http://localhost:9200`</strong>，直接写路径就行
 
 ## IK 分词器插件的安装
 ### 什么时候需要分词
@@ -453,7 +453,7 @@ POST /_analyze
 
 
 
-**我怎么知道 ES 为我们提供了哪些接口？以及请求时需要提交什么数据呢？可以参考官方 API 文档： **[**https://www.elastic.co/docs/api/**](https://www.elastic.co/docs/api/)
+**我怎么知道 ES 为我们提供了哪些接口？以及请求时需要提交什么数据呢？可以参考官方 API 文档：** [**https://www.elastic.co/docs/api/**](https://www.elastic.co/docs/api/)
 
 ![](/images/f8c0002b8c6c0934.png)
 
@@ -519,9 +519,9 @@ POST /_analyze
 
 ![](/images/61ef19b6eff530e2.png)
 
-`ext_dict`：**扩展词典**：在这里指定自定义词典文件，IK 会把这些词当成完整词，不拆开。比如加“尊嘟假嘟”“yyds”。
+<strong>`ext_dict`</strong>：**扩展词典**：在这里指定自定义词典文件，IK 会把这些词当成完整词，不拆开。比如加“尊嘟假嘟”“yyds”。
 
-`ext_stopwords`：**扩展停用词词典**：在这里指定停用词文件，IK 会把这些词直接过滤掉，不出现在分词结果里。比如“的”“了”“啊”。
+<strong>`ext_stopwords`</strong>：**扩展停用词词典**：在这里指定停用词文件，IK 会把这些词直接过滤掉，不出现在分词结果里。比如“的”“了”“啊”。
 
 
 
@@ -546,9 +546,9 @@ POST /_analyze
 <entry key="ext_dict">my.dic;other.dic</entry>
 ```
 
-****
+---
 
-**新建 `stopword.dic`：**
+<strong>新建 `stopword.dic`：</strong>
 
 ```text
 的
@@ -628,13 +628,13 @@ PUT /products
 mapping 在**创建索引**时使用（等同于 MySQL 创建表时），**Mapping 反映的就是“表结构”,**它不仅定义字段类型，还定义字段**怎么被搜索**（分词、是否建索引、能否聚合）。
 
 ### 通过 type 定义字段数据类型
-**mapping 里的 `type` 指定这个字段的数据类型，决定它怎么被存储、搜索和聚合。常见的简单类型包括：**
+<strong>mapping 里的 `type` 指定这个字段的数据类型，决定它怎么被存储、搜索和聚合。常见的简单类型包括：</strong>
 
-+ **字符串：**text、keyword
-+ **数值：**long、integer、short、byte、double、float
-+ **布尔：**boolean
-+ **日期：**date
-+ **对象：**object
++ <strong>字符串：</strong>text、keyword
++ <strong>数值：</strong>long、integer、short、byte、double、float
++ <strong>布尔：</strong>boolean
++ <strong>日期：</strong>date
++ <strong>对象：</strong>object
 
 **无数组类型。**
 
@@ -652,21 +652,21 @@ mapping 中的 properties 用来定义该字段有哪些子字段。
 ![](/images/3095cd95219cc288.png)
 
 ## 查询索引库
-`GET /products`** 是查询这个索引库本身的信息，不是查数据。**它返回的是索引的**元信息**，类似 MySQL 里查看表的状态。
+<strong>`GET /products` 是查询这个索引库本身的信息，不是查数据。</strong>它返回的是索引的**元信息**，类似 MySQL 里查看表的状态。
 
 ```json
 GET /products
 ```
 
 ## 删除索引库
-`DELETE /products`** 是删除整个索引库（连同里面的所有文档一起删掉）。等同于 MySQL 中删除表。**
+<strong>`DELETE /products` 是删除整个索引库（连同里面的所有文档一起删掉）。等同于 MySQL 中删除表。</strong>
 
 ```json
 DELETE /products
 ```
 
 ## 修改索引库
-**Elasticsearch 的索引库创建后，只允许“添加新字段”，不允许“修改已有字段”或“删除字段”。因为 ES 的字段类型和分词方式直接决定了倒排索引的构建结构，一旦写入数据，索引就已按旧结构建好，改字段等于让已索引的数据全部失效。修改索引库时，RESTful 接口路径以 `_mapping`结尾：**
+<strong>Elasticsearch 的索引库创建后，只允许“添加新字段”，不允许“修改已有字段”或“删除字段”。因为 ES 的字段类型和分词方式直接决定了倒排索引的构建结构，一旦写入数据，索引就已按旧结构建好，改字段等于让已索引的数据全部失效。修改索引库时，RESTful 接口路径以 `_mapping`结尾：</strong>
 
 ```json
 PUT /products/_mapping
@@ -770,7 +770,7 @@ PUT /products/_doc/1
 ```
 
 ### 局部修改
-**只修改指定的字段。语法：`doc` 是 `_update` 的固定字段名，里面装你要局部修改的字段。** 不写 `doc`，`_update` 不知道你要改什么。
+<strong>只修改指定的字段。语法：`doc` 是 `_update` 的固定字段名，里面装你要局部修改的字段。</strong> 不写 `doc`，`_update` 不知道你要改什么。
 
 ```json
 POST /索引名/_update/文档ID
@@ -1166,7 +1166,7 @@ public class HouseServiceImpl extends ServiceImpl<HouseMapper, House> implements
 ![](/images/aed90bbf5901424f.png)
 
 1. `id`字段
-    1. MySQL 的 `BIGINT`（Java `long`）在 ES 中对应 `long` 类型，若主键仅用于精确匹配、无范围查询需求，也可考虑映射为 `keyword` 以获得更快的检索速度。
+    1. MySQL 的 `BIGINT`（Java `long`）在 ES 中对应 <strong>`long`</strong> 类型，若主键仅用于精确匹配、无范围查询需求，也可考虑映射为 <strong>`keyword`</strong> 以获得更快的检索速度。
     2. 该字段需要被搜索，应该创建索引，`"index": true`是默认的。不需要手动指定。
 2. `name`字段
     1. 需要搜索，需要分词，因此指定类型为 `text`，指定分词器为 `ik_max_word`
@@ -1203,7 +1203,7 @@ public class HouseServiceImpl extends ServiceImpl<HouseMapper, House> implements
 
 
 
-**编写创建索引库 `houses`的语句（主要是定义 mapping）：**
+<strong>编写创建索引库 `houses`的语句（主要是定义 mapping）：</strong>
 
 ```json
 PUT /houses
@@ -1256,7 +1256,7 @@ ES 官方文档明确指出，如果一个查询需要同时搜索多个字段�
 
 
 
-**建议添加 `copy_to: "all"` 的字段**
+<strong>建议添加 `copy_to: "all"` 的字段</strong>
 
 | **字段** | **类型** | **原因** |
 | --- | --- | --- |
@@ -1809,7 +1809,7 @@ GET /houses/_search
 
 它的目的是：**找到“相关”的文档，而不是“完全相等”的文档。**
 
-**注意：全文检索的分词能力，只有 `text` 字段才有。** **其他类型用 `match` 也不会报错，但都退化成精确匹配，不属于全文检索。**
+<strong>注意：全文检索的分词能力，只有 `text` 字段才有。</strong> <strong>其他类型用 `match` 也不会报错，但都退化成精确匹配，不属于全文检索。</strong>
 
 
 
@@ -1831,7 +1831,7 @@ GET /索引名/_search
 }
 ```
 
-+ `字段名`：要检索的字段，**通常是 `text` 类型**（会分词）。
++ `字段名`：要检索的字段，<strong>通常是 `text` 类型</strong>（会分词）。
 + `查询词`：会被分词器切分，再拿切好的词去倒排索引里匹配。
 
 
@@ -1926,7 +1926,7 @@ GET /houses/_search
 
 
 
-**同时命中：**想改成“同时命中”，加 `operator: "and"`。如下
+<strong>同时命中：</strong>想改成“同时命中”，加 `operator: "and"`。如下
 
 ```json
 GET /houses/_search
@@ -1957,7 +1957,7 @@ GET /houses/_search
 }
 ```
 
-**执行原理：**把查询词 `"上海阳光花园"` 交给分词器切分，得到 `["上海", "阳光", "花园"]` 三个词条，然后 `multi_match` 把这三个词条分别拿到 `name` 和 `address` 两个 `text` 字段的倒排索引里去匹配，只要任意一个字段命中了任意一个词条，这条文档就算命中（默认 OR 逻辑），最后 ES 根据   **命中词条的数量和分布**    计算相关性得分 `_score`，并按照得分从高到低返回结果。
+<strong>执行原理：</strong>把查询词 `"上海阳光花园"` 交给分词器切分，得到 `["上海", "阳光", "花园"]` 三个词条，然后 `multi_match` 把这三个词条分别拿到 `name` 和 `address` 两个 `text` 字段的倒排索引里去匹配，只要任意一个字段命中了任意一个词条，这条文档就算命中（默认 OR 逻辑），最后 ES 根据   **命中词条的数量和分布**    计算相关性得分 `_score`，并按照得分从高到低返回结果。
 
 
 
@@ -2071,7 +2071,7 @@ GET /houses/_search
 + **安居客**：搜索我附近的小区
 
 ### 地理查询具体使用
-地理查询的前提是：字段类型必须是 `geo_point`【**我们的 `location`字段采用的就是 `geo_point`类型**】
+地理查询的前提是：字段类型必须是 `geo_point`【<strong>我们的 `location`字段采用的就是 `geo_point`类型</strong>】
 
 根据经纬度查询，[官方文档](https://www.elastic.co/guide/en/elasticsearch/reference/current/geo-queries.html)。例如：
 
@@ -2280,7 +2280,7 @@ BM25 就是在 TF-IDF 基础上加了两个"刹车"——**词频涨到一定程
 
 1. **哪些文档需要算分加权？**品牌为**保利**的房源
 2. **算分函数是什么？**`weight` 就行
-3. **加权模式是什么？**求和
+3. <strong>加权模式是什么？</strong>求和
 
 
 
@@ -2317,7 +2317,7 @@ GET /houses/_search
 + **算分函数**：`weight: 2`，给这些文档的 function score 设为 2
 + **加权模式**：`boost_mode: sum`，把 function score 和 query score **相加**
 
-****
+---
 
 ### 常见的算分函数
 | **函数** | **作用** | **房产例子** |
@@ -2350,7 +2350,7 @@ GET /houses/_search
 + **must_not**：必须不匹配，**不参与算分**，类似"非"
 + **filter**：必须匹配，**不参与算分**
 
-**注意：must_not、filter 不参与算分，所以更快，还能被缓存。写复杂搜索时，优先把****不做全文检索的条件****放 filter，既准确又高效。**
+**注意：must_not、filter 不参与算分，所以更快，还能被缓存。写复杂搜索时，优先把不做全文检索的条件放 filter，既准确又高效。**
 
 **参与算分**就是条件会计算相关性得分（_score）并影响结果排序；
 
@@ -2403,7 +2403,7 @@ GET /houses/_search
 
 **注意：must、must_not、filter 之间的关系是 and 关系。**
 
-****
+---
 
 **must**：`name` 里必须包含"上海阳光花园"分出来的词条，且**参与算分**，决定排序
 
@@ -2524,7 +2524,7 @@ GET /houses/_search
 ```
 
 ### 排序后 `_score` 失效
-一旦指定了 `sort`，ES 就**不再按 `_score` 排序**，`_score` 通常也不再返回（或返回 null）。因此 `sort`的效率较高。
+一旦指定了 `sort`，ES 就<strong>不再按 `_score` 排序</strong>，`_score` 通常也不再返回（或返回 null）。因此 `sort`的效率较高。
 
 ## 分页
 ### 浅分页
@@ -2551,7 +2551,7 @@ GET /houses/_search
 
 比如 `from: 990, size: 10`，就是按价格升序排序后，取第 990~1000 条房源。
 
-**当数据****没有****超过 `1w`条，建议使用这种方式：它的数据是实时的、支持随机翻页。**
+<strong>当数据没有超过 `1w`条，建议使用这种方式：它的数据是实时的、支持随机翻页。</strong>
 
 ### 深分页
 ES 是分布式的（**数据是分散在多个分片上**），所以会面临**深度分页问题**。例如按 `price` 排序后，获取 `from = 990, size = 10` 的数据：
@@ -2676,7 +2676,7 @@ GET /houses/_search
 
 ![](/images/1b796aff8690cbd6.png)
 
-**注意：高亮显示功能中 ES 给高亮的单词默认添加的就是 `em`标签，如果你没有特殊要求，可以直接这样写：**
+<strong>注意：高亮显示功能中 ES 给高亮的单词默认添加的就是 `em`标签，如果你没有特殊要求，可以直接这样写：</strong>
 
 ```json
 GET /houses/_search
@@ -2716,7 +2716,7 @@ GET /houses/_search
 }
 ```
 
-**可以看到查询结果中并没有高亮。**这是因为高亮显示要求查询的字段和高亮的字段必须相同。
+<strong>可以看到查询结果中并没有高亮。</strong>这是因为高亮显示要求查询的字段和高亮的字段必须相同。
 
 **如果要解除这个限制，可以这样写：**`"require_field_match": "false"`
 
@@ -2829,7 +2829,7 @@ GET /houses/_search
 
 
 
-**JSON 每层 `{}` 对应 Java 一个 Builder**
+<strong>JSON 每层 `{}` 对应 Java 一个 Builder</strong>
 
 新版 Java 客户端用 Builder 模式。每层 `{}` 就是一个 Builder，Lambda 参数就是这个 Builder。
 
@@ -2853,7 +2853,7 @@ SearchResponse<HouseDoc> response = client.search(
 
 
 
-**空 `{}` 怎么办？**
+<strong>空 `{}` 怎么办？</strong>
 
 `"match_all": {}` 里没东西要配，所以 Lambda 直接返回 Builder 本身：
 
@@ -2869,7 +2869,7 @@ m -> m.field("name").query("阳光花园")
 
 
 
-**最后那个 `HouseDoc.class` 是什么？**
+<strong>最后那个 `HouseDoc.class` 是什么？</strong>
 
 告诉客户端：把返回的 `_source` 反序列化成 `HouseDoc` 对象。不关心就写 `Void.class`。
 
@@ -2916,9 +2916,9 @@ void test02() throws Exception {
 }
 ```
 
-**重点规律：JSON 里的 `"键": "值"`，在 Java 里就是 `.field("键").query/value("值")`。**
+<strong>重点规律：JSON 里的 `"键": "值"`，在 Java 里就是 `.field("键").query/value("值")`。</strong>
 
-****
+---
 
 在 IDEA 中单元测试方法选中后使用 `ctrl + shift + F10`可以运行单元测试方法，和运行 main 方法是同一个快捷键。
 
@@ -3031,7 +3031,7 @@ void test05() throws Exception {
 }
 ```
 
-**重点关注方法是 `number()`。**
+<strong>重点关注方法是 `number()`。</strong>
 
 ## bool 查询
 假设有这样的 DSL 语句：
@@ -3193,7 +3193,7 @@ void test08() throws Exception {
 
 **聚合常见有三类(或叫做三步)**
 
-****
+---
 
 **第一类：桶（Bucket）聚合**
 
@@ -3276,7 +3276,7 @@ GET /houses/_search
 + `"size": 3`：返回前 3 个聚合结果（即房源数量最多的 3 个城市）。
 
 ### 聚合结果排序
-默认情况下，Bucket 聚合会统计每个桶内的文档数量，记为 `_count`，并**按照 `_count` 降序排序**。我们可以通过 `order` 修改排序方式。
+默认情况下，Bucket 聚合会统计每个桶内的文档数量，记为 `_count`，并<strong>按照 `_count` 降序排序</strong>。我们可以通过 `order` 修改排序方式。
 
 **需求**：按照 `_count` 升序排列，返回前 3 个。
 
@@ -3375,7 +3375,7 @@ GET /houses/_search
 + `"field": "score"`：指定对 `score` 字段进行统计。
 
 ### Metrics 聚合 - 按度量结果排序
-****Bucket 聚合默认按 `_count` 排序，但也可以通过 `order` 按照**子聚合的度量结果**排序。格式为 `"聚合名称.度量指标": "排序方式"`。
+Bucket 聚合默认按 `_count` 排序，但也可以通过 `order` 按照**子聚合的度量结果**排序。格式为 `"聚合名称.度量指标": "排序方式"`。
 
 **需求**：按每个品牌的评分平均值降序排列，返回前 3 个品牌。
 
@@ -3586,7 +3586,7 @@ ES 本身是不支持的，可借助 GitHub 上的 `elasticsearch-analysis-pinyi
 
 ![](/images/8989aa7a4f5feeb5.png)
 
-**把这个文件中的版本号 `8.19.22`修改为 `8.19.21`。**
+<strong>把这个文件中的版本号 `8.19.22`修改为 `8.19.21`。</strong>
 
 
 
@@ -3816,7 +3816,7 @@ GET /test/_search
 
 
 
-**什么原因导致的？**我们来看当时创建倒排索引的语句：
+<strong>什么原因导致的？</strong>我们来看当时创建倒排索引的语句：
 
 ```json
 POST /test/_doc/1
@@ -3907,7 +3907,7 @@ GET /test/_search
 
 
 
-**到这里为止，****我们只做到了一件事：就是让 Elasticsearch 能够把中文词条变成拼音词条，从而支持拼音搜索。**
+**到这里为止，我们只做到了一件事：就是让 Elasticsearch 能够把中文词条变成拼音词条，从而支持拼音搜索。**
 
 # 自动补全
 ## 自动补全功能概述
@@ -3934,7 +3934,7 @@ Elasticsearch 提供了 `Completion Suggester`（完成建议器）查询来实�
 ### 核心约束
 为了获得极致的补全查询效率，ES 对参与补全的字段有严格的约束：
 
-1. **字段类型必须是 **`completion`：  
+1. <strong>字段类型必须是</strong>`completion`：  
 不能是 `text`，也不能是 `keyword`。`completion` 是一种专门的数据类型。
 2. **字段内容必须是多词条形成的数组**：  
 不能直接存入一整句话，而是要把预期用户会搜索的多个词条作为一个数组存进去。
@@ -4202,22 +4202,22 @@ ES中的数据同步就是**将外部数据源（如MySQL）中的数据变更�
 ### 第一种方案：服务之间调用的同步方案
 用户在管理端**新增房屋**后，管理服务写入数据库并**调用房屋搜索服务对外提供的接口**，将数据同步写入 Elasticsearch，之后用户便可通过搜索服务提供的接口**查询**房屋信息。
 
-**优点：**实现简单、实时性高；
+<strong>优点：</strong>实现简单、实时性高；
 
-**缺点：**业务耦合度高（需硬编码调用），缺乏失败重试机制时容易导致数据不一致。
+<strong>缺点：</strong>业务耦合度高（需硬编码调用），缺乏失败重试机制时容易导致数据不一致。
 
 ![](/images/c54de4d4183fe3d9.png)
 
-### 第二种方案：**基于消息队列的异步数据同步方案**
+### 第二种方案：<strong>基于消息队列的异步数据同步方案</strong>
 当用户发起新增房屋请求时，房屋管理服务（house-admin）首先将数据写入 MySQL 数据库，随后向消息队列（MQ）发送一条数据变更消息。房屋搜索服务（house-demo）作为消费者监听该队列，接收到消息后，将对应的房屋数据写入 Elasticsearch 索引库中，供后续搜索使用。
 
-**优点：**服务解耦、异步削峰且可靠性高（消息可持久化重试）；
+<strong>优点：</strong>服务解耦、异步削峰且可靠性高（消息可持久化重试）；
 
-**缺点：**系统复杂度增加（需维护MQ），且存在一定的消息延迟，数据只能达到最终一致性。
+<strong>缺点：</strong>系统复杂度增加（需维护MQ），且存在一定的消息延迟，数据只能达到最终一致性。
 
 ![](/images/a747b0b8d23910ed.png)
 
-### 第三种方案：**基于Canal的Binlog同步方案**
+### 第三种方案：<strong>基于Canal的Binlog同步方案</strong>
 这是一种**基于数据库日志（Binlog）的增量同步方案**。
 
 当房屋管理服务（house-admin）将数据写入 MySQL 时，Canal 伪装成 MySQL 的从库，实时监听并解析 MySQL 的 Binlog 变更日志；一旦捕获到新增或修改的数据，Canal 便将这些变更推送给房屋搜索服务（house-demo），由该服务将数据写入 Elasticsearch，从而实现 MySQL 与 ES 的自动数据同步。
@@ -4827,8 +4827,8 @@ public class MqConstants {
 ### `src/main/java/com/example/housedemo/config/RabbitMQConfig.java`
 由消费端统一声明交换机、队列、绑定关系。两种绑定方式：
 
-+ **第一种：**Bean 方式（我们这里选择这种方式）
-+ **第二种：**注解方式
++ <strong>第一种：</strong>Bean 方式（我们这里选择这种方式）
++ <strong>第二种：</strong>注解方式
 
 ```java
 package com.example.housedemo.config;
@@ -5193,8 +5193,8 @@ public class HouseSearchController {
 ## ES 集群的结构
 单机 Elasticsearch 在数据存储上面临两个根本性挑战：**海量数据存储**与**单点故障**。
 
-+ **解决海量数据存储**：通过**分片（Shard）**机制，将索引从逻辑上切分为多个分片，并分布到不同节点上存储，实现水平扩展。
-+ **解决单点故障**：通过**副本（Replica）**机制，将同一分片的数据备份到其他节点上。当主分片所在节点故障时，副本可自动晋升为主分片，保障服务可用性与数据安全。
++ **解决海量数据存储**：通过<strong>分片（Shard）</strong>机制，将索引从逻辑上切分为多个分片，并分布到不同节点上存储，实现水平扩展。
++ **解决单点故障**：通过<strong>副本（Replica）</strong>机制，将同一分片的数据备份到其他节点上。当主分片所在节点故障时，副本可自动晋升为主分片，保障服务可用性与数据安全。
 
 
 
@@ -5208,9 +5208,9 @@ docker pull elasticsearch:8.19.21
 ```
 
 ## 修改 Linux 内核参数
-**在 Linux 上把 `vm.max_map_count` 调大到 262144 并使其生效，满足 ES 启动的硬性要求。**
+<strong>在 Linux 上把 `vm.max_map_count` 调大到 262144 并使其生效，满足 ES 启动的硬性要求。</strong>
 
-**因为 ES 底层用 mmap 大量读写索引文件，默认的 `vm.max_map_count=65530` 不够用，必须调大到 262144 才能正常启动。**
+<strong>因为 ES 底层用 mmap 大量读写索引文件，默认的 `vm.max_map_count=65530` 不够用，必须调大到 262144 才能正常启动。</strong>
 
 ```bash
 vi /etc/sysctl.conf
@@ -5309,9 +5309,9 @@ networks:
     driver: bridge       # bridge 网络，三节点互通
 ```
 
-`depends_on`** 能避免三个容器同时抢启动导致集群初始化混乱**
+<strong>`depends_on` 能避免三个容器同时抢启动导致集群初始化混乱</strong>
 
-****
+---
 
 **执行容器编排：**
 
@@ -5346,7 +5346,7 @@ Kibana 虽然可以监控 ES 集群，但新版本依赖 ES 的 X-Pack 功能，
 
 
 
-**解压后，打开 bin 目录，找到 `cerebro.bat`文件，用文本编辑器打开它：**
+<strong>解压后，打开 bin 目录，找到 `cerebro.bat`文件，用文本编辑器打开它：</strong>
 
 Cerebro 0.9.4 能原生支持 JDK 8 和 JDK 11，当前我们的 JDK21 环境太高了。
 
@@ -5356,7 +5356,7 @@ Cerebro 0.9.4 能原生支持 JDK 8 和 JDK 11，当前我们的 JDK21 环境太
 set _JAVA_OPTS=!_JAVA_OPTS! --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-exports java.base/sun.net.www.protocol.file=ALL-UNNAMED --add-exports java.base/sun.net.www.protocol.jar=ALL-UNNAMED
 ```
 
-****
+---
 
 **双击：**
 
@@ -5440,7 +5440,7 @@ curl -s "http://192.168.48.200:9200/_cat/nodes?v&h=name,ip,node.role,roles&full_
 
 **我们当前集群中每个节点都具有全量角色，在实际生产环境下这是不可取的。**
 
-****
+---
 
 大集群里，如果不分角色，所有节点都干所有事，会出问题：
 
@@ -5458,7 +5458,7 @@ curl -s "http://192.168.48.200:9200/_cat/nodes?v&h=name,ip,node.role,roles&full_
 | coordinating 节点 | 只做请求转发和结果聚合，不存数据（**无分片**） |
 
 
-**如何指定职责？在 `docker-compose.yml`中指定，****每个 ES 服务的 `environment` 里加上一行：**
+<strong>如何指定职责？在 `docker-compose.yml` 中指定，每个 ES 服务的 `environment` 里加上一行：</strong>
 
 ```yaml
 environment:
@@ -5507,7 +5507,7 @@ ES 8 是通过内置的 **Raft 共识算法**，并严格遵循**多数派（Quo
 
 **结果：任意时刻集群最多只有一个合法 master，从根源上杜绝脑裂。**
 
-****
+---
 
 **我们把所有的可能情况捋一下：**
 
@@ -5521,7 +5521,7 @@ ES 8 是通过内置的 **Raft 共识算法**，并严格遵循**多数派（Quo
 
 **3 节点集群，法定人数是 2；只要至少有 2 个节点能互相通信并投票，才能选出 master；只剩 1 个节点时，无法选主，集群停止服务，从而避免脑裂。**
 
-****
+---
 
 **在生产环境下，候选主节点（master-eligible）的数量建议用奇数（3、5、7），data 节点、coordinating 节点数量不受奇数限制。偶数完全可以运行，也不会脑裂；只是容错能力和比它小 1 的奇数一样，白白多花一台机器，所以生产环境推荐用奇数（3、5、7）**
 
@@ -5532,7 +5532,7 @@ ES 8 是通过内置的 **Raft 共识算法**，并严格遵循**多数派（Quo
 ## 集群下的新增流程
 之前创建了一个 `laodu`的索引库，就在这个索引库中插入文档吧：**没有 mapping 也能插文档，ES 会自动推断字段类型（动态映射）**
 
-****
+---
 
 **用 apipost 工具进行测试：**
 
@@ -5579,7 +5579,7 @@ ES 8 是通过内置的 **Raft 共识算法**，并严格遵循**多数派（Quo
 
 通过测试可以看出，虽然都是在 `9200`端口上执行的操作，但是数据最终被均匀的插入到不同的分片上了。
 
-****
+---
 
 **原理如下：**
 
@@ -5600,7 +5600,7 @@ shard = hash(_routing) % number_of_shards
 
 **为什么不能修改分片数量？因为你除了存之外，还要查呢。**
 
-**因为路由公式 `hash(_routing) % number_of_shards` 里的除数（分片数）一旦变了，所有文档算出来的分片位置都会变，之前存好的数据就找不到了。**
+<strong>因为路由公式 `hash(_routing) % number_of_shards` 里的除数（分片数）一旦变了，所有文档算出来的分片位置都会变，之前存好的数据就找不到了。</strong>
 
 ## 集群下的查询流程
 在集群环境下，为什么我们从任何一个节点上都能查询到完整的数据？原理如下：
@@ -5632,16 +5632,16 @@ ES 集群有很强的故障转移功能。我们可以测试一下。当前是�
 
 ![](/images/1426ef66297e2686.png)
 
-**我们让 `es02`宕机：`docker compose stop es02`，你会看到：**
+<strong>我们让 `es02`宕机：`docker compose stop es02`，你会看到：</strong>
 
 **虽然 es02 节点宕机了，数据丢失了，但是其他节点仍然保留着 es02 节点的副本数据，所以剩下的两个健康节点 es01 和 es03 仍然可以保持 6 个分片。**
 
 ![](/images/ba6f7ed5d505be5b.png)
 
-**我们再让 `es02`启动：`docker compose start es02`，再看：**
+<strong>我们再让 `es02`启动：`docker compose start es02`，再看：</strong>
 
 **当 es02 恢复之后，会将 es01 和 es03 上的最新分片覆盖 es02 上的老分片。故障自动转移就是这样实现的。**
 
 ![](/images/5443238063cbc085.png)
 
-****
+---

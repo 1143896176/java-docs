@@ -204,21 +204,21 @@ class SmsConsumer {
 ## 消息队列的通信协议
 消息队列的通信协议很多：
 
-1. **AMQP（****Advanced Message Queuing Protocol 高级消息队列协议****）** - 一个功能丰富的企业级消息协议，支持复杂的路由、队列和可靠的传输，是RabbitMQ等消息队列的核心。
+1. **AMQP（Advanced Message Queuing Protocol 高级消息队列协议）** - 一个功能丰富的企业级消息协议，支持复杂的路由、队列和可靠的传输，是RabbitMQ等消息队列的核心。
 2. **MQTT** - 一个极其轻量级的发布/订阅协议，专为低功耗、高延迟的物联网设备通信而设计。
 3. **Kafka Protocol** - 一个为Kafka设计的二进制协议，核心目标是实现高吞吐量的流数据传输与持久化。
 4. **STOMP** - 一个非常简单的、基于文本的协议，它使用类似HTTP的帧格式，让客户端实现变得容易。
 5. **OpenWire** - 一个高性能的二进制协议，主要为ActiveMQ提供跨语言的客户端和强大的功能集。
 
 ## 主流的 MQ 产品对比
-| **** | **RabbitMQ** | **ActiveMQ** | **RocketMQ** | **Kafka** |
+|  | **RabbitMQ** | **ActiveMQ** | **RocketMQ** | **Kafka** |
 | --- | --- | --- | --- | --- |
 | **研发团队** | Rabbit 公司 | Apache | 阿里巴巴 / Apache | LinkedIn / Apache |
 | **开发语言** | Erlang | Java | Java | Scala/Java |
 | **单机吞吐量** | **几万级/秒** | **万级/秒** | **十万级/秒（双十一有战绩）** | **十万至百万级/秒** |
 | **消息延迟** | **微秒～毫秒级** | 毫秒级 | **毫秒级** | 毫秒级（受批处理影响） |
 | **消息确认机制** | **最完善** |  |  |  |
-| **** | **仍然是普通微服务项目最常用** | 比较老了，使用较少 | 阿里系的用的多 | 大数据领域专用 |
+|  | **仍然是普通微服务项目最常用** | 比较老了，使用较少 | 阿里系的用的多 | 大数据领域专用 |
 
 
 # RabbitMQ 概述
@@ -243,7 +243,7 @@ class SmsConsumer {
 ### 消息队列中的 Connection 与 Channel
 当**生产者发送消息**的时候，或者**消费者接收消息**的时候，都必须与**消息队列服务器**建立连接，这个连接被称为 **Connection**。但是这个 Connection 是基于 TCP 协议的，如果每一次连接都进行三次握手，那效率就会很低，怎么能够提高效率呢？如果让 Connection 复用就可以提升效率了，因此在 Connection 中弄了很多 Channel。
 
-****
+---
 
 **Connection（连接）：重量级的TCP长连接**
 
@@ -517,7 +517,7 @@ public class Consumer {
 **工作流程：**
 
 1. **建立连接**：生产者和消费者都需要与**RabbitMQ服务器**建立一个TCP连接，并在其上创建一个通道（Channel）。
-2. **发送消息**：生产者通过 Channel 将消息发送给** 默认交换机**，**默认交换机**通过路由键 `simple_queue`将消息路由到 `simple_queue`队列。
+2. **发送消息**：生产者通过 Channel 将消息发送给 **默认交换机**，**默认交换机**通过路由键 `simple_queue`将消息路由到 `simple_queue`队列。
     1. 没有指定交换机，Broker 使用默认交换机。
     2. **在默认交换机中，路由键就是队列名**
 3. **存储消息**：Broker 将**接收到的消息**存储在**指定的队列**中，等待被消费。
@@ -532,7 +532,7 @@ public class Consumer {
 ![](/images/b4ef84a775ab23b0.png)
 
 + 一个生产者，一个队列，一个消费者
-+ **最基本****的点对点模式（点对点：一条消息只被一个消费者消费）**
++ **最基本的点对点模式（点对点：一条消息只被一个消费者消费）**
 
 ## Work Queues（竞争消费者模式）
 ### 模式的理解
@@ -545,9 +545,9 @@ public class Consumer {
 + 一个生产者，**一个队列**，多个消费者
 + **一条消息只被一个消费者处理**（轮询分发：消费者是竞争状态）
 + 用于**负载均衡**
-+ **竞争消费者模式又是****通用的****点对点模式。**
++ **竞争消费者模式又是通用的点对点模式。**
 
-****
+---
 
 **接下来编写代码演示一下。**
 
@@ -613,7 +613,7 @@ public class Producer {
 }
 ```
 
-****
+---
 
 **执行后，查看 web 管理界面：**
 
@@ -655,7 +655,7 @@ public class Consumer1 {
 }
 ```
 
-****
+---
 
 **消费者 2：**`Consumer2`
 
@@ -723,10 +723,10 @@ public class Consumer2 {
 
 
 
-**注意：交换机不存储消息，只是一个消息中转站，如果交换机没有找到对应的队列， 消息将****丢失****。**
+**注意：交换机不存储消息，只是一个消息中转站，如果交换机没有找到对应的队列， 消息将丢失。**
 
 ### 编写生产者代码
-**和之前代码不同之处：**创建一个 Fanout 交换机，让交换机绑定两个队列。然后生产者发消息，Fanout 交换机是广播模式，看看两个队列中是否都有消息。
+<strong>和之前代码不同之处：</strong>创建一个 Fanout 交换机，让交换机绑定两个队列。然后生产者发消息，Fanout 交换机是广播模式，看看两个队列中是否都有消息。
 
 ```java
 package com.jkweilai.rabbitmq.fanout;
@@ -1134,7 +1134,7 @@ public class Consumer2 {
 ## RPC 模式
 ![](/images/74ae3756f8e53fcd.png)
 
-**通过消息队列实现远程过程调用，生产者发送请求消息并****同步等待****消费者返回响应结果。**
+**通过消息队列实现远程过程调用，生产者发送请求消息并同步等待消费者返回响应结果。**
 
 这是一种利用消息队列 **“笨拙地”实现同步调用** 的方式，让发送请求的程序像调用本地函数一样，停下来等待远方的处理结果。
 
@@ -1363,7 +1363,7 @@ class SpringbootRabbitmqProducerApplicationTests {
 
 ## 解决故障情况 1 的具体实践
 ### 方案 1：生产端确认机制
-**第一步：**创建生产端的 SpringBoot 项目 `producer-confirm`，引入依赖。操作和之前相同。
+<strong>第一步：</strong>创建生产端的 SpringBoot 项目 `producer-confirm`，引入依赖。操作和之前相同。
 
 ```xml
 <dependencies>
@@ -1384,7 +1384,7 @@ class SpringbootRabbitmqProducerApplicationTests {
 </dependencies>
 ```
 
-**第二步：**在 `application.yml`中启用生产端确认机制。重点关注以下**两个配置**。
+<strong>第二步：</strong>在 `application.yml`中启用生产端确认机制。重点关注以下**两个配置**。
 
 ```yaml
 spring:
@@ -1398,7 +1398,7 @@ spring:
     publisher-returns: true # 启用队列的确认
 ```
 
-**第三步：**编写配置类，配置类中编写交换机的回调和队列的回调。（**对方收到还是没有收到，我们生产端是不知道的，只能编写回调，等着别人通知咱。**）
+<strong>第三步：</strong>编写配置类，配置类中编写交换机的回调和队列的回调。（**对方收到还是没有收到，我们生产端是不知道的，只能编写回调，等着别人通知咱。**）
 
 ```java
 package com.jkweilai.mq.config;
@@ -1436,7 +1436,7 @@ public class ProducerAckConfig implements RabbitTemplate.ConfirmCallback, Rabbit
 
 ```
 
-**第四步：**将回调函数注册到 `RabbitTemplate`对象中。
+<strong>第四步：</strong>将回调函数注册到 `RabbitTemplate`对象中。
 
 ```java
 package com.jkweilai.mq.config;
@@ -1491,7 +1491,7 @@ public class ProducerAckConfig implements RabbitTemplate.ConfirmCallback, Rabbit
 
 ```
 
-**第五步：**编写测试程序，发送消息。分别演示三种情况：（1）一切正常的情况。（2）交换机名字写错的情况。（3）队列名字写错的情况。观察回调的执行情况。
+<strong>第五步：</strong>编写测试程序，发送消息。分别演示三种情况：（1）一切正常的情况。（2）交换机名字写错的情况。（3）队列名字写错的情况。观察回调的执行情况。
 
 ```java
 package com.jkweilai.mq;
@@ -1550,25 +1550,25 @@ class ProducerConfirmApplicationTests {
 
 **实现步骤如下：**
 
-**第一步：**创建备用交换机。（注意：备用交换机的类型必须选择 **Fanout**，因为**主交换机**将消息发到**备用交换机**的时候**没有带路由键**，因此备用交换机只能以广播形式将消息发送到其他队列）
+<strong>第一步：</strong>创建备用交换机。（注意：备用交换机的类型必须选择 **Fanout**，因为**主交换机**将消息发到**备用交换机**的时候**没有带路由键**，因此备用交换机只能以广播形式将消息发送到其他队列）
 
 ![](/images/80d9fbf6ae056557.png)
 
 
 
-**第二步：**创建和备用交换机绑定的**队列**。
+<strong>第二步：</strong>创建和备用交换机绑定的**队列**。
 
 ![](/images/035d17fbadb082bc.png)
 
 
 
-**第三步：**备用交换机绑定新建的队列（**不需要指定路由键，因为该交换机类型是 Fanout**）
+<strong>第三步：</strong>备用交换机绑定新建的队列（**不需要指定路由键，因为该交换机类型是 Fanout**）
 
 ![](/images/b5546317195f7338.png)
 
 
 
-**第四步：**目标交换机绑定备用交换机
+<strong>第四步：</strong>目标交换机绑定备用交换机
 
 没有提供修改功能，只能删除目标交换机，重新创建新的目标交换机，然后将目标交换机和备用交换机进行绑定。
 
@@ -1582,13 +1582,13 @@ class ProducerConfirmApplicationTests {
 
 
 
-**第五步：**目标队列 `queue.order` 重新绑定路由键
+<strong>第五步：</strong>目标队列 `queue.order` 重新绑定路由键
 
 ![](/images/a78cf3c280586657.png)
 
 
 
-**第六步：**测试
+<strong>第六步：</strong>测试
 
 1. 运行我们 SpringBoot 集成 RabbitMQ 的第一个案例的消费端程序。再运行生产端的程序，看看正常情况下，消费端是否能够收到消息。
 
@@ -1626,13 +1626,13 @@ class SpringbootRabbitmqProducerApplicationTests {
 
 消费成功，返回 ACK，消息队列将消息删除。
 
-消费失败，返回 NACK，消费端可以选择：**将消息重新放回队列再次消费 **或 **发出告警信息**。
+消费失败，返回 NACK，消费端可以选择：<strong>将消息重新放回队列再次消费</strong>或 **发出告警信息**。
 
 
 
 **实现步骤如下：**
 
-**第一步：**创建 SpringBoot 项目 `consumer-confirm`，引入依赖：
+<strong>第一步：</strong>创建 SpringBoot 项目 `consumer-confirm`，引入依赖：
 
 ```xml
 <dependencies>
@@ -1647,7 +1647,7 @@ class SpringbootRabbitmqProducerApplicationTests {
 </dependencies>
 ```
 
-**第二步：**编写 yml 配置文件（**添加一项重要的配置**）
+<strong>第二步：</strong>编写 yml 配置文件（**添加一项重要的配置**）
 
 ```yaml
 spring:
@@ -1662,7 +1662,7 @@ spring:
         acknowledge-mode: manual # 把消息确认默认修改为手动确认
 ```
 
-**对于 SpringBoot 项目来说，****不设置 `acknowledge-mode: manual` 的后果就是：**
+<strong>对于 SpringBoot 项目来说，不设置 `acknowledge-mode: manual` 的后果就是：</strong>
 
 + Spring Boot 会自动管理消息确认
 + 方法正常完成 → **自动ACK**（消息被删除）
@@ -1672,7 +1672,7 @@ spring:
 
 
 
-**第三步：**编写消费端的监听程序（**核心代码**）
+<strong>第三步：</strong>编写消费端的监听程序（**核心代码**）
 
 ```java
 package com.jkweilai.mq.listener;
@@ -1726,7 +1726,7 @@ public class MyMessageListener {
 
 
 
-**第四步：**启动消费端，然后打开 web 管理界面，手动在管理界面上找到对应的交换机 `exchange.direct.order` 发消息给 `queue.order` 队列。
+<strong>第四步：</strong>启动消费端，然后打开 web 管理界面，手动在管理界面上找到对应的交换机 <strong>`exchange.direct.order`</strong> 发消息给 <strong>`queue.order`</strong> 队列。
 
 ![](/images/3e4af4460901ad43.png)
 
@@ -1748,7 +1748,7 @@ public class MyMessageListener {
 
 
 
-**总结: **要想达到消息的可靠性传递，通常需要以上三种解决方法同时协作才行。绝非一个解决办法就能保证的。
+<strong>总结:</strong>要想达到消息的可靠性传递，通常需要以上三种解决方法同时协作才行。绝非一个解决办法就能保证的。
 
 # 消费端限流
 并发量比较大的时候，如果消费端一次性将所有消息从消息队列中取出，消费端处理起来压力必然很大。我们可以启用消费端限流，让消费端慢慢从队列中消费，达到削峰填谷的效果。
@@ -1851,7 +1851,7 @@ spring:
 
 
 
-**在 `producer_confirm`项目中编写测试代码，生产端发送 100 条消息到队列，看看超时之后，消息是否全部删除：**
+<strong>在 `producer_confirm`项目中编写测试代码，生产端发送 100 条消息到队列，看看超时之后，消息是否全部删除：</strong>
 
 ```java
 public static final String EXCHANGE_TIMEOUT = "exchange.timeout";
@@ -1873,7 +1873,7 @@ void test02() {
 ![](/images/71462144870f119d.png)
 
 ## 通过代码设置某条消息的超时时间
-**在 `producer_confirm`项目中编写测试代码，生产端发送 1 条****设置了超时时间****的消息到队列，看看超时之后，消息是否全部删除：**
+<strong>在</strong> `producer_confirm`<strong>项目中编写测试代码，生产端发送 1 条设置了超时时间的消息到队列，看看超时之后，消息是否全部删除：</strong>
 
 ```java
 @Test
@@ -1907,7 +1907,7 @@ channel.basicNack(deliveryTag, false, false);
 
 **第二个：消息在队列中存活时间超限（TTL到期）**
 
-**第三个：队列达到最大长度限制：**当队列已满，新消息进入时会挤掉最早的消息，被挤掉的消息就成为死信
+<strong>第三个：队列达到最大长度限制：</strong>当队列已满，新消息进入时会挤掉最早的消息，被挤掉的消息就成为死信
 
 ## 死信的处理方式
 死信处理方式通常包括以下三种：
@@ -1942,7 +1942,7 @@ channel.basicNack(deliveryTag, false, false);
 
 
 
-**找到 `consumer_confirm`项目中的 `MyMessageListener`类。编写两个监听**。
+<strong>找到 `consumer_confirm`项目中的 `MyMessageListener`类。编写两个监听</strong>。
 
 
 
@@ -1993,9 +1993,9 @@ public void processMessageDead(String dataString, Message message, Channel chann
 
 **通过以上测试，得出两个结论：**
 
-**第一个：**消息变成死信了。
+<strong>第一个：</strong>消息变成死信了。
 
-**第二个：**消息变成死信之后进入了死信队列。
+<strong>第二个：</strong>消息变成死信之后进入了死信队列。
 
 ## 死信第二种和第三种情况：消息超时/消息超过最大容量
 注意：先将消费端的程序停掉。
@@ -2006,7 +2006,7 @@ public void processMessageDead(String dataString, Message message, Channel chann
 
 
 
-**找到 `producer_confirm`项目**，找到测试类，编写测试方法，发送 20 条消息：（**记得把消费端的程序先停掉**）
+<strong>找到 `producer_confirm`项目</strong>，找到测试类，编写测试方法，发送 20 条消息：（**记得把消费端的程序先停掉**）
 
 ```java
 public static final String EXCHANGE_NORMAL = "exchange.normal.video";
@@ -2031,11 +2031,11 @@ public void test04(){
 # 延迟队列
 **延迟队列就是让消息在指定的延迟时间之后才被消费的特殊队列。**
 
-****
+---
 
 **在电商平台上，用户下单之后，会显示：请在多长时间内支付。这个机制实现有多种方案，但其中有一种方案就是：采用延迟队列来完成。**
 
-****
+---
 
 ## 实现延迟队列的第一种方案
 设置消息的超时时间，然后监听死信队列。（不监听正常队列，而是监听死信队列。）
@@ -2090,13 +2090,13 @@ docker restart mq
 ![](/images/9ab732deaceec162.png)
 
 ### 创建交换机 队列 绑定路由键
-**创建交换机：**和之前不一样，注意看。交换机的名字 `exchange.delay`，参数 `x-delayed-type`，参数值：`direct`。
+<strong>创建交换机：</strong>和之前不一样，注意看。交换机的名字 `exchange.delay`，参数 `x-delayed-type`，参数值：`direct`。
 
 ![](/images/2beac283aba83a7c.png)
 
 
 
-**创建队列：**队列名字 `queue.delay`
+<strong>创建队列：</strong>队列名字 `queue.delay`
 
 
 
@@ -2146,7 +2146,7 @@ public void processMessageDelay(String dataString, Message message, Channel chan
 
 
 
-**测试：**先启动消费端监听程序，再启动生产端发送消息。
+<strong>测试：</strong>先启动消费端监听程序，再启动生产端发送消息。
 
 ![](/images/78ccf564d07ac2e3.png)
 
@@ -2204,7 +2204,7 @@ public class RabbitConfig {
 
 **这个配置类的作用是：启用 RabbitMQ 的事务支持，让 RabbitTemplate 的操作能够参与到 Spring 的事务管理中。**
 
-简单说就是：**让 RabbitMQ 消息发送支持 Spring 的**** `@Transactional` ****事务控制。**
+简单说就是：<strong>让 RabbitMQ 消息发送支持 Spring 的 `@Transactional` 事务控制。</strong>
 
 这样配置后，就可以在方法上使用 `@Transactional`，其中的 RabbitMQ 消息发送就会在事务提交时一起提交，回滚时一起回滚。
 
@@ -2271,7 +2271,7 @@ class ProducerTxApplicationTests {
 
 以上三个单元测试方法分别去执行，然后去 web 管理界面看数据是否和预期数据相同。
 
-**注意：对于单元测试类中的单元测试方法来说，使用 `@Transactional`注解时需要配合 `@Rollback(true/false)`注解使用，如果不是单元测试类，这个 `@Rollback(true/false)`可以省略。**
+<strong>注意：对于单元测试类中的单元测试方法来说，使用 `@Transactional`注解时需要配合 `@Rollback(true/false)`注解使用，如果不是单元测试类，这个 `@Rollback(true/false)`可以省略。</strong>
 
 # 优先级队列
 默认情况下，消息队列的特点是：FIFO 结构（先进先出），在某些特定业务场景中，我们可能需要某些消息先被消费，怎么办？
@@ -2279,11 +2279,11 @@ class ProducerTxApplicationTests {
 消息可以设置优先级，优先级越高的消息，会**优先被消费**。
 
 ## 创建交换机 队列 绑定路由键
-**创建交换机：**`exchange.priority`
+<strong>创建交换机：</strong>`exchange.priority`
 
 
 
-**创建队列：**`queue.priority`
+<strong>创建队列：</strong>`queue.priority`
 
 ![](/images/f01bfee906cbc52e.png)
 
@@ -2379,7 +2379,7 @@ mkdir -p /home/rabbitmq/{node1,node2,node3}/conf
 ## 创建RabbitMQ配置文件
 **这些配置文件用于让三个RabbitMQ节点自动发现并组成集群，实现高可用和负载均衡，具体作用：**
 
-+ **允许 guest 用户从****远程****连接 RabbitMQ**
++ **允许 guest 用户从远程连接 RabbitMQ**
 + **设置服务端口**
     - **（不配置端口时，rabbitmq 的默认端口也是 5672 和 15672，因此这两个配置可以省略，另外集群之间的节点通信端口默认是 25672，也不用配置，为什么三个端口一样？不冲突吗？不冲突，因为每个 docker 容器的环境是独立的。）**
 + **配置节点相互发现组成集群。**
@@ -2714,7 +2714,7 @@ docker run -d --name haproxy \
 
 
 
-**编写生产端的代码：**和之前生产端的代码相同，只是配置文件中的端口号变化了。使用 HAProxy 的端口号。
+<strong>编写生产端的代码：</strong>和之前生产端的代码相同，只是配置文件中的端口号变化了。使用 HAProxy 的端口号。
 
 ```yaml
 spring:
@@ -2767,20 +2767,20 @@ class ProducerClusterApplicationTests {
 + 队列的消息实体只存在于创建它的那个节点上，其他节点仅有元数据；一旦该节点宕机，消息就无法被消费，持久队列还会被“锁死”无法在其他节点重新声明，而历史上用来解决这个问题的镜像队列已在 3.8.0 中被移除，正确做法是改用仲裁队列（Quorum Queue）。
 + 可以在节点 1 上创建一个交换机和队列，然后发一条消息。虽然在节点 2 和节点 3 中都可以看到这个队列和队列中的消息，但这个队列实际上并没有在节点 2 和节点 3 上，之所以可以看到是因为节点 2 和节点 3 上有节点 1 的元数据。此时你可以让节点 1 宕机。然后看看节点 2 和节点 3 中是否还可以看到队列中的消息。
 
-**使用仲裁队列后，会****自动发生****以下的事情：**
+**使用仲裁队列后，会自动发生以下的事情：**
 
 + 在集群所有节点上创建队列副本
 + 所有消息自动复制到所有节点
 + Master 节点处理读写，Slaves 作为备份
 
 ## 准备交换机 队列 路由键
-**创建交换机：**`exchange.quorum`
+<strong>创建交换机：</strong>`exchange.quorum`
 
 
 
 
 
-**创建队列：**`queue.quorum`
+<strong>创建队列：</strong>`queue.quorum`
 
 ![](/images/00cbd20502c46250.png)
 
@@ -2882,12 +2882,12 @@ docker restart rabbitmq-node1
 Federation 翻译为联邦。
 
 ## 理解 Federation
-**RabbitMQ Federation 用于在不同 RabbitMQ 集群之间自动复制消息，实现跨****网络域****的消息传输。**
+**RabbitMQ Federation 用于在不同 RabbitMQ 集群之间自动复制消息，实现跨网络域的消息传输。**
 
 **它是 RabbitMQ 的一个插件。**
 
 ### 主要场景
-1. **跨****机房/地域**** 复制** - 北京集群 ↔ 上海集群
+1. **跨机房/地域 复制** - 北京集群 ↔ 上海集群
 2. **上下游系统集成** - 生产集群 → 消费集群
 
 ### Federation vs 仲裁队列
@@ -2991,11 +2991,11 @@ docker exec -it rabbitmq-shanghai rabbitmq-plugins enable rabbitmq_federation_ma
 ### 下游配置 Federation 交换机策略
 在下游配置交换机策略：
 
-**这个策略的作用是：自动将匹配 `^federation\.` 的下游交换机设置为联邦交换机（Federation Exchange），并连接到北京的上游集群。**
+<strong>这个策略的作用是：自动将匹配 `^federation\.` 的下游交换机设置为联邦交换机（Federation Exchange），并连接到北京的上游集群。</strong>
 
-**针对下游所有以 `federation\` 开头的交换机，系统会自动从名为 `beijing.upstream` 的上游节点，单向同步数据到当前节点。**
+<strong>针对下游所有以 `federation\` 开头的交换机，系统会自动从名为 `beijing.upstream` 的上游节点，单向同步数据到当前节点。</strong>
 
-`^federation\.`** 是正则表达式：表示交换机名字以 `federation.`开头的都设置为联邦交换机。**
+<strong>`^federation\.` 是正则表达式：表示交换机名字以 `federation.`开头的都设置为联邦交换机。</strong>
 
 ![](/images/ec702adfd2a8910f.png)
 
@@ -3150,7 +3150,7 @@ public class MyMessageListener {
 
 # Shovel 插件（铲子）
 ## Shovel 插件是干啥的
-**Shovel插件用于在两个RabbitMQ节点间 可靠地 ****移动消息队列中的消息**，类似于一个单向的消息搬运工。
+**Shovel插件用于在两个RabbitMQ节点间 可靠地 移动消息队列中的消息**，类似于一个单向的消息搬运工。
 
 **Federation** 是**交换机级别**的**实时消息复制**，而 **Shovel** 是**队列级别**的**消息搬运和迁移**。
 

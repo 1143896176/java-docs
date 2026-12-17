@@ -33,7 +33,7 @@ OpenFeign 没有独立域名官网，GitHub 是唯一官方渠道。GitHub 地�
 | `@RequestLine` | 定义 HTTP 方法和路径 | `@RequestLine("GET /users/{id}")` |
 | `@Param` | 绑定动态路径/查询参数 | `@Param("id") Long id` |
 | `@Headers` | 添加请求头（类或方法级别） | `@Headers("Accept: application/json")` |
-| `@QueryMap` | 将 Map 转换为查询参数 | `<font style="color:#000000;">@QueryMap Map<String, Object> params</font>` |
+| `@QueryMap` | 将 Map 转换为查询参数 | `@QueryMap Map<String, Object> params` |
 | `@Body` | 定义请求体内容 | `@Body("{ \"name\": \"{name}\" }")` |
 
 
@@ -50,7 +50,7 @@ public interface UserClient {
 ## Spring Cloud OpenFeign 注解
 Spring Cloud 对 OpenFeign 进行了增强，**兼容 Spring MVC 注解**，使定义更简洁。  
 
-**以下注解似曾相识，看着是不是和 SpringMVC 的注解一样呀。是的。但它的作用****不是接收请求****，而是****发送请求****。**
+**以下注解似曾相识，看着是不是和 SpringMVC 的注解一样呀。是的。但它的作用不是接收请求，而是发送请求。**
 
 ### HTTP 方法注解
 | **注解** | **作用** | **示例** |
@@ -108,7 +108,7 @@ public interface UserClient {
 
 
 
-**第一步：添加 Spring Cloud OpenFeign 的依赖（****最开始已经引入了哦！****）**
+**第一步：添加 Spring Cloud OpenFeign 的依赖（最开始已经引入了哦！）**
 
 ```xml
 <dependency>
@@ -332,7 +332,7 @@ public class WeatherTest {
 
 
 
-**第一步：****开启指定Feign客户端的详细日志**
+**第一步：开启指定Feign客户端的详细日志**
 
 ```yaml
 logging:
@@ -340,7 +340,7 @@ logging:
     com.jkweilai.order.feign: debug
 ```
 
-****
+---
 
 **第二步：为Feign客户端配置全局的详细日志级别**
 
@@ -381,8 +381,8 @@ public class OrderServiceConfig {
 ### 默认的超时配置
 在**超时机制中，OpenFeign 提供了两个重点的超时设置：**
 
-1. **连接超时：`connectTimeout`：控制的是连接创建的时间。****默认值 10 秒**
-2. **读取超时：`readTimeout`：控制的是发送请求到响应数据的时间（实际上就是业务处理的时间）。****默认值 60 秒**
+1. <strong>连接超时：</strong>`connectTimeout`<strong>：控制的是连接创建的时间。默认值 10 秒</strong>
+2. <strong>读取超时：</strong>`readTimeout`<strong>：控制的是发送请求到响应数据的时间（实际上就是业务处理的时间）。默认值 60 秒</strong>
 
 ![](/images/db6403b1f27f4df5.png)
 
@@ -624,14 +624,14 @@ OpenFeign 在设计的时候，还为请求和响应设置了拦截器机制（*
 
 **拦截器包括**：
 
-+ **请求拦截器**（`RequestInterceptor`）：在Feign请求**被编码且尚未发送**前介入，适合添加**公共头/签名/日志**
-+ **响应拦截器**（自定义`Decoder`+`ErrorDecoder`）：在收到响应后介入，处理**统一响应格式/错误码转换**
++ **请求拦截器**（<strong>`RequestInterceptor`</strong>）：在Feign请求**被编码且尚未发送**前介入，适合添加**公共头/签名/日志**
++ **响应拦截器**（自定义<strong>`Decoder`</strong>+<strong>`ErrorDecoder`</strong>）：在收到响应后介入，处理**统一响应格式/错误码转换**
 
-****
+---
 
 **典型应用场景**：
 
-+ 添加公共Headers（如`Authorization`、`Trace-ID`）
++ 添加公共Headers（如<strong>`Authorization`</strong>、<strong>`Trace-ID`</strong>）
 + 请求体加密/签名
 + 响应解密或统一错误处理
 
@@ -895,7 +895,7 @@ public interface ProductFeignClient {
 
 **第三步：整合 Sentinel**
 
-引入 Sentinel 的依赖（**在 `jike-services`中引入**）
+引入 Sentinel 的依赖（<strong>在 `jike-services`中引入</strong>）
 
 ```xml
 <dependency>

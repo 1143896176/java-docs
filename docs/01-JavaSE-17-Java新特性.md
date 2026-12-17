@@ -346,7 +346,7 @@ Java9经过4次推迟，历经曲折的Java9最终在2017年9月21日发布，�
 
 只要你配置了环境变量 path，打开 dos 命令窗口，输入 `jshell`命令即可用：
 
-****
+---
 
 **快速测试代码片段（最常用！）**
 
@@ -460,7 +460,7 @@ try(/*实例化需要关闭资源的对象或引用需要关闭资源的对象*/
 }
 ```
 
-**使用try-with-resource来自动关闭资源，则需要关闭资源的对象对应的类就必须实现java.lang.AutoCloseable接口，该接口中提供了一个close()的抽象方法，而自动关闭资源默认调用的就是实现于java.lang.AutoCloseable接口中的close()方法。****而且 try 后面小括号中的变量无法在 catch 分支中使用，try 后面大括号执行结束之后，资源就立即关闭了。**
+**使用try-with-resource来自动关闭资源，则需要关闭资源的对象对应的类就必须实现java.lang.AutoCloseable接口，该接口中提供了一个close()的抽象方法，而自动关闭资源默认调用的就是实现于java.lang.AutoCloseable接口中的close()方法。而且 try 后面小括号中的变量无法在 catch 分支中使用，try 后面大括号执行结束之后，资源就立即关闭了。**
 
 因为FileInputStream类和FileOutputStream类都属于java.lang.AutoCloseable接口的实现类，因此此处文件拷贝的操作就可以使用try-with-resource来自动关闭资源。
 
@@ -778,7 +778,7 @@ public final class Tiger {
 }
 ```
 
-****
+---
 
 **Record写法（简洁）：**
 
@@ -787,7 +787,7 @@ public final class Tiger {
 public record Tiger(String name, int age) { }
 ```
 
-****
+---
 
 **Record 的核心特点**
 
@@ -795,7 +795,7 @@ public record Tiger(String name, int age) { }
 2. **不可变**：所有字段都是 final 的，创建后不能修改
 3. **简洁明了**：专为纯数据载体设计
 
-****
+---
 
 **如何使用**
 
@@ -809,7 +809,7 @@ String name = user.username();  // getter方法名与字段名相同
 String email = user.email();
 ```
 
-****
+---
 
 **什么时候用 Record**
 

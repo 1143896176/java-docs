@@ -83,10 +83,10 @@ psw：可选的密码 |
 | ontimeout | 请求超时时触发，需要先设置超时时间：xhr.timeout = 5000; // 5 秒超时
 超时后请求会自动终止，触发ontimeout后不会再触发onload或onerror |
 | **readyState** | 保存 XMLHttpRequest 的状态：
-**0：`XMLHttpRequest` 对象已创建，但尚未调用 `open()` 方法。**
-**1：****已调用 `open()` 方法，但尚未调用 `send()` 方法。**
-**2：****已调用 `send()` 方法，且服务器返回了响应头和状态码。**** **
-**3：****正在接收服务器返回的响应体数据（可能处于传输过程中）**
+<strong>0：`XMLHttpRequest` 对象已创建，但尚未调用 `open()` 方法。</strong>
+<strong>1：已调用 `open()` 方法，但尚未调用 `send()` 方法。</strong>
+<strong>2：已调用 `send()` 方法，且服务器返回了响应头和状态码。</strong>
+**3：正在接收服务器返回的响应体数据（可能处于传输过程中）**
 **4：整个请求/响应过程已全部完成（无论成功或失败）** |
 | **responseText** | 以字符串返回响应数据 |
 | responseXML | 以 XML 数据返回响应数据 |
@@ -415,7 +415,7 @@ xhr.send();
 
 注意：
 
-1. 以上代码中的 `encodeURIComponent`是对提交的数据进行编码，防止请求提交的数据到服务器端无法正常获取。（**假设用户填写的用户名是 `lucy&age=20`，在服务器端获取时，用户名只能获取到 `lucy`，因此需要对数据进行编码，这样 `lucy&age=20`才能被当做一个完整的用户名。**）
+1. 以上代码中的 `encodeURIComponent`是对提交的数据进行编码，防止请求提交的数据到服务器端无法正常获取。（<strong>假设用户填写的用户名是 `lucy&age=20`，在服务器端获取时，用户名只能获取到 `lucy`，因此需要对数据进行编码，这样 `lucy&age=20`才能被当做一个完整的用户名。</strong>）
 2. 以上代码中 `Date.now()`是给 URL 后面添加时间戳，解决 GET 请求缓存问题。（旧版浏览器可能存在 GET 缓存问题。）
 
 ## XHR 发送 POST 请求
@@ -476,7 +476,7 @@ Promise 就像一个"承诺"，表示一个将来会完成（或失败）的操�
 
 
 
-**回调地狱(****Callback Hell****)**就像是你让一群人帮你做事，但每个人都要等前一个人做完才能开始，结果形成了一连串的"等TA做完后，你再..."的嵌套关系。
+<strong>回调地狱(Callback Hell)</strong>就像是你让一群人帮你做事，但每个人都要等前一个人做完才能开始，结果形成了一连串的"等TA做完后，你再..."的嵌套关系。
 
 
 
@@ -748,11 +748,11 @@ async 和 await 是 JavaScript 的语法，属于 ECMAScript **2017** (ES8) 标�
 **功能：**
 
 + 用于声明一个 **异步函数**（`async function`）。
-+ **返回值**：`async` 函数 **总是返回一个 **`Promise`：
++ **返回值**：`async` 函数 <strong>总是返回一个</strong>`Promise`：
     - 如果函数内返回普通值（如 `return 42`），它会被自动包装成 `Promise.resolve(42)`。【实际上就是一个 Promise 对象，Promise 对象包装的值是 42】
     - 如果函数内抛出错误（如 `throw new Error(...)`），它会被包装成 `Promise.reject(error)`。【实际上就是一个 Promise 对象，Promise 对象的值是 error 对象】
 
-**示例：以下两种写法是****等效****的。**
+**示例：以下两种写法是等效的。**
 
 ```javascript
 let num = 100;
@@ -790,12 +790,12 @@ fetchData().then(result => {
 ### `await` 的作用
 **功能：**
 
-+ `await`** 只能在 `async` 函数内部使用。**
-+ `await`**出现会****暂停 `async` 函数的执行**
++ `await` <strong>只能在 `async` 函数内部使用。</strong>
++ `await`<strong>出现会暂停 `async` 函数的执行</strong>
 + `await`关键字后面通常是一个 `Promise`
-+ `await`**会等 `Promise`的完成，只有 `await`后面的 `Promise`完成后，`async`函数才能继续往下执行。**
-+ `await`**后面的 `Promise`执行成功后，`await`会返回成功的值。**
-+ `await`**后面的 `Promise`执行抛出错误时，`await`会抛出错误，可以使用 try/catch 捕获。**
++ `await`<strong>会等 `Promise`的完成，只有 `await`后面的 `Promise`完成后，`async`函数才能继续往下执行。</strong>
++ `await`<strong>后面的 `Promise`执行成功后，`await`会返回成功的值。</strong>
++ `await`<strong>后面的 `Promise`执行抛出错误时，`await`会抛出错误，可以使用 try/catch 捕获。</strong>
 
 **使用 async/await 改造上面的代码：**
 
@@ -830,10 +830,10 @@ checkAndSaveUser(username);
 
 ### 总结
 + `async`：让函数返回 `Promise`，使其支持 `await`。
-+ `await`：让 `async` 函数 **等待 `Promise` 完成**，避免回调嵌套。
++ `await`：让 `async` 函数 <strong>等待 `Promise` 完成</strong>，避免回调嵌套。
 + `try/catch`：替代 `.catch()`，更直观地处理错误。
 
-`async/await`** 是 JavaScript 异步编程的终极解决方案**，让代码更清晰、更易维护！
+`async/await`<strong>是 JavaScript 异步编程的终极解决方案</strong>，让代码更清晰、更易维护！
 
 
 
@@ -869,7 +869,7 @@ fetch(`check?username=${encodeURIComponent(username)}`)
 
 
 
-**第一个 `.then()`的参数 response**：由 fetch() 返回的 Promise 解析后得到，表示 HTTP 响应，包含**状态码、头信息、响应体**等，常用方法如下：
+<strong>第一个 `.then()`的参数 response</strong>：由 fetch() 返回的 Promise 解析后得到，表示 HTTP 响应，包含**状态码、头信息、响应体**等，常用方法如下：
 
 ```javascript
 .then(response => {
@@ -884,11 +884,11 @@ fetch(`check?username=${encodeURIComponent(username)}`)
 
 
 
-**第二个 `.then()`的参数 data**：是解析后的实际内容，类型由解析方法决定（如 response.json()的时候 data 是 json，response.text()的时候 data 是普通文本）。
+<strong>第二个 `.then()`的参数 data</strong>：是解析后的实际内容，类型由解析方法决定（如 response.json()的时候 data 是 json，response.text()的时候 data 是普通文本）。
 
 
 
-**第三个 `.catch()`的参数 error**：可能是多种错误类型，需根据 `error.name` 或 `error.message`区分处理。
+<strong>第三个 `.catch()`的参数 error</strong>：可能是多种错误类型，需根据 `error.name` 或 `error.message`区分处理。
 
 ### GET 请求的参数提交问题
 第一种方式：直接在 URL 后面使用 `?`追加。（不推荐）
@@ -1044,32 +1044,32 @@ axios.get('check', {
 
 **关于 axios 库的 then() 中回调函数的 response 参数：**
 
-当请求成功（HTTP 状态码为 2xx）时，`response` 包含以下属性：
+当请求成功（HTTP 状态码为 2xx）时，<strong>`response`</strong> 包含以下属性：
 
 | **属性** | **说明** |
 | --- | --- |
-| `data` | 服务器返回的响应体（自动解析为 JSON 对象或字符串）。 |
-| `status` | HTTP 状态码（如 `200`）。 |
-| `statusText` | HTTP 状态描述（如 `"OK"`）。 |
-| `headers` | 响应头（是一个对象，如 `{ 'content-type': 'application/json' }`）。 |
-| `config` | 本次请求的 Axios 配置（包括 URL、方法、参数等）。 |
-| `request` | 浏览器中的 `XMLHttpRequest`实例 |
+| <strong>`data`</strong> | 服务器返回的响应体（自动解析为 JSON 对象或字符串）。 |
+| <strong>`status`</strong> | HTTP 状态码（如 <strong>`200`</strong>）。 |
+| <strong>`statusText`</strong> | HTTP 状态描述（如 <strong>`"OK"`</strong>）。 |
+| <strong>`headers`</strong> | 响应头（是一个对象，如 <strong>`{ 'content-type': 'application/json' }`</strong>）。 |
+| <strong>`config`</strong> | 本次请求的 Axios 配置（包括 URL、方法、参数等）。 |
+| <strong>`request`</strong> | 浏览器中的 <strong>`XMLHttpRequest`</strong>实例 |
 
 
 
 
 **关于 axios 库的 catch() 中回调函数的 error 参数：**
 
-当请求失败（网络错误、超时或状态码非 2xx）时，`error` 是 `AxiosError` 类型的对象，包含以下关键属性：
+当请求失败（网络错误、超时或状态码非 2xx）时，<strong>`error`</strong> 是 <strong>`AxiosError`</strong> 类型的对象，包含以下关键属性：
 
 | **属性** | **说明** |
 | --- | --- |
-| `response` | 如果服务器有响应（如 404、500），此属性会包含完整的 `response`对象。 |
-| `request` | 浏览器中为 `XMLHttpRequest`实例 |
-| `config` | 本次请求的 Axios 配置。 |
-| `message` | 错误描述（如网络错误时的 `"Network Error"`）。 |
-| `code` | 错误代码（如 `"ECONNABORTED"`表示超时）。 |
-| `name` | 错误的类型名。 |
+| <strong>`response`</strong> | 如果服务器有响应（如 404、500），此属性会包含完整的 <strong>`response`</strong>对象。 |
+| <strong>`request`</strong> | 浏览器中为 <strong>`XMLHttpRequest`</strong>实例 |
+| <strong>`config`</strong> | 本次请求的 Axios 配置。 |
+| <strong>`message`</strong> | 错误描述（如网络错误时的 <strong>`"Network Error"`</strong>）。 |
+| <strong>`code`</strong> | 错误代码（如 <strong>`"ECONNABORTED"`</strong>表示超时）。 |
+| <strong>`name`</strong> | 错误的类型名。 |
 
 
 ## 发送 POST 请求
@@ -1405,7 +1405,7 @@ public class PageServlet extends HttpServlet {
     - 端口
 + 协议一致，域名一致，端口号一致，三个要素都一致，才是同源，其它一律都是不同源
 
-| **URL1** | ** URL2** | **是否同源** | 描述 |
+| **URL1** | <strong>URL2</strong> | **是否同源** | 描述 |
 | --- | --- | --- | --- |
 | http://localhost:8080/a/index.html | http://localhost:8080/a/first | 同源 | 协议 域名 端口一致 |
 | http://localhost:8080/a/index.html | http://localhost:8080/b/first | 同源 | 协议 域名 端口一致 |
@@ -1681,7 +1681,7 @@ public class HttpClientPostForm {
 }
 ```
 
-### 方案三：**Nginx 反向代理（生产）**
+### 方案三：<strong>Nginx 反向代理（生产）</strong>
 **原理**：**和 HttpClient 是完全一样的思想。**
 
 **优点**：隐藏后端地址，统一入口，避免跨域问题。  
@@ -1725,7 +1725,7 @@ server {
 ### 方案四：开发环境代理（开发）
 这是通过前端构建工具（如 Vite 或 Webpack）的开发服务器实现的 本地请求转发，**仅在开发阶段生效**，与生产环境的 Nginx/CORS 是分离的。
 
-**Vite 项目（`vite.config.js`）**
+<strong>Vite 项目（`vite.config.js`）</strong>
 
 ```javascript
 export default defineConfig({

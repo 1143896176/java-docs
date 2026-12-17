@@ -58,11 +58,11 @@ public class AccountServiceImpl implements AccountService{
 
 学习了 Spring 框架之后，要控制事务，在 `service`层控制事务，因为事务和业务是挂钩的。在需要控制事务的方法上添加 `@Transactional`注解。
 
-在 Spring 框架整合 MyBatis 的情况下，当使用 `@Transactional` 注解时，Spring 可以保证在整个 `transfer` 方法执行期间使用同一个数据库连接（Connection 对象）。这是通过 Spring 的事务管理机制实现的，具体原理如下：
+在 Spring 框架整合 MyBatis 的情况下，当使用 <strong>`@Transactional`</strong> 注解时，Spring 可以保证在整个 <strong>`transfer`</strong> 方法执行期间使用同一个数据库连接（Connection 对象）。这是通过 Spring 的事务管理机制实现的，具体原理如下：
 
-+ **事务拦截器**：当方法被 `@Transactional` 注解标记时，Spring 会通过 AOP 代理在方法调用前后添加事务管理的逻辑。
-+ **连接绑定到线程**：Spring 会从数据源中获取一个连接，并将该连接绑定到当前线程（通过 `ThreadLocal` 实现），确保方法中所有数据库操作使用同一个连接。
-+ **MyBatis 的适配**：Spring 整合 MyBatis 时，会通过 `SqlSessionTemplate` 管理 MyBatis 的 `SqlSession`，而 `SqlSession` 的数据库操作会从 Spring 的事务管理器中获取当前线程绑定的连接。
++ **事务拦截器**：当方法被 <strong>`@Transactional`</strong> 注解标记时，Spring 会通过 AOP 代理在方法调用前后添加事务管理的逻辑。
++ **连接绑定到线程**：Spring 会从数据源中获取一个连接，并将该连接绑定到当前线程（通过 <strong>`ThreadLocal`</strong> 实现），确保方法中所有数据库操作使用同一个连接。
++ **MyBatis 的适配**：Spring 整合 MyBatis 时，会通过 <strong>`SqlSessionTemplate`</strong> 管理 MyBatis 的 <strong>`SqlSession`</strong>，而 <strong>`SqlSession`</strong> 的数据库操作会从 Spring 的事务管理器中获取当前线程绑定的连接。
 
 
 
@@ -344,7 +344,7 @@ public class OrderMainApplication {
 
 
 
-3. **每个服务均编写 `application.yml`配置文件，在配置文件中指定 Nacos 地址。**
+3. <strong>每个服务均编写 `application.yml`配置文件，在配置文件中指定 Nacos 地址。</strong>
 
 ```yaml
 spring:
@@ -394,7 +394,7 @@ server:
 
 4. **每个服务均需要引入 spring-cloud-starter-alibaba-nacos-discovery 依赖，因 services 作为父工程已经引入，则子服务模块均不需要再次引入。**
 
-****
+---
 
 5. **启动 Nacos 注册中心，启动所有服务，进入控制台，查看服务是否存在。**
 
@@ -405,7 +405,7 @@ server:
 
 
 
-**第一步：在主入口程序上统一添加注解：@EnableDiscoveryClient（****这一步可以省略****）**
+**第一步：在主入口程序上统一添加注解：@EnableDiscoveryClient（这一步可以省略）**
 
 ```java
 package com.jkweilai.payable;
@@ -508,9 +508,9 @@ public class DiscoveryClientTest {
 
 | **字段名** | **类型** | **说明** | **示例值** |
 | --- | --- | --- | --- |
-| `product_id` | BIGINT | 商品ID（主键） | 101 |
-| `stock` | INT | 当前库存数量 | 100 |
-| `locked_stock` | INT | 预占库存（TCC模式用） | 0 |
+| <strong>`product_id`</strong> | BIGINT | 商品ID（主键） | 101 |
+| <strong>`stock`</strong> | INT | 当前库存数量 | 100 |
+| <strong>`locked_stock`</strong> | INT | 预占库存（TCC模式用） | 0 |
 
 
 ## finance_db
@@ -597,7 +597,7 @@ VALUES
 
 
 
-**创建 `model`模块：**
+<strong>创建 `model`模块：</strong>
 
 ![](/images/660344be67ae0179.png)
 
@@ -1133,7 +1133,7 @@ productId=666&stock=10
 }
 ```
 
-****
+---
 
 **当数据库表中已经存在该商品库存时，测试能不能更新成功**
 
@@ -1638,7 +1638,7 @@ Seata 官方文档地址：[https://seata.apache.org/zh-cn/](https://seata.apach
 
 1. 分布式事务失败的根本原因：三个服务各做各的，没有协同起来，并没有互相感知彼此之间的状态。缺少一个大总管。
 2. 在 Seata 中有一个大总管：TC
-    1. TC 全称：Transaction Coordinator，翻译为**事务协调器**。**属于全局事务的****执行者****和协调者**。
+    1. TC 全称：Transaction Coordinator，翻译为**事务协调器**。**属于全局事务的执行者和协调者**。
     2. TC 用来**感知**全局事务和分支事务的状态，根据它们各自的状态来决定**谁来提交 谁来回滚**。
 3. 什么是分支事务和全局事务
     1. 创建采购订单是一个分支事务
@@ -1646,7 +1646,7 @@ Seata 官方文档地址：[https://seata.apache.org/zh-cn/](https://seata.apach
     3. 生成应付账款是一个分支事务
     4. 采购链的协调服务属于全局事务
 4. TC 是 Seata 的核心服务端组件，是一个 **独立的事务协调服务**，需要单独部署。必须下载 Seata Server（**即 TC 服务端**），并启动它，Seata 客户端（RM/TM）才能正常工作。
-5. TM：Transaction Manager ，事务管理器，属于 Seata 客户端。**它是 事务发起者和****决策者**。【对应了**@GlobalTransactional**注解】
+5. TM：Transaction Manager ，事务管理器，属于 Seata 客户端。**它是 事务发起者和决策者**。【对应了<strong>@GlobalTransactional</strong>注解】
 6. RM：Resource Manager，资源管理器，属于 Seata 客户端。**管自己本地事务/分支事务 的**
     1. 与 TC 交谈，**注册**分支事务到 TC，**报告**分支事务的状态给 TC，**负责**分支事务提交或回滚。
 
@@ -1747,10 +1747,10 @@ apache seata 官网下载：[https://seata.apache.org/](https://seata.apache.org
 
 
 
-**解压后**，在 `apache-seata-2.5.0-incubating-bin\seata-server\script\server\db` 目录找到 `mysql.sql`，在你的 MySQL 中创建一个 `seata` 数据库并执行建表语句，创建 `global_table`、`branch_table`、`lock_table` 三张核心表。为什么要建表？因为 Seata Server（TC）需要持久化**全局事务的状态**（`global_table`）、**各分支事务的状态**（`branch_table`）以及**全局锁**（`lock_table`），才能在服务宕机重启后恢复事务协调能力。这**不是必须的，取决于你选择的 Seata Server 存储模式，**这三张表是 `db`** 模式专属**的持久化载体。如果你用的是 `file`** 模式**（Seata 默认），它们完全不需要创建，事务会话信息会存在本地文件 `root.data` 中：
+**解压后**，在 `apache-seata-2.5.0-incubating-bin\seata-server\script\server\db` 目录找到 `mysql.sql`，在你的 MySQL 中创建一个 `seata` 数据库并执行建表语句，创建 `global_table`、`branch_table`、`lock_table` 三张核心表。为什么要建表？因为 Seata Server（TC）需要持久化**全局事务的状态**（`global_table`）、**各分支事务的状态**（`branch_table`）以及**全局锁**（`lock_table`），才能在服务宕机重启后恢复事务协调能力。这<strong>不是必须的，取决于你选择的 Seata Server 存储模式，</strong>这三张表是 <strong>`db` 模式专属</strong>的持久化载体。如果你用的是 <strong>`file` 模式</strong>（Seata 默认），它们完全不需要创建，事务会话信息会存在本地文件 `root.data` 中：
 
-+ `file`** 模式**：单机、快速验证场景。无需建表，但**不支持高可用集群**，Seata Server 宕机可能丢失事务状态。
-+ `db`** 模式**：生产环境标准选择。通过数据库共享事务状态，支持多个 Seata Server 实例组成集群，一台挂了另一台可以接手恢复。
++ <strong>`file` 模式</strong>：单机、快速验证场景。无需建表，但**不支持高可用集群**，Seata Server 宕机可能丢失事务状态。
++ <strong>`db` 模式</strong>：生产环境标准选择。通过数据库共享事务状态，支持多个 Seata Server 实例组成集群，一台挂了另一台可以接手恢复。
 
 ### 配置注册中心
 **这一步不是必须的**，
@@ -1783,7 +1783,7 @@ seata:
 ### 切换存储模式（生产必需）
 如果你选择 db 模式，这一步是必须的。默认 `file` 模式无法集群部署。生产环境改为 `db` 模式。
 
-打开 Nacos 控制台，进入 **配置管理 → 配置列表，**点击 **“+” 新建配置，**按以下填写：
+打开 Nacos 控制台，进入 <strong>配置管理 → 配置列表，</strong>点击 <strong>“+” 新建配置，</strong>按以下填写：
 
 | **字段** | **值** |
 | --- | --- |
@@ -1805,7 +1805,7 @@ store.db.distributedLockTable=distributed_lock
 
 这段是 **Seata Server 的 db 模式存储配置**，让它把事务会话和分布式锁写进 MySQL 的 `seata` 库；
 
-### **事务分组到 TC 集群的映射**
+### <strong>事务分组到 TC 集群的映射</strong>
 nacos 配置中心进行如下配置：
 
 Data ID：`seataClient.properties`  
@@ -1822,7 +1822,7 @@ service.vgroupMapping.procure_chain_tx_group=default
 
 **映射到的集群**：`default`（默认集群）
 
-客户端拿到 `default` 这个集群名后，就会去注册中心找所有**注册集群名为 **`default` 的 Seata Server 节点，连接它们发起事务请求
+客户端拿到 `default` 这个集群名后，就会去注册中心找所有<strong>注册集群名为 `default`</strong> 的 Seata Server 节点，连接它们发起事务请求
 
 ### 把 mysql 驱动 jar 包复制到 lib 目录下
 从 Seata 2.1 版本开始，官方就不再内置 MySQL JDBC 驱动了。需要手动添加驱动 jar 到： apache-seata-2.5.0-incubating-bin\seata-server\lib\
@@ -1923,7 +1923,7 @@ seata:
 
 所有参与同一个全局事务的服务，`tx-service-group` 必须**完全一致**。
 
-这段配置是给**业务微服务（Seata 客户端 TM/RM）**用的，作用是告诉它：全局事务分组叫什么、去 Nacos 找哪台 Seata Server、以及从 Nacos 哪里拉取 Seata 客户端自身的配置。
+这段配置是给<strong>业务微服务（Seata 客户端 TM/RM）</strong>用的，作用是告诉它：全局事务分组叫什么、去 Nacos 找哪台 Seata Server、以及从 Nacos 哪里拉取 Seata 客户端自身的配置。
 
 ## 修改编排服务代码
 在协调服务的业务方法上使用 `@GlobalTransactional`注解进行标注，这样分布式事务就有保证了。
@@ -2024,7 +2024,7 @@ Seata AT（Auto Transaction）模式是基于**两阶段提交（2PC）协议**�
 
 
 
-**第一阶段总结：****通过双重锁机制（全局锁+本地锁）保护数据一致性，在执行业务操作的同时生成数据镜像（undo_log），完成本地事务提交并向TC注册分支状态，为第二阶段决策做准备。**
+**第一阶段总结：通过双重锁机制（全局锁+本地锁）保护数据一致性，在执行业务操作的同时生成数据镜像（undo_log），完成本地事务提交并向TC注册分支状态，为第二阶段决策做准备。**
 
 ## 第二阶段：提交/回滚阶段（Commit/Rollback Phase）
 ### 成功场景（提交）：
@@ -2110,7 +2110,7 @@ TC释放全局锁
     - 期间即使本地事务提交，其他事务如果想修改相同数据，仍需向TC申请全局锁，若冲突则阻塞或失败。
 
 ## 关键总结
-| **阶段** | **数据库行锁（`FOR UPDATE`）** | **Seata全局锁（TC维护）** |
+| **阶段** | <strong>数据库行锁（`FOR UPDATE`）</strong> | **Seata全局锁（TC维护）** |
 | --- | --- | --- |
 | **一阶段开始** | 获取 | 获取 |
 | **一阶段完成** | 释放（本地事务提交后） | **仍持有** |
@@ -2186,15 +2186,15 @@ AT 模式是**两阶段提交的改进版**，通过“本地事务 + 全局锁 
 
 + **AT 模式**：常规业务首选，零侵入、开发成本最低，性能满足大多数场景。适合短事务、关系型数据库。**不适用于高并发秒杀**，因为全局锁会成为瓶颈。
 + **TCC 模式**：高并发核心交易链路（支付、秒杀库存）的首选。通过业务层预留资源，不持有全局锁，性能可达 AT 的数倍，但需要开发 Try/Confirm/Cancel 三个方法，成本高，还要处理空回滚、悬挂、幂等。
-+ **SAGA 模式**：长事务场景（订单履约、物流），无锁性能好，支持服务编排，但没有隔离性，补偿逻辑需自己写。
-+ **XA 模式**：强一致性但性能极差，生产环境极少使用，仅在金融批处理等特殊场景考虑。
++ <strong>SAGA 模式</strong>：长事务场景（订单履约、物流），无锁性能好，支持服务编排，但没有隔离性，补偿逻辑需自己写。
++ <strong>XA 模式</strong>：强一致性但性能极差，生产环境极少使用，仅在金融批处理等特殊场景考虑。
 
 核心原则：**能用最终一致就不用强一致，能用 MQ 解决就不上 Seata**
 
 # Seata 各事务模式
 官方文档：[https://seata.apache.org/zh-cn/docs/user/mode/at](https://seata.apache.org/zh-cn/docs/user/mode/at)
 
-## **AT 模式（Auto Transaction）自动事务模式**
+## <strong>AT 模式（Auto Transaction）自动事务模式</strong>
 **核心思想："自动补偿"，失败了自动回退，不需要程序员自己写程序。**
 
 **工作流程（两阶段）：**
@@ -2223,10 +2223,10 @@ AT 模式是**两阶段提交的改进版**，通过“本地事务 + 全局锁 
 + **业务不复杂**：SQL不太复杂
 + **并发量不大**：TPS（**每秒事务数**） &lt; 1000
 
-## **TCC 模式（Try-Confirm-Cancel）**
+## <strong>TCC 模式（Try-Confirm-Cancel）</strong>
 **核心思想："手动确认"，不是自动化的，成功后需要执行我们程序员写的方法来完成确认。或者失败后需要执行我们程序员写的方法来完成取消。**
 
-**三个方法： **Try→Confirm→Cancel
+<strong>三个方法：</strong>Try→Confirm→Cancel
 
 + 都 `Try`成功了，执行 `Confirm`。
 + 只要有一个 `Try`失败了，执行 `Cancel`。
@@ -2244,7 +2244,7 @@ AT 模式是**两阶段提交的改进版**，通过“本地事务 + 全局锁 
 + **高并发业务**：秒杀、抢购
 + **复杂业务逻辑**：需要精细控制
 
-## **SAGA 模式**
+## <strong>SAGA 模式</strong>
 **核心思想："事后补救"，支持长事务，比如执行几天。这种事务已经不是数据库层面的事务了。属于应用层的事务。**
 
 **特点：**
@@ -2254,7 +2254,7 @@ AT 模式是**两阶段提交的改进版**，通过“本地事务 + 全局锁 
 + ❌ **最终一致**：不是强一致，中间可能看到不一致
 + ❌ **补偿可能失败**：需要额外处理
 
-## **XA 模式**
+## <strong>XA 模式</strong>
 和 AT 模式对比：
 
 + AT 模式的第一阶段是本地事务会提交。

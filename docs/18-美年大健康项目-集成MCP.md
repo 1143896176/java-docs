@@ -6,7 +6,7 @@ title: "集成MCP"
 ## MCP 是什么
 **MCP（Model Context Protocol，模型上下文协议）** 是由 Anthropic（**Claude 大语言模型**的开发公司）于 2024 年底推出的一项开放标准协议。
 
-**MCP 是定义在「AI 应用（****MCP 客户端****）」和「外部数据源/工具（****MCP 服务器****）」之间的标准化通信协议。让 AI 模型能统一调用外部世界的接口和数据。**
+**MCP 是定义在「AI 应用（MCP 客户端）」和「外部数据源/工具（MCP 服务器）」之间的标准化通信协议。让 AI 模型能统一调用外部世界的接口和数据。**
 
 **我们可以让 SpringBoot 项目实现 MCP 协议（我们的项目就是一个实现了 MCP 协议的 MCP 服务器），这样 AI 应用就可以直接调用 SpringBoot 项目中所有的业务接口**，实现**自然语言驱动**的系统操作。
 
@@ -83,7 +83,7 @@ Genkit（**开源AI应用开发框架**） | 这些是更强大的AI智能体或
 
 **MCP服务器 = 让AI能"动手干活"的适配器，把AI的指令变成真实操作，再把结果翻译给AI听。**
 
-****
+---
 
 # MCP 协议
 MCP（模型上下文协议）可以理解为**AI领域的"通用接口标准"**。它的诞生，主要是为了解决AI模型与外部工具、数据源集成时“各自为政”的混乱局面。
@@ -148,7 +148,7 @@ MCP服务器通过以下三种主要功能向客户端提供能力：
 </dependency>
 ```
 
-## 第二步：**启用MCP（模型上下文协议）服务器功能**
+## 第二步：<strong>启用MCP（模型上下文协议）服务器功能</strong>
 **application.yml 配置示例:**
 
 ```yaml
@@ -607,36 +607,36 @@ public class McpToolConfig {
 ### 关于vscode 的GitHub Copilot 插件
 **GitHub Copilot 插件是 GitHub 公司开发的一款 AI 编程助手插件**，运行在 VSCode 等编辑器里，帮你写代码、查问题、完成任务。
 
-**开发公司：**GitHub（已被 Microsoft 收购）。Copilot 是 GitHub 与 OpenAI 合作打造的。
+<strong>开发公司：</strong>GitHub（已被 Microsoft 收购）。Copilot 是 GitHub 与 OpenAI 合作打造的。
 
 **核心产品形态**：对于 VSCode 用户，它就是一个**官方插件**，直接作为 AI 能力的内置入口，支持聊天、代码补全等功能 
 
 新版本的 vscode 自带该插件。
 
 ### 使用该插件配置 MCP 客户端连接 MCP 服务器
-**第一步：**在 vscode 中， `ctrl + shift + p`，输入 `MCP: Add Server`
+<strong>第一步：</strong>在 vscode 中， `ctrl + shift + p`，输入 `MCP: Add Server`
 
 ![](/images/e5459584d53c14f4.png)
 
-**第二步：**点击连接到实现 MCP 协议的远程 HTTP 服务器
+<strong>第二步：</strong>点击连接到实现 MCP 协议的远程 HTTP 服务器
 
 ![](/images/e8b4aac4987b4b15.png)
 
-**第三步：**输入服务器 URL
+<strong>第三步：</strong>输入服务器 URL
 
 [http://localhost:8080/api/mcp](http://localhost:8080/api/mcp)
 
 ![](/images/298c86e3aa993d20.png)
 
-**第四步：**输入服务器 ID，随意，我们写成项目名吧：`mnd-heal-hub`
+<strong>第四步：</strong>输入服务器 ID，随意，我们写成项目名吧：`mnd-heal-hub`
 
 ![](/images/a35360e27aaf0e2e.png)
 
-**第五步：**选择全局生效还是只在当前工作区生效，随意
+<strong>第五步：</strong>选择全局生效还是只在当前工作区生效，随意
 
 ![](/images/8c7469ea2a82a77d.png)
 
-**第六步：**如果 MCP 服务器是出于启动状态的，在 vscode 中应该显示下面的配置
+<strong>第六步：</strong>如果 MCP 服务器是出于启动状态的，在 vscode 中应该显示下面的配置
 
 ![](/images/c9b371c4a6142cc5.png)
 
@@ -1179,7 +1179,7 @@ public class PackageMcpTools {
 ```
 
 ## 测试改造后的 MCP
-**第一步：**业务端用户登录获取 token，登录的 MCP 工具并没有暴露，因此需要自己在浏览器上手动登录，获取 token。
+<strong>第一步：</strong>业务端用户登录获取 token，登录的 MCP 工具并没有暴露，因此需要自己在浏览器上手动登录，获取 token。
 
 **第二步**：在 vscode 的 copilot 上使用自然语言进行交互，例如：
 
@@ -1209,9 +1209,9 @@ spring:
           max-tokens: 2048
 ```
 
-**注意：**用了 `spring.ai.openai` 而不是 `spring.ai.deepseek`，因为 DeepSeek 完全兼容 OpenAI 协议，Spring AI 官方推荐这么做。
+<strong>注意：</strong>用了 `spring.ai.openai` 而不是 `spring.ai.deepseek`，因为 DeepSeek 完全兼容 OpenAI 协议，Spring AI 官方推荐这么做。
 
-**另外：**去申请 `deepseek`的 `api-key`。
+<strong>另外：</strong>去申请 `deepseek`的 `api-key`。
 
 
 
@@ -1228,13 +1228,13 @@ spring:
 
 
 
-**什么是 token？**token 是大模型处理文本的最小单位，**不等于字，也不等于词**。
+<strong>什么是 token？</strong>token 是大模型处理文本的最小单位，**不等于字，也不等于词**。
 
 + 英文：1 个 token 约等于 0.75 个单词
 + 中文：1 个 token 约等于 0.5 ~ 1 个汉字
 + 数字、符号也各算 token
 
-**max-tokens: **2048 意味着AI 一次回答最多生成 约 2000 字左右的中文
+**max-tokens:** 2048 意味着AI 一次回答最多生成 约 2000 字左右的中文
 
 ## 后端依赖
 ```xml
@@ -1252,7 +1252,7 @@ spring:
 **支持的模型**：不仅支持 OpenAI 官方 API，也支持所有兼容 OpenAI 协议的模型服务（如 DeepSeek）
 
 ## 新增`McpToolContextHolder`
-**MCP 工具调用不走 Controller，也就绕过了 Sa-Token 拦截器，拿不到当前登录用户的 Token，所以需要 `McpToolContextHolder` 提前把 Token 存到当前线程，让 MCP 工具在深层调用时能随手取出来解析用户身份。**
+<strong>MCP 工具调用不走 Controller，也就绕过了 Sa-Token 拦截器，拿不到当前登录用户的 Token，所以需要 `McpToolContextHolder` 提前把 Token 存到当前线程，让 MCP 工具在深层调用时能随手取出来解析用户身份。</strong>
 
 ```java
 package com.mnd.healthhub.mcp.config;
@@ -1280,7 +1280,7 @@ public final class McpToolContextHolder {
 ```
 
 ## 改造`McpAuthUtil`
-**MCP 工具的"身份校验入口"：从当前线程的 Token 里解析出真实客户 ID，替代我们之前从参数接收 `customerId`，防止 MCP 调用时用户身份被伪造。**
+<strong>MCP 工具的"身份校验入口"：从当前线程的 Token 里解析出真实客户 ID，替代我们之前从参数接收 `customerId`，防止 MCP 调用时用户身份被伪造。</strong>
 
 ```java
 package com.mnd.healthhub.mcp.config;
@@ -1826,15 +1826,15 @@ public interface AiAssistantService {
 ## 新增`AiAssistantServiceImpl`
 **这个类是 AI 助手服务的实现类，负责接收用户消息、调用 DeepSeek 模型生成回复、让模型自主调用 MCP 工具，并通过 ThreadLocal 把用户 Token 传递给工具，同时维护多轮对话记忆（**多轮对话记忆，就是让 AI 记住**同一个会话里之前聊过什么）。**
 
-****
+---
 
 **以下代码的 API 文档在这里：**
 
 | **类名** | **作用** | **官方 API 文档地址** |
 | --- | --- | --- |
-| `ChatClient` | 对话客户端，负责发送请求给大模型 | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/client/ChatClient.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/client/ChatClient.html) |
-| `MessageChatMemoryAdvisor` | 对话记忆增强器，自动把历史消息拼进请求 | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/client/advisor/MessageChatMemoryAdvisor.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/client/advisor/MessageChatMemoryAdvisor.html) |
-| `MessageWindowChatMemory` | 记忆实现类，保留最近 N 条消息 | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/memory/MessageWindowChatMemory.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/memory/MessageWindowChatMemory.html) |
+| <strong>`ChatClient`</strong> | 对话客户端，负责发送请求给大模型 | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/client/ChatClient.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/client/ChatClient.html) |
+| <strong>`MessageChatMemoryAdvisor`</strong> | 对话记忆增强器，自动把历史消息拼进请求 | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/client/advisor/MessageChatMemoryAdvisor.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/client/advisor/MessageChatMemoryAdvisor.html) |
+| <strong>`MessageWindowChatMemory`</strong> | 记忆实现类，保留最近 N 条消息 | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/memory/MessageWindowChatMemory.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/memory/MessageWindowChatMemory.html) |
 | `ToolCallbackProvider` | 工具回调提供者，负责提供可被大模型调用的工具 | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/tool/ToolCallbackProvider.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/tool/ToolCallbackProvider.html)
   |
 
@@ -2949,7 +2949,7 @@ onUnmounted(() => {
 ```
 
 ## 修改`src/views/front/main.vue`
-在 `template` 的**最外层结束标签之前**加入 `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);"><AiAssistant /></font>`，并在 `script` 中引入。
+在 `template` 的**最外层结束标签之前**加入 `<AiAssistant />`，并在 `script` 中引入。
 
 修改 1：
 
@@ -3239,7 +3239,7 @@ AI 应用开发大致分这几个方向，我们覆盖了其中几个：
 
 ![](/images/3bbf86d3789aca31.png)
 
-**我们****的项目属于"AI 应用开发 → Agent 方向"，即"用大模型做了一个会自己干活的智能体"。**
+**我们的项目属于"AI 应用开发 → Agent 方向"，即"用大模型做了一个会自己干活的智能体"。**
 
 ## 当下常见的大语言模型有哪些
 常见的 LLM 主要分为**闭源**和**开源**两大阵营，你可以简单理解成“只能用 API 调用”和“可以自己下载部署”的区别
@@ -3261,14 +3261,14 @@ AI 应用开发大致分这几个方向，我们覆盖了其中几个：
 
 
 
-## 什么是**Vibe Coding**
+## 什么是<strong>Vibe Coding</strong>
 **Vibe Coding（氛围编程）= 用自然语言告诉 AI 你想要什么，AI 自动写代码，你只管看效果、提修改意见。**
 
 ### 名字的由来
 这个词是 **Andrej Karpathy**（OpenAI 联合创始人）在 2025 年提出的。他说自己完全沉浸在“氛围”里写代码——**不看 AI 生成的代码，只凭感觉验收结果，不满意就继续提要求**。
 
 ### 和传统编程的区别
-| **维度** | **传统编程** | **Vibe Coding** |
+| **维度** | **传统编程** | <strong>Vibe Coding</strong> |
 | --- | --- | --- |
 | **核心动作** | 逐行敲代码 | 用自然语言描述需求 |
 | **关注点** | 怎么实现（技术细节） | 要什么效果（业务结果） |

@@ -126,9 +126,9 @@ war
 ```
 
 ### 添加web支持
-**第一步：**在main目录下创建一个webapp目录【标准的 Maven 项目要求起名 `webapp`】
+<strong>第一步：</strong>在main目录下创建一个webapp目录【标准的 Maven 项目要求起名 `webapp`】
 
-**第二步：**添加web.xml配置文件
+<strong>第二步：</strong>添加web.xml配置文件
 
 + 注意 web.xml 文件的位置：E:\Spring MVC\code\springmvc\springmvc-001\**src\main\webapp\WEB-INF\web.xml**
 + 注意版本选择：6.0
@@ -250,7 +250,7 @@ SpringMVC框架有它自己的配置文件，该配置文件的名字默认为�
 
 以上配置主要两项：
 
-+ **第一项：**组件扫描。spring扫描这个包中的类，将这个包中的类实例化并纳入IoC容器的管理。
++ <strong>第一项：</strong>组件扫描。spring扫描这个包中的类，将这个包中的类实例化并纳入IoC容器的管理。
 + **第二项：**视图解析器。视图解析器（View Resolver）的作用主要是将Controller方法返回的**逻辑视图名称**解析成**视图对象 View**。视图解析器将**视图对象**返回给DispatcherServlet，DispatcherServlet 调用 View 对象的 render()方法进行渲染（底层通过模板引擎拼接 HTML）。render()方法执行结束时，完整的 HTML 字符串已经写入 HttpServletResponse 的 Writer 输出流中。
 
 注意：如果采用了其它视图，请配置对应的视图解析器，例如：
@@ -317,7 +317,7 @@ public class FirstController {
 ### 执行流程总结
 1. 浏览器发送请求：http://localhost:8080/springmvc/haha
 2. SpringMVC的前端控制器DispatcherServlet接收到请求
-3. DispatcherServlet根据请求路径 `/haha` 映射到 `FirstController#****名字随意()`，调用该方法
+3. DispatcherServlet根据请求路径 `/haha` 映射到 <strong>`FirstController#名字随意()`</strong>，调用该方法
 4. FirstController#名字随意() 处理请求
 5. FirstController#名字随意() 返回逻辑视图名称 first 给视图解析器
 6. 视图解析器将逻辑视图名 `first`转换为视图对象 `View`
@@ -652,10 +652,10 @@ public class ProductController {
 
 **对于路径组合来说，以下写法都行：**
 
-+ 如果**两个路径都有**** **`/`：`/user` + `/detail` = `/user/detail`
-+ 如果**方法路径没有**** **`/`：`/user` + `detail` = `/user/detail`
-+ 如果**类路径没有**** **`/`：`user` + `/detail` = `/user/detail`
-+ 如果**两个都没有 **`/`：`user` + `detail` = `/user/detail`
++ 如果<strong>两个路径都有 `/`</strong>：`/user` + `/detail` = `/user/detail`
++ 如果<strong>方法路径没有 `/`</strong>：`/user` + `detail` = `/user/detail`
++ 如果<strong>类路径没有 `/`</strong>：`user` + `/detail` = `/user/detail`
++ 如果<strong>两个都没有 `/`</strong>：`user` + `detail` = `/user/detail`
 
 ## RequestMapping注解的value属性
 ### value属性的使用
@@ -733,11 +733,11 @@ public class RequestMappingTestController {
 ![](/images/97cae4c4a8afc973.png)
 
 ### value 支持模糊匹配
-**value是可以用来匹配路径的，路径支持模糊匹配，我们把这种模糊匹配称之为****Ant风格****。关于路径中的通配符包括：**
+**value是可以用来匹配路径的，路径支持模糊匹配，我们把这种模糊匹配称之为Ant风格。关于路径中的通配符包括：**
 
 + `?`**，代表任意一个字符**
 + `*`，代表0到N个任意字符，但不包含 `/`
-+ `/**`**，代表0到N个任意字符，包含 `/`，****springmvc6.2.10 版本测试结果： `/**`只能出现在路径的末尾。**
++ `**/`**，代表0到N个任意字符，包含 **`**/**`**，springmvc6.2.10 版本测试结果： **`**/`**只能出现在路径的末尾。**
     - **这样会报错：**`/user/**/detail`
     - **如果这样写：`/user/x**y/detail`，虽然表面上看用了 `**`，但实质上还是用了一个 `*`。因为这种方式不支持 `/`。**
     - **这样编写是正确的：**`/user/detail/**`
@@ -828,7 +828,7 @@ public String testValueAnt(){
 
 
 
-将 * 通配符修改为 ** 通配符：
+将 `*` 通配符修改为 `**` 通配符：
 
 ```java
 @RequestMapping("/x**z/testValueAnt")
@@ -841,7 +841,7 @@ public String testValueAnt(){
 
 
 
-注意：/x**z/ 实际上并没有使用通配符 **，本质上还是使用的 *，因为通配符 ** 在使用的时候，左右两边都不能有任何字符，必须是 /。
+注意：`/x**z/` 实际上并没有使用通配符，本质上还是使用的 `*`，因为通配符 `**` 在使用的时候，左右两边都不能有任何字符，必须是 `/`。
 
 ```java
 @RequestMapping("/**/testValueAnt")
@@ -854,7 +854,7 @@ public String testValueAnt(){
 
 ![](/images/c1d95f324525bd42.png)
 
-以上写法在Spring5的时候是支持的，但是在Spring6中进行了严格的规定，** 通配符只能出现在路径的末尾，例如：
+以上写法在Spring5的时候是支持的，但是在Spring6中进行了严格的规定，`**` 通配符只能出现在路径的末尾，例如：
 
 ```java
 @RequestMapping("/testValueAnt/**")
@@ -1268,7 +1268,7 @@ headers和params原理相同，用法也相同。
 
 ### 测试headers属性
 
-在 RequestMappingTestController 类中添加以下方法：
+在RequestMappingTestController类中添加以下方法：
 
 ```java
 @RequestMapping(value="/testHeaders", headers = {"Referer=http://localhost:8080/springmvc/"})
@@ -1392,16 +1392,16 @@ public class UserController {
 ## 使用原生的Servlet API进行获取
 **知识点列表：**
 
-1. **什么是原生 Servlet API？**HttpServletRequest、HttpServletResponse 等
+1. <strong>什么是原生 Servlet API？</strong>HttpServletRequest、HttpServletResponse 等
 2. **Servlet 原生 API 如何注入？直接方法参数即可注入。**
 3. **开发中是否推荐？不推荐。因为这种方式会导致 Controller 无法脱离 web 容器进行单元测试。**
 4. **什么时候使用这种方式？比如需要手动设置响应头的场景就必须使用这种方式了。**
 
 
 
-**原生的Servlet API指的是：**HttpServletRequest、HttpServletResponse 等。
+<strong>原生的Servlet API指的是：</strong>HttpServletRequest、HttpServletResponse 等。
 
-在SpringMVC当中，一个Controller类中的方法参数上如果有HttpServletRequest，SpringMVC会自动将`当前请求对象`传递给这个参数，因此我们可以通过这个参数来获取请求提交的数据。
+在SpringMVC当中，一个Controller类中的方法参数上如果有HttpServletRequest，SpringMVC会自动将<strong>`当前请求对象`</strong>传递给这个参数，因此我们可以通过这个参数来获取请求提交的数据。
 
 ```java
 @PostMapping(value="/register")
@@ -1452,11 +1452,11 @@ public void downloadJpg(HttpServletRequest request, HttpServletResponse response
 
 **知识点列表：**
 
-1. **RequestParam注解作用：将`请求参数`与方法上的`形参`映射。**
+1. <strong>RequestParam注解作用：将`请求参数`与方法上的`形参`映射。</strong>
 2. **对于@RequestParam注解来说，属性有value和name，这两个属性的作用相同，都是用来指定提交数据的name。**
 3. **@RequestParam(value="name2") 中value一定不要写错，写错就会出现 400 错误。**
-4. **出现 400 错误的本质原因是：`@RequestParam`注解有一个 `required`属性，该属性未指定时，默认为 `true`，表示前端提交数据时必须提交该参数，如果不提交，则出现 400 错误。想避免该错误的发生，可以将 `required`属性值设置为 `false`。**
-5. `@RequestParam`**注解有一个 `defaultValue`属性，用来指定参数的默认值，当没有提交该参数或提交的是空字符串时，`defaultValue`属性起作用。数组的默认值这样指定：**`defaultValue="1,2,3"`
+4. <strong>出现 400 错误的本质原因是：`@RequestParam`注解有一个 `required`属性，该属性未指定时，默认为 `true`，表示前端提交数据时必须提交该参数，如果不提交，则出现 400 错误。想避免该错误的发生，可以将 `required`属性值设置为 `false`。</strong>
+5. `@RequestParam`<strong>注解有一个 `defaultValue`属性，用来指定参数的默认值，当没有提交该参数或提交的是空字符串时，`defaultValue`属性起作用。数组的默认值这样指定：</strong>`defaultValue="1,2,3"`
 
 ### RequestParam注解的基本使用
 RequestParam注解作用：将`请求参数`与方法上的`形参`映射。
@@ -1553,7 +1553,7 @@ required属性用来设置该方法参数是否为必须的。
 
 
 
-**使用 Apipost 发送 post 请求，以普通文本形式提交表单数据：**`enctype="application/x-www-form-****urlencoded****"`
+<strong>使用 Apipost 发送 post 请求，以普通文本形式提交表单数据：</strong>`enctype="application/x-www-form-urlencoded"`
 
 ![](/images/d3959f2f58780a8a.png)
 
@@ -1565,7 +1565,7 @@ required属性用来设置该方法参数是否为必须的。
 
 
 
-**使用 Apipost 发送 post 请求，并且提交 JSON 字符串到服务器：发送请求时的 `Content-Type`为 **`applicatoin/json`
+<strong>使用 Apipost 发送 post 请求，并且提交 JSON 字符串到服务器：发送请求时的 `Content-Type`为</strong> `applicatoin/json`
 
 ![](/images/c37757b7fc615b10.png)
 
@@ -1577,7 +1577,7 @@ required属性用来设置该方法参数是否为必须的。
 
 
 
-**使用 Apipost 工作提交纯二进制数据，例如做单文件上传：发送请求时的 `Content-Type`为 **`application/octet-stream`
+<strong>使用 Apipost 工作提交纯二进制数据，例如做单文件上传：发送请求时的 `Content-Type`为</strong> `application/octet-stream`
 
 ![](/images/2925969707ea72df.png)
 
@@ -1612,13 +1612,13 @@ defaultValue属性用来设置形参的默认值，当`没有提供对应的请�
 **知识点列表：**
 
 1. **@RequestParam 这个注解是可以省略的，如果方法形参的名字和提交数据时的name相同，则 @RequestParam 可以省略。**
-2. **但有一个前提：你需要在pom.xml文件中指定编译参数'-parameter'，这个配置让 Maven 在编译 Java 代码时，把方法的参数名（如 username、password）保留到编译后的 .class 文件中，这样 Spring 框架就能通过反射获取参数名。****SpringBoot 项目默认自带这个配置，不需要手动配置。**
+2. **但有一个前提：你需要在pom.xml文件中指定编译参数'-parameter'，这个配置让 Maven 在编译 Java 代码时，把方法的参数名（如 username、password）保留到编译后的 .class 文件中，这样 Spring 框架就能通过反射获取参数名。SpringBoot 项目默认自带这个配置，不需要手动配置。**
 3. **形参名必须和提交数据的 name 一致。如果不一致，则形参值为 null。**
 4. **如果前端提交的数组，后端也可以用 String 来接收，不一定使用数组。**
 
 
 
-**配置如下：添加这个后，建议先执行 `clean`，再重新 **`compile`
+<strong>配置如下：添加这个后，建议先执行 `clean`，再重新</strong> `compile`
 
 ```xml
 <build>
@@ -1659,7 +1659,7 @@ public String register(String username, String password, String sex, String[] ho
 
 ![](/images/559fd2dbba185f75.png)
 
-**不加 `@RequestParam` 注解的参数，默认不是必须的，匹配不到就赋 `null`，不会报 400。**
+<strong>不加 `@RequestParam` 注解的参数，默认不是必须的，匹配不到就赋 `null`，不会报 400。</strong>
 
 
 
@@ -1859,8 +1859,8 @@ public class User {
 
 **知识点列表：**
 
-1. **该注解的作用是：将`请求头信息`映射到`方法的形参上`。**
-2. **和RequestParam注解功能相似，RequestParam注解的作用：将`请求参数`映射到`方法的形参`上。**
+1. <strong>该注解的作用是：将`请求头信息`映射到`方法的形参上`。</strong>
+2. <strong>和RequestParam注解功能相似，RequestParam注解的作用：将`请求参数`映射到`方法的形参`上。</strong>
 3. **对于RequestHeader注解来说，也有三个属性：value、required、defaultValue，和RequestParam一样。**
 
 
@@ -1888,7 +1888,7 @@ public String register(User user,
 
 **知识点列表：**
 
-1. **该注解的作用：将`请求提交的Cookie数据`映射到`方法形参`上**
+1. <strong>该注解的作用：将`请求提交的Cookie数据`映射到`方法形参`上</strong>
 2. **同样是有三个属性：value、required、defaultValue**
 
 
@@ -1936,7 +1936,7 @@ public String register(User user,
 1. **get 请求乱码如何解决？**
 2. **post 请求乱码如何解决？**
 3. **Tomcat10+版本已经默认将 GET/POST 字符编码方式设置为 UTF-8 了，因此多数情况下是不存在乱码问题的。**
-4. **在 Controller 中编写 `request.setCharacterEncoding("UTF-8");`可以解决请求体的乱码问题吗？**
+4. <strong>在 Controller 中编写 `request.setCharacterEncoding("UTF-8");`可以解决请求体的乱码问题吗？</strong>
 5. **SpringMVC 中内置了一个字符编码过滤器，它解决了乱码问题。直接配置它就行了。**
 
 
@@ -2723,11 +2723,11 @@ Spring MVC支持的常见视图包括：
 
 
 
-**总结：**
+<strong>总结：</strong>
 
-+ **实现视图的核心类和接口包括：DispatcherServlet、ViewResolver、View、**ViewResolverRegistry
++ <strong>实现视图的核心类和接口包括：DispatcherServlet、ViewResolver、View、</strong>ViewResolverRegistry
 + **如果你想定制自己的视图组件：**
-    - **编写类实现ViewResolver接口，实现resolveViewName方法， ****在这个方法中根据逻辑视图名创建并配置对应的View对象。**
+    - **编写类实现ViewResolver接口，实现resolveViewName方法， 在这个方法中根据逻辑视图名创建并配置对应的View对象。**
     - **编写类实现View接口，实现render方法，在该方法中将模板语言转换成HTML代码，并将HTML代码响应到浏览器。**
 
 ### 实现视图机制的原理描述
@@ -3182,7 +3182,7 @@ public String a(){
 
 ## &lt;font style="color:#080808;background-color:#ffffff;"&gt;&lt;mvc:annotation-driven/&gt;&lt;/font&gt;
 
-在SpringMVC中，如果在springmvc.xml文件中配置了 `<font style="color:#080808;background-color:#ffffff;"><mvc:view-controller></font>`，就需要同时在springmvc.xml文件中添加如下配置：
+在SpringMVC中，如果在springmvc.xml文件中配置了 `<mvc:view-controller>`，就需要同时在springmvc.xml文件中添加如下配置：
 
 ```xml
 <mvc:annotation-driven/>
@@ -3277,7 +3277,7 @@ REST对URL的约束是这样的：
 
 
 
-RESTful对URL的约束和规范的核心是：**通过采用`不同的请求方式`+ `URL`来确定WEB服务中的资源。**
+RESTful对URL的约束和规范的核心是：<strong>通过采用`不同的请求方式`+ `URL`来确定WEB服务中的资源。</strong>
 
 
 
@@ -3450,7 +3450,7 @@ RESTful规范中规定，如果要进行保存操作，需要发送PUT请求。
 
 **第一步：首先你必须是一个POST请求。**
 
-**第二步：在发送POST请求的时候，提交这样的数据：**`_method=PUT`
+<strong>第二步：在发送POST请求的时候，提交这样的数据：`_method=PUT`</strong>
 
 **第三步：在web.xml文件配置SpringMVC提供的过滤器：HiddenHttpMethodFilter**
 
@@ -3509,7 +3509,7 @@ HiddenHttpMethodFilter是Spring MVC框架提供的，专门用于RESTful编程�
 
 
 
-**重点注意事项：CharacterEncodingFilter和****HiddenHttpMethodFilter的顺序**
+**重点注意事项：CharacterEncodingFilter和HiddenHttpMethodFilter的顺序**
 
 细心的同学应该注意到了，在HiddenHttpMethodFilter源码中有这样一行代码：
 
@@ -4491,13 +4491,13 @@ public void deleteById(Long id){
 ## 怎么指定使用哪个 HTTP 消息转换器
 在程序当中通过编写不同的注解，来选择不同的 HTTP 消息转换器。
 
-**在响应阶段：（****使用@ResponseBody 来启用消息转换器****）**
+**在响应阶段：（使用@ResponseBody 来启用消息转换器）**
 
 1. 使用 `@ResponseBody`注解来启用`StringHttpMessageConverter`和`MappingJackson2HttpMessageConverter`
 2. 当使用 `@ResponseBody`并且 `Controller#method()`返回一个**普通的字符串**时：`StringHttpMessageConverter`启用。它会把字符串直接写入响应体，假设方法返回 `hello`字符串，最终浏览器页面上就显示一个 `hello` 字符串。
-3. 当使用 `@ResponseBody`并且 `Controller#method()`返回一个** Java 对象**时：`MappingJackson2HttpMessageConverter`启用（底层优先使用 jackson 来解析 json）。它会将 Java 对象转换成 JSON 格式的字符串响应给前端。
+3. 当使用 `@ResponseBody`并且 `Controller#method()`返回一个<strong>Java 对象</strong>时：`MappingJackson2HttpMessageConverter`启用（底层优先使用 jackson 来解析 json）。它会将 Java 对象转换成 JSON 格式的字符串响应给前端。
 4. 在响应阶段如果没有使用 `@ResponseBody`注解标注，则默认会走 `ModelAndView`机制，不走消息转换器机制。
-5. **总结一句话：**如果需要响应 JSON 给前端，就需要在 `Controller#method()`上添加`@ResponseBody`注解，并返回一个 Java 对象（一般是返回一个统一的 R 对象。）。
+5. <strong>总结一句话：</strong>如果需要响应 JSON 给前端，就需要在 `Controller#method()`上添加`@ResponseBody`注解，并返回一个 Java 对象（一般是返回一个统一的 R 对象。）。
 6. 该注解的出现位置：**类上、方法上**都可以。
 7. SpringMVC 在响应阶段为我们准备了两种机制：**【只能二选一：互斥】**
     1. ModelAndView 机制。
@@ -4505,12 +4505,12 @@ public void deleteById(Long id){
 
 
 
-**在请求阶段：（****@RequestBody 来启用消息转换器****）**
+**在请求阶段：（@RequestBody 来启用消息转换器）**
 
 1. 当请求头的 `Content-Type: application/json`，并且 `Controller#method()`方法的参数上使用了 `@RequestBody`，那么前端提交的 JSON 字符串将被转换成 Java 对象，底层使用的消息转换器是：`MappingJackson2HttpMessageConverter`
 2. 当请求头的 `Content-Type`是 `text/plain`，并且 `Controller#method()`方法的参数上使用了 `@RequestBody`，后端会使用`StringHttpMessageConverter`
 3. 如果 `Controller#method()`方法的参数上没有添加 `@RequestBody`注解，是不会走任何消息转换器的。
-4. **总结一句话：**前端如果提交 JSON 字符串，后端 `Controller#method()`参数设置为 Java 对象，并让参数使用 `@RequestBody`注解进行标注。底层会自动将 JSON 字符串转换成 Java 对象。
+4. <strong>总结一句话：</strong>前端如果提交 JSON 字符串，后端 `Controller#method()`参数设置为 Java 对象，并让参数使用 `@RequestBody`注解进行标注。底层会自动将 JSON 字符串转换成 Java 对象。
 5. `@RequestBody`该注解出现的位置：**形参上。**
 6. SpringMVC 在请求阶段也准备了两种机制：**【只能二选一：互斥】**
     1. WebDataBinder 机制。（`@RequestParam`）
@@ -4595,10 +4595,10 @@ public class ResponseBodyController {
 
 
 
-**总结：**使用@ResponseBody，`return "hello";`不再是逻辑视图名了，是一个普通的字符串，底层将自动使用 `StringHttpMessageConverter`转换器，将字符串直接写入响应体。
+<strong>总结：</strong>使用@ResponseBody，`return "hello";`不再是逻辑视图名了，是一个普通的字符串，底层将自动使用 `StringHttpMessageConverter`转换器，将字符串直接写入响应体。
 
 ### 功能二：响应 json 字符串到前端
-**第一步：引入解析 JSON 的库：`jackson`的依赖**
+<strong>第一步：引入解析 JSON 的库：`jackson`的依赖</strong>
 
 ```xml
 <dependency>
@@ -4690,7 +4690,7 @@ public class ResponseBodyController {
 
 
 
-**总结：使用@ResponseBody注解标注，并且`return obj;`时，另外也引入了解析 json 的 java 库之后，会自动使用`MappingJackson2HttpMessageConverter`消息转换器。**
+<strong>总结：使用@ResponseBody注解标注，并且`return obj;`时，另外也引入了解析 json 的 java 库之后，会自动使用`MappingJackson2HttpMessageConverter`消息转换器。</strong>
 
 ## @RestController 的使用
 1. 现代开发中，一般 `Controller`中每一个方法上都需要添加 `@ResponseBody`注解，因为大部分情况下都是返回 JSON 字符串给前端，为了注解复用，`@ResponseBody`最好写在类上面，如下：
@@ -4734,7 +4734,7 @@ public class ResponseBodyController {
 
 `@RequestBody`这个注解使用在**方法的形参上**，**不可省略**，一旦使用了这个注解，表示请求阶段走**消息转换器机制**。如果没有这个注解一定会走 web data binder 机制。
 
-`@RequestBody`**只处理请求体（Request Body）中的数据（不负责请求行！）**
+<strong>`@RequestBody`只处理请求体（Request Body）中的数据（不负责请求行！）</strong>
 
 
 
@@ -4804,7 +4804,7 @@ public class ResponseBodyController {
 
 
 
-**思考：如果前端发送 ajax 请求时，提交的 `name1=value1&name2=value2`格式的数据，后端使用的是哪个消息转换器？答案是：不走任何消息转换器。**
+<strong>思考：如果前端发送 ajax 请求时，提交的 `name1=value1&name2=value2`格式的数据，后端使用的是哪个消息转换器？答案是：不走任何消息转换器。</strong>
 
 ```html
 <!DOCTYPE html>
@@ -4856,7 +4856,7 @@ public class UserController {
 }
 ```
 
-**经过测试，以上代码 `User user` 不能添加 `@RequestBody`注解。因为请求的内容类型是 `application/x-www-form-urlencoded`，它是不走消息转换器的，走的`ServletRequestDataBinder`（数据绑定器）**
+<strong>经过测试，以上代码</strong> `User user` <strong>不能添加</strong> `@RequestBody`<strong>注解。因为请求的内容类型是</strong> `application/x-www-form-urlencoded`<strong>，它是不走消息转换器的，走的`ServletRequestDataBinder`（数据绑定器）</strong>
 
 ## RequestEntity
 RequestEntity不是一个注解，是一个普通的类。这个类的实例封装了整个请求协议：**包括请求行、请求头、请求体所有信息**。
@@ -5215,7 +5215,7 @@ public class ExceptionController {
 
 **全局体现在：它能处理整个Spring MVC应用中所有控制器（Controller）抛出的异常，无需在每个控制器中单独编写异常处理代码。**
 
-****
+---
 
 **第一步：自定义业务异常：**
 
@@ -5677,9 +5677,9 @@ public class HandlerExecutionChain {
 + **角色**：万能转换器
 + **职责**：适配不同 Controller，让DispatcherServlet能用统一方式调用它们
 + **SpringMVC 提供了多种实现 Controller 的方式，默认三种方式：**
-    - @Controller + @RequestMapping 注解的方式**【对应的处理器适配器：RequestMappingHandlerAdapter】**
-    - 实现 HttpRequestHandler 接口加 XML 配置的方式**【对应的处理器适配器：HttpRequestHandlerAdapter】**
-    - 实现了 Controller 接口加 XML 配置的方式**【对应的处理器适配器：SimpleControllerHandlerAdapter】**
+    - @Controller + @RequestMapping 注解的方式<strong>【对应的处理器适配器：RequestMappingHandlerAdapter】</strong>
+    - 实现 HttpRequestHandler 接口加 XML 配置的方式<strong>【对应的处理器适配器：HttpRequestHandlerAdapter】</strong>
+    - 实现了 Controller 接口加 XML 配置的方式<strong>【对应的处理器适配器：SimpleControllerHandlerAdapter】</strong>
 
 **拦截器（Interceptor）**
 
@@ -5860,7 +5860,7 @@ DispatcherServlet extends FrameworkServlet extends HttpServletBean extends HttpS
 2. 控制器调用 **doDispatch()** 方法进行统一分发
 3. 通过**处理器映射器（HandlerMapping）** 查找对应的**处理器执行链（HandlerExecutionChain）**
 4. 执行链包含：**处理器方法（HandlerMethod）** + **拦截器列表（Interceptors）**
-5. 根据处理器类型获取对应的**处理器适配器（HandlerAdapter）**
+5. 根据**处理器类型**获取对应的**处理器适配器（HandlerAdapter）**
 6. **顺序执行**所有拦截器的 **preHandle()** 方法
 7. 适配器调用处理器的目标方法执行业务逻辑
 8. 处理器返回**逻辑视图名**给适配器
@@ -5920,11 +5920,11 @@ SpringMVC 提供的默认实现（当然，程序员也可以自己编写WebAppl
     └── AbstractAnnotationConfigDispatcherServletInitializer
 ```
 
-**第一步：**Web 服务器启动时，自动在整个项目中扫描 `ServletContainerInitializer`接口的实现类。
+<strong>第一步：</strong>Web 服务器启动时，自动在整个项目中扫描 `ServletContainerInitializer`接口的实现类。
 
 结果找到了 `SpringMVC`框架提供的 `SpringServletContainerInitializer`。
 
-**第二步：**`SpringServletContainerInitializer`自动在整个项目中扫描 `WebApplicationInitializer`接口的实现类。
+<strong>第二步：</strong>`SpringServletContainerInitializer`自动在整个项目中扫描 `WebApplicationInitializer`接口的实现类。
 
 结果找到了 `SpringMVC`框架提供的 `AbstractAnnotationConfigDispatcherServletInitializer`。
 
@@ -6061,7 +6061,7 @@ public class SpringMvcConfig implements WebMvcConfigurer {
 
 ```
 
-使用了 `@EnableWebMvc`，你的类**必须实现 `WebMvcConfigurer` 接口**来配置静态资源处理，否则所有静态资源（CSS、JS、图片）都无法访问。
+使用了 `@EnableWebMvc`，你的类<strong>必须实现 `WebMvcConfigurer` 接口</strong>来配置静态资源处理，否则所有静态资源（CSS、JS、图片）都无法访问。
 
 ### 视图解析器
 ```java
@@ -6191,7 +6191,7 @@ public void addInterceptors(InterceptorRegistry registry) {
 </html>
 ```
 
-****
+---
 
 `success.html`
 
@@ -6243,7 +6243,7 @@ public class TestController {
 
 
 
-**再发送 `/test`请求：**[**http://localhost:8080/springmvc/test**](http://localhost:8080/springmvc/test)
+<strong>再发送 `/test`请求：</strong>[**http://localhost:8080/springmvc/test**](http://localhost:8080/springmvc/test)
 
 ![](/images/86c2923907b97a72.png)
 
@@ -6571,7 +6571,7 @@ public class UserController {
 
 
 
-**另外，大家再思考一下，虽然以上 SSM 框架集成时使用了全注解的开发方式，方便了不少，但搭建过程仍然很繁琐，还是要编写大量的配置，例如我们编写了 web.xml 的配置 `WebConfig`，Spring 的配置 `SpringConfig`，SpringMVC 的配置`SpringMvcConfig implements WebMvcConfigurer`，包括 SSM 集成时，依赖也是我们自己手动引入的，手动引入依赖难免存在依赖版本兼容的问题。**
+<strong>另外，大家再思考一下，虽然以上 SSM 框架集成时使用了全注解的开发方式，方便了不少，但搭建过程仍然很繁琐，还是要编写大量的配置，例如我们编写了 web.xml 的配置 `WebConfig`，Spring 的配置 `SpringConfig`，SpringMVC 的配置`SpringMvcConfig implements WebMvcConfigurer`，包括 SSM 集成时，依赖也是我们自己手动引入的，手动引入依赖难免存在依赖版本兼容的问题。</strong>
 
 **有没有人写一个开源项目，能够帮我们自动引入一套完全兼容的 SSM 依赖，能不能帮我们写好默认的 Spring 配置，默认的 SpringMVC 的配置，默认的 Web 配置，这样我们直接使用 Maven 的继承机制，继承这个开源项目，立即就可以开始写项目的业务代码了，不需要我们在环境搭建方面浪费太多的时间。**
 

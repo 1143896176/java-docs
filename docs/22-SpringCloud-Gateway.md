@@ -10,15 +10,15 @@ title: "Gateway"
 1. 在分布式系统中，多个微服务（如商品服务、订单服务、支付服务）部署在不同的实例上，前端直接调用各服务需要维护多个端点地址。
 2. API网关作为统一入口，对外暴露单一地址。前端只需访问网关，由网关**根据配置的路由规则**决定**请求的路由目标**。
 3. 微服务启动时向Nacos注册中心注册服务实例（包含IP/端口等元数据）。网关接收到请求后：  
-a) 根据请求路径匹配预配置的路由规则获取目标服务名（如Path=/order/** → 订单服务）  
+a) 根据请求路径匹配预配置的路由规则获取目标服务名（如Path=/order/ **→ 订单服务）**  
 b) 通过Nacos客户端查询该服务的可用实例列表（首次查询后会缓存并监听变更）
 4. 网关从实例列表中使用负载均衡策略（如轮询、随机、权重等）选择实例，转发请求并返回响应。
 
 # 网关的作用
 网关作用众多，这里重点描述以下 8 个：
 
-1. **统一入口**：所有客户端请求都通过网关访问后端服务，例如前端只需访问 `api.yourdomain.com` 而非每个微服务的独立地址。
-2. **请求路由**：网关根据请求路径（如 `/order/**`）将流量转发到订单服务，而 `/payment/**` 则路由到支付服务。
+1. **统一入口**：所有客户端请求都通过网关访问后端服务，例如前端只需访问 <strong>`api.yourdomain.com`</strong> 而非每个微服务的独立地址。
+2. **请求路由**：网关根据请求路径（如 `<strong>/order/`）将流量转发到订单服务，而 `</strong>/payment/` 则路由到支付服务。
 3. **负载均衡**：当订单服务有多个实例时，网关按策略（如轮询）选择一台服务器处理请求，避免单节点过载。
 4. **流量控制**：网关可限制每秒最多 1000 次登录请求，超出则拒绝，防止系统被刷爆。
 5. **身份认证**：网关统一校验 JWT 或 API Key，无效的请求直接拦截，避免每个服务重复实现鉴权逻辑。
@@ -50,7 +50,7 @@ Spring Cloud Gateway 官方文档地址：[https://docs.spring.io/spring-cloud-g
 + **Project Reactor（响应式编程库层）**
 + **Netty（网络通信层）**
 
-****
+---
 
 **响应式怎么理解？**
 
@@ -61,7 +61,7 @@ Spring Cloud Gateway 官方文档地址：[https://docs.spring.io/spring-cloud-g
 5. **系统回调 gateway 时，会将响应结果传递给 gateway，gateway 再将结果响应给前端**
 
 # 创建网关
-**第一步：由于 gateway 网关不属于业务，因此建议在根工程 `jike-cloud`下创建子模块 **`gateway`
+<strong>第一步：由于 gateway 网关不属于业务，因此建议在根工程 `jike-cloud`下创建子模块</strong> `gateway`
 
 ![](/images/37305bcbd0ed884e.png)
 
@@ -88,7 +88,7 @@ Spring Cloud Gateway 官方文档地址：[https://docs.spring.io/spring-cloud-g
 
 
 
-**第三步：编写 `application.yml`配置文件，指定 nacos 的地址**
+<strong>第三步：编写 `application.yml`配置文件，指定 nacos 的地址</strong>
 
 ```yaml
 spring:
@@ -101,7 +101,7 @@ server:
   port: 80 # 网关默认端口8080，这里修改为80，因为访问时80端口默认是可以省略的。
 ```
 
-****
+---
 
 **第四步：编写主程序，启动主程序，相当于网关启动了**
 
@@ -128,7 +128,7 @@ public class GatewayMainApplication {
 
 
 
-**第六步：因为网关 gateway 也是要进行服务发现的，因此需要在入口程序上添加以下注解（****这一步可以省略****）**
+**第六步：因为网关 gateway 也是要进行服务发现的，因此需要在入口程序上添加以下注解（这一步可以省略）**
 
 ```java
 package com.jkweilai.gateway;
@@ -176,7 +176,7 @@ public class GatewayMainApplication {
 
 
 
-**什么是路由：路由（Route）是网关的核心构建单元，由****ID（标识）、目标URI（去哪）、断言集合（什么条件下匹配）、过滤器集合（匹配后做什么处理）****共同定义。当断言的条件满足时（****所有断言的条件都满足时****），该路由将被匹配。**
+**什么是路由：路由（Route）是网关的核心构建单元，由ID（标识）、目标URI（去哪）、断言集合（什么条件下匹配）、过滤器集合（匹配后做什么处理）共同定义。当断言的条件满足时（所有断言的条件都满足时），该路由将被匹配。**
 
 ## 路由规则配置
 需求：
@@ -276,7 +276,7 @@ public String write(){
 
 
 
-**启用 gateway 的详细日志，看的更清楚，在 `application-route.yml`中添加以下配置：**
+<strong>启用 gateway 的详细日志，看的更清楚，在 `application-route.yml`中添加以下配置：</strong>
 
 ```yaml
 logging:
@@ -288,7 +288,7 @@ logging:
 
 
 
-**测试一下：不使用 `order`的情况下，优先级是不是越靠上越高。**
+<strong>测试一下：不使用 `order`的情况下，优先级是不是越靠上越高。</strong>
 
 ```yaml
 spring:
@@ -324,7 +324,7 @@ spring:
 
 
 
-**解决以上问题的第一种方案：将 `baidu-route`路由放到最后，如下**
+<strong>解决以上问题的第一种方案：将 `baidu-route`路由放到最后，如下</strong>
 
 ```yaml
 - id: order-route
@@ -351,7 +351,7 @@ spring:
 
 
 
-**解决以上问题的第二种方案：使用 `order`，值越小优先级越高。将 `baidu-route`的 `order`设置的最大，如下：**
+<strong>解决以上问题的第二种方案：使用 `order`，值越小优先级越高。将 `baidu-route`的 `order`设置的最大，如下：</strong>
 
 ```yaml
 - id: baidu-route
@@ -423,8 +423,8 @@ Spring Cloud Gateway 工作原理：
     1. 第一：当前断言中的所有子条件成立。（断言中的每一个子条件是 and 关系）
     2. 第二：所有的断言都成立。（断言和断言之间也是 and 关系）
     3. 总结：只有当每个断言中的子条件成立，并且所有的断言都成立时，该路由才会生效。
-4. **任何一个断言对象都实现了 `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">Predicate<ServerWebExchange></font>`&lt;font style="color:rgb(15, 17, 21);"&gt; 接口。可见是基于 Java8 的 Predicate&lt;T&gt;函数式接口实现的。断言对象中封装了配置文件中的子条件。&lt;/font&gt;**
-5. **所有的断言对象都有 `test()` 方法，方法返回 true 表示断言通过，false 表示断言失败。**
+4. <strong>任何一个断言对象都实现了 `Predicate<ServerWebExchange>`&lt;font style="color:rgb(15, 17, 21);"&gt; 接口。可见是基于 Java8 的 Predicate&lt;T&gt;函数式接口实现的。断言对象中封装了配置文件中的子条件。&lt;/font&gt;</strong>
+5. <strong>所有的断言对象都有 `test()` 方法，方法返回 true 表示断言通过，false 表示断言失败。</strong>
 6. **断言对象是由断言工厂创建的，Gateway 内置了 12 个断言工厂，每个工厂都可以生产断言对象**
 
 ![](/images/5b44c77a68e7ac9d.png)
@@ -444,7 +444,7 @@ Weight：按配置的权重概率决定是否匹配（用于流量分发）。
 XForwardedRemoteAddr：检查代理转发的原始IP在不在指定网段，不在就不匹配。
 ```
 
-7. 断言的实现原理：**启动时断言工厂根据 application.yml 的配置创建断言对象，****请求到达时****执行这些断言对象的 test() 方法，该路由对应的所有断言对象的 test()方法 全部返回 true 则路由匹配成功。**
+7. 断言的实现原理：**启动时断言工厂根据 application.yml 的配置创建断言对象，请求到达时执行这些断言对象的 test() 方法，该路由对应的所有断言对象的 test()方法 全部返回 true 则路由匹配成功。**
 
 ## 断言的写法
 **断言的编写方式有两种：**
@@ -517,7 +517,7 @@ args 的写法：args 的写法取决于 `PathRoutePredicateFactory`类中提供
 
 
 
-**需求：**当请求路径是 `/s`，并且提交的查询参数为 `wd=springcloud`时，走百度
+<strong>需求：</strong>当请求路径是 `/s`，并且提交的查询参数为 `wd=springcloud`时，走百度
 
 Query 全写法如下：
 
@@ -543,7 +543,7 @@ Query 全写法如下：
 
 
 
-**以上 `Path`和 `Query`断言的短写法是：**
+<strong>以上 `Path`和 `Query`断言的短写法是：</strong>
 
 ![](/images/902f42e630887ae8.png)
 
@@ -770,7 +770,7 @@ Gateway 内置了很多过滤器（38 个），官方文档的例子也非常详
 
 
 
-**将 `OrderController`中所有 Web 接口的请求路径的前缀 `/api/order`删除掉，进行测试，看看是否可以正常访问：**
+<strong>将 `OrderController`中所有 Web 接口的请求路径的前缀 `/api/order`删除掉，进行测试，看看是否可以正常访问：</strong>
 
 ![](/images/1066d3dbebec9fbc.png)
 
@@ -816,7 +816,7 @@ spring:
 
 默认过滤器**会作用到所有路由上**，不需要在每个路由里单独声明。
 
-**假设在路由当中配置了 `- AddResponseHeader=X-Response-Red, RED`，同时又配置默认过滤器 `- AddResponseHeader=X-Response-Red, Blue`，最后这两个过滤器都会执行，叠加方式，而非覆盖方式。**
+<strong>假设在路由当中配置了 `- AddResponseHeader=X-Response-Red, RED`，同时又配置默认过滤器 `- AddResponseHeader=X-Response-Red, Blue`，最后这两个过滤器都会执行，叠加方式，而非覆盖方式。</strong>
 
 ## Global Filters
 全局过滤器是：实现 `GlobalFilter` 接口，也会**作用到所有路由上。**
@@ -897,7 +897,7 @@ public class RtGlobalFilter implements GlobalFilter, Ordered {
 1. **全局过滤器**：通过 Java 代码实现，作用于所有路由。
 2. **默认过滤器**：通过配置文件定义，作用于所有路由。
 3. **路由过滤器**：仅作用于**单个指定路由**，在该路由下显式配置。
-4. **执行顺序**：路由匹配成功后，三类过滤器被合并为一个链，**统一按 `order` 值排序执行（值越小，优先级越高）**。
+4. **执行顺序**：路由匹配成功后，三类过滤器被合并为一个链，<strong>统一按 `order` 值排序执行（值越小，优先级越高）</strong>。
 
 ## 自定义过滤器工厂
 Gateway 中提供了很多过滤器工厂，但实际开发中可能还是无法满足所有的需求。此时可以采用自定义过滤器工厂的方式来满足特定需求。
@@ -1014,7 +1014,7 @@ spring:
 
 
 
-**第三种方式：使用 SpringMVC 中的 `CorsFilter`也可以**
+<strong>第三种方式：使用 SpringMVC 中的 `CorsFilter`也可以</strong>
 
 ```java
 @Bean

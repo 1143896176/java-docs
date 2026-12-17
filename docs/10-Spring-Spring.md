@@ -156,8 +156,8 @@ Spring可以new出来UserDaoImplForMySQL对象，也可以new出来UserDaoImplFo
 **通常，依赖注入的实现又包括三种方式：**
 
 + **set方法注入**
-+ **构造方法注入 **
-+ **字段注入（直接给 Field 赋值：通过反射机制。） **
++ <strong>构造方法注入</strong>
++ <strong>字段注入（直接给 Field 赋值：通过反射机制。）</strong>
 
 而Spring框架就是一个实现了IoC思想的框架。
 
@@ -216,7 +216,7 @@ void makeBirdFly(Bird bird) {
 > **Spring为简化开发而生，让程序员只需关注核心业务的实现，尽可能的不再关注非业务逻辑代码（事务控制，安全日志等）。**
 >
 
-****
+---
 
 ## Spring 的 7 个模块
 ![](/images/43a6a994c081c2f2.png)
@@ -251,7 +251,7 @@ void makeBirdFly(Bird bird) {
 
 **背压就是：当下游消费者处理速度跟不上上游生产者时，下游主动向上游喊"慢点发，我处理不过来"，上游收到信号后减慢发送速度的一种流量控制机制。**
 
-**传统方式：**上游猛发，下游硬接，接不住就崩溃（OOM）
+<strong>传统方式：</strong>上游猛发，下游硬接，接不住就崩溃（OOM）
 
 **响应式流+背压**：下游说"慢点"，上游乖乖减速
 
@@ -273,7 +273,7 @@ users.subscribe(user -> {
 ## web 同步与 web 异步的区别
 Spring Web MVC 是同步方案。Spring WebFlux 是异步方案。它们的区别是：
 
-****
+---
 
 **想象一个异步文件下载：**
 
@@ -895,7 +895,7 @@ public class UserService {
 
 **总结：set注入的核心实现原理：通过反射机制调用set方法来给属性赋值，让两个对象之间产生关系。**
 
-****
+---
 
 ### 构造注入
 核心原理：通过调用构造方法来给属性赋值。
@@ -944,7 +944,7 @@ public void testConstructorDI(){
 
 ![](/images/aeef56594788963c.png)
 
-****
+---
 
 **如果构造方法有两个参数：**
 
@@ -986,7 +986,7 @@ spring配置文件：
 
 ![](/images/8a3e4b17ea5ba345.png)
 
-****
+---
 
 **不使用参数下标，使用参数的名字可以吗？**
 
@@ -1025,7 +1025,7 @@ spring配置文件：
 
 ![](/images/fbae9cbc20d04c6f.png)
 
-****
+---
 
 **配置文件中构造方法参数的类型顺序和构造方法参数的类型顺序不一致呢？**
 
@@ -1179,7 +1179,7 @@ public void testSimpleType(){
 
 ![](/images/366d6bffcd405c61.png)
 
-****
+---
 
 **需要特别注意：如果给简单类型赋值，使用value属性或value标签。而不是ref。**
 
@@ -1315,7 +1315,7 @@ public void testDataSource(){
 
 你学会了吗？
 
-****
+---
 
 ### 级联属性赋值（了解）
 ```java
@@ -1414,7 +1414,7 @@ public void testCascade(){
 + **在spring配置文件中，如上，注意顺序。**
 + **在spring配置文件中，clazz属性必须提供getter方法。**
 
-****
+---
 
 ### 注入数组
 **当数组中的元素是简单类型**：
@@ -1560,7 +1560,7 @@ public void testArray(){
 + **如果数组中是简单类型，使用value标签。**
 + **如果数组中是非简单类型，使用ref标签。**
 
-****
+---
 
 ### 注入List集合
 List集合：有序可重复
@@ -1613,7 +1613,7 @@ public void testCollection(){
 
 **注意：注入List集合的时候使用list标签，如果List集合中是简单类型使用value标签，反之使用ref标签。**
 
-****
+---
 
 ### 注入Set集合
 Set集合：无序不可重复
@@ -1665,7 +1665,7 @@ public class People {
 + **&lt;font style="color:#F5222D;"&gt;使用&lt;set&gt;标签&lt;/font&gt;**
 + **set集合中元素是简单类型的使用value标签，反之使用ref标签。**
 
-****
+---
 
 ### 注入Map集合
 ```java
@@ -1714,7 +1714,7 @@ public class People {
 + **如果key是简单类型，使用 key 属性，反之使用 key-ref 属性。**
 + **如果value是简单类型，使用 value 属性，反之使用 value-ref 属性。**
 
-****
+---
 
 ### 注入Properties
 java.util.Properties继承java.util.Hashtable，所以Properties也是一个Map集合。
@@ -1764,7 +1764,7 @@ public class People {
 
 + **&lt;font style="color:#F5222D;"&gt;使用标签嵌套标签完成。&lt;/font&gt;**
 
-****
+---
 
 ### 注入null和空字符串
 注入空字符串使用：&lt;value/&gt; 或者 value=""
@@ -2072,7 +2072,7 @@ public void testC(){
 
 **注意：不管是p命名空间还是c命名空间，注入的时候都可以注入简单类型以及非简单类型。**
 
-****
+---
 
 ## util命名空间
 使用util命名空间可以让**配置复用**。
@@ -2164,7 +2164,7 @@ public void testUtil(){
 ## 基于XML的自动装配
 Spring还可以完成自动化的注入，自动化注入又被称为自动装配。它可以根据**名字**进行自动装配，也可以根据**类型**进行自动装配。
 
-**基于 XML 的自动装配底层都是基于 `setter`方法，因此要求必须提供 `setter`方法。**
+<strong>基于 XML 的自动装配底层都是基于 `setter`方法，因此要求必须提供 `setter`方法。</strong>
 
 ### 根据名称自动装配
 ```java
@@ -2330,7 +2330,7 @@ public void testAutowireByType(){
 
 ![](/images/d841ef1b67ee5f6a.png)
 
-**可以看到无论是byName还是byType，在装配的时候都是基于set方法的。所以set方法是必须要提供的。**提供构造方法是不行的，大家可以测试一下。这里就不再赘述。
+<strong>可以看到无论是byName还是byType，在装配的时候都是基于set方法的。所以set方法是必须要提供的。</strong>提供构造方法是不行的，大家可以测试一下。这里就不再赘述。
 
 如果byType，根据类型装配时，如果配置文件中有两个类型一样的bean会出现什么问题呢？
 
@@ -2459,7 +2459,7 @@ public void testProperties(){
 
 
 
-**这里有一个坑。**配置文件中用户名是 `root`，但是取出来的是 `Adminitrator`。什么原因？
+<strong>这里有一个坑。</strong>配置文件中用户名是 `root`，但是取出来的是 `Adminitrator`。什么原因？
 
 这个问题很常见，是因为系统环境变量的优先级导致的。Spring在解析 `${}` 占位符时，会按照以下顺序查找：
 
@@ -2819,13 +2819,13 @@ public class Client {
 + 缺点1：工厂类集中了所有产品的创造逻辑，形成一个无所不知的全能类，有人把它叫做上帝类。显然工厂类非常关键，不能出问题，一旦出问题，整个系统瘫痪。
 + 缺点2：不符合OCP开闭原则，在进行系统扩展时，需要修改工厂类。
 
-****
+---
 
 **Spring中的BeanFactory 是简单工厂模式吗？**
 
 **从最表层的“根据名字拿对象”的功能来看，BeanFactory 的 getBean(String name) 方法扮演了类似简单工厂的角色。但从本质和实现上来看，BeanFactory 是一个功能极其丰富的 IoC容器，它包含并远远超越了简单工厂的功能。**
 
-****
+---
 
 ## 工厂方法模式
 工厂方法模式既保留了简单工厂模式的优点，同时又解决了简单工厂模式的缺点。
@@ -2980,8 +2980,8 @@ public class Client {
 ## 抽象工厂模式
 **抽象工厂中也是包含4个角色：**
 
-+ 抽象工厂角色
-+ 具体工厂角色
++ **抽象工厂角色**
++ **具体工厂角色**
 + 抽象产品角色
 + 具体产品角色
 
@@ -3216,7 +3216,7 @@ public class Client {
 ```
 
 ### 抽象工厂的核心要点总结
-| **特性** | **** | **说明** |
+| **特性** | | **说明** |
 | --- | --- | --- |
 | **产品族一致性** | ✅ | `WindowsFactory` 保证所有组件都是 Windows 风格，绝不混搭 |
 | **换工厂即换整套风格** | ✅ | 只需把 `new WindowsFactory()` 换成 `new MacFactory()`，整套 UI 风格全变 |
@@ -3440,9 +3440,9 @@ public void testFactoryBean(){
 
 ![](/images/6ea98c1510f611e4.png)
 
-**FactoryBean在Spring中是一个接口。被称为“工厂Bean”。“工厂Bean”是一种特殊的Bean。所有的“工厂Bean”都是用来****协助Spring****框架来创建其他Bean对象的。**
+**FactoryBean在Spring中是一个接口。被称为“工厂Bean”。“工厂Bean”是一种特殊的Bean。所有的“工厂Bean”都是用来协助Spring框架来创建其他Bean对象的。**
 
-****
+---
 
 ## BeanFactory和FactoryBean的区别
 ### BeanFactory
@@ -3584,7 +3584,7 @@ Bean对象的销毁前后调用什么方法？
 
 
 ## Bean的生命周期之5步
-Bean生命周期的管理，可以参考Spring的源码：**AbstractAutowireCapableBeanFactory类的doCreateBean()方法****。**
+Bean生命周期的管理，可以参考Spring的源码：**AbstractAutowireCapableBeanFactory类的doCreateBean()方法。**
 
 Bean生命周期可以粗略的划分为五大步：
 
@@ -4984,7 +4984,7 @@ public void testNoXml(){
 
 **生活场景2**：你刚到北京，要租房子，可以自己找，也可以找链家帮你找。其中链家是代理类，你是目标类。你们两个都有共同的行为：找房子。不过链家除了满足你找房子，另外会收取一些费用的。(现实生活中的房产中介)【在程序中，功能需要增强时。】
 
-**西游记场景**：八戒和高小姐的故事。八戒要强抢民女高翠兰。悟空得知此事之后怎么做的？悟空幻化成高小姐的模样。代替高小姐与八戒会面。其中八戒是客户端程序。悟空是代理类。高小姐是目标类。那天夜里，在八戒眼里，眼前的就是高小姐，对于八戒来说，他是不知道眼前的高小姐是悟空幻化的，在他内心里这就是高小姐。所以悟空代替高小姐和八戒亲了嘴儿。这是非常典型的代理模式实现的保护机制。**代理模式中有一个非常重要的特点：对于客户端程序来说，使用代理对象时就像在使用目标对象一样。****【在程序中，目标需要被保护时】**
+**西游记场景**：八戒和高小姐的故事。八戒要强抢民女高翠兰。悟空得知此事之后怎么做的？悟空幻化成高小姐的模样。代替高小姐与八戒会面。其中八戒是客户端程序。悟空是代理类。高小姐是目标类。那天夜里，在八戒眼里，眼前的就是高小姐，对于八戒来说，他是不知道眼前的高小姐是悟空幻化的，在他内心里这就是高小姐。所以悟空代替高小姐和八戒亲了嘴儿。这是非常典型的代理模式实现的保护机制。**代理模式中有一个非常重要的特点：对于客户端程序来说，使用代理对象时就像在使用目标对象一样。【在程序中，目标需要被保护时】**
 
 **业务场景**：系统中有A、B、C三个模块，使用这些模块的前提是需要用户登录，也就是说在A模块中要编写判断登录的代码，B模块中也要编写，C模块中还要编写，这些判断登录的代码反复出现，显然代码没有得到复用，可以为A、B、C三个模块提供一个代理，在代理当中写一次登录判断即可。代理的逻辑是：请求来了之后，判断用户是否登录了，如果已经登录了，则执行对应的目标，如果没有登录则跳转到登录页面。【在程序中，目标不但受到保护，并且代码也得到了复用。】
 
@@ -5264,7 +5264,7 @@ public class Client {
 
 
 
-**注意：**
+<strong>注意：</strong>
 
 1. **纯 Spring 框架，默认规则**：AOP代理默认使用标准的**JDK动态代理**。它要求目标对象必须实现至少一个接口，代理才能正常工作
 2. **纯 Spring 框架何时使用CGLIB**：仅当被代理的类**没有实现任何接口**时，Spring才会自动降级，选择**CGLIB**来创建代理
@@ -5759,7 +5759,7 @@ Spring的AOP使用的动态代理是：JDK动态代理 + CGLIB动态代理技术
 + **第二：代码易维护。**
 + **第三：使开发者更关注业务逻辑。**
 
-****
+---
 
 ## AOP的七大术语
 ```java
@@ -5850,11 +5850,11 @@ execution([访问控制权限修饰符] 返回值类型 [全限定类名]方法�
 execution(public * com.jkweilai.mall.service.*.delete*(..))
 ```
 
-+ `public`：只匹配public方法
-+ `*`：返回值类型任意
-+ `com.jkweilai.mall.service.*`：`com.jkweilai.mall.service`包下的**直接子类**（不包含子包）
-+ `delete*`：方法名以`delete`开头
-+ `(..)`：参数任意（0个或多个）
++ <strong>`public`</strong>：只匹配public方法
++ `**\***`：返回值类型任意
++ `**com.jkweilai.mall.service.\***`：`com.jkweilai.mall.service`包下的**直接子类**（不包含子包）
++ `**delete\***`：方法名以`delete`开头
++ <strong>`(..)`</strong>：参数任意（0个或多个）
 
 
 
@@ -5862,10 +5862,10 @@ execution(public * com.jkweilai.mall.service.*.delete*(..))
 execution(* com.jkweilai.mall..*(..))
 ```
 
-+ `*`：返回值类型任意
-+ `com.jkweilai.mall..`：`com.jkweilai.mall`包及其**所有子包**下的所有类（**没有指定类名时代表所有的类**）
-+ `*`：所有方法
-+ `(..)`：参数任意（0个或多个）
++ `**\***`：返回值类型任意
++ <strong>`com.jkweilai.mall..`</strong>：`com.jkweilai.mall`包及其**所有子包**下的所有类（**没有指定类名时代表所有的类**）
++ `**\***`：所有方法
++ <strong>`(..)`</strong>：参数任意（0个或多个）
 
 
 
@@ -5873,10 +5873,10 @@ execution(* com.jkweilai.mall..*(..))
 execution(* *(..))
 ```
 
-+ `*`：返回值类型任意
-+ ` `：所有类
-+ `*`：所有方法
-+ `(..)`：参数任意（0个或多个）
++ `**\***`：返回值类型任意
++ <strong>` `</strong>：所有类
++ `**\***`：所有方法
++ <strong>`(..)`</strong>：参数任意（0个或多个）
 
 
 
@@ -5930,7 +5930,7 @@ Spring配置文件中添加context命名空间和aop命名空间
 
 
 ### 基于AspectJ的AOP注解式开发
-**第一步：**定义目标类以及目标方法
+<strong>第一步：</strong>定义目标类以及目标方法
 
 ```java
 package com.jkweilai.spring.service;
@@ -5944,7 +5944,7 @@ public class OrderService {
 }
 ```
 
-**第二步：**定义切面类
+<strong>第二步：</strong>定义切面类
 
 ```java
 package com.jkweilai.spring.service;
@@ -5957,13 +5957,13 @@ public class MyAspect {
 }
 ```
 
-**第三步：**目标类和切面类都纳入spring bean管理
+<strong>第三步：</strong>目标类和切面类都纳入spring bean管理
 
-在目标类OrderService上添加**@Component**注解。
+在目标类OrderService上添加<strong>@Component</strong>注解。
 
-在切面类MyAspect类上添加**@Component**注解。
+在切面类MyAspect类上添加<strong>@Component</strong>注解。
 
-**第四步：**在spring配置文件中添加组建扫描
+<strong>第四步：</strong>在spring配置文件中添加组建扫描
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -5979,7 +5979,7 @@ public class MyAspect {
 </beans>
 ```
 
-**第五步：**在切面类中添加通知
+<strong>第五步：</strong>在切面类中添加通知
 
 ```java
 package com.jkweilai.spring.service;
@@ -5999,7 +5999,7 @@ public class MyAspect {
 
 ```
 
-**第六步：**在通知上添加切点表达式
+<strong>第六步：</strong>在通知上添加切点表达式
 
 ```java
 package com.jkweilai.spring.service;
@@ -6024,7 +6024,7 @@ public class MyAspect {
 
 **注解@Before表示前置通知。**
 
-**第七步：**在spring配置文件中启用自动代理
+<strong>第七步：</strong>在spring配置文件中启用自动代理
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -6042,11 +6042,11 @@ public class MyAspect {
 </beans>
 ```
 
-`<font style="color:#E8323C;"><aop:aspectj-autoproxy proxy-target-class="true"/></font>`** 开启自动代理之后，凡是带有@Aspect注解的bean都会生成代理对象。**
+<strong>`<aop:aspectj-autoproxy proxy-target-class="true"/>`</strong> **开启自动代理之后，凡是带有@Aspect注解的bean都会生成代理对象。**
 
-`proxy-target-class="true"`** 表示采用cglib动态代理。**
+<strong>`proxy-target-class="true"` 表示采用cglib动态代理。</strong>
 
-`proxy-target-class="false"`** 表示采用jdk动态代理。默认值是false。即使写成false，当没有接口的时候，也会自动选择cglib生成代理类。**
+<strong>`proxy-target-class="false"` 表示采用jdk动态代理。默认值是false。即使写成false，当没有接口的时候，也会自动选择cglib生成代理类。</strong>
 
 测试程序：
 
@@ -6114,7 +6114,7 @@ public void testAOPWithAllAnnotation(){
 
 + **正常执行：**@Around前半 → @Before → 目标方法 → @AfterReturning → @After → @Around后半
 + **异常执行：**@Around前半 → @Before → 目标方法 → @AfterThrowing → @After → @Around后半
-+ **注意：**目标方法出现异常，并且最终异常没有捕获的话，@Around后半  不会执行。
++ <strong>注意：</strong>目标方法出现异常，并且最终异常没有捕获的话，@Around后半  不会执行。
 
 接下来，编写程序来测试这几个通知的执行顺序：
 
@@ -7327,14 +7327,14 @@ spring配置文件有多个，并且可以在spring的核心配置文件中使�
 
 **丢了1万。**
 
-****
+---
 
 ## Spring对事务的支持
 ### Spring实现事务的两种方式
 + 编程式事务
     - 通过编写代码的方式来实现事务的管理。
 + 声明式事务
-    - **基于注解方式（****掌握这种方式****）**
+    - **基于注解方式（掌握这种方式）**
     - 基于XML配置方式
 
 ### Spring事务管理API
@@ -7468,11 +7468,11 @@ public class AccountServiceImpl implements AccountService {
 一共有七种传播行为：
 
 + REQUIRED：支持当前事务，如果不存在就新建一个(默认)**【有就加入，没有就新建】**
-+ SUPPORTS：支持当前事务，如果当前没有事务，就以非事务方式执行**【有就加入，没有就不管了】**
-+ MANDATORY：必须运行在一个事务中，如果当前没有事务正在发生，将抛出一个异常**【有就加入，没有就抛异常】**
-+ REQUIRES_NEW：**【不管有没有，直接开启一个新事务，开启的新事务和之前的事务不存在嵌套关系，之前事务被挂起，****挂起就是把当前事务暂停，等新事务完成后，再恢复继续执行，两者是完全独立的（回滚互不影响）****】**
-+ NOT_SUPPORTED：以非事务方式运行，如果有事务存在，挂起当前事务**【不支持事务，存在就挂起】**
-+ NEVER：以非事务方式运行，如果有事务存在，抛出异常**【不支持事务，存在就抛异常】**
++ SUPPORTS：支持当前事务，如果当前没有事务，就以非事务方式执行<strong>【有就加入，没有就不管了】</strong>
++ MANDATORY：必须运行在一个事务中，如果当前没有事务正在发生，将抛出一个异常<strong>【有就加入，没有就抛异常】</strong>
++ REQUIRES_NEW：**【不管有没有，直接开启一个新事务，开启的新事务和之前的事务不存在嵌套关系，之前事务被挂起，挂起就是把当前事务暂停，等新事务完成后，再恢复继续执行，两者是完全独立的（回滚互不影响）】**
++ NOT_SUPPORTED：以非事务方式运行，如果有事务存在，挂起当前事务<strong>【不支持事务，存在就挂起】</strong>
++ NEVER：以非事务方式运行，如果有事务存在，抛出异常<strong>【不支持事务，存在就抛异常】</strong>
 + NESTED：如果当前正有一个事务在进行中，则该方法应当运行在一个嵌套式事务中。被嵌套的事务可以独立于外层事务进行提交或回滚。如果外层事务不存在，行为就像REQUIRED一样。**【当前有事务的话，就在这个事务里再嵌套一个基于保存点的依赖子事务，嵌套的事务可以独立的提交和回滚。当前没有事务就和REQUIRED一样。嵌套事务的特点是：外层回滚会导致内层回滚】**
 
 在代码中设置事务的传播行为：
@@ -7481,7 +7481,7 @@ public class AccountServiceImpl implements AccountService {
 @Transactional(propagation = Propagation.REQUIRED)
 ```
 
-可以编写程序测试一下传播行为：**需要分成两个类来进行测试，在一个类中测不出来，主要原因是Spring的事务管理是基于AOP代理的，而在同一个类内部的方法调用不会经过事务拦截器（不会经过代理）。****本类中的 A 调用 B，一切以 A 的事务状态为准****（或者说：B 的事务注解在本类内部调用时完全失效）。可以在上面银行账户转账的 `AccountService`中添加一个方法 `transfer2()`，该方法上不添加 `@Transactional`注解，让它调用 `transfer()`方法，然后再测试类中调用 `transfer2()`方法，你会发现即使`transfer()`方法上有 `@Transactional`注解，事务也是无效的，因为 `transfer2()`上没有事务。**
+可以编写程序测试一下传播行为：<strong>需要分成两个类来进行测试，在一个类中测不出来，主要原因是Spring的事务管理是基于AOP代理的，而在同一个类内部的方法调用不会经过事务拦截器（不会经过代理）。本类中的 A 调用 B，一切以 A 的事务状态为准（或者说：B 的事务注解在本类内部调用时完全失效）。可以在上面银行账户转账的 `AccountService`中添加一个方法 `transfer2()`，该方法上不添加 `@Transactional`注解，让它调用 `transfer()`方法，然后再测试类中调用 `transfer2()`方法，你会发现即使`transfer()`方法上有 `@Transactional`注解，事务也是无效的，因为 `transfer2()`上没有事务。</strong>
 
 ```java
 @Transactional(propagation = Propagation.REQUIRED)
@@ -7652,14 +7652,14 @@ public class IsolationService2 {
 
 ```
 
-****
+---
 
 #### 只读事务
 ```java
 @Transactional(readOnly = true)
 ```
 
-**面试题：Spring 的事务如果设置为 `readOnly=true`有什么用？**
+<strong>面试题：Spring 的事务如果设置为 `readOnly=true`有什么用？</strong>
 
 **核心答案：**  
 “设置 `readOnly=true` 主要有两个核心作用：第一是为了**性能优化**，第二是为了**声明代码意图**。”
@@ -7712,9 +7712,9 @@ public class IsolationService2 {
 + `rollbackFor` 用于 **扩展** 回滚的异常范围。
 + `noRollbackFor` 用于 **缩小** 回滚的异常范围。
 
-# **Bean的循环依赖问题**
+# <strong>Bean的循环依赖问题</strong>
 
-## **什么是Bean的循环依赖**
+## <strong>什么是Bean的循环依赖</strong>
 A对象中有B属性。B对象中有A属性。这就是循环依赖。我依赖你，你也依赖我。
 
 比如：丈夫类Husband，妻子类Wife。Husband中有Wife的引用。Wife中有Husband的引用。
@@ -7741,7 +7741,7 @@ public class Wife {
 + **Singleton**：创建实例（`new`）出来之后，**会立即**把这个“半成品”对象放到公共缓存中，供其他 Bean 提前引用。
 + **Prototype**：创建实例之后，**不会放到任何公共缓存中**，每次获取都是重新创建，创建完就交付，用完就销毁。
 
-## **singleton下的set注入的循环依赖没问题**
+## <strong>singleton下的set注入的循环依赖没问题</strong>
 我们来编写程序，测试一下在singleton+setter的模式下产生的循环依赖，Spring是否能够解决？
 
 ```java
@@ -7834,9 +7834,9 @@ public class CircularDependencyTest {
 
 **通过测试得知：在singleton + set注入的情况下，循环依赖是没有问题的。Spring可以解决这个问题。**
 
-****
+---
 
-## **prototype下的set注入的循环依赖有问题**
+## <strong>prototype下的set注入的循环依赖有问题</strong>
 我们再来测试一下：prototype+set注入的方式下，循环依赖会不会出现问题？
 
 ```xml
@@ -7879,7 +7879,7 @@ Caused by: org.springframework.beans.factory.**BeanCurrentlyInCreationException*
 
 
 
-## **singleton下的构造注入产生的循环依赖**
+## <strong>singleton下的构造注入产生的循环依赖</strong>
 我们再来测试一下singleton + 构造注入的方式下，spring是否能够解决这种循环依赖。
 
 ```java
@@ -7977,20 +7977,20 @@ Caused by: org.springframework.beans.factory.**BeanCurrentlyInCreationException*
 
 为什么呢？
 
-**主要原因是因为通过构造方法注入导致的：因为构造方法注入会导致****实例化对象的过程****和****对象属性赋值的过程****没有分离开，必须在一起完成导致的。**
+**主要原因是因为通过构造方法注入导致的：因为构造方法注入会导致实例化对象的过程和对象属性赋值的过程没有分离开，必须在一起完成导致的。**
 
-****
+---
 
 **为什么 Spring 建议使用构造器注入？因为它在启动时可以快速发现循环依赖。**
 
-****
+---
 
-## **Spring解决循环依赖的机理**
+## <strong>Spring解决循环依赖的机理</strong>
 面试题：Spring 是如何解决单例 Setter/字段注入的循环依赖的？
 
 **Spring通过  三级缓存+提前曝光  来解决单例 Setter/字段注入的循环依赖。**
 
-### **三个缓存**
+### <strong>三个缓存</strong>
 ![](/images/860e1514b6e18439.png)
 
 | **缓存级别** | **名称** | **存储内容** | **作用** |
@@ -8076,7 +8076,7 @@ public class B {
 **从“解决循环依赖”这个功能本身来说，两个缓存（一级+二级）确实“完全可以”**。  
 **Spring 之所以非要三个缓存，不是为了解决“循环依赖”，而是为了解决“循环依赖 + AOP（动态代理）”这个复合问题。**
 
-****
+---
 
 如果只有 **一级（成品）+ 二级（半成品）**，流程是这样的：
 
@@ -8089,11 +8089,11 @@ public class B {
 
 **对于普通 Bean（没有 AOP），这完全没问题，完美运行。**
 
-****
+---
 
 **为什么偏要添加一个三级缓存？**
 
-**因为 Spring 要支持 AOP（比如**** `@Transactional`）。**
+<strong>因为 Spring 要支持 AOP（比如 `@Transactional`）。</strong>
 
 在 Spring 中，**代理对象不是在实例化时生成的，而是在“初始化后”才能生成代理对象的**。
 
@@ -8103,7 +8103,7 @@ public class B {
 + 在步骤 4 中，B 需要注入 A。
 + 但此时 A 还在“填充属性”阶段，**还没走到“初始化后”生成代理的那一步**。
 + 如果二级缓存里存的是**原始对象 A**，B 拿到的就是原始对象，不是代理对象。
-+ 等 A 初始化完生成开始生成代理对象，**B 手里的 A 还是原始的，导致事务失效（****B 手里应该持久 A 的代理对象就没事了****）**。
++ 等 A 初始化完生成开始生成代理对象，**B 手里的 A 还是原始的，导致事务失效（B 手里应该持久 A 的代理对象就没事了）**。
 
 
 
@@ -8122,7 +8122,7 @@ public class B {
 
 **不能把工厂也放到二级缓存吗？**
 
-二级缓存（`earlySingletonObjects`）的类型是 `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">Map<String, Object></font>`，它存储的是“最终要使用的 Bean 实例（原始对象或代理对象）”；而工厂（`ObjectFactory`）是一个“生产者”，你不能把一个生产者当作产品塞进产品仓库里，否则后续消费者拿到的是一个工厂，而不是 Bean，调用方法时就会报 `ClassCastException`。
+二级缓存（`earlySingletonObjects`）的类型是 `Map<String, Object>`，它存储的是“最终要使用的 Bean 实例（原始对象或代理对象）”；而工厂（`ObjectFactory`）是一个“生产者”，你不能把一个生产者当作产品塞进产品仓库里，否则后续消费者拿到的是一个工厂，而不是 Bean，调用方法时就会报 `ClassCastException`。
 
 ## 循环依赖的面试题
 ### Spring 是如何解决循环依赖的?
@@ -8183,7 +8183,7 @@ Spring 使用装饰器来增强 Bean 的功能，如属性访问、类型转换�
 
 **Spring中类名中带有：Decorator和Wrapper单词的类，都是装饰器模式。**
 
-****
+---
 
 ## 观察者模式
 ### 什么是观察者模式

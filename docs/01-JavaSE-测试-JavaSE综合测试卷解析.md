@@ -60,7 +60,7 @@ D) B, A
 
 
 
-**解析：**
+<strong>解析：</strong>
 
 即使将 `this` 转型为 `A`，实际对象仍然是 `B` 类型，所以调用的还是 `B` 的 `print()` 方法。只有使用 `super` 关键字才能显式调用父类方法。
 
@@ -94,7 +94,7 @@ D) 编译错误
 
 
 
-**解析：**
+<strong>解析：</strong>
 
 + **只有 finally 中有 return 语句时**才会覆盖之前的返回值
 + finally 中只是修改变量值，不会影响**已经暂存**的返回值拷贝
@@ -121,7 +121,7 @@ D) 无限循环
 
 
 
-**解析：**
+<strong>解析：</strong>
 
 for each 迭代集合时不能使用集合的 remove 方法。
 
@@ -153,14 +153,14 @@ D) 抛出异常
 
 
 
-**解析：**  
+<strong>解析：</strong>  
 **CPU 缓存一致性**
 
 + 每个线程可能在自己的 CPU 缓存中保存 flag 的副本
 + 主线程修改 flag 后，可能只更新了自己 CPU 的缓存
 + 子线程的 CPU 缓存中的旧值 true 没有被刷新
 
-**JIT 编译器可能将循环优化为：****JIT 编译器是 Java 运行时将热点代码编译成本地机器码的即时编译器，用来提升程序执行速度。**
+**JIT 编译器可能将循环优化为：JIT 编译器是 Java 运行时将热点代码编译成本地机器码的即时编译器，用来提升程序执行速度。**
 
 ```java
 if (flag) {
@@ -170,7 +170,7 @@ if (flag) {
 }
 ```
 
-**解决方案：**使用 volatile 关键字
+<strong>解决方案：</strong>使用 volatile 关键字
 
 ```java
 private static volatile boolean flag = true;
@@ -206,7 +206,7 @@ D) true, false, false, true
 
 
 
-**解析：**Integer 提供了整数型常量池 [-128~127]
+<strong>解析：</strong>Integer 提供了整数型常量池 [-128~127]
 
 ## 输出结果是？
 ```java
@@ -233,7 +233,7 @@ D) 编译错误
 
 
 
-**解析：**
+<strong>解析：</strong>
 
 + 因为 Lambda 表达式中的 `this` 指向的是创建 Lambda 的外部类实例，而不是方法内的局部变量。
 + **Lambda 没有自己的 this**，它继承外部作用域的 this。
@@ -254,7 +254,7 @@ D) 编译错误
 
 
 
-**解析：**已进行终止操作的的 stream 不能再用。
+<strong>解析：</strong>已进行终止操作的的 stream 不能再用。
 
 ## 这段代码会？
 ```java
@@ -278,7 +278,7 @@ D) 编译错误
 
 
 
-**解析：**
+<strong>解析：</strong>
 
 因为反射代码写在同一个类内部，所以可以访问本类的私有成员
 
@@ -310,7 +310,7 @@ D) 编译错误
 
 
 
-**解析：**因为使用了@Inherited，所以@MyAnnotation 支持继承。
+<strong>解析：</strong>因为使用了@Inherited，所以@MyAnnotation 支持继承。
 
 ## 程序输出结果是？
 ```java
@@ -340,7 +340,7 @@ D) close from close
 
 
 
-**解析：** try-with-resources 会先执行 `close()` 方法，其中抛出的异常被抑制，只有 try 块中的原始异常被捕获。
+<strong>解析：</strong> try-with-resources 会先执行 `close()` 方法，其中抛出的异常被抑制，只有 try 块中的原始异常被捕获。
 
 ## 这段代码会？
 ```java
@@ -362,7 +362,7 @@ D) true, true
 
 
 
-**解析：**NaN 与任何值（包括自己）用 `==` 比较都返回 false，但 `Double.compare()` 方法将两个 NaN 视为相等。
+<strong>解析：</strong>NaN 与任何值（包括自己）用 `==` 比较都返回 false，但 `Double.compare()` 方法将两个 NaN 视为相等。
 
 ## 程序输出结果是？
 ```java
@@ -388,7 +388,7 @@ D) x=5, y=0 然后 x=5, y=5
 
 
 
-**解析：**静态初始化时第一次实例化因变量尚未赋值而输出 x=0,y=0，静态初始化完成后第二次实例化时变量已赋值故输出 x=5,y=5。
+<strong>解析：</strong>静态初始化时第一次实例化因变量尚未赋值而输出 x=0,y=0，静态初始化完成后第二次实例化时变量已赋值故输出 x=5,y=5。
 
 ## 这段代码会？
 ```java
@@ -414,7 +414,7 @@ D) 输出abc然后编译错误
 
 
 
-**解析：**lambda 表达式必须有上下文环境。
+<strong>解析：</strong>lambda 表达式必须有上下文环境。
 
 ## 程序输出结果是？
 ```java
@@ -440,7 +440,7 @@ D) 运行时报错
 
 
 
-**解析：**** **泛型擦除后两个方法签名相同，构成方法重载冲突（方法重复了。）
+<strong>解析：</strong> 泛型擦除后两个方法签名相同，构成方法重载冲突（方法重复了。）
 
 ## 这段代码会？
 ```java
@@ -466,7 +466,7 @@ D) 运行时报错
 
 
 
-**解析：**ThreadLocal 只能保存住当前线程中的数据。
+<strong>解析：</strong>ThreadLocal 只能保存住当前线程中的数据。
 
 ## 程序输出结果是？
 ```java
@@ -494,7 +494,7 @@ D) Start End
 
 
 
-**解析：**每一个枚举值都是对象。
+<strong>解析：</strong>每一个枚举值都是对象。
 
 ## 这段代码会？
 ```java
@@ -522,7 +522,7 @@ D) 运行时报错
 
 
 
-**解析：**空参数调用可变参数方法，单参数优先匹配单参方法，多参数调用可变参数方法。
+<strong>解析：</strong>空参数调用可变参数方法，单参数优先匹配单参方法，多参数调用可变参数方法。
 
 ## 程序输出结果是？
 ```java
@@ -543,7 +543,7 @@ D) -2147483648, -2147483648, 2147483647
 
 
 
-**解析：**Integer.MIN_VALUE 取负和绝对值运算时发生整数溢出，结果仍为 Integer.MIN_VALUE
+<strong>解析：</strong>Integer.MIN_VALUE 取负和绝对值运算时发生整数溢出，结果仍为 Integer.MIN_VALUE
 
 ## 这段代码会？
 ```java
@@ -568,4 +568,4 @@ D) 编译错误
 
 
 
-**解析：**filter 条件不匹配返回空 Optional 所以输出 "world"，但 `Optional.of(null)` 直接抛空指针异常。
+<strong>解析：</strong>filter 条件不匹配返回空 Optional 所以输出 "world"，但 `Optional.of(null)` 直接抛空指针异常。

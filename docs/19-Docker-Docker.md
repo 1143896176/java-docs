@@ -36,12 +36,12 @@ Docker的logo：
 
 
 
-1. Docker是一个  **管理**  **应用容器（MySQL 容器、JDK 容器等）**  的**工具**。
+1. Docker是一个  <strong>管理</strong>  <strong>应用容器（MySQL 容器、JDK 容器等）</strong>  的<strong>工具</strong>。
 2. 2013年出现，Go语言实现的，所属公司 `Docker Inc`
 3. Docker 可以帮助我们将`应用以及依赖`打包到一个**轻量级、可移植的容器**中，然后发布到任何流行的Linux机器上。
 4. 容器采用沙箱机制，容器与容器之间相互隔离。（**把10个不同版本的JDK，每个都创建一个docker容器。对宿主机无污染。并且他们之间互不干扰。 Docker 容器和宿主机是隔离的，在 docker 中通过创建容器的方式安装软件，不会向宿主机上写入任何注册表。**）
 5. 容器启动极快，开销极低。
-6. **每个容器****共享宿主机的操作系统内核****，但拥有****自己独立的****文件系统、进程空间、网络栈和用户权限。**
+6. **每个容器共享宿主机的操作系统内核，但拥有自己独立的文件系统、进程空间、网络栈和用户权限。**
 7. Docker从17.03版本后分为CE版（社区版）和EE版（企业版）。
 
 ## 安装Docker
@@ -63,7 +63,7 @@ yum update -y
 
 
 
-**第三步：****添加 Docker 官方仓库**
+**第三步：添加 Docker 官方仓库**
 
 ```bash
 # 安装一个官方工具包，这样能方便管理YUM软件仓库（主要用来执行 yum-config-manager 命令）
@@ -273,7 +273,7 @@ docker rmi 镜像id
 
 
 
-**第二种删除方式：****根据“镜像仓库名:标签”（即镜像名称）**来删除
+<strong>第二种删除方式：根据“镜像仓库名:标签”（即镜像名称）</strong>来删除
 
 ```shell
 docker rmi redis:latest
@@ -337,7 +337,7 @@ docker run -i -t --name=c1 centos:centos7.9.2009 /bin/bash
 
 这种方式创建出来的容器，一般称为**交互式容器**。
 
-**注意：这种方式当执行`exit`命令时，容器会关闭！**
+<strong>注意：这种方式当执行`exit`命令时，容器会关闭！</strong>
 
 ### 创建容器第二种方式`docker run -id`
 ```shell
@@ -360,7 +360,7 @@ docker exec -it c2 /bin/bash
 
 `docker exec`: Docker子命令，用于进入容器。
 
-**注意：这种方式当执行`exit`命令时，****只会结束当前的exec会话，不会停止容器**。
+<strong>注意：这种方式当执行`exit`命令时，只会结束当前的exec会话，不会停止容器</strong>。
 
 ### 启动、停止、删除、查看容器
 1. 启动容器：
@@ -550,7 +550,7 @@ docker run -it --name=c2 --volumes-from c3 centos:centos7.9.2009
 
 
 
-**注意：任何一个容器，只要该容器上挂载了数据卷，我们都可以称其为`数据卷容器`，只要是`数据卷容器`都可以被继承。**
+<strong>注意：任何一个容器，只要该容器上挂载了数据卷，我们都可以称其为`数据卷容器`，只要是`数据卷容器`都可以被继承。</strong>
 
 # Docker的应用部署
 
@@ -609,9 +609,9 @@ mysql:8.0.24
 + `\` 是 **Linux/Unix 系统中的换行转义符**，它的作用是**将长命令拆分成多行**
 + 为什么要端口映射？因为容器有自己隔离的网络空间，外部默认无法直接访问容器内部服务，端口映射就像在容器的隔离墙上开了一个"窗口"，让外部流量能够进入容器。
 + 以上端口映射表示：**将容器内部的3306端口映射到宿主机的12001端口，这样外部可以通过访问宿主机的12001端口来访问容器内的MySQL服务。访问宿主机12001端口 = 访问容器内3306端口的MySQL服务**
-+ `$(pwd)`**是干啥的：获取并展开当前工作目录的绝对路径，这个不是必须的，不使用它，docker 容器也可以创建。**
-+ `-e`**参数是指定 docker 容器的环境变量。要知道每个 docker 容器支持哪些环境变量，可以访问**[**https://hub.docker.com/_/mysql**](https://hub.docker.com/_/mysql)** (需要梯子)，**在文档的 "Environment Variables" 部分查看完整列表。
-+ `--restart=unless-stopped`** 表示下次 docker 服务启动后 mysql 容器自动重启。重启策略如下：**
++ <strong>`$(pwd)`是干啥的：获取并展开当前工作目录的绝对路径，这个不是必须的，不使用它，docker 容器也可以创建。</strong>
++ <strong>`-e`参数是指定 docker 容器的环境变量。要知道每个 docker 容器支持哪些环境变量，可以访问</strong>[**https://hub.docker.com/_/mysql**](https://hub.docker.com/_/mysql) <strong>(需要梯子)，</strong>在文档的 "Environment Variables" 部分查看完整列表。
++ <strong>`--restart=unless-stopped` 表示下次 docker 服务启动后 mysql 容器自动重启。重启策略如下：</strong>
 
 | **策略** | **说明** |
 | --- | --- |
@@ -701,9 +701,9 @@ docker run -id  \
   tomcat:latest
 ```
 
-**注意：**创建容器挂载数据卷时，当宿主机上的数据卷目录为空，容器中对应的目录不为空时，通常会导致容器启动失败。
+<strong>注意：</strong>创建容器挂载数据卷时，当宿主机上的数据卷目录为空，容器中对应的目录不为空时，通常会导致容器启动失败。
 
-**解决办法是：**先创建一个临时容器，将临时容器中的文件拷贝到宿主机的数据卷目录当中，再创建容器，如下：
+<strong>解决办法是：</strong>先创建一个临时容器，将临时容器中的文件拷贝到宿主机的数据卷目录当中，再创建容器，如下：
 
 ```shell
 # 创建临时容器
@@ -727,7 +727,7 @@ docker pull redis:7.4.2
 
 
 
-**第二步：在 `/root/redis/conf`目录下编写 `redis.conf`**
+<strong>第二步：在 `/root/redis/conf`目录下编写 `redis.conf`</strong>
 
 ```nginx
 bind 0.0.0.0
@@ -774,7 +774,7 @@ chmod -R 777 /root/redis/logs
 chmod -R 777 /root/redis/data
 ```
 
-****
+---
 
 **第四步：创建并启动容器**
 
@@ -851,7 +851,7 @@ Docker镜像原理：Docker镜像是由**特殊**的文件系统**叠加**而成
 
 
 
-以上这种`文件系统技术`称为`统一文件系统（Union File System）`，它能够将不同的层整合成一个文件系统，为这些层提供了一个统一的视角，站在用户的角度来看，底层是隐藏的，感觉只有**一个**文件系统，例如我们只看到了一个Tomcat镜像，实际上一个Tomcat镜像底层是由 rootfs基础镜像、JDK镜像、Tomcat镜像 叠加而成的。因此Tomcat镜像为什么比Tomcat安装包要大很多，这就可以解释了。
+以上这种<strong>`文件系统技术`</strong>称为<strong>`统一文件系统（Union File System）`</strong>，它能够将不同的层整合成一个文件系统，为这些层提供了一个统一的视角，站在用户的角度来看，底层是隐藏的，感觉只有**一个**文件系统，例如我们只看到了一个Tomcat镜像，实际上一个Tomcat镜像底层是由 rootfs基础镜像、JDK镜像、Tomcat镜像 叠加而成的。因此Tomcat镜像为什么比Tomcat安装包要大很多，这就可以解释了。
 
 
 
@@ -1039,7 +1039,7 @@ docker run -it --name=new_tomcat test_tomcat:1.0 /bin/bash
 
 
 
-**最后将 jar 包上传到linux操作系统中，在主目录下随便创建一个目录，例如：`docker-files`，将jar包放到这个目录下吧：**
+<strong>最后将 jar 包上传到linux操作系统中，在主目录下随便创建一个目录，例如：`docker-files`，将jar包放到这个目录下吧：</strong>
 
 ![](/images/e2e301a4b3fdf7e0.png)
 
@@ -1187,7 +1187,7 @@ mkdir demo
 cd demo
 ```
 
-****创建一个新文件夹，所有操作都在这里面
+创建一个新文件夹，所有操作都在这里面
 
 ### 创建 docker-compose.yml 文件
 ```bash
@@ -1202,7 +1202,7 @@ services:
 EOF
 ```
 
-****创建核心配置文件，定义了：
+创建核心配置文件，定义了：
 
 + 两个服务：web（网站）、redis（缓存）
 + web 用 nginx 镜像，把电脑的 80 端口映射到容器的 80 端口
@@ -1222,7 +1222,7 @@ docker-compose up -d
 docker-compose ps
 ```
 
-****查看两个容器是否正常运行
+查看两个容器是否正常运行
 
 ### 测试效果
 ```bash
@@ -1240,7 +1240,7 @@ docker-compose exec redis redis-cli ping
 docker-compose down
 ```
 
-****停止并删除所有容器
+停止并删除所有容器
 
 ## 核心概念一句话总结
 **Docker Compose = 一个文件 + 一条命令，管理多个容器**
