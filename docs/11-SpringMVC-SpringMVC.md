@@ -317,7 +317,7 @@ public class FirstController {
 ### 执行流程总结
 1. 浏览器发送请求：http://localhost:8080/springmvc/haha
 2. SpringMVC的前端控制器DispatcherServlet接收到请求
-3. DispatcherServlet根据请求路径 `/haha` 映射到 `**FirstController#****名字随意()**`，调用该方法
+3. DispatcherServlet根据请求路径 `/haha` 映射到 `FirstController#****名字随意()`，调用该方法
 4. FirstController#名字随意() 处理请求
 5. FirstController#名字随意() 返回逻辑视图名称 first 给视图解析器
 6. 视图解析器将逻辑视图名 `first`转换为视图对象 `View`
@@ -652,10 +652,10 @@ public class ProductController {
 
 **对于路径组合来说，以下写法都行：**
 
-+ 如果**两个路径都有**** **`**/**`：`/user` + `/detail` = `/user/detail`
-+ 如果**方法路径没有**** **`**/**`：`/user` + `detail` = `/user/detail`
-+ 如果**类路径没有**** **`**/**`：`user` + `/detail` = `/user/detail`
-+ 如果**两个都没有 **`**/**`：`user` + `detail` = `/user/detail`
++ 如果**两个路径都有**** **`/`：`/user` + `/detail` = `/user/detail`
++ 如果**方法路径没有**** **`/`：`/user` + `detail` = `/user/detail`
++ 如果**类路径没有**** **`/`：`user` + `/detail` = `/user/detail`
++ 如果**两个都没有 **`/`：`user` + `detail` = `/user/detail`
 
 ## RequestMapping注解的value属性
 ### value属性的使用
@@ -735,12 +735,12 @@ public class RequestMappingTestController {
 ### value 支持模糊匹配
 **value是可以用来匹配路径的，路径支持模糊匹配，我们把这种模糊匹配称之为****Ant风格****。关于路径中的通配符包括：**
 
-+ `**?**`**，代表任意一个字符**
-+ `*****`**，代表0到N个任意字符，但不包含 **`**/**`
-+ `**/****`**，代表0到N个任意字符，包含 **`**/**`**，****springmvc6.2.10 版本测试结果： **`**/****`**只能出现在路径的末尾。**
-    - **这样会报错：**`**/user/**/detail**`
-    - **如果这样写：**`**/user/x**y/detail**`**，虽然表面上看用了 **`******`**，但实质上还是用了一个 **`*****`**。因为这种方式不支持 **`**/**`**。**
-    - **这样编写是正确的：**`**/user/detail/****`
++ `?`**，代表任意一个字符**
++ `*`，代表0到N个任意字符，但不包含 `/`
++ `/**`**，代表0到N个任意字符，包含 `/`，****springmvc6.2.10 版本测试结果： `/**`只能出现在路径的末尾。**
+    - **这样会报错：**`/user/**/detail`
+    - **如果这样写：`/user/x**y/detail`，虽然表面上看用了 `**`，但实质上还是用了一个 `*`。因为这种方式不支持 `/`。**
+    - **这样编写是正确的：**`/user/detail/**`
 
 
 
@@ -1401,7 +1401,7 @@ public class UserController {
 
 **原生的Servlet API指的是：**HttpServletRequest、HttpServletResponse 等。
 
-在SpringMVC当中，一个Controller类中的方法参数上如果有HttpServletRequest，SpringMVC会自动将`**当前请求对象**`传递给这个参数，因此我们可以通过这个参数来获取请求提交的数据。
+在SpringMVC当中，一个Controller类中的方法参数上如果有HttpServletRequest，SpringMVC会自动将`当前请求对象`传递给这个参数，因此我们可以通过这个参数来获取请求提交的数据。
 
 ```java
 @PostMapping(value="/register")
@@ -1452,11 +1452,11 @@ public void downloadJpg(HttpServletRequest request, HttpServletResponse response
 
 **知识点列表：**
 
-1. **RequestParam注解作用：将**`**请求参数**`**与方法上的**`**形参**`**映射。**
+1. **RequestParam注解作用：将`请求参数`与方法上的`形参`映射。**
 2. **对于@RequestParam注解来说，属性有value和name，这两个属性的作用相同，都是用来指定提交数据的name。**
 3. **@RequestParam(value="name2") 中value一定不要写错，写错就会出现 400 错误。**
-4. **出现 400 错误的本质原因是：**`**@RequestParam**`**注解有一个 **`**required**`**属性，该属性未指定时，默认为 **`**true**`**，表示前端提交数据时必须提交该参数，如果不提交，则出现 400 错误。想避免该错误的发生，可以将 **`**required**`**属性值设置为 **`**false**`**。**
-5. `**@RequestParam**`**注解有一个 **`**defaultValue**`**属性，用来指定参数的默认值，当没有提交该参数或提交的是空字符串时，**`**defaultValue**`**属性起作用。数组的默认值这样指定：**`**defaultValue="1,2,3"**`
+4. **出现 400 错误的本质原因是：`@RequestParam`注解有一个 `required`属性，该属性未指定时，默认为 `true`，表示前端提交数据时必须提交该参数，如果不提交，则出现 400 错误。想避免该错误的发生，可以将 `required`属性值设置为 `false`。**
+5. `@RequestParam`**注解有一个 `defaultValue`属性，用来指定参数的默认值，当没有提交该参数或提交的是空字符串时，`defaultValue`属性起作用。数组的默认值这样指定：**`defaultValue="1,2,3"`
 
 ### RequestParam注解的基本使用
 RequestParam注解作用：将`请求参数`与方法上的`形参`映射。
@@ -1553,19 +1553,19 @@ required属性用来设置该方法参数是否为必须的。
 
 
 
-**使用 Apipost 发送 post 请求，以普通文本形式提交表单数据：**`**enctype="application/x-www-form-****urlencoded****"**`
+**使用 Apipost 发送 post 请求，以普通文本形式提交表单数据：**`enctype="application/x-www-form-****urlencoded****"`
 
 ![](/images/d3959f2f58780a8a.png)
 
 
 
-**使用 Apipost 发送 post 请求，将每个字段（文本或文件）作为独立的数据块（带 name 和 filename 等描述信息）分段传输，支持多文件上传：**`**enctype="multipart/form-data"**`
+**使用 Apipost 发送 post 请求，将每个字段（文本或文件）作为独立的数据块（带 name 和 filename 等描述信息）分段传输，支持多文件上传：**`enctype="multipart/form-data"`
 
 ![](/images/d623af554d0715bf.png)
 
 
 
-**使用 Apipost 发送 post 请求，并且提交 JSON 字符串到服务器：发送请求时的 **`**Content-Type**`**为 **`**applicatoin/json**`
+**使用 Apipost 发送 post 请求，并且提交 JSON 字符串到服务器：发送请求时的 `Content-Type`为 **`applicatoin/json`
 
 ![](/images/c37757b7fc615b10.png)
 
@@ -1577,7 +1577,7 @@ required属性用来设置该方法参数是否为必须的。
 
 
 
-**使用 Apipost 工作提交纯二进制数据，例如做单文件上传：发送请求时的 **`**Content-Type**`**为 **`**application/octet-stream**`
+**使用 Apipost 工作提交纯二进制数据，例如做单文件上传：发送请求时的 `Content-Type`为 **`application/octet-stream`
 
 ![](/images/2925969707ea72df.png)
 
@@ -1618,7 +1618,7 @@ defaultValue属性用来设置形参的默认值，当`没有提供对应的请�
 
 
 
-**配置如下：添加这个后，建议先执行 **`**clean**`**，再重新 **`**compile**`
+**配置如下：添加这个后，建议先执行 `clean`，再重新 **`compile`
 
 ```xml
 <build>
@@ -1659,7 +1659,7 @@ public String register(String username, String password, String sex, String[] ho
 
 ![](/images/559fd2dbba185f75.png)
 
-**不加 **`**@RequestParam**`** 注解的参数，默认不是必须的，匹配不到就赋 **`**null**`**，不会报 400。**
+**不加 `@RequestParam` 注解的参数，默认不是必须的，匹配不到就赋 `null`，不会报 400。**
 
 
 
@@ -1859,8 +1859,8 @@ public class User {
 
 **知识点列表：**
 
-1. **该注解的作用是：将**`**请求头信息**`**映射到**`**方法的形参上**`**。**
-2. **和RequestParam注解功能相似，RequestParam注解的作用：将**`**请求参数**`**映射到**`**方法的形参**`**上。**
+1. **该注解的作用是：将`请求头信息`映射到`方法的形参上`。**
+2. **和RequestParam注解功能相似，RequestParam注解的作用：将`请求参数`映射到`方法的形参`上。**
 3. **对于RequestHeader注解来说，也有三个属性：value、required、defaultValue，和RequestParam一样。**
 
 
@@ -1888,7 +1888,7 @@ public String register(User user,
 
 **知识点列表：**
 
-1. **该注解的作用：将**`**请求提交的Cookie数据**`**映射到**`**方法形参**`**上**
+1. **该注解的作用：将`请求提交的Cookie数据`映射到`方法形参`上**
 2. **同样是有三个属性：value、required、defaultValue**
 
 
@@ -1936,7 +1936,7 @@ public String register(User user,
 1. **get 请求乱码如何解决？**
 2. **post 请求乱码如何解决？**
 3. **Tomcat10+版本已经默认将 GET/POST 字符编码方式设置为 UTF-8 了，因此多数情况下是不存在乱码问题的。**
-4. **在 Controller 中编写 **`**request.setCharacterEncoding("UTF-8");**`**可以解决请求体的乱码问题吗？**
+4. **在 Controller 中编写 `request.setCharacterEncoding("UTF-8");`可以解决请求体的乱码问题吗？**
 5. **SpringMVC 中内置了一个字符编码过滤器，它解决了乱码问题。直接配置它就行了。**
 
 
@@ -2238,8 +2238,8 @@ protected void doFilterInternal(
 
 分析以上核心方法得知该过滤器对请求和响应都设置了字符编码方式。
 
-+ 当`**强行使用请求字符编码方式为true**`时，或者`**请求对象的字符编码方式为null**`时，设置请求的字符编码方式。
-+ 当`**强行使用响应字符编码方式为true**`时，设置响应的字符编码方式。
++ 当`强行使用请求字符编码方式为true`时，或者`请求对象的字符编码方式为null`时，设置请求的字符编码方式。
++ 当`强行使用响应字符编码方式为true`时，设置响应的字符编码方式。
 
 
 
@@ -3277,7 +3277,7 @@ REST对URL的约束是这样的：
 
 
 
-RESTful对URL的约束和规范的核心是：**通过采用**`**不同的请求方式**`**+ **`**URL**`**来确定WEB服务中的资源。**
+RESTful对URL的约束和规范的核心是：**通过采用`不同的请求方式`+ `URL`来确定WEB服务中的资源。**
 
 
 
@@ -3450,7 +3450,7 @@ RESTful规范中规定，如果要进行保存操作，需要发送PUT请求。
 
 **第一步：首先你必须是一个POST请求。**
 
-**第二步：在发送POST请求的时候，提交这样的数据：**`**_method=PUT**`
+**第二步：在发送POST请求的时候，提交这样的数据：**`_method=PUT`
 
 **第三步：在web.xml文件配置SpringMVC提供的过滤器：HiddenHttpMethodFilter**
 
@@ -4598,7 +4598,7 @@ public class ResponseBodyController {
 **总结：**使用@ResponseBody，`return "hello";`不再是逻辑视图名了，是一个普通的字符串，底层将自动使用 `StringHttpMessageConverter`转换器，将字符串直接写入响应体。
 
 ### 功能二：响应 json 字符串到前端
-**第一步：引入解析 JSON 的库：**`**jackson**`**的依赖**
+**第一步：引入解析 JSON 的库：`jackson`的依赖**
 
 ```xml
 <dependency>
@@ -4690,7 +4690,7 @@ public class ResponseBodyController {
 
 
 
-**总结：使用@ResponseBody注解标注，并且**`**return obj;**`**时，另外也引入了解析 json 的 java 库之后，会自动使用**`**MappingJackson2HttpMessageConverter**`**消息转换器。**
+**总结：使用@ResponseBody注解标注，并且`return obj;`时，另外也引入了解析 json 的 java 库之后，会自动使用`MappingJackson2HttpMessageConverter`消息转换器。**
 
 ## @RestController 的使用
 1. 现代开发中，一般 `Controller`中每一个方法上都需要添加 `@ResponseBody`注解，因为大部分情况下都是返回 JSON 字符串给前端，为了注解复用，`@ResponseBody`最好写在类上面，如下：
@@ -4734,7 +4734,7 @@ public class ResponseBodyController {
 
 `@RequestBody`这个注解使用在**方法的形参上**，**不可省略**，一旦使用了这个注解，表示请求阶段走**消息转换器机制**。如果没有这个注解一定会走 web data binder 机制。
 
-`**@RequestBody**`**只处理请求体（Request Body）中的数据（不负责请求行！）**
+`@RequestBody`**只处理请求体（Request Body）中的数据（不负责请求行！）**
 
 
 
@@ -4804,7 +4804,7 @@ public class ResponseBodyController {
 
 
 
-**思考：如果前端发送 ajax 请求时，提交的 **`**name1=value1&name2=value2**`**格式的数据，后端使用的是哪个消息转换器？答案是：不走任何消息转换器。**
+**思考：如果前端发送 ajax 请求时，提交的 `name1=value1&name2=value2`格式的数据，后端使用的是哪个消息转换器？答案是：不走任何消息转换器。**
 
 ```html
 <!DOCTYPE html>
@@ -4856,7 +4856,7 @@ public class UserController {
 }
 ```
 
-**经过测试，以上代码 **`**User user**`** 不能添加 **`**@RequestBody**`**注解。因为请求的内容类型是 **`**application/x-www-form-urlencoded**`**，它是不走消息转换器的，走的**`**ServletRequestDataBinder**`**（数据绑定器）**
+**经过测试，以上代码 `User user` 不能添加 `@RequestBody`注解。因为请求的内容类型是 `application/x-www-form-urlencoded`，它是不走消息转换器的，走的`ServletRequestDataBinder`（数据绑定器）**
 
 ## RequestEntity
 RequestEntity不是一个注解，是一个普通的类。这个类的实例封装了整个请求协议：**包括请求行、请求头、请求体所有信息**。
@@ -6038,7 +6038,7 @@ public class SpringConfig {
 ```
 
 ## Spring MVC的配置
-重点注意事项：SpringMVC 的配置类需要实现一个固定的接口 `**WebMvcConfigurer**`
+重点注意事项：SpringMVC 的配置类需要实现一个固定的接口 `WebMvcConfigurer`
 
 ### 开启注解驱动及扫描 controller
 ```java
@@ -6061,7 +6061,7 @@ public class SpringMvcConfig implements WebMvcConfigurer {
 
 ```
 
-使用了 `@EnableWebMvc`，你的类**必须实现 **`**WebMvcConfigurer**`** 接口**来配置静态资源处理，否则所有静态资源（CSS、JS、图片）都无法访问。
+使用了 `@EnableWebMvc`，你的类**必须实现 `WebMvcConfigurer` 接口**来配置静态资源处理，否则所有静态资源（CSS、JS、图片）都无法访问。
 
 ### 视图解析器
 ```java
@@ -6175,7 +6175,7 @@ public void addInterceptors(InterceptorRegistry registry) {
 
 
 
-`**index.html**`
+`index.html`
 
 ```html
 <!DOCTYPE html>
@@ -6193,7 +6193,7 @@ public void addInterceptors(InterceptorRegistry registry) {
 
 ****
 
-`**success.html**`
+`success.html`
 
 ```html
 <!DOCTYPE html>
@@ -6210,7 +6210,7 @@ public void addInterceptors(InterceptorRegistry registry) {
 
 
 
-`**TestController**`
+`TestController`
 
 ```java
 package com.jkweilai.springmvc.controller;
@@ -6243,7 +6243,7 @@ public class TestController {
 
 
 
-**再发送 **`**/test**`**请求：**[**http://localhost:8080/springmvc/test**](http://localhost:8080/springmvc/test)
+**再发送 `/test`请求：**[**http://localhost:8080/springmvc/test**](http://localhost:8080/springmvc/test)
 
 ![](/images/86c2923907b97a72.png)
 
@@ -6571,7 +6571,7 @@ public class UserController {
 
 
 
-**另外，大家再思考一下，虽然以上 SSM 框架集成时使用了全注解的开发方式，方便了不少，但搭建过程仍然很繁琐，还是要编写大量的配置，例如我们编写了 web.xml 的配置 **`**WebConfig**`**，Spring 的配置 **`**SpringConfig**`**，SpringMVC 的配置**`**SpringMvcConfig implements WebMvcConfigurer**`**，包括 SSM 集成时，依赖也是我们自己手动引入的，手动引入依赖难免存在依赖版本兼容的问题。**
+**另外，大家再思考一下，虽然以上 SSM 框架集成时使用了全注解的开发方式，方便了不少，但搭建过程仍然很繁琐，还是要编写大量的配置，例如我们编写了 web.xml 的配置 `WebConfig`，Spring 的配置 `SpringConfig`，SpringMVC 的配置`SpringMvcConfig implements WebMvcConfigurer`，包括 SSM 集成时，依赖也是我们自己手动引入的，手动引入依赖难免存在依赖版本兼容的问题。**
 
 **有没有人写一个开源项目，能够帮我们自动引入一套完全兼容的 SSM 依赖，能不能帮我们写好默认的 Spring 配置，默认的 SpringMVC 的配置，默认的 Web 配置，这样我们直接使用 Maven 的继承机制，继承这个开源项目，立即就可以开始写项目的业务代码了，不需要我们在环境搭建方面浪费太多的时间。**
 

@@ -266,7 +266,7 @@ JavaEE包含以下关键规范（不同版本略有增减）：
 | **Tomcat版本** | **发布日期** | **Servlet/JSP规范** | **Java EE/Jakarta EE版本** | **JDK 要求** | **状态** | **备注** |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Tomcat 11** | 2023 年 | Servlet 6.0, JSP 3.1 | Jakarta EE 10 | **JDK 11+** | **过渡版本** |  |
-| **Tomcat 10.1** | 2022年（持续更新） | Servlet 6.0, JSP 3.1 | Jakarta EE 10 | **JDK 11+** | **长期支持（LTS）** | 包名改为 `**jakarta.***`（不兼容旧版）
+| **Tomcat 10.1** | 2022年（持续更新） | Servlet 6.0, JSP 3.1 | Jakarta EE 10 | **JDK 11+** | **长期支持（LTS）** | 包名改为 `jakarta.*`（不兼容旧版）
 当前企业主流版本，呈上升趋势。 |
 | **Tomcat 10.0** | 2021年 | Servlet 5.0, JSP 3.0 | Jakarta EE 9 | **JDK 8+** | 过渡版本 | 首个 Jakarta EE 兼容版本 |
 | **Tomcat 9.0** | 2018年（持续更新） | Servlet 4.0, JSP 2.3 | Java EE 8 | **JDK 8+** | **长期支持（LTS）** | 当前企业使用呈减少趋势。 |
@@ -339,7 +339,7 @@ Apache 软件基金会官网地址：[https://apache.org/](https://apache.org/)�
 ### `logs`
 + **作用**：存放 Tomcat 运行日志和应用日志。
 + **关键文件**：
-    - `catalina.out`**/**`catalina.log`：核心引擎日志（启动/停止错误等）。
+    - `catalina.out`/`catalina.log`：核心引擎日志（启动/停止错误等）。
     - `localhost.log`：应用部署相关的日志（如 Context 加载失败）。
 + **注意**：日志是排查问题的首要位置，可通过 `conf/logging.properties` 配置格式和级别。
 
@@ -361,7 +361,7 @@ Tomcat 服务器是纯 Java 语言实现的。
 
 ![](/images/cbae12f96e8cf3f0.png)
 
-在 windows 环境中，取环境变量值的语法是 `**%变量名%**`，因此 `CATALINA_HOME`这个环境变量是**必须要配置的**，如果没有配置会导致 Tomcat 服务器启动失败。
+在 windows 环境中，取环境变量值的语法是 `%变量名%`，因此 `CATALINA_HOME`这个环境变量是**必须要配置的**，如果没有配置会导致 Tomcat 服务器启动失败。
 
 并且通过以上命令可以看出：当我们执行 `startup.bat`的时候，会自动去找 `catalina.bat`文件。我们再使用文本编辑器将 `catalina.bat`打开，可以搜索 `JAVA_HOME`：
 
@@ -1696,7 +1696,7 @@ Tomcat 服务器 webapps 目录下自带了几个项目，这些项目当中都�
 
 **需要引起注意：**
 
-`**metadata-complete="true"**`：容器忽略所有注解，只使用 web.xml 配置
+`metadata-complete="true"`：容器忽略所有注解，只使用 web.xml 配置
 
 `metadata-complete="false"`(默认值)：容器会扫描注解
 
@@ -1825,15 +1825,15 @@ response.setCharacterEncoding("UTF-8");
 response.setContentType("text/html;charset=UTF-8");
 ```
 
-**注意：这行代码必须出现在 **`**PrintWriter out = response.getWriter();**`**之前才能解决乱码问题。**
+**注意：这行代码必须出现在 `PrintWriter out = response.getWriter();`之前才能解决乱码问题。**
 
 
 
 
 
-`**response.setCharacterEncoding("UTF-8");**`**和 HTML 中的 **`**<font style="color:#DF2A3F;"><meta charset="UTF-8"></font>**`**有什么区别？**
+`response.setCharacterEncoding("UTF-8");`**和 HTML 中的 `<font style="color:#DF2A3F;"><meta charset="UTF-8"></font>`有什么区别？**
 
-+ 前者：设置Servlet输出流的字符编码方式，影响`**PrintWriter**`如何将Java字符串转换为字节序列，是服务器端的行为，发生在内容发送到客户端之前，会自动设置`**Content-Type**`响应头的charset部分，例如：`**Content-Type: text/html;charset=UTF-8**`这是最根本的编码设置，决定了数据在传输时的实际编码。
++ 前者：设置Servlet输出流的字符编码方式，影响`PrintWriter`如何将Java字符串转换为字节序列，是服务器端的行为，发生在内容发送到客户端之前，会自动设置`Content-Type`响应头的charset部分，例如：`Content-Type: text/html;charset=UTF-8`这是最根本的编码设置，决定了数据在传输时的实际编码。
 + 后者：是HTML文档内部的编码声明，浏览器在解析HTML时会参考这个提示，当HTTP响应头没有指定charset时，浏览器会查找meta标签，如果HTTP头已指定charset，meta标签通常会被忽略。
 
 
@@ -2049,7 +2049,7 @@ Artifact 是构件的意思，通常指代** 可部署的输出文件**。
 
 ![](/images/207a490d0e90c8cf.png)
 
-**上图当中的 **`**On 'Update' action**`**是指定什么的？**
+**上图当中的 `On 'Update' action`是指定什么的？**
 
 + **它是用来：当你手动触发“更新”操作时，IDEA 应该对正在运行的 Tomcat 应用执行什么动作**。
 + 怎么手动触发“更新”操作？当我们修改了项目代码之后，需要更新应用，代码才能生效，通过 `ctrl + F10`可以手动触发应用更新。或者点击下图面板上的刷新按钮，也能够触发应用更新
@@ -2068,7 +2068,7 @@ Artifact 是构件的意思，通常指代** 可部署的输出文件**。
 
 `Restart server`表示重启 web 服务器。
 
-**上图当中的 **`**On frame deactivation**`**是指定什么的？**
+**上图当中的 `On frame deactivation`是指定什么的？**
 
 + **当你把 IDEA 窗口切换到其他应用程序（即 IDEA 失去焦点）时，IDEA 自动执行什么操作**。
 + 一般建议设置为 `Do nothing`，除非你电脑的配置很好。
@@ -2181,10 +2181,10 @@ Set-Cookie: session_id=abc123; HttpOnly; SameSite=Strict
 
 + **状态行**：  
     - **状态码**：  
-        * `**200 OK**`**：成功。  **
-        * `**404 Not Found**`**：资源不存在。  **
-        * `**405**`**：请求方式和服务器端的处理方式不一致。（例如：前端请求方式为 POST，服务器端处理方式是 GET，则发生 405 错误。）**
-        * `**500 Internal Server Error**`**：服务器错误。**
+        * `200 OK`**：成功。  **
+        * `404 Not Found`**：资源不存在。  **
+        * `405`**：请求方式和服务器端的处理方式不一致。（例如：前端请求方式为 POST，服务器端处理方式是 GET，则发生 405 错误。）**
+        * `500 Internal Server Error`**：服务器错误。**
 + **响应头部**：  
     - `Content-Type`：响应体类型（如`text/html`、`application/json`）。  
     - `Content-Length`：响应体大小（字节）。  
@@ -2213,7 +2213,7 @@ Set-Cookie: session_id=abc123; HttpOnly; SameSite=Strict
 
 
 
-**提示：GET 和 POST 请求提交数据时的格式都是 **`**name=value&name=value&name=value...**`**。只是提交数据的位置不同，GET 在请求行上提交数据。POST 在请求体中提交数据。**
+**提示：GET 和 POST 请求提交数据时的格式都是 `name=value&name=value&name=value...`。只是提交数据的位置不同，GET 在请求行上提交数据。POST 在请求体中提交数据。**
 
 ### 如何选择
 + **用GET**：  
@@ -2268,7 +2268,7 @@ URL编码主要用于：
 + 使用 window.location.href 进行页面跳转时
 + history.pushState 或 replaceState 改变 URL 时
 
-**前端系统对 URL 进行编码解码的 API 是：**`**encodeURIComponent() / decodeURIComponent()**`
+**前端系统对 URL 进行编码解码的 API 是：**`encodeURIComponent() / decodeURIComponent()`
 
 ### 后端系统中什么情况下需要手动编码
 后端系统中，以下**三种情况都需要手动编码**，**其他情况都不需要**。
@@ -2825,7 +2825,7 @@ ServletConfig 对象被称为 Servlet 配置信息对象。Servlet 在 web.xml �
 </servlet>
 ```
 
-因此，我们通过 `**FileUploadServlet**`对象关联的** **`**ServletConfig**`对象，可以获取以上文件上传路径的配置，以及支持上传最大文件的配置。
+因此，我们通过 `FileUploadServlet`对象关联的** **`ServletConfig`对象，可以获取以上文件上传路径的配置，以及支持上传最大文件的配置。
 
 
 
@@ -3409,7 +3409,7 @@ public class LogServlet extends GenericServlet {
 
 启动 Tomcat 服务器，打开浏览器，地址栏输入 URL：http://localhost:8080/web01/log
 
-在控制台上查看日志（Tomcat 独立部署时，日志会输出到 `**logs/localhost.YYYY-MM-DD.log**` 和 `**catalina.out**`）：
+在控制台上查看日志（Tomcat 独立部署时，日志会输出到 `logs/localhost.YYYY-MM-DD.log` 和 `catalina.out`）：
 
 ![](/images/95d50c4220cb474f.png)
 
@@ -4067,7 +4067,7 @@ String json = """
 out.print("        <a href='" + contextPath + "/detail?deptno=" + deptno + "' class='action-btn view-btn'>查看</a>");
 ```
 
-**说明：**`**contextPath**`** 是通过 **`**String contextPath = request.getContextPath();**`**获取的。前端发送请求时以 **`**/**`**开头，添加项目名，项目名不要写死 **`**/dept**`**，应该通过这行代码动态获取。**
+**说明：`contextPath` 是通过 `String contextPath = request.getContextPath();`获取的。前端发送请求时以 `/`开头，添加项目名，项目名不要写死 `/dept`，应该通过这行代码动态获取。**
 
 
 
@@ -5018,7 +5018,7 @@ JavaWeb 开发中，任何一个 Web 服务器都会内置一个默认的 Servle
 
 通过配置可以看到，默认 Servlet 的映射路径是 `/`
 
-**这个 **`**/**`**会自动拦截以下的请求：**
+**这个 `/`会自动拦截以下的请求：**
 
 1. 访问所有静态资源时，会走默认的 Servlet，默认的 Servlet 负责给你找静态资源并响应给浏览器。如果找不到这个静态资源，默认 Servlet 会直接响应 404 给前端。
 2. 访问的资源不存在时，会走默认的 Servlet，默认 Servlet 会直接响应 404 给前端。
@@ -5041,7 +5041,7 @@ JavaWeb 开发中，任何一个 Web 服务器都会内置一个默认的 Servle
 
 如果你的 `com.jkweilai.servlet.DefaultServlet`中什么也没写，就会导致无法正常访问静态资源，以及就算访问的资源不存在，也不会报 404 的提示信息了。
 
-**结论：尽量不要自定义默认 Servlet，也就是说定义资源时不要占用 **`**<url-pattern>/</url-pattern>**`**请求路径。**
+**结论：尽量不要自定义默认 Servlet，也就是说定义资源时不要占用 `<url-pattern>/</url-pattern>`请求路径。**
 
 # 监听器 Listener
 
@@ -5255,7 +5255,7 @@ public class CommonCodeFilter implements Filter {
 
 
 
-`web.xml`中配置过滤器，或者也可以使用注解 `**@WebFilter**` 标注：
+`web.xml`中配置过滤器，或者也可以使用注解 `@WebFilter` 标注：
 
 ```xml
 <filter>
@@ -5270,7 +5270,7 @@ public class CommonCodeFilter implements Filter {
 
 
 
-注意：**在 **`**web.xml**`**文件中同时配置了 Servlet 和 Filter，用户发送的请求路径同时满足 Servlet 和 Filter 时，Filter 优先级高，先执行**。
+注意：**在 `web.xml`文件中同时配置了 Servlet 和 Filter，用户发送的请求路径同时满足 Servlet 和 Filter 时，Filter 优先级高，先执行**。
 
 
 
@@ -5318,7 +5318,7 @@ public class CommonCodeFilter implements Filter {
 ```
 
 ### 优先级
-1. **精确匹配** > **前缀匹配** > **扩展名匹配** > **默认匹配（**`/`**或**`/*`**）**。  
+1. **精确匹配** > **前缀匹配** > **扩展名匹配** > **默认匹配（**`/`或`/*`**）**。  
     - 例如：`/user/login`优先于`/user/*`。
 2. 相同类型的模式按配置顺序生效（XML中从上到下）。
 
@@ -5401,14 +5401,14 @@ public class Client {
 
 ### Filter 是责任链模式的典型应用
 1. **角色对应**：
-    - **抽象处理者** → `**Filter**` 接口（定义 `**doFilter**` 方法）。
+    - **抽象处理者** → `Filter` 接口（定义 `doFilter` 方法）。
     - **具体处理者** → 用户实现的 Filter（如日志、鉴权 Filter）。
-    - **链式传递** → 通过 `**FilterChain.doFilter()**` 将请求传递给下一个节点。
+    - **链式传递** → 通过 `FilterChain.doFilter()` 将请求传递给下一个节点。
 2. **工作流程**：
-    - 请求依次经过多个 Filter，每个 Filter 可前置处理（如权限校验），再通过 `**chain.doFilter()**` 传递请求，最后还可能执行后置处理（如日志记录）。
-    - 链的组装通过 `**web.xml**` 配置顺序。
+    - 请求依次经过多个 Filter，每个 Filter 可前置处理（如权限校验），再通过 `chain.doFilter()` 传递请求，最后还可能执行后置处理（如日志记录）。
+    - 链的组装通过 `web.xml` 配置顺序。
 3. **对比经典责任链**：
-    - **强制传递**：必须调用 `**chain.doFilter()**` 确保请求到达 Servlet，而经典模式可能中途终止。
+    - **强制传递**：必须调用 `chain.doFilter()` 确保请求到达 Servlet，而经典模式可能中途终止。
     - **双向处理**：支持请求前/后的拦截（经典模式通常单向）。
 
 # Thymeleaf
@@ -5422,7 +5422,7 @@ public class Client {
 
 2. **开发效率低**
 
-Java字符串拼接HTML（如`**<font style="color:rgb(64, 64, 64);background-color:rgb(236, 236, 236);">out.println("...")</font>**`）极其繁琐且易错。
+Java字符串拼接HTML（如`<font style="color:rgb(64, 64, 64);background-color:rgb(236, 236, 236);">out.println("...")</font>`）极其繁琐且易错。
 
 
 
@@ -5432,7 +5432,7 @@ Java字符串拼接HTML（如`**<font style="color:rgb(64, 64, 64);background-co
 
 **XSS（Cross-Site Scripting）** 是一种攻击方式，黑客通过注入恶意脚本（通常是JavaScript）到网页中，使其在其他用户的浏览器里执行。**后果**：窃取用户Cookie、篡改页面内容、重定向到恶意网站等。
 
-假设有一个Servlet，接收用户输入的`**name**`并显示在页面上：
+假设有一个Servlet，接收用户输入的`name`并显示在页面上：
 
 ```java
 String userName = request.getParameter("name"); // 用户输入
@@ -5501,9 +5501,9 @@ Thymeleaf 是一个用于 Web 和独立环境的**现代 Java 模板引擎**，�
 
 Thymeleaf 的处理步骤：
 
-1. 模板解析：解析 HTML，识别 `**th:text**` 表达式。
-2. 表达式处理：计算表达式 `**${name}**`（从 Servlet 作用域中获取值或从 Spring MVC 的 Model 中获取值）。
-3. 渲染阶段：替换静态文本（`**Hello, Guest**`）为动态值（如 `**Hello, Alice**`）。
+1. 模板解析：解析 HTML，识别 `th:text` 表达式。
+2. 表达式处理：计算表达式 `${name}`（从 Servlet 作用域中获取值或从 Spring MVC 的 Model 中获取值）。
+3. 渲染阶段：替换静态文本（`Hello, Guest`）为动态值（如 `Hello, Alice`）。
 
 
 
@@ -5512,7 +5512,7 @@ Thymeleaf 的处理步骤：
 1. Thymeleaf 模板是合法的 HTML，可直接用浏览器打开预览。
 2. Thymeleaf 默认对所有表达式输出进行 **HTML 转义**，有效防御 XSS。
 3. Thymeleaf **不依赖 Servlet 容器**，可以在非 Web 环境（如邮件模板）中使用。
-4. Thymeleaf **无 Java 代码嵌入**：所有逻辑通过属性（如 `**th:text**`、`**th:if**`）实现。
+4. Thymeleaf **无 Java 代码嵌入**：所有逻辑通过属性（如 `th:text`、`th:if`）实现。
 
 ## Servlet 中使用 Thymeleaf
 ### 添加Thymeleaf 的 jar 包
@@ -5885,18 +5885,18 @@ thymeleaf 的模板文件中是这样写的：
 
 
 ## Thymeleaf 变量查找顺序
-当 `**${message}**` 被解析时，Thymeleaf 会按以下顺序查找：
+当 `${message}` 被解析时，Thymeleaf 会按以下顺序查找：
 
-1. `**WebContext**`** 显式设置的变量**（`**ctx.setVariable("message", "WebContext message")**`）
-2. `**HttpServletRequest**`** 属性**（`**request.setAttribute("message", "request message")**`）
+1. `WebContext`** 显式设置的变量**（`ctx.setVariable("message", "WebContext message")`）
+2. `HttpServletRequest`** 属性**（`request.setAttribute("message", "request message")`）
 
 同名变量时，高优先级的会覆盖低优先级的。
 
 ## Thymeleaf 的其他取值
-1. `**HttpSession**`** 属性**（`**session.setAttribute("message", "session message")**`），从 session 中取值需要这样写：`${session.message}`
-2. `**ServletContext**`** 全局属性**（`**servletContext.setAttribute("message", "application message")**`），从 application 中取值需要这样写：`${application.message}`
-3. **请求参数**（`**request.getParameter("message")**`），从查询参数中取值需要这样写：`${param.message}`
-4. `**th:with**`** ****局部变量**（仅限当前作用域）
+1. `HttpSession`** 属性**（`session.setAttribute("message", "session message")`），从 session 中取值需要这样写：`${session.message}`
+2. `ServletContext`** 全局属性**（`servletContext.setAttribute("message", "application message")`），从 application 中取值需要这样写：`${application.message}`
+3. **请求参数**（`request.getParameter("message")`），从查询参数中取值需要这样写：`${param.message}`
+4. `th:with`** ****局部变量**（仅限当前作用域）
 
 ```html
 
@@ -6186,7 +6186,7 @@ public class DeptListServlet extends HttpServlet {
 
 
 
-Thymeleaf 的模板页面`**WEB-INF/templates/list.html**`来负责数据展示：
+Thymeleaf 的模板页面`WEB-INF/templates/list.html`来负责数据展示：
 
 ```html
 <!DOCTYPE html>
@@ -6239,7 +6239,7 @@ Thymeleaf 的模板页面`**WEB-INF/templates/list.html**`来负责数据展示�
 
 注意：
 
-1. 以上代码中，把 css 样式单独提取出来放到 `css/list.css`文件中了，因此以上代码添加链接外部 css 样式文件。**css 文件不能放到 **`**WEB-INF**`**目录下**。
+1. 以上代码中，把 css 样式单独提取出来放到 `css/list.css`文件中了，因此以上代码添加链接外部 css 样式文件。**css 文件不能放到 `WEB-INF`目录下**。
 2. 当前页面中的 查看、修改、删除 等超链接的路径已经修改完毕，请参照以上代码。
 
 ## 跳转到添加部门页面
@@ -6945,7 +6945,7 @@ session 机制在 HTTP 无状态的基础上**模拟出"有状态"。**
 ### 什么是 session
 **session（会话） 并不是 JavaWeb 独有的机制**，是一种广泛应用于 Web 开发的**会话管理技术**，几乎所有服务端技术（如 PHP、ASP.NET、Python Django/Flask等）都实现了类似的 session 机制。
 
-session是服务器端用来跟踪用户状态的一种机制。在 JavaWeb 开发中，session 指的是 `**HttpSession**` 对象，它代表了服务器与客户端（通常是浏览器）之间的一次会话。
+session是服务器端用来跟踪用户状态的一种机制。在 JavaWeb 开发中，session 指的是 `HttpSession` 对象，它代表了服务器与客户端（通常是浏览器）之间的一次会话。
 
 **"一次会话"**指的是 **从用户首次访问服务器到结束交互的完整过程**。
 
@@ -7027,9 +7027,9 @@ void removeAttribute(String name);
 
 | **作用域** | **实现类/接口** | **生命周期** | **数据共享范围** | **典型应用场景** |
 | --- | --- | --- | --- | --- |
-| **request** | `**HttpServletRequest**` | 一次请求内有效 | 当前请求的转发链（forward） | 页面间跳转时传递临时数据 |
-| **session** | `**HttpSession**` | 用户会话期间（默认30分钟无活动失效） | 同一用户的所有请求 | 存储登录状态、购物车数据 |
-| **application** | `**ServletContext**` | Web应用启动到停止 | 所有用户共享 | 全局配置、计数器、缓存数据 |
+| **request** | `HttpServletRequest` | 一次请求内有效 | 当前请求的转发链（forward） | 页面间跳转时传递临时数据 |
+| **session** | `HttpSession` | 用户会话期间（默认30分钟无活动失效） | 同一用户的所有请求 | 存储登录状态、购物车数据 |
+| **application** | `ServletContext` | Web应用启动到停止 | 所有用户共享 | 全局配置、计数器、缓存数据 |
 
 
 三个作用域中 `application`应用域因所有用户共享，如果共享数据涉及到修改操作，需要考虑线程安全问题。session 和 request 则不存在这个问题。
@@ -7609,7 +7609,7 @@ public class IndexServlet extends HttpServlet {
 
 1. **用户名未验证**：未对用户名进行验证，只要有 username 这样的 cookie 就认定登录了。
 2. **安全性问题**：直接存储用户名在Cookie中，容易被窃取或伪造。一旦被窃取或伪造，对于后端系统来说，用户名是长期有效且不可变的，攻击者可以长期冒充用户。
-3. **容易导致越权访问**：如果系统仅依赖 Cookie 中的用户名做身份认证，攻击者**伪造 Cookie 即可登录任意账号**。而且还可以把 `**username=admin**` 改成 `**username=root**`，可能直接获得管理员权限。
+3. **容易导致越权访问**：如果系统仅依赖 Cookie 中的用户名做身份认证，攻击者**伪造 Cookie 即可登录任意账号**。而且还可以把 `username=admin` 改成 `username=root`，可能直接获得管理员权限。
 4. **敏感信息暴露**：将明文用户名存储在客户端Cookie中，可能违反隐私保护原则。
 5. **密码未参与验证**：记住我功能通常应该重新验证密码，而不仅仅是依赖Cookie。
 6. **无法应对数据泄露**：如果数据库泄露，攻击者拿到所有用户名，可以直接构造恶意 Cookie，而**服务器无法区分合法和非法请求**。
@@ -7700,10 +7700,10 @@ String s = Base64.getEncoder().encodeToString(data); // 结果是："YWJjZA=="
 byte[] data2 = Base64.getDecoder().decode(s); // 结果是：{97,98,99,100}
 ```
 
-**Base64 编码时：**`**getEncoder()**`**和 **`**getUrlEncoder()**`**的区别**
+**Base64 编码时：`getEncoder()`和 `getUrlEncoder()`的区别**
 
-+ `**getEncoder()**`** 使用标准 Base64 字符集（**`**A-Z a-z 0-9 + /**`**），编码后可能包含 **`**+**`**、**`**/**`** 和 **`**=**`**，不适合直接放 URL；**
-+ `**getUrlEncoder()**`** 使用 URL 安全字符集（**`**A-Z a-z 0-9 - _**`**），把 **`**+**`** 替换为 **`**-**`**，**`**/**`** 替换为 **`**_**`**，且通常配合 **`**withoutPadding()**`** 去掉 **`**=**`**，适合放在 URL 或 HTTP Header 中传输。**
++ `getEncoder()`** 使用标准 Base64 字符集（`A-Z a-z 0-9 + /`），编码后可能包含 `+`、`/` 和 `=`，不适合直接放 URL；**
++ `getUrlEncoder()`** 使用 URL 安全字符集（`A-Z a-z 0-9 - _`），把 `+` 替换为 `-`，`/` 替换为 `_`，且通常配合 `withoutPadding()` 去掉 `=`，适合放在 URL 或 HTTP Header 中传输。**
 
 ### 用 Token 实现“记住我”功能
 #### Token 表的设计
@@ -9966,16 +9966,16 @@ MVC（Model-View-Controller）是一种软件架构模式，它将应用程序�
 
 + 根本原因：Tomcat容器的标准输出流(System.out)编码与IDEA控制台显示编码不一致。
 + 具体来说：Tomcat的System.out默认使用GBK编码输出，IDEA控制台期望接收UTF-8编码的文本，编码不匹配导致中文显示为乱码。
-+ 在 `Servlet`程序中可以通过 `**System.out.charset()**`**方法**来获取 Tomcat 容器的标准输出流的字符编码方式，结果是 GBK。
++ 在 `Servlet`程序中可以通过 `System.out.charset()`**方法**来获取 Tomcat 容器的标准输出流的字符编码方式，结果是 GBK。
 + **但需要注意的是**：脱离了 Tomcat 服务器之后，自己编写一个 main 方法，`System.out.charset()`方法获取的标准输出流的字符编码方式为 `UTF-8`。因此自己写的 main 方法输出中文不会存在问题。导致以上乱码的根本原因是 `Tomcat`服务器中的 `System.out`标准输出流采用的是和操作系统一致的 GBK。
 
 
 
-**怎么解决？在 Tomcat 服务器的 **`**VM options**`**配置中添加这个配置：**-Dstdout.encoding=UTF-8
+**怎么解决？在 Tomcat 服务器的 `VM options`配置中添加这个配置：**-Dstdout.encoding=UTF-8
 
 ![](/images/c7353b573c71d7ef.png)
 
-**另外，在这种环境下标准错误流通常也需要设置一下，不然在出现的异常中异常的描述信息是中文的话也会乱码，可以通过 **`**System.err.charset()**`**代码来查看标准错误流的字符编码方式，它应该也是 GBK。因此也需要在 **`**vm options**`**中进行配置：**`**-Dstderr.encoding=UTF-8**`
+**另外，在这种环境下标准错误流通常也需要设置一下，不然在出现的异常中异常的描述信息是中文的话也会乱码，可以通过 `System.err.charset()`代码来查看标准错误流的字符编码方式，它应该也是 GBK。因此也需要在 `vm options`中进行配置：**`-Dstderr.encoding=UTF-8`
 
 # 附录：HTTP状态信息
 

@@ -805,7 +805,7 @@ class MyThread extends Thread {
 
 
 
-**中断线程的代码是 **`**t.interrupt();**`**，然后在线程内部检查中断标记 **`**Thread.currentThread().isInterrupted()**`**。**
+**中断线程的代码是 `t.interrupt();`，然后在线程内部检查中断标记 `Thread.currentThread().isInterrupted()`。**
 
 
 
@@ -2712,10 +2712,10 @@ public class Test {
 **添加 volatile 之后，线程读写变量时，直接走主内存。**
 
 ### 什么情况下变量会同步到主内存
-**只有用 **`**volatile**`**、**`**synchronized**`**、**`**AtomicXXX**`** 或 **`**Lock**`** 时，才会保证立即同步到主内存；普通变量的同步时机完全不确定，由 JVM 决定。**
+**只有用 `volatile`、`synchronized`、`AtomicXXX` 或 `Lock` 时，才会保证立即同步到主内存；普通变量的同步时机完全不确定，由 JVM 决定。**
 
 ### 关于 AtomicInteger
-`**AtomicInteger**`** 是用 **`**volatile**`** 加 CAS（乐观锁）实现的线程安全整数，保证原子操作和可见性，比 **`**synchronized**`** 性能更好。**
+`AtomicInteger`** 是用 `volatile` 加 CAS（乐观锁）实现的线程安全整数，保证原子操作和可见性，比 `synchronized` 性能更好。**
 
 ```java
 import java.util.concurrent.atomic.AtomicInteger;

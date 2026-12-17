@@ -9,10 +9,10 @@ title: "Spring Security和OAuth2和JWT"
 
 **先来记住几个单词：**
 
-1. `**authenticate**`**：动词，认证。（登录的动作）**
-2. `**authentication**`**：名词，凭证。（登录成功得到的入场券，凭证中含有****权限列表****）**
-3. `**authority**`**：名词，权限。(权限列表/多个权限：**`**authorities**`**)**
-4. `**authorize**`**：动词，授权。**
+1. `authenticate`**：动词，认证。（登录的动作）**
+2. `authentication`**：名词，凭证。（登录成功得到的入场券，凭证中含有****权限列表****）**
+3. `authority`**：名词，权限。(权限列表/多个权限：`authorities`)**
+4. `authorize`**：动词，授权。**
 
 ## Spring Security 能做什么
 **身份认证：**
@@ -79,7 +79,7 @@ public class IndexController {
 
 
 
-**Spring Security 默认提供了一个用户：**`**user**`
+**Spring Security 默认提供了一个用户：**`user`
 
 密码在启动项目时的控制台上可以查看，如下图所示：
 
@@ -87,7 +87,7 @@ public class IndexController {
 
 
 
-输入用户名和密码之后，点击 `Sign in`，登录成功，**才会执行受保护的 **`**IndexController**`，最终跳转到`home.html`，如下图：
+输入用户名和密码之后，点击 `Sign in`，登录成功，**才会执行受保护的 **`IndexController`，最终跳转到`home.html`，如下图：
 
 ![](/images/f108c50e0fe0cc1f.png)
 
@@ -240,14 +240,14 @@ Spring Security 的本质就是一个精心编排的过滤器链，每个过滤�
     2. **把上次请求保存的登录状态读出来，放进当前请求的 SecurityContextHolder 里**
 4. **HeaderWriterFilter**：写入安全响应头，如 `X-Frame-Options`、`X-XSS-Protection`等。
 5. **CsrfFilter**：CSRF 防护，校验表单或请求头中的 CSRF Token。
-6. **LogoutFilter**：每个请求都会走，但它**只对 **`**/logout**`** 生效**，其它请求它看一眼就放行，主要是执行注销逻辑（清除上下文、失效会话）。
+6. **LogoutFilter**：每个请求都会走，但它**只对 `/logout` 生效**，其它请求它看一眼就放行，主要是执行注销逻辑（清除上下文、失效会话）。
 7. **UsernamePasswordAuthenticationFilter**：表单登录过滤器，处理 POST /login 认证。
 8. **DefaultResourcesFilter**：**放行静态资源请求**，让登录页用的 CSS、JS、图片等静态文件不经过后续的认证授权检查，直接通过。
 9. **DefaultLoginPageGeneratingFilter**：未自定义登录页时生成默认登录页。
 10. **DefaultLogoutPageGeneratingFilter**：未自定义注销页时生成默认注销确认页。
 11. **BasicAuthenticationFilter**：
     1. 处理 HTTP Basic 认证。
-    2. HTTP Basic 认证就是把**用户名:密码用 Base64 编码后放在请求头 **`**Authorization: Basic xxx**`** 里**发给服务器来验证身份的一种最基础的认证方式（明文编码、必须配 HTTPS）。开了 httpBasic 该过滤器才存在，然后它**只对带 **`**Authorization: Basic**`** 头的请求做认证，其它请求它直接放行**。
+    2. HTTP Basic 认证就是把**用户名:密码用 Base64 编码后放在请求头 `Authorization: Basic xxx` 里**发给服务器来验证身份的一种最基础的认证方式（明文编码、必须配 HTTPS）。开了 httpBasic 该过滤器才存在，然后它**只对带 `Authorization: Basic` 头的请求做认证，其它请求它直接放行**。
 12. **RequestCacheAwareFilter**：缓存被拦截的请求，登录成功后跳回原地址。
 13. **SecurityContextHolderAwareRequestFilter**：把原生 request 包装一层，让 `getUserPrincipal()`、`isUserInRole()` 这些 Servlet 自带的安全方法，从原来返回空值变成能真正读到 Spring Security 里的当前登录用户和角色。
 14. **AnonymousAuthenticationFilter**：请求没登录时，它给这个请求**塞一个"匿名用户"身份**（不是 null），这样后面的代码拿身份时永远有东西可用，不用到处写判空代码。**强调：**匿名身份只是个"占位符"，保证代码取身份时不报 null；**真正能不能访问，由后面的授权检查决定**，匿名身份照样会被拦。
@@ -268,9 +268,9 @@ Spring Security 的本质就是一个精心编排的过滤器链，每个过滤�
 4. **灵活控制顺序**：过滤器的执行顺序很关键（比如先认证后授权）
 
 ### **桥接/委托过滤器** DelegatingFilterProxy
-它是 `**Spring 框架**`提供的，`Spring Security`中使用了它。
+它是 `Spring 框架`提供的，`Spring Security`中使用了它。
 
-`DelegatingFilterProxy` 是注册在 Servlet 容器里的一个标准 Filter，**由 Servlet 容器实例化和管理**；它自己不做过滤逻辑，而是**去 Spring 容器里找到真正的 **`**Bean Filter**`，把请求委托给它执行。这样就把 Servlet 容器和 Spring 容器桥接起来了。
+`DelegatingFilterProxy` 是注册在 Servlet 容器里的一个标准 Filter，**由 Servlet 容器实例化和管理**；它自己不做过滤逻辑，而是**去 Spring 容器里找到真正的 **`Bean Filter`，把请求委托给它执行。这样就把 Servlet 容器和 Spring 容器桥接起来了。
 
 
 ![](/images/44f5323f08b3d5d3.png)
@@ -455,7 +455,7 @@ public class WebSecurityConfig {
 }
 ```
 
-测试：使用用户名 `user`，密码 `123456`进行登录。`**application.properties**`**文件中配置的用户名密码就没用了。**
+测试：使用用户名 `user`，密码 `123456`进行登录。`application.properties`**文件中配置的用户名密码就没用了。**
 
 ### 基于内存的用户认证流程
 **一、启动阶段（准备用户数据）**
@@ -804,7 +804,7 @@ public class DBUserDetailsService implements UserDetailsService {
 
 
 
-**把这段代码加入到 **`**WebSecurityConfig**`**中，然后我们来研究一下，默认的过滤器链都干了什么？**
+**把这段代码加入到 `WebSecurityConfig`中，然后我们来研究一下，默认的过滤器链都干了什么？**
 
 ```java
 package com.example.demo.config;
@@ -869,7 +869,7 @@ public class WebSecurityConfig {
 
 
 
-**我们之前的课程中提到过，默认情况下安全过滤器链上有 16 个过滤器，在 **`**DefaultSecurityFilterChain**`**中可以查看， 如下图所示：**
+**我们之前的课程中提到过，默认情况下安全过滤器链上有 16 个过滤器，在 `DefaultSecurityFilterChain`中可以查看， 如下图所示：**
 
 ![](/images/a59f74edaab2356f.png)
 
@@ -883,10 +883,10 @@ public class WebSecurityConfig {
 
 这 4 个过滤器都是干啥的？
 
-+ `**UsernamePasswordAuthenticationFilter**`：表单登录核心过滤器，处理表单登录的POST请求（默认 /login）
-+ `**DefaultLoginPageGeneratingFilter**`：自动生成默认登录页面
-+ `**DefaultLogoutPageGeneratingFilter**`：自动生成注销确认页面
-+ `**DefaultResourcesFilter**`：这个过滤器负责提供一些默认的静态资源，在自动生成的登录页面中可能用到的一些基本样式或资源
++ `UsernamePasswordAuthenticationFilter`：表单登录核心过滤器，处理表单登录的POST请求（默认 /login）
++ `DefaultLoginPageGeneratingFilter`：自动生成默认登录页面
++ `DefaultLogoutPageGeneratingFilter`：自动生成注销确认页面
++ `DefaultResourcesFilter`：这个过滤器负责提供一些默认的静态资源，在自动生成的登录页面中可能用到的一些基本样式或资源
 
 当你注释掉 `.formLogin(Customizer.withDefaults())`就代表你告诉 `Spring Security`：我不再需要表单登录功能了，因此这 4 个过滤器就不需要再干活了。
 
@@ -1841,7 +1841,7 @@ docker pull redis:7.4.2
 
 
 
-**第二步：在 **`**/root/redis/conf**`**目录下编写 **`**redis.conf**`****
+**第二步：在 `/root/redis/conf`目录下编写 `redis.conf`**
 
 ```nginx
 bind 0.0.0.0
@@ -2227,7 +2227,7 @@ public interface UserMapper extends BaseMapper<User> {
 **启动类上添加 Mapper 扫描**
 
 ## LoginUser.java
-**为了让认证成功后能拿到 **`**userId**`**——Spring Security 默认的 **`**UserDetails**`** 只有 **`**username**`**，没有 **`**userId**`**，自定义一个才能把 **`**userId**`** 带进 **`**SecurityContextHolder**`**，供后续生成 JWT 使用。**
+**为了让认证成功后能拿到 `userId`——Spring Security 默认的 `UserDetails` 只有 `username`，没有 `userId`，自定义一个才能把 `userId` 带进 `SecurityContextHolder`，供后续生成 JWT 使用。**
 
 ```java
 package com.example.jwt.security;
@@ -3191,7 +3191,7 @@ Spring Security 里，权限统称 `Authority`（`GrantedAuthority`），但习�
 | 命名约定 | 带 `ROLE_` 前缀 | 不带前缀 |
 
 
-**角色本质上是带 **`ROLE_`** 前缀的权限。** 
+**角色本质上是带 `ROLE_` 前缀的权限。** 
 
 底层都是 `GrantedAuthority`，`hasRole("ADMIN")` 会自动拼成 `ROLE_ADMIN` 再比对，`hasAuthority("user:list")` 直接按字面比对。
 
@@ -3289,11 +3289,11 @@ Spring Security 内部遍历用户的 `authorities`，看有没有匹配项。�
 **为什么用角色而不是直接给用户挂权限？** 因为角色是权限的集合，方便批量管理。给用户挂角色，角色挂权限，改权限只改角色，不用逐个用户改。
 
 # 授权表达式（属于 SpEL 表达式）
-**授权表达式就是写在 **`**@PreAuthorize**`**、**`**@PostAuthorize**`** 这些注解里的“权限判断语句”，用 SpEL（Spring Expression Language）语法写，框架会自动解析并执行，返回 **`**true**`** 放行、**`**false**`** 拒绝。**
+**授权表达式就是写在 `@PreAuthorize`、`@PostAuthorize` 这些注解里的“权限判断语句”，用 SpEL（Spring Expression Language）语法写，框架会自动解析并执行，返回 `true` 放行、`false` 拒绝。**
 
-`**@PreAuthorize**`** 是方法执行之前做权限判断的注解——在方法被调用前先检查当前用户有没有权限，有才执行方法，没有直接抛 403，方法体根本不会运行。**
+`@PreAuthorize`** 是方法执行之前做权限判断的注解——在方法被调用前先检查当前用户有没有权限，有才执行方法，没有直接抛 403，方法体根本不会运行。**
 
-`**@PostAuthorize**`** 是方法执行之后才做权限判断的注解——先执行方法拿到返回值，再根据返回值判断当前用户有没有权限，没权限就抛 403，有权限才把结果返回给调用方。**
+`@PostAuthorize`** 是方法执行之后才做权限判断的注解——先执行方法拿到返回值，再根据返回值判断当前用户有没有权限，没权限就抛 403，有权限才把结果返回给调用方。**
 
 ### `hasAuthority('xxx')`
 **用在哪：** 方法上的 `@PreAuthorize`，偶尔也用在 `SecurityConfig` 的 URL 规则。
@@ -3384,7 +3384,7 @@ public R<?> myOrders(@PathVariable Integer userId) { ... }
 public R<?> update(@PathVariable Integer id) { ... }
 ```
 
-`**authentication.principal**`** 的作用是“从当前认证对象里取出用户主体（principal）”，也就是拿到登录成功后放进 **`**SecurityContextHolder**`** 的那个 **`**UserDetails**`** 对象。**
+`authentication.principal`** 的作用是“从当前认证对象里取出用户主体（principal）”，也就是拿到登录成功后放进 `SecurityContextHolder` 的那个 `UserDetails` 对象。**
 
 ### `@beanName.method()`
 **用在哪：** 方法上的 `@PreAuthorize`，调用 Spring Bean 的方法。
@@ -3827,7 +3827,7 @@ public class UserController {
 ```
 
 ### `controller/HelloController.java`
-**让 **`**/api/me**`** 接口直接返回当前用户的 **`**userId**`**、**`**username**`** 和所有权限，方便测试时一眼看到这个用户有哪些角色和权限。**
+**让 `/api/me` 接口直接返回当前用户的 `userId`、`username` 和所有权限，方便测试时一眼看到这个用户有哪些角色和权限。**
 
 ```java
 package com.example.jwt.controller;
@@ -4010,8 +4010,8 @@ scope=snsapi_login#wechat_redirect
 
 其中有一个 `appid`，还有一个 `redirect_uri`：
 
-+ `**appid**`** ****(wx827225356b689e24)**：就是 `**client_id**`。这是京东应用在微信开放平台注册后获得的**公开身份标识**，用于告诉微信“是哪个应用在请求登录”。
-+ `**redirect_uri**`：这是一个回调 URL，将来授权服务器要通过调用这个 URL 给京东传 **授权码**。
++ `appid`** ****(wx827225356b689e24)**：就是 `client_id`。这是京东应用在微信开放平台注册后获得的**公开身份标识**，用于告诉微信“是哪个应用在请求登录”。
++ `redirect_uri`：这是一个回调 URL，将来授权服务器要通过调用这个 URL 给京东传 **授权码**。
 
 #### 其他授权模式
 **授权码模式：**最安全、最常用，授权码走浏览器、令牌走后端，换令牌必须带 client_secret，适合有后端的 Web 应用。
@@ -4557,7 +4557,7 @@ http://localhost:8080/oauth2/authorization/github
 }
 ```
 
-**4. 用返回的 accessToken 访问 **`/api/me`**：**
+**4. 用返回的 accessToken 访问 `/api/me`：**
 
 ```text
 curl http://localhost:8080/api/me -H "Authorization: Bearer <accessToken>"
@@ -4570,7 +4570,7 @@ curl http://localhost:8080/api/me -H "Authorization: Bearer <accessToken>"
 
 `CustomOAuth2UserService` 里自动注册时，只插了 `user` 表，没插 `user_role`。所以 GitHub 登录的用户调 `/api/me` 会看到 `authorities: []`，调需要权限的接口会 403。
 
-**如果想让新用户默认有 **`USER`** 角色，在自动注册后加一段代码，向数据库表中插入默认角色即可。**
+**如果想让新用户默认有 `USER` 角色，在自动注册后加一段代码，向数据库表中插入默认角色即可。**
 
 **或者，登录成功后手动在数据库插入关系：**
 
@@ -4581,4 +4581,4 @@ INSERT INTO user_role (user_id, role_id) VALUES (4, 2);
 
 
 
-**GitHub OAuth2 只负责确认身份，登录成功后 **`OAuth2AuthenticationSuccessHandler`** 用你现有的 **`JwtUtil`** 签发自己的双 Token，后续请求完全走你已有的 JWT + Redis 认证链路。**
+**GitHub OAuth2 只负责确认身份，登录成功后 **`OAuth2AuthenticationSuccessHandler` 用你现有的 `JwtUtil`** 签发自己的双 Token，后续请求完全走你已有的 JWT + Redis 认证链路。**

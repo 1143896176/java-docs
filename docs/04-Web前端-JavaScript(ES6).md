@@ -101,7 +101,7 @@ console.log(add(10, "5"));  // "105"（可能不是预期结果）
 3. **难以维护**：大型项目可能因类型混乱导致难以调试。
 
 ### 如何避免弱类型的问题
-1. **使用 **`===`** 代替 **`==`，避免隐式类型转换带来的意外：
+1. **使用 **`===` 代替 `==`，避免隐式类型转换带来的意外：
 
 ```javascript
 if (x === 10) { ... }  // 推荐
@@ -181,10 +181,10 @@ JavaScript = ECMAScript(核心) + DOM(文档操作) + BOM(浏览器交互)
 **知识点：**
 
 1. **JavaScript 是一种基于事件驱动（Event-Driven）的编程语言。**
-2. `**click**`**是事件，**`**onclick**`**是事件句柄。事件句柄可作为HTML标签的属性形式存在。**
-3. **在事件句柄中注册回调函数。例如**`**onclick="sayHello()"**`**，其中**`**sayHello()**`**就是回调函数。**
-4. **原理：页面加载的时候，当加载到该HTML标签时，完成回调函数与事件的绑定（注册）。后续当用户点击该按钮时，发生**`**click**`**事件，浏览器负责调用回调函数。**
-5. **弹窗代码：**`**window.alert('Hello JavaScript')**`**，其中**`**window**`**是JS内置对象，代表当前浏览器窗口，**`**alert**`**是**`**window**`**对象的方法，功能是弹出警告框。**
+2. `click`**是事件，`onclick`是事件句柄。事件句柄可作为HTML标签的属性形式存在。**
+3. **在事件句柄中注册回调函数。例如`onclick="sayHello()"`，其中`sayHello()`就是回调函数。**
+4. **原理：页面加载的时候，当加载到该HTML标签时，完成回调函数与事件的绑定（注册）。后续当用户点击该按钮时，发生`click`事件，浏览器负责调用回调函数。**
+5. **弹窗代码：`window.alert('Hello JavaScript')`，其中`window`是JS内置对象，代表当前浏览器窗口，`alert`是`window`对象的方法，功能是弹出警告框。**
 
 ## 内联方式（Inline Script）
    直接在HTML文件中使用`<script>`标签包裹JavaScript代码：
@@ -249,7 +249,7 @@ document.body.appendChild(script);
 + **用途**：按需加载脚本，提升性能。
 
 ## defer与async属性
-`defer`**与**`async`**属性**（仅限外部脚本）
+`defer`与`async`**属性**（仅限外部脚本）
 
 ### defer延迟执行
 ```html
@@ -269,7 +269,7 @@ DOM 构建完成 → (开始执行 defer 脚本) → (所有 defer 脚本执行�
 <script src="script2.js" async></script>
 ```
 
-+ ✅ `**async**`** 脚本**：下载完js文件就执行，**不保证DOM是否就绪**，适合独立任务。
++ ✅ `async`** 脚本**：下载完js文件就执行，**不保证DOM是否就绪**，适合独立任务。
 + ✅ 什么是异步加载：不保证先执行`script1.js`再执行`script2.js`。谁先下载完，谁先执行。
 
 # node 环境下执行 js 代码
@@ -865,7 +865,7 @@ console.log(value); // 输出"全局"
 </script>
 ```
 
-在 **严格模式（**`**'use strict'**`**）** 下，直接给未声明的变量赋值会抛出 `ReferenceError`
+在 **严格模式（`'use strict'`）** 下，直接给未声明的变量赋值会抛出 `ReferenceError`
 
 ```html
 <script>
@@ -1006,7 +1006,7 @@ const greet = function myGreet(name){
 // myGreet 名字其实意义不大，不能在外部调用。真正暴露给外部的仍然是greet变量。除非你需要在myGreet函数中进行递归调用时才有用。因为递归调用需要函数名。
 ```
 
-无论是匿名函数还是命名函数，获取函数名的语法都是：`**变量名.name**`
+无论是匿名函数还是命名函数，获取函数名的语法都是：`变量名.name`
 
 ### 箭头函数 (ES6+)
 语法简洁，**没有自己**的 this，不能作为构造函数。
@@ -1028,18 +1028,18 @@ const greet = (name) => {
 const greet = name => `Hello, ${name}!`;
 ```
 
-箭头函数只能是匿名函数，它的名字也可以通过`**变量名.name**`来获取。
+箭头函数只能是匿名函数，它的名字也可以通过`变量名.name`来获取。
 
 ### 三种函数的区别
 | **特性** | **函数声明** | **函数表达式** | **箭头函数** |
 | --- | --- | --- | --- |
-| **语法** | `**function fn() { ... }**` | `**const fn = function() { ... }**` | `**const fn = () => { ... }**` |
+| **语法** | `function fn() { ... }` | `const fn = function() { ... }` | `const fn = () => { ... }` |
 | **提升** | 整个函数提升，可先调用后定义 | 需先定义后调用 | 需先定义后调用 |
-| `**this**`**绑定** | 动态绑定（由调用者决定） | 动态绑定（由调用者决定） | 静态绑定（继承外层作用域的 `**this**`） |
-| **构造函数** | 可当做构造函数来调用 | 可当做构造函数来调用 | 不可当做构造函数来调用（`**new**`会报错） |
-| `**arguments**`**对象** | 可用 `**arguments**`访问参数
-arguments[0]、arguments[1] 语法。 | 可用 `**arguments**`访问参数 | 无 `**arguments**` |
-| **隐式返回** | 如果要返回数据，必须显式编写 `**return**` | 如果要返回数据，必须显式编写 `**return**` | 函数体中只有一条 return 语句时，return 可以省略 |
+| `this`**绑定** | 动态绑定（由调用者决定） | 动态绑定（由调用者决定） | 静态绑定（继承外层作用域的 `this`） |
+| **构造函数** | 可当做构造函数来调用 | 可当做构造函数来调用 | 不可当做构造函数来调用（`new`会报错） |
+| `arguments`**对象** | 可用 `arguments`访问参数
+arguments[0]、arguments[1] 语法。 | 可用 `arguments`访问参数 | 无 `arguments` |
+| **隐式返回** | 如果要返回数据，必须显式编写 `return` | 如果要返回数据，必须显式编写 `return` | 函数体中只有一条 return 语句时，return 可以省略 |
 | **函数名称** | 有函数名 | 可有可无，匿名时名字默认继承变量名 | 匿名，名字默认继承变量名 |
 | **重新赋值** | 可重新赋值 | 可重新赋值，const 修饰后不可重新赋值 | 可重新赋值，const 修饰后不可重新赋值 |
 | **典型场景** | 全局/模块级函数、递归函数 | 动态赋值、回调函数、支持 IIFE 语法（**IIFE** 是 **Immediately Invoked Function Expression** 的缩写，中文意思是 **立即调用函数表达式**。） | 回调函数、可以解决回调函数中 this 丢失的问题、也支持 IIFE 语法。 |
@@ -1134,7 +1134,7 @@ const person = new Person('Bob');
 
 JS 中对象的**继承**是通过**原型链**实现的（**原型链**：**原型对象****串起来的一根链条**）。
 
-假设现在有一个**构造函数** `User`【User 是一个函数对象】，通过它可以创建 `User`类型的实例，例如 `let u = new Uesr();`，其中 u 就是一个实例。通过 `User.prototype`可以获取到 `u`对象的**原型对象**（你可以暂且理解为 u 对象的**父类对象**），当然，我们通过 `u.__proto__`也可以获取到 `u`对象的**原型对象**。那如果我在 `u`对象的原型对象（**父类对象**）上扩展一些方法或属性，会怎么样呢？答案是：因为在父类对象上扩展的，所以**所有的 **`**User**`**类型的实例**都能扩展了这些方法和属性。
+假设现在有一个**构造函数** `User`【User 是一个函数对象】，通过它可以创建 `User`类型的实例，例如 `let u = new Uesr();`，其中 u 就是一个实例。通过 `User.prototype`可以获取到 `u`对象的**原型对象**（你可以暂且理解为 u 对象的**父类对象**），当然，我们通过 `u.__proto__`也可以获取到 `u`对象的**原型对象**。那如果我在 `u`对象的原型对象（**父类对象**）上扩展一些方法或属性，会怎么样呢？答案是：因为在父类对象上扩展的，所以**所有的 `User`类型的实例**都能扩展了这些方法和属性。
 
 另外，拿到原型对象后，继续通过原型对象的 `.__proto__`就可以获取到原型对象的原型对象【相当于获取到了父类的父类】。直到最终 `.__proto__`返回值为 `null`，说明已到达原型链的顶端了。在 JS 当中，访问对象的某个属性或方法时，它会沿着这个原型链一直往上找，直到找到为止，如果最终到达原型链的顶端，还是找不到，则返回 undefined（属性找不到就是 undefined） 或报错（方法找不到就是报错）。
 
@@ -1177,7 +1177,7 @@ greet.apply(null, ['Charlie']);
 ```
 
 #### 为什么需要 `call` 和 `apply`？
-1. **显式指定 **`this`** 的值**  
+1. **显式指定 `this` 的值**  
 JavaScript 函数的 `this` 默认由调用方式决定（如直接调用时 `this` 可能是 `window` 或 `undefined`）。通过 `call` 或 `apply` 可以强制将 `this` 绑定到特定对象。
 
 ```javascript
@@ -1675,7 +1675,7 @@ JavaScript 运算符可以分为以下几大类：
 + `*` 乘法
 + `/` 除法
 + `%` 取模（余数）
-+ `******`** 指数（ES2016）【比如2的3次方，可以使用**`**2 ** 3**`**来计算。以前是版本是调用**`**Math.pow(2, 3)**`**函数】**
++ `**`** 指数（ES2016）【比如2的3次方，可以使用`2 ** 3`来计算。以前是版本是调用`Math.pow(2, 3)`函数】**
 + `++` 递增
 + `--` 递减
 + `+` 一元正号
@@ -1697,13 +1697,13 @@ JavaScript 运算符可以分为以下几大类：
 + `^=` 按位异或赋值
 + `&&=` 逻辑与赋值（ES2021）
 + `||=` 逻辑或赋值（ES2021）
-+ `**??=**`** 逻辑空赋值（ES2021） **`**x = x ?? y;**`**含义是：如果**`**x**`**是**`**null**`**或者**`**undefined**`**，就把**`**y**`**赋值给**`**x**`**。**
++ `??=`** 逻辑空赋值（ES2021） `x = x ?? y;`含义是：如果`x`是`null`或者`undefined`，就把`y`赋值给`x`。**
 
 ## 比较运算符
-+ `**==**`** 等于**
-+ `**===**`** 严格等于（既比较值又比较数据类型，开发中建议使用严格等于。）**
-+ `**!=**`** 不等于**
-+ `**!==**`** 严格不等于**
++ `==`** 等于**
++ `===`** 严格等于（既比较值又比较数据类型，开发中建议使用严格等于。）**
++ `!=`** 不等于**
++ `!==`** 严格不等于**
 + `>` 大于
 + `<` 小于
 + `>=` 大于等于
@@ -1713,7 +1713,7 @@ JavaScript 运算符可以分为以下几大类：
 + `&&` 逻辑与
 + `||` 逻辑或
 + `!` 逻辑非
-+ `**??**`** 空值合并（ES2020）**
++ `??`** 空值合并（ES2020）**
 
 
 
@@ -1959,7 +1959,7 @@ const name = user.getName?.();
 console.log(name);
 ```
 
-**如果 getName 是一个函数并且存在则正常执行。反之立即返回**`**undefined**`**，而不会抛出错误。**
+**如果 getName 是一个函数并且存在则正常执行。反之立即返回`undefined`，而不会抛出错误。**
 
 ## 其他运算符
 + `new` 创建实例
@@ -2108,13 +2108,13 @@ user[methodName]();
 ```
 
 #### 关于 Symbol.iterator
-`**Symbol.iterator**`** 就是一个内置的 Symbol 值。它是一个变量，存着一个 Symbol 值。**
+`Symbol.iterator`** 就是一个内置的 Symbol 值。它是一个变量，存着一个 Symbol 值。**
 
 **它被作为一个约定好的名字**，让 JS 知道：你这个对象怎么被 `for...of` 遍历。
 
 
 
-**怎么能够知道这个对象是否能够被 **`**for..of**`**遍历？**
+**怎么能够知道这个对象是否能够被 `for..of`遍历？**
 
 `typeof obj[Symbol.iterator] === 'function'`，如果是 true 则表示该对象是可迭代对象，可以被 `for..of`遍历。
 
@@ -2184,7 +2184,7 @@ for (let value of user) {
 #### 生成器函数
 为了让迭代器写起来更简单，专门为迭代器准备了一个生成器函数，可以大大简化迭代器代码的编写。生成器函数是迭代器的语法糖。按照下面代码格式编写，生成器函数会返回一个迭代器。
 
-`**function***` 是生成器函数的标志
+`function*` 是生成器函数的标志
 
 ```javascript
 // 生成器函数
@@ -2201,7 +2201,7 @@ console.log(gen.next().value);
 console.log(gen.next().value);
 ```
 
-`**yield**` 可以理解为 **"暂停并返回值"，**每次调用迭代器的 `**.next()**` 方法时，函数会执行到下一个 `**yield**` 处暂停，`**yield**` 后面的表达式会被作为返回值
+`yield` 可以理解为 **"暂停并返回值"，**每次调用迭代器的 `.next()` 方法时，函数会执行到下一个 `yield` 处暂停，`yield` 后面的表达式会被作为返回值
 
 #### 使用生成器函数简化代码
 以上代码也可以使用生成器函数来简化代码：
@@ -2316,7 +2316,7 @@ try {
 }
 ```
 
-**ES6+新语法：**`**try...catch**`** 可选的绑定 (ES2019)**
+**ES6+新语法：`try...catch` 可选的绑定 (ES2019)**
 
 ```javascript
 try {
@@ -2454,8 +2454,8 @@ JavaScript中所有URI编码/解码函数都固定采用UTF-8字符集
 | --- | --- | --- |
 | `encodeURI(uri)` | 比较适合编码 URI 的路径部分（不含参数） | `encodeURI("https://测试.com")` |
 | `decodeURI(encodedURI)` | 比较适合解码 URI 的路径部分（不含参数） | `decodeURI("https://%E6%B5%8B%E8%AF%95.com")` |
-| `**encodeURIComponent(str)**` | **适合编码 URI 的****参数值****。** | `**encodeURIComponent("?x=abc&y=def") → "%3Fx%3Dabc%26y%3Ddef"**` |
-| `**decodeURIComponent(encodedStr)**` | **适合解码 URI 的****参数值****。** | `**decodeURIComponent("%3Fx%3Dabc%26y%3Ddef") → "?x=abc&y=def"**` |
+| `encodeURIComponent(str)` | **适合编码 URI 的****参数值****。** | `encodeURIComponent("?x=abc&y=def") → "%3Fx%3Dabc%26y%3Ddef"` |
+| `decodeURIComponent(encodedStr)` | **适合解码 URI 的****参数值****。** | `decodeURIComponent("%3Fx%3Dabc%26y%3Ddef") → "?x=abc&y=def"` |
 
 
 ### 其他 ECMAScript 全局函数
@@ -2498,7 +2498,7 @@ const constants = Object.freeze({
 console.log(constants.PI, constants.MAX_USER);
 ```
 
-+ `**Object.defineProperty(obj, prop, descriptor)**` - 在对象上定义新属性或修改现有属性【现代开发中 `Proxy` 也能实现这个功能】
++ `Object.defineProperty(obj, prop, descriptor)` - 在对象上定义新属性或修改现有属性【现代开发中 `Proxy` 也能实现这个功能】
 
 ```javascript
 // 类的定义
@@ -2736,14 +2736,14 @@ for (const value of map.values()) {
 ## Function对象及常用方法
 | **方法** | **执行时机** | **参数传递方式** | **返回值** | **是否立即调用函数** |
 | --- | --- | --- | --- | --- |
-| `**call**` | 立即调用 | 参数逐个列出 (`**arg1, arg2**`) | 函数执行结果 | 是 |
-| `**apply**` | 立即调用 | 参数作为数组传递 (`**[args]**`) | 函数执行结果 | 是 |
-| `**bind**` | 不立即调用 | 参数逐个列出 (`**arg1, arg2**`) | 返回绑定后的新函数 | 否 |
+| `call` | 立即调用 | 参数逐个列出 (`arg1, arg2`) | 函数执行结果 | 是 |
+| `apply` | 立即调用 | 参数作为数组传递 (`[args]`) | 函数执行结果 | 是 |
+| `bind` | 不立即调用 | 参数逐个列出 (`arg1, arg2`) | 返回绑定后的新函数 | 否 |
 
 
 ### call
 **作用**：  
-`call()` 立即调用函数，并**临时改变函数内部的 **`**this**`** 指向（具体指向谁，主要看 call 方法的第一个参数传谁，传张三，函数内部的 this 就是张三。）**，还可以传递参数（逗号分隔）。
+`call()` 立即调用函数，并**临时改变函数内部的 `this` 指向（具体指向谁，主要看 call 方法的第一个参数传谁，传张三，函数内部的 this 就是张三。）**，还可以传递参数（逗号分隔）。
 
 **实际用途**：
 
@@ -2786,7 +2786,7 @@ user.printInfo.call(anotherUser);
 ```
 
 ### bind
-**用 **`bind`** 优化函数的两种场景**：
+**用 `bind` 优化函数的两种场景**：
 
 1. **永久固定**** **`this`：防止函数内部的 `this` 乱跑。  
 2. **固定参数**：减少重复传相同的值。
@@ -3222,12 +3222,12 @@ document.getElementById('parent').addEventListener('click', function(event) {
 
 | **元素/事件** | **默认行为** | **如何阻止？** |
 | --- | --- | --- |
-| `**<font style="color:rgb(64, 64, 64);background-color:rgb(236, 236, 236);"><a></font>**`**点击** | 跳转到 `**href**` | `**e.preventDefault()**` |
-| `**<font style="color:rgb(64, 64, 64);background-color:rgb(236, 236, 236);"><form></font>**`**提交** | 发送数据并刷新页面 | `**e.preventDefault()**` |
-| **右键菜单** | 显示浏览器默认菜单 | `**e.preventDefault()**` |
-| **键盘回车** | 触发表单提交 | `**e.preventDefault()**` |
-| **鼠标滚轮** | 滚动页面 | `**e.preventDefault()**` |
-| **文本选择** | 选中文本 | `**e.preventDefault()**` |
+| `<font style="color:rgb(64, 64, 64);background-color:rgb(236, 236, 236);"><a></font>`**点击** | 跳转到 `href` | `e.preventDefault()` |
+| `<font style="color:rgb(64, 64, 64);background-color:rgb(236, 236, 236);"><form></font>`**提交** | 发送数据并刷新页面 | `e.preventDefault()` |
+| **右键菜单** | 显示浏览器默认菜单 | `e.preventDefault()` |
+| **键盘回车** | 触发表单提交 | `e.preventDefault()` |
+| **鼠标滚轮** | 滚动页面 | `e.preventDefault()` |
+| **文本选择** | 选中文本 | `e.preventDefault()` |
 
 
 ## 事件触发
@@ -3263,7 +3263,7 @@ document.getElementById('parent').addEventListener('click', function(event) {
 ### 使用 dispatchEvent 派发事件
 这是最标准的方式，也是现代开发中推荐的。因为这种方式可以更加精确的控制事件。
 
-`**dispatchEvent()**`** 只会触发事件监听器，但不会执行与事件关联的浏览器默认行为**。
+`dispatchEvent()`** 只会触发事件监听器，但不会执行与事件关联的浏览器默认行为**。
 
 #### 派发事件
 ```javascript
@@ -3552,14 +3552,14 @@ str.match(/^a\d/g);   // ["a1"]
 str.match(/^a\d/gm);  // ["a1", "a2", "a3"]
 ```
 
-**注意：如果正则表达式中没有 **`**^**`**或 **`**$**`**，**`**g**`**和 **`**gm**`**没有区别。**
+**注意：如果正则表达式中没有 `^`或 `$`，`g`和 `gm`没有区别。**
 
 ### 正则表达式对象的常用方法
 | **方法** | **返回值** | **使用场景** | **示例** |
 | --- | --- | --- | --- |
-| `**test()**` | `**boolean**` | 快速验证字符串是否匹配模式 | `**/\d+/****.test("abc123")**`→ `**true**`**只要字符串中含有数字结构就是 true**
-`**/^\d+$/****.test("abc123")**`→ `**false**`**要求字符串整体都是数字** |
-| `**exec()**` | `**Array**`或 `**null**` | 提取匹配细节（位置等信息）
+| `test()` | `boolean` | 快速验证字符串是否匹配模式 | `/\d+/****.test("abc123")`→ `true`**只要字符串中含有数字结构就是 true**
+`/^\d+$/****.test("abc123")`→ `false`**要求字符串整体都是数字** |
+| `exec()` | `Array`或 `null` | 提取匹配细节（位置等信息）
 注意：
 **let regExp = /\d+/g;**
 **regExp.exec('123x456y789')**
@@ -3569,9 +3569,9 @@ str.match(/^a\d/gm);  // ["a1", "a2", "a3"]
 **第二次调用 exec，结果是 456**
 **第三次调用 exec，结果是 789**
 **第四次调用 exec，结果是 null**
-**如果要将字符串中所有的数字都找到，可以编写一个循环，但正则要添加 g 标志。** | `**/\d+/g.exec('123x456y789')**`→ ['123', index: 0, input: '123x456y789', groups: undefined] |
-| `**toString()/source**` | `**string**` | 获取正则表达式的字符串表示 | `**/abc/gi.toString()**`→ `**"/abc/gi"**`
-`**/abc/gi.source**`→ `**"abc"**` |
+**如果要将字符串中所有的数字都找到，可以编写一个循环，但正则要添加 g 标志。** | `/\d+/g.exec('123x456y789')`→ ['123', index: 0, input: '123x456y789', groups: undefined] |
+| `toString()/source` | `string` | 获取正则表达式的字符串表示 | `/abc/gi.toString()`→ `"/abc/gi"`
+`/abc/gi.source`→ `"abc"` |
 
 
 
@@ -4342,27 +4342,27 @@ BOM 是 JavaScript 与浏览器交互的核心模型，它提供了一组对象�
 （注意：BOM 不是 W3C 标准，不同浏览器实现可能有差异，但核心功能基本一致。）
 
 ## window 对象
-**全局作用域**：`**window**` 是 BOM 的顶层对象，所有全局变量和函数都是 `**window**` 的属性和方法。
+**全局作用域**：`window` 是 BOM 的顶层对象，所有全局变量和函数都是 `window` 的属性和方法。
 
 **常用属性和方法**：
 
-+ `**window.innerWidth**` / `**window.innerHeight**`：视口尺寸。
-+ `**window.open()**` / `**window.close()**`：打开/关闭窗口。
-+ `**window.alert()**`、`**window.prompt()**`、`**window.confirm()**`：用户交互对话框。
++ `window.innerWidth` / `window.innerHeight`：视口尺寸。
++ `window.open()` / `window.close()`：打开/关闭窗口。
++ `window.alert()`、`window.prompt()`、`window.confirm()`：用户交互对话框。
 
 ## location 对象
 **操作 URL**：
 
-+ `**location.href**`：获取或设置完整 URL（页面跳转）。
-+ `**location.search**`：获取查询字符串（如 `**?id=123**`）。
-+ `**location.hash**`：获取哈希值，现代前端框架（如Vue）的客户端路由依赖 hash。
++ `location.href`：获取或设置完整 URL（页面跳转）。
++ `location.search`：获取查询字符串（如 `?id=123`）。
++ `location.hash`：获取哈希值，现代前端框架（如Vue）的客户端路由依赖 hash。
     - `url#section1` 的 `location.hash` 的执行结果是 `#section1`
-+ `**location.reload()**`：刷新页面。
++ `location.reload()`：刷新页面。
 
 ## navigator 对象
 **浏览器和系统信息**：
 
-`**navigator.userAgent**`：浏览器标识。
+`navigator.userAgent`：浏览器标识。
 
 ```javascript
 const ua = navigator.userAgent;
@@ -4387,19 +4387,19 @@ function isMobile() {
 }
 ```
 
-`**navigator.language**`：语言版本。
+`navigator.language`：语言版本。
 
 ## history 对象
 **操作浏览器历史记录**：
 
-+ `**history.back()**` / `**history.forward()**`：后退/前进。
-+ `**history.go(n)**`：跳转到历史记录中的第 n 页。
++ `history.back()` / `history.forward()`：后退/前进。
++ `history.go(n)`：跳转到历史记录中的第 n 页。
 
 ## screen 对象
 **屏幕信息**：
 
-+ `**screen.width**` / `**screen.height**`：屏幕分辨率。例如：1920 1080
-+ `**screen.availWidth**` / `**screen.availHeight**`：可用屏幕区域（排除任务栏等）。例如：1920 1040
++ `screen.width` / `screen.height`：屏幕分辨率。例如：1920 1080
++ `screen.availWidth` / `screen.availHeight`：可用屏幕区域（排除任务栏等）。例如：1920 1040
 
 # JSON字符串
 
@@ -4551,7 +4551,7 @@ document.cookie = "username=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
 | `domain` | 指定 Cookie 生效的域名 | `domain=example.com` |
 | `path` | 指定 Cookie 生效的路径 | `path=/admin` |
 | `Secure` | 仅 HTTPS 传输 | `Secure` |
-| `HttpOnly` | 禁止 JavaScript 访问（防 XSS） | `HttpOnly` ❌ 无法用 `**document.cookie**` 设置，必须由服务器通过 HTTP 响应头设置。 |
+| `HttpOnly` | 禁止 JavaScript 访问（防 XSS） | `HttpOnly` ❌ 无法用 `document.cookie` 设置，必须由服务器通过 HTTP 响应头设置。 |
 
 
 一个较完整的设置 cookie 的示例：
@@ -4838,7 +4838,7 @@ CSRF 攻击就是通常所说的钓鱼网站。
 
 **第四步：浏览器的"自动行为"（核心机制）**
 
-+ 当浏览器加载黑客网站时，会**自动向 **`www.your-bank.com`** 发起请求**（加载图片或提交表单）。
++ 当浏览器加载黑客网站时，会**自动向 `www.your-bank.com` 发起请求**（加载图片或提交表单）。
 + 发起这个请求时，浏览器会**自动携带**你在 `your-bank.com` 域名下的Cookie。
 + 银行服务器收到请求，看到合法的Session Cookie，就执行了转账操作。
 
@@ -5030,7 +5030,7 @@ sayHello("Alice"); // "Hello, Alice!"
 具体来说，闭包体现在：
 
 1. 内部函数 `function(name) {...}` 访问了外部函数 `createGreeter` 的参数 `greeting`
-2. **即使外部函数 **`**createGreeter**`** 执行完毕**，内部函数仍然保持着对 `greeting` 的引用
+2. **即使外部函数 `createGreeter` 执行完毕**，内部函数仍然保持着对 `greeting` 的引用
 
 完整定义闭包的语法：
 
@@ -5229,7 +5229,7 @@ const users = [
 在 JavaScript 中，对象的 `prototype` 属性是理解原型继承（Prototypal Inheritance）的核心概念。以下是详细解释：
 
 ## `prototype` 是什么
-+ **函数的 **`prototype`** 属性**：  
++ **函数的 `prototype` 属性**：  
 只有**函数对象**（包括构造函数）拥有显式的 `prototype` 属性。返回值被称为**原型对象**，用于存储该函数作为构造函数时，所有实例**共享的属性和方法**。
 
 ```javascript
@@ -5242,7 +5242,7 @@ Person.prototype.sayHello = function() {
 };
 ```
 
-+ **对象的 **`[[Prototype]]`** 链**：  
++ **对象的 `[[Prototype]]` 链**：  
 普通对象（非函数）没有 `prototype` 属性，但有一个内部指针 `[[Prototype]]`（可通过 `__proto__` 或 `Object.getPrototypeOf()` 访问）。它指向该对象的**原型对象**（即其构造函数的 `prototype`）。
 
 ```javascript
@@ -5257,7 +5257,7 @@ console.log(Person.prototype === Object.getPrototypeOf(john)); // true
 
 ## `prototype` 的作用
 ### 实现继承
-当访问一个对象的属性/方法时，如果对象自身没有该成员，JavaScript 会通过 `**__proto__**` 向上查找其原型对象，若仍未找到，则继续查找原型对象的原型对象，直到顶层（`**Object.prototype**`），这种链式结构称为**原型链**。
+当访问一个对象的属性/方法时，如果对象自身没有该成员，JavaScript 会通过 `__proto__` 向上查找其原型对象，若仍未找到，则继续查找原型对象的原型对象，直到顶层（`Object.prototype`），这种链式结构称为**原型链**。
 
 **示例：**
 
@@ -5267,9 +5267,9 @@ console.log(john.toString()); // 调用的是 Object.prototype.toString()
 
 **查找过程**：
 
-1. 检查 `**john**` 自身是否有 `**toString()**` → 无
-2. 检查 `**john.__proto__**`（即 `**Person.prototype**`）→ 无
-3. 检查 `**Person.prototype.__proto__**`（即 `**Object.prototype**`）→ 找到，调用
+1. 检查 `john` 自身是否有 `toString()` → 无
+2. 检查 `john.__proto__`（即 `Person.prototype`）→ 无
+3. 检查 `Person.prototype.__proto__`（即 `Object.prototype`）→ 找到，调用
 
 
 
@@ -5740,7 +5740,7 @@ console.log(sym2 === sym3); // false
 注意，`Symbol("id")`是绝对独一无二的，在同一个程序中，假设出现两次，则代表两个不同的值。
 
 ## 用作对象属性
-当使用 **Symbol 值作为对象属性的键**时，需要用 **中括号 **`**[]**` 括起来，这是因为 Symbol 是一种 **唯一且不可变** 的数据类型，不能直接作为字符串键使用。这种语法 **不是数组**，而是 **计算属性名 **的语法。
+当使用 **Symbol 值作为对象属性的键**时，需要用 **中括号 **`[]` 括起来，这是因为 Symbol 是一种 **唯一且不可变** 的数据类型，不能直接作为字符串键使用。这种语法 **不是数组**，而是 **计算属性名 **的语法。
 
 ```javascript
 const user = {
@@ -5768,7 +5768,7 @@ JavaScript 提供了一系列 **内置 Symbol**，用于控制对象的内部行
 常用的包括三个：`Symbol.iterator`、`Symbol.toStringTag`、`Symbol.toPrimitive`
 
 ### Symbol.iterator
-**JS 中对象支持 **`**for...of**`** 循环、**可以使用 **展开运算符（**`...`**）**、**解构赋值等语法，它们都依赖 **`**Symbol.iterator**`**。**
+**JS 中对象支持 `for...of` 循环、**可以使用 **展开运算符（**`...`）**、**解构赋值等语法，它们都依赖 `Symbol.iterator`**。**
 
 **可迭代对象包括：Array、String、Set、Map 等。**许多 JavaScript API（如 `Array.from()`、`new Set()`）要求传入的数据是 **可迭代的**：
 
@@ -5779,7 +5779,7 @@ const set = new Set(myObject);    // Set {10, 20, 30}
 
 
 
-**如果你想让一个对象变成可迭代的对象，可以使用 **`**Symbol.iterator**`**与生成器（Generator）结合，来定义迭代规则：**
+**如果你想让一个对象变成可迭代的对象，可以使用 `Symbol.iterator`与生成器（Generator）结合，来定义迭代规则：**
 
 ```javascript
 const range = {
@@ -5872,7 +5872,7 @@ console.log(Object.prototype.toString.call(instance)); // [object MyCustomClass]
 
 ## Symbol 的特点
 + **不可枚举**：`Symbol` 属性默认不会出现在 `for...in`、`Object.keys()` 、 `JSON.stringify()`、`Object.getOwnPropertyNames()` 中。
-+ **可通过 **`Object.getOwnPropertySymbols()`** 获取**：
++ **可通过 `Object.getOwnPropertySymbols()` 获取**：
 
 ```javascript
 const sym = Symbol("key");
@@ -5880,10 +5880,10 @@ const obj = { [sym]: "value" };
 console.log(Object.getOwnPropertySymbols(obj)); // [Symbol(key)]
 ```
 
-**只有知道**`**sym**`**这个名字的人才能通过**`**obj[sym]**`**再次访问到该属性，因此Symbol语法可以模拟私有属性（不是真正的私有，只是隐藏）**
+**只有知道`sym`这个名字的人才能通过`obj[sym]`再次访问到该属性，因此Symbol语法可以模拟私有属性（不是真正的私有，只是隐藏）**
 
 ## 跨模块共享 Symbol
-`**Symbol.for()**` 会先检查全局注册表，如果已存在相同描述的 Symbol，则直接返回它；否则新建一个并注册：
+`Symbol.for()` 会先检查全局注册表，如果已存在相同描述的 Symbol，则直接返回它；否则新建一个并注册：
 
 慎用：仅在需要全局共享时使用，否则优先用 Symbol()。
 
@@ -5912,7 +5912,7 @@ console.log(sharedSymbol === Symbol.for('APP_KEY')); // true（跨模块共享�
 
 
 
-`**Symbol.keyFor()**`根据全局 Symbol 返回其描述
+`Symbol.keyFor()`根据全局 Symbol 返回其描述
 
 ```javascript
 const sym = Symbol.for('foo');

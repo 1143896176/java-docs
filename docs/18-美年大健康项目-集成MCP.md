@@ -1252,7 +1252,7 @@ spring:
 **支持的模型**：不仅支持 OpenAI 官方 API，也支持所有兼容 OpenAI 协议的模型服务（如 DeepSeek）
 
 ## 新增`McpToolContextHolder`
-**MCP 工具调用不走 Controller，也就绕过了 Sa-Token 拦截器，拿不到当前登录用户的 Token，所以需要 **`**McpToolContextHolder**`** 提前把 Token 存到当前线程，让 MCP 工具在深层调用时能随手取出来解析用户身份。**
+**MCP 工具调用不走 Controller，也就绕过了 Sa-Token 拦截器，拿不到当前登录用户的 Token，所以需要 `McpToolContextHolder` 提前把 Token 存到当前线程，让 MCP 工具在深层调用时能随手取出来解析用户身份。**
 
 ```java
 package com.mnd.healthhub.mcp.config;
@@ -1280,7 +1280,7 @@ public final class McpToolContextHolder {
 ```
 
 ## 改造`McpAuthUtil`
-**MCP 工具的"身份校验入口"：从当前线程的 Token 里解析出真实客户 ID，替代我们之前从参数接收 **`**customerId**`**，防止 MCP 调用时用户身份被伪造。**
+**MCP 工具的"身份校验入口"：从当前线程的 Token 里解析出真实客户 ID，替代我们之前从参数接收 `customerId`，防止 MCP 调用时用户身份被伪造。**
 
 ```java
 package com.mnd.healthhub.mcp.config;
@@ -1832,10 +1832,10 @@ public interface AiAssistantService {
 
 | **类名** | **作用** | **官方 API 文档地址** |
 | --- | --- | --- |
-| `**ChatClient**` | 对话客户端，负责发送请求给大模型 | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/client/ChatClient.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/client/ChatClient.html) |
-| `**MessageChatMemoryAdvisor**` | 对话记忆增强器，自动把历史消息拼进请求 | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/client/advisor/MessageChatMemoryAdvisor.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/client/advisor/MessageChatMemoryAdvisor.html) |
-| `**MessageWindowChatMemory**` | 记忆实现类，保留最近 N 条消息 | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/memory/MessageWindowChatMemory.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/memory/MessageWindowChatMemory.html) |
-| `**ToolCallbackProvider**` | 工具回调提供者，负责提供可被大模型调用的工具 | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/tool/ToolCallbackProvider.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/tool/ToolCallbackProvider.html)
+| `ChatClient` | 对话客户端，负责发送请求给大模型 | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/client/ChatClient.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/client/ChatClient.html) |
+| `MessageChatMemoryAdvisor` | 对话记忆增强器，自动把历史消息拼进请求 | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/client/advisor/MessageChatMemoryAdvisor.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/client/advisor/MessageChatMemoryAdvisor.html) |
+| `MessageWindowChatMemory` | 记忆实现类，保留最近 N 条消息 | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/memory/MessageWindowChatMemory.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/chat/memory/MessageWindowChatMemory.html) |
+| `ToolCallbackProvider` | 工具回调提供者，负责提供可被大模型调用的工具 | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/tool/ToolCallbackProvider.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/tool/ToolCallbackProvider.html)
   |
 
 

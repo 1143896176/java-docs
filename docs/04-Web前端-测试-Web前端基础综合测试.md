@@ -61,7 +61,7 @@ console.log(stack._data);   // 应该是 undefined
 
 **要求：**
 
-+ **禁止使用 **`class`** / **`extends`** / **`super`** 关键字**，必须手写原型链继承。
++ **禁止使用 **`class` / `extends` / `super`** 关键字**，必须手写原型链继承。
 + 必须正确修复 `constructor` 指向。
 
 **代码模板：**

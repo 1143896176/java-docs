@@ -28,7 +28,7 @@ Sentinel 提供了一个易操作的控制台，运维人员在控制台上可�
 ![](/images/3d7c5e70387da0e0.png)
 
 1. 每个服务中都有很多资源，这个资源可能是** web 接口、一个方法、一个远程调用**。
-2. 每个服务中都可以引入一个 `**Sentinel Client**`，这些客户端可以连接上 **Sentinel 控制台**。
+2. 每个服务中都可以引入一个 `Sentinel Client`，这些客户端可以连接上 **Sentinel 控制台**。
 3. 运维人员在 **Sentinel 控制台**上可以对每个资源进行规则的定义，比如**限流规则，熔断降级规则**等，定义的这些规则也可以存储到** Nacos、Zookeeper **等**注册中心**或**内存**（内存中的服务重启后会失效）。
 4. 当这些规则发生了变更，**Sentinel 控制台**还会自动把这些变更的规则推送给每一个微服务。
 5. **当我们每一次访问某个特定资源时，Sentinel Client 会检查针对该资源定义的规则（如限流、熔断等），判断当前请求是否违反这些规则。**没有违背则放行，违背了则拒绝服务。通过这种手段来保护服务。
@@ -67,8 +67,8 @@ Sentinel 提供了一个易操作的控制台，运维人员在控制台上可�
 **工作原理文字描述：**
 
 1. 假设用户通过 HTTP 请求访问**创建订单的资源**。
-2. **订单资源**上由于制定了**流量控制规则**，只允许**每秒通过 1 个请求**。因此 `**Sentinel Client**` 会进行规则的检查。
-3. `**Sentinel Client**`检查的结果无非两种情况：
+2. **订单资源**上由于制定了**流量控制规则**，只允许**每秒通过 1 个请求**。因此 `Sentinel Client` 会进行规则的检查。
+3. `Sentinel Client`检查的结果无非两种情况：
     1. **符合规则**，放行，结束。
     2. **违反规则**，Sentinel **抛出异常**。对于异常可以针对性的处理：
         1. 如果**没有兜底处理**，默认错误就会抛出，由于出错了，业务就中断了，结束了。
@@ -242,7 +242,7 @@ feign:
 
 首先[http://localhost:8000/api/order/create/1/100](http://localhost:8000/api/order/create/1/100) 是一个 web 接口资源，因此会走上图中最左侧流程，底层我们设置的是流控规则。
 
-首先到达 `**SentinelWebInterceptor**`，先看它的源码：
+首先到达 `SentinelWebInterceptor`，先看它的源码：
 
 ![](/images/edaa5ac1befb1e13.png)
 
@@ -250,7 +250,7 @@ feign:
 
 ![](/images/c0c0f4e0503538cb.png)
 
-很显然 `**SentinelWebInterceptor**`属于 Spring MVC 中的拦截器。再看这个拦截器中的 `**preHandle**`方法：
+很显然 `SentinelWebInterceptor`属于 Spring MVC 中的拦截器。再看这个拦截器中的 `preHandle`方法：
 
 ![](/images/2de8f193d865e90d.png)
 
@@ -273,7 +273,7 @@ Entry entry = SphU.entry(resourceName, ResourceTypeConstants.COMMON_WEB, EntryTy
 
 
 
-`**Sentinel**`中异常处理主要包括 4 种情况：
+`Sentinel`中异常处理主要包括 4 种情况：
 
 1. Web 接口的异常处理
 2. @SentinelResource异常处理
@@ -569,19 +569,19 @@ public class OrderServiceImpl implements OrderService {
 
 ![](/images/0b7a981b0be3a75e.png)
 
-以上代码中 `**SentinelFeign.builder()**`方法返回一个**增强版的** `**Feign.Builder**`（下文叫做： **Feign 构造器**）。
+以上代码中 `SentinelFeign.builder()`方法返回一个**增强版的** `Feign.Builder`（下文叫做： **Feign 构造器**）。
 
 增强版的 **Feign 构造器**可以创建**增强版的 FeignCilent** 对象，底层使用了**动态代理模式**，**增强版的 FeignClient 对象**在完成 FeignClient 远程调用任务之外，还**增加了 Sentinel 服务保护机制**。
 
-接下来看一下 `**SentinelFeign.builder()**`方法的源码：
+接下来看一下 `SentinelFeign.builder()`方法的源码：
 
 ![](/images/fdcda28a73f56332.png)
 
-再看 `**Builder**`静态内部类中的 `**internalBuild()**`方法，就是这个方法创建了一个**增强版的 FeignClient 对象**：
+再看 `Builder`静态内部类中的 `internalBuild()`方法，就是这个方法创建了一个**增强版的 FeignClient 对象**：
 
 ![](/images/a986a06615c71053.png)
 
-再看 `**create**`方法中有这样一段代码：
+再看 `create`方法中有这样一段代码：
 
 ![](/images/92b2bf1b8b433261.png)
 
@@ -591,11 +591,11 @@ public class OrderServiceImpl implements OrderService {
 
 动态代理中有这样一句话：当代理对象的代理方法执行时，注册在调用处理器中的 **invoke** 方法会被执行。
 
-也就是说代理对象的代理方法执行时，`**SentinelInvocationHandler**`中的 `**invoke**`方法执行，看一下 `**SentinelInvocationHandler**`中有没有 `**invoke**`方法：
+也就是说代理对象的代理方法执行时，`SentinelInvocationHandler`中的 `invoke`方法执行，看一下 `SentinelInvocationHandler`中有没有 `invoke`方法：
 
 ![](/images/61b67629a6527095.png)
 
-`**invoke**`方法内部就是核心实现了：
+`invoke`方法内部就是核心实现了：
 
 ![](/images/a74701e4bada817a.png)
 
@@ -608,13 +608,13 @@ public class OrderServiceImpl implements OrderService {
 
 ![](/images/0dab3224461ada6e.png)
 
-这段代码就是起到资源保护的核心代码，之前所讲的每一种资源保护方式，其本质底层都是调用的 `**SphU.entry**`。
+这段代码就是起到资源保护的核心代码，之前所讲的每一种资源保护方式，其本质底层都是调用的 `SphU.entry`。
 
-因此，如果自己想对某一段代码进行资源保护，可以通过手动编写 `**SphU.entry**`来实现。
+因此，如果自己想对某一段代码进行资源保护，可以通过手动编写 `SphU.entry`来实现。
 
 
 
-关于 `**SphU.entry**`的使用，官方文档当中也有介绍，可以看一下：[https://github.com/alibaba/Sentinel/wiki](https://github.com/alibaba/Sentinel/wiki)
+关于 `SphU.entry`的使用，官方文档当中也有介绍，可以看一下：[https://github.com/alibaba/Sentinel/wiki](https://github.com/alibaba/Sentinel/wiki)
 
 ![](/images/906e556bad9fb4cb.png)
 
@@ -785,7 +785,7 @@ public class OrderServiceImpl implements OrderService {
 ### 链路模式
 **可以做到针对性限流**：用户普通下单操作不受流量控制，用户秒杀下单时受流量控制。要实现这种细粒度流控，可以使用链路模式。
 
-**我们添加一个秒杀的接口来测试一下，找到 **`**OrderController**`**，添加秒杀下单的 API 接口：**
+**我们添加一个秒杀的接口来测试一下，找到 `OrderController`，添加秒杀下单的 API 接口：**
 
 ```java
 // 普通下单
@@ -813,12 +813,12 @@ spring:
       web-context-unify: false
 ```
 
-**当 **`**web-context-unify: true**`**（默认）**
+**当 `web-context-unify: true`（默认）**
 
 + 所有 Web 请求的上下文（如URL）会被合并为一个统一的资源名。
 + 链路限流可能失效：因为不同入口的请求被合并后，无法区分调用来源。
 
-**当 **`**web-context-unify: false**`
+**当 **`web-context-unify: false`
 
 + 保留原始请求的独立上下文，每个URL和方法会被视为独立资源。
 + 链路限流生效的必要条件：只有关闭上下文合并，才能通过 `@SentinelResource` 标记的入口资源区分调用链路。
@@ -837,7 +837,7 @@ spring:
 
 ![](/images/b6f8eac4da578729.png)
 
-`**/api/order/seckill/{orderId}/{userId}**`
+`/api/order/seckill/{orderId}/{userId}`
 
 
 
@@ -885,7 +885,7 @@ spring:
 
 ![](/images/45bc72fcedb49495.png)
 
-**当 **`**/write**`** 接口达到限流阈值（QPS超过1）时，**`**/read**`** 接口访问时立即失败。**
+**当 `/write` 接口达到限流阈值（QPS超过1）时，`/read` 接口访问时立即失败。**
 
 
 
@@ -909,7 +909,7 @@ spring:
 
 ![](/images/c01e42d15f8d6f96.png)
 
-这句话的意思是：`**Warm Up**`和**排队等待**的流控效果**只支持**流控模式为**直接模式**，不支持**链路模式**和**关联模式**。
+这句话的意思是：`Warm Up`和**排队等待**的流控效果**只支持**流控模式为**直接模式**，不支持**链路模式**和**关联模式**。
 
 ### 快速失败
 ![](/images/738868a9587fb982.png)
@@ -930,7 +930,7 @@ spring:
 
 **接下来，我们使用 Apipost 来测试一下：**
 
-**第一步：**`**OrderController**`**中引入日志，方便后续的观察**
+**第一步：`OrderController`中引入日志，方便后续的观察**
 
 ![](/images/f31f50cf6d4e249a.png)
 
@@ -938,7 +938,7 @@ spring:
 
 
 
-**第二步：改造之前自定义的 **`**MyBlockExceptionHandler**`**，添加响应码 429，让 Apipost 工具能够快速识别出请求是成功了还是失败了。**
+**第二步：改造之前自定义的 `MyBlockExceptionHandler`，添加响应码 429，让 Apipost 工具能够快速识别出请求是成功了还是失败了。**
 
 ```java
 package com.jkweilai.order.exception;
@@ -1321,8 +1321,8 @@ public Order seckillFallback(String orderId, String userId, BlockException e) {
 
 **注意：**
 
-1. `**@SentinelResource**`**的 **`**fallback**`**是一个方法的名字，字符串形式。**
-2. **一般这个 **`**fallback**`** 的方法写在同一个类中。但也可以写到其他类中，如果写到其他类中，需要使用 **`**fallbackClass**`**属性来指定类。**
+1. `@SentinelResource`**的 `fallback`是一个方法的名字，字符串形式。**
+2. **一般这个 `fallback` 的方法写在同一个类中。但也可以写到其他类中，如果写到其他类中，需要使用 `fallbackClass`属性来指定类。**
 
 
 
@@ -1425,7 +1425,7 @@ public Order seckillFallback(String orderId, String userId, BlockException e) {
 
 
 
-**如果你坚持将兜底方法的第三个参数写为：**`**BlockException**`**，请在资源埋点时使用 **`**blockHandler**`**，如下：**
+**如果你坚持将兜底方法的第三个参数写为：`BlockException`，请在资源埋点时使用 `blockHandler`，如下：**
 
 ![](/images/90f5052a344ce7b3.png)
 
@@ -1545,7 +1545,7 @@ Sentinel在服务重启时规则丢失的根本原因是：**默认情况下，S
 ### 下载 `Hccake/Sentinel`
 [https://github.com/Hccake/Sentinel](https://github.com/Hccake/Sentinel)
 
-第三方开发者 **Hccake** 基于阿里官方 Sentinel 源码 fork 出来的一个改造版，不是阿里官方发布的。改造的是 **Sentinel Dashboard（控制台）.**官方原版 Dashboard 的问题是：你在控制台改规则，规则只推到微服务内存，**不会写回 Nacos**，重启就丢。Hccake 这个版本把 Dashboard 的持久化逻辑改成了 **以 Nacos 作为规则的唯一存储。为了兼容 **`**Spring Cloud Alibaba 2025.0.0.0**`**，我们找到 **`**1.8**`**分支并下载 **`**ZIP**`**：**
+第三方开发者 **Hccake** 基于阿里官方 Sentinel 源码 fork 出来的一个改造版，不是阿里官方发布的。改造的是 **Sentinel Dashboard（控制台）.**官方原版 Dashboard 的问题是：你在控制台改规则，规则只推到微服务内存，**不会写回 Nacos**，重启就丢。Hccake 这个版本把 Dashboard 的持久化逻辑改成了 **以 Nacos 作为规则的唯一存储。为了兼容 `Spring Cloud Alibaba 2025.0.0.0`，我们找到 `1.8`分支并下载 `ZIP`：**
 
 ![](/images/e1d2c9a78887fdd1.png)
 
@@ -1567,7 +1567,7 @@ mvn clean package -DskipTests
 ![](/images/07fef2b03988327d.png)
 
 ### 我们的微服务项目添加配置
-**1. 在 **`**jike-services/pom.xml**`** 加依赖**：
+**1. 在 `jike-services/pom.xml` 加依赖**：
 
 ```xml
 <dependency>
@@ -1576,7 +1576,7 @@ mvn clean package -DskipTests
 </dependency>
 ```
 
-**2. 在 **`**service-order**`** 的 **`**application.yml**`** 中，**`**spring.cloud.sentinel**`** 下添加如下配置**：
+**2. 在 `service-order` 的 `application.yml` 中，`spring.cloud.sentinel` 下添加如下配置**：
 
 ```yaml
       datasource:
@@ -1607,7 +1607,7 @@ mvn clean package -DskipTests
 
 
 
-**在改版的 sentinel 源码中决定 **`**dataId**`**的类是：**`**com.alibaba.csp.sentinel.dashboard.rule.nacos.NacosConfigConstants**`
+**在改版的 sentinel 源码中决定 `dataId`的类是：**`com.alibaba.csp.sentinel.dashboard.rule.nacos.NacosConfigConstants`
 
 ```java
 public static final String FLOW_DATA_ID_POSTFIX = "-flow-rules";
@@ -1619,7 +1619,7 @@ public static final String PARAM_FLOW_DATA_ID_POSTFIX = "-param-rules";
 
 
 
-**在改版的 sentinel 源码中决定 **`**groupId**`** 的类是：**`**com.alibaba.csp.sentinel.dashboard.config.NacosProperties**`
+**在改版的 sentinel 源码中决定 `groupId` 的类是：**`com.alibaba.csp.sentinel.dashboard.config.NacosProperties`
 
 ```java
 private String groupId = "SENTINEL_GROUP";

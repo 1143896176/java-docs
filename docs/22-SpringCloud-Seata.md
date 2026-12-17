@@ -58,11 +58,11 @@ public class AccountServiceImpl implements AccountService{
 
 学习了 Spring 框架之后，要控制事务，在 `service`层控制事务，因为事务和业务是挂钩的。在需要控制事务的方法上添加 `@Transactional`注解。
 
-在 Spring 框架整合 MyBatis 的情况下，当使用 `**@Transactional**` 注解时，Spring 可以保证在整个 `**transfer**` 方法执行期间使用同一个数据库连接（Connection 对象）。这是通过 Spring 的事务管理机制实现的，具体原理如下：
+在 Spring 框架整合 MyBatis 的情况下，当使用 `@Transactional` 注解时，Spring 可以保证在整个 `transfer` 方法执行期间使用同一个数据库连接（Connection 对象）。这是通过 Spring 的事务管理机制实现的，具体原理如下：
 
-+ **事务拦截器**：当方法被 `**@Transactional**` 注解标记时，Spring 会通过 AOP 代理在方法调用前后添加事务管理的逻辑。
-+ **连接绑定到线程**：Spring 会从数据源中获取一个连接，并将该连接绑定到当前线程（通过 `**ThreadLocal**` 实现），确保方法中所有数据库操作使用同一个连接。
-+ **MyBatis 的适配**：Spring 整合 MyBatis 时，会通过 `**SqlSessionTemplate**` 管理 MyBatis 的 `**SqlSession**`，而 `**SqlSession**` 的数据库操作会从 Spring 的事务管理器中获取当前线程绑定的连接。
++ **事务拦截器**：当方法被 `@Transactional` 注解标记时，Spring 会通过 AOP 代理在方法调用前后添加事务管理的逻辑。
++ **连接绑定到线程**：Spring 会从数据源中获取一个连接，并将该连接绑定到当前线程（通过 `ThreadLocal` 实现），确保方法中所有数据库操作使用同一个连接。
++ **MyBatis 的适配**：Spring 整合 MyBatis 时，会通过 `SqlSessionTemplate` 管理 MyBatis 的 `SqlSession`，而 `SqlSession` 的数据库操作会从 Spring 的事务管理器中获取当前线程绑定的连接。
 
 
 
@@ -344,7 +344,7 @@ public class OrderMainApplication {
 
 
 
-3. **每个服务均编写 **`**application.yml**`**配置文件，在配置文件中指定 Nacos 地址。**
+3. **每个服务均编写 `application.yml`配置文件，在配置文件中指定 Nacos 地址。**
 
 ```yaml
 spring:
@@ -508,9 +508,9 @@ public class DiscoveryClientTest {
 
 | **字段名** | **类型** | **说明** | **示例值** |
 | --- | --- | --- | --- |
-| `**product_id**` | BIGINT | 商品ID（主键） | 101 |
-| `**stock**` | INT | 当前库存数量 | 100 |
-| `**locked_stock**` | INT | 预占库存（TCC模式用） | 0 |
+| `product_id` | BIGINT | 商品ID（主键） | 101 |
+| `stock` | INT | 当前库存数量 | 100 |
+| `locked_stock` | INT | 预占库存（TCC模式用） | 0 |
 
 
 ## finance_db
@@ -597,7 +597,7 @@ VALUES
 
 
 
-**创建 **`**model**`**模块：**
+**创建 `model`模块：**
 
 ![](/images/660344be67ae0179.png)
 
@@ -1747,10 +1747,10 @@ apache seata 官网下载：[https://seata.apache.org/](https://seata.apache.org
 
 
 
-**解压后**，在 `apache-seata-2.5.0-incubating-bin\seata-server\script\server\db` 目录找到 `mysql.sql`，在你的 MySQL 中创建一个 `seata` 数据库并执行建表语句，创建 `global_table`、`branch_table`、`lock_table` 三张核心表。为什么要建表？因为 Seata Server（TC）需要持久化**全局事务的状态**（`global_table`）、**各分支事务的状态**（`branch_table`）以及**全局锁**（`lock_table`），才能在服务宕机重启后恢复事务协调能力。这**不是必须的，取决于你选择的 Seata Server 存储模式，**这三张表是 `**db**`** 模式专属**的持久化载体。如果你用的是 `**file**`** 模式**（Seata 默认），它们完全不需要创建，事务会话信息会存在本地文件 `root.data` 中：
+**解压后**，在 `apache-seata-2.5.0-incubating-bin\seata-server\script\server\db` 目录找到 `mysql.sql`，在你的 MySQL 中创建一个 `seata` 数据库并执行建表语句，创建 `global_table`、`branch_table`、`lock_table` 三张核心表。为什么要建表？因为 Seata Server（TC）需要持久化**全局事务的状态**（`global_table`）、**各分支事务的状态**（`branch_table`）以及**全局锁**（`lock_table`），才能在服务宕机重启后恢复事务协调能力。这**不是必须的，取决于你选择的 Seata Server 存储模式，**这三张表是 `db`** 模式专属**的持久化载体。如果你用的是 `file`** 模式**（Seata 默认），它们完全不需要创建，事务会话信息会存在本地文件 `root.data` 中：
 
-+ `**file**`** 模式**：单机、快速验证场景。无需建表，但**不支持高可用集群**，Seata Server 宕机可能丢失事务状态。
-+ `**db**`** 模式**：生产环境标准选择。通过数据库共享事务状态，支持多个 Seata Server 实例组成集群，一台挂了另一台可以接手恢复。
++ `file`** 模式**：单机、快速验证场景。无需建表，但**不支持高可用集群**，Seata Server 宕机可能丢失事务状态。
++ `db`** 模式**：生产环境标准选择。通过数据库共享事务状态，支持多个 Seata Server 实例组成集群，一台挂了另一台可以接手恢复。
 
 ### 配置注册中心
 **这一步不是必须的**，
@@ -1822,7 +1822,7 @@ service.vgroupMapping.procure_chain_tx_group=default
 
 **映射到的集群**：`default`（默认集群）
 
-客户端拿到 `default` 这个集群名后，就会去注册中心找所有**注册集群名为 **`**default**` 的 Seata Server 节点，连接它们发起事务请求
+客户端拿到 `default` 这个集群名后，就会去注册中心找所有**注册集群名为 **`default` 的 Seata Server 节点，连接它们发起事务请求
 
 ### 把 mysql 驱动 jar 包复制到 lib 目录下
 从 Seata 2.1 版本开始，官方就不再内置 MySQL JDBC 驱动了。需要手动添加驱动 jar 到： apache-seata-2.5.0-incubating-bin\seata-server\lib\
@@ -2110,7 +2110,7 @@ TC释放全局锁
     - 期间即使本地事务提交，其他事务如果想修改相同数据，仍需向TC申请全局锁，若冲突则阻塞或失败。
 
 ## 关键总结
-| **阶段** | **数据库行锁（**`**FOR UPDATE**`**）** | **Seata全局锁（TC维护）** |
+| **阶段** | **数据库行锁（`FOR UPDATE`）** | **Seata全局锁（TC维护）** |
 | --- | --- | --- |
 | **一阶段开始** | 获取 | 获取 |
 | **一阶段完成** | 释放（本地事务提交后） | **仍持有** |

@@ -40,7 +40,7 @@ startup.cmd -m standalone
 
 **原始密钥长度不得低于 32 个字符**，且必须是 **Base64 编码**的字符串。
 
-**我这里输入的是：**`**VGhpc0lzTXlOYWNvc1NlY3JldEtleUZvckxvY2FsRGV2MTIzNDU2Nzg5MDE=**`，大家随意，先搞一个随机的长度至少是 32 位的字符串，然后进行 base64 编码即可。**填入并回车后**：
+**我这里输入的是：**`VGhpc0lzTXlOYWNvc1NlY3JldEtleUZvckxvY2FsRGV2MTIzNDU2Nzg5MDE=`，大家随意，先搞一个随机的长度至少是 32 位的字符串，然后进行 base64 编码即可。**填入并回车后**：
 
 ![](/images/6af73b0334e8da5b.png)
 
@@ -61,7 +61,7 @@ startup.cmd -m standalone
 
 
 
-**如果你觉得 nacos 控制台的端口 8080 占用了你的 Tomcat 服务器端口，可以在 **`**application.properties**`**当中进行配置来改变端口：**
+**如果你觉得 nacos 控制台的端口 8080 占用了你的 Tomcat 服务器端口，可以在 `application.properties`当中进行配置来改变端口：**
 
 ```properties
 nacos.console.port=8081
@@ -69,7 +69,7 @@ nacos.console.port=8081
 
 
 
-**如果在 dos 命令窗口中设置失败，可以直接修改 **`**conf/application.properties**`**如下：**
+**如果在 dos 命令窗口中设置失败，可以直接修改 `conf/application.properties`如下：**
 
 ![](/images/be2ab20b9906e28b.png)
 
@@ -88,7 +88,7 @@ nacos.console.port=8081
 ## 服务注册
 服务注册可按照以下步骤进行：
 
-**第一步：微服务作为 web 项目（在 **`**service-order**`**微服务中操作）**
+**第一步：微服务作为 web 项目（在 `service-order`微服务中操作）**
 
 引入 web 依赖，如下图：
 
@@ -115,7 +115,7 @@ public class OrderMainApplication {
 
 **第二步：引入服务发现依赖**
 
-`**spring-cloud-starter-alibaba-nacos-discovery**`
+`spring-cloud-starter-alibaba-nacos-discovery`
 
 由于在 jike-services 父工程中已经引入了，在 service-order 中不需要再额外引入。
 
@@ -172,7 +172,7 @@ server.port=8000
 ### 使用 DiscoveryClient 发现服务
 **第一步：启用服务发现**
 
-在需要启用服务发现的主入口类上使用 `**@EnableDiscoveryClient**`
+在需要启用服务发现的主入口类上使用 `@EnableDiscoveryClient`
 
 ```java
 package com.jkweilai.order;
@@ -191,7 +191,7 @@ public class OrderMainApplication {
 }
 ```
 
-**从 Spring Cloud Edgware 版本（2017年发布）开始，**`**@EnableDiscoveryClient**`** 注解就成为可选的了，只要引入服务发现依赖就会自动启用，现在这个注解主要是为了代码可读性和兼容性而保留。**
+**从 Spring Cloud Edgware 版本（2017年发布）开始，`@EnableDiscoveryClient` 注解就成为可选的了，只要引入服务发现依赖就会自动启用，现在这个注解主要是为了代码可读性和兼容性而保留。**
 
 
 
@@ -245,7 +245,7 @@ public class DiscoveryTest {
 
 
 
-**第五步：调用 **`**DiscoveryClient**`**的 API 获取服务列表**
+**第五步：调用 `DiscoveryClient`的 API 获取服务列表**
 
 ```java
 package com.jkweilai.order;
@@ -302,7 +302,7 @@ public class DiscoveryTest {
 Nacos 客户端在 JVM 关闭时，`NotifyCenter` 单例已被置空，但 `nacosServiceRegistry` 的 `close()` 方法又去访问它，所以报空指针。
 
 ### 使用 NacosServiceDiscovery 发现服务
-Nacos API 中也提供了一个类 `**NacosServiceDiscovery**`，它可以实现和 `**DiscoveryClient**`同样的效果，代码如下：
+Nacos API 中也提供了一个类 `NacosServiceDiscovery`，它可以实现和 `DiscoveryClient`同样的效果，代码如下：
 
 ```java
 package com.jkweilai.order;
@@ -583,7 +583,7 @@ public class OrderController {
 经过测试，所有订单服务可用。
 
 #### 解决在 Order 中如何使用 Product
-在商品服务中可能需要使用到`**com.jkweilai.order.entity.Order**`，在订单服务中可能需要使用到 `com.jkweilai.product.entity.Product`。怎么解决这个问题？
+在商品服务中可能需要使用到`com.jkweilai.order.entity.Order`，在订单服务中可能需要使用到 `com.jkweilai.product.entity.Product`。怎么解决这个问题？
 
 + 在实际的开发中，可以单独创建一个模块，例如 model 模块，这个模块专门用来存储模型数据。
 
@@ -604,7 +604,7 @@ public class OrderController {
 
 **第三步：编写 Order 和 Product**
 
-`**com.jkweilai.product.entity.Product**`
+`com.jkweilai.product.entity.Product`
 
 ```java
 package com.jkweilai.product.entity;
@@ -623,7 +623,7 @@ public class Product {
 
 ```
 
-`**com.jkweilai.order.entity.Order**`
+`com.jkweilai.order.entity.Order`
 
 ```java
 package com.jkweilai.order.entity;
@@ -666,7 +666,7 @@ public class Order {
 #### 拼接远程请求的 URL
 **第一步：获取可用商品服务实例，从可用的商品服务实例上获取 IP 地址和端口号，动态拼接 URL，先测试一下是否可以拼接一个可用的 URL：**
 
-为了方便测试：引入了 `**@Slf4j**`，记录日志。
+为了方便测试：引入了 `@Slf4j`，记录日志。
 
 ```java
 package com.jkweilai.order.service.impl;
@@ -754,9 +754,9 @@ public class OrderServiceImpl implements OrderService {
 #### 发送远程请求
 **RestTemplate** 是 Spring 框架提供的一个用于发送 HTTP 请求的同步客户端工具类。它属于 Spring Web 模块的一部分，主要用于简化与 RESTful API 的交互（如 GET、POST、PUT、DELETE 等请求）。
 
-我们这里可以使用 `**RestTemplate**`来发送 HTTP 请求。
+我们这里可以使用 `RestTemplate`来发送 HTTP 请求。
 
-在 `**service-order**`中编写商品服务的配置类 `**com.jkweilai.product.config.OrderServiceConfig**`，在该配置类中配置 `**RestTemplate**`
+在 `service-order`中编写商品服务的配置类 `com.jkweilai.product.config.OrderServiceConfig`，在该配置类中配置 `RestTemplate`
 
 ```java
 package com.jkweilai.order.config;
@@ -845,7 +845,7 @@ public class OrderServiceImpl implements OrderService {
 
 ### 负载均衡的远程调用
 #### 第一种方式
-**第一步：在 **`**service-order**`**中引入 **`**spring-cloud-starter-loadbalancer**`**依赖**
+**第一步：在 `service-order`中引入 `spring-cloud-starter-loadbalancer`依赖**
 
 ```xml
 <!--引入负载均衡的依赖-->
@@ -855,7 +855,7 @@ public class OrderServiceImpl implements OrderService {
 </dependency>
 ```
 
-**第二步：注入 **`**LoadBalancerClient**`**对象代替 **`**DiscoveryClient**`
+**第二步：注入 `LoadBalancerClient`对象代替 **`DiscoveryClient`
 
 ```java
 package com.jkweilai.order.service.impl;
@@ -925,7 +925,7 @@ public class OrderServiceImpl implements OrderService {
 #### 第二种方式
 在容器中放一个负载均衡的 `RestTemplate`即可。
 
-第一步：在 `RestTemplate`上添加 `**@LoadBalanced注解**`
+第一步：在 `RestTemplate`上添加 `@LoadBalanced注解`
 
 ```java
 package com.jkweilai.order.config;
@@ -1088,7 +1088,7 @@ Nacos 客户端为了提高服务发现的效率，会将已发现的服务缓�
 
 
 
-`**Data ID**`：`service-order-dev.properties`
+`Data ID`：`service-order-dev.properties`
 
 **配置格式**：properties
 
@@ -1229,9 +1229,9 @@ spring.cloud.nacos.config.import-check.enabled=false
 
 ## 动态刷新
 ### 第一种方式：@Value+@RefreshScope
-第一种方式在前面的课程中已经用过了，采用 `**@Value("${order.discount.enable}")**`+`**@RefreshScope**`来实现。
+第一种方式在前面的课程中已经用过了，采用 `@Value("${order.discount.enable}")`+`@RefreshScope`来实现。
 
-这种方式的缺点是：当配置项特别多的时候，比较麻烦，每个配置项上面都需要添加 `**@Value**`注解，并且必须要结合`**@RefreshScope**`来实现。
+这种方式的缺点是：当配置项特别多的时候，比较麻烦，每个配置项上面都需要添加 `@Value`注解，并且必须要结合`@RefreshScope`来实现。
 
 ### 第二种方式：批量绑定
 创建单独的属性配置类：
@@ -1540,7 +1540,7 @@ spring:
 
 编写程序来测试一下，看看能不能达到动态切换的效果：
 
-当前激活环境是：`**dev**`
+当前激活环境是：`dev`
 
 ```java
 package com.jkweilai.order.controller;
@@ -1663,6 +1663,6 @@ public class OrderController {
 
 
 
-切换到 `**dev**` 环境：
+切换到 `dev` 环境：
 
 ![](/images/a052a8ec8a35bf4a.png)

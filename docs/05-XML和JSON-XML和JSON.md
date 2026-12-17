@@ -44,9 +44,9 @@ XML（eXtensible Markup Language，可扩展标记语言）是一种用于存储
 
 | **属性** | **说明** | **是否可选** |
 | --- | --- | --- |
-| `**version**` | 指定 XML 版本（通常是 `**1.0**` 或 `**1.1**`） | **必选** |
-| `**encoding**` | 指定文档字符编码（如 `**UTF-8**`、`**GBK**`） | 可选（默认取决于解析器） |
-| `**standalone**` | 定义文档是否依赖外部 DTD（`**yes**`/`**no**`） | 可选，默认值 no，yes 的时候表示本 XML 不依赖任何外部 DTD 约束，即它的结构和约束完全由自身定义。 |
+| `version` | 指定 XML 版本（通常是 `1.0` 或 `1.1`） | **必选** |
+| `encoding` | 指定文档字符编码（如 `UTF-8`、`GBK`） | 可选（默认取决于解析器） |
+| `standalone` | 定义文档是否依赖外部 DTD（`yes`/`no`） | 可选，默认值 no，yes 的时候表示本 XML 不依赖任何外部 DTD 约束，即它的结构和约束完全由自身定义。 |
 
 
 
@@ -54,9 +54,9 @@ XML（eXtensible Markup Language，可扩展标记语言）是一种用于存储
 注意事项：
 
 + **必须放在第一行**，前面不能有任何字符（包括空格）。
-+ **大小写敏感**，必须是小写 `**<font style="color:rgb(64, 64, 64);background-color:rgb(236, 236, 236);"><?xml</font>**`。
-+ `**version="1.0"**` 是最常用的，`**1.1**` 版本较少使用。
-+ `**encoding**` 推荐使用 `**UTF-8**`，避免乱码问题。
++ **大小写敏感**，必须是小写 `<font style="color:rgb(64, 64, 64);background-color:rgb(236, 236, 236);"><?xml</font>`。
++ `version="1.0"` 是最常用的，`1.1` 版本较少使用。
++ `encoding` 推荐使用 `UTF-8`，避免乱码问题。
 
 ## XML应用领域
 + 数据存储（相当于小型数据库）
@@ -427,10 +427,10 @@ XML解析主要有以下三种方式：DOM 解析、SAX 解析、StAX 解析
 ## Java 解析 XML 的抽象规范
 | **名称** | **类型** | **定义内容** | **归属组织** |
 | --- | --- | --- | --- |
-| **DOM** | 树形结构**解析规范**，与语言无关 | 定义 `**Document**`, `**Element**`, `**Node**`等 W3C 标准接口 | W3C |
-| **SAX** | 事件驱动**解析规范**，与语言无关 | 定义 `**ContentHandler**`, `**ErrorHandler**`等回调接口 | SAX 开源社区 |
-| **StAX** | 流式推拉模式**解析规范**，为 java 语言设计的 | 定义 `**XMLStreamReader**`（拉模式）, `**XMLEventReader**`（推模式） | JSR-173 (Java 标准) |
-| **XPath** | 查询语言规范，与语言无关。 | 定义 `**XPathExpression**`, `**XPathNodes**`等查询接口
+| **DOM** | 树形结构**解析规范**，与语言无关 | 定义 `Document`, `Element`, `Node`等 W3C 标准接口 | W3C |
+| **SAX** | 事件驱动**解析规范**，与语言无关 | 定义 `ContentHandler`, `ErrorHandler`等回调接口 | SAX 开源社区 |
+| **StAX** | 流式推拉模式**解析规范**，为 java 语言设计的 | 定义 `XMLStreamReader`（拉模式）, `XMLEventReader`（推模式） | JSR-173 (Java 标准) |
+| **XPath** | 查询语言规范，与语言无关。 | 定义 `XPathExpression`, `XPathNodes`等查询接口
 **注意：只有 DOM 解析中才需要 XPath** | W3C |
 | **JAXP** | **一套处理XML的统一接口，类似于JDBC，专门为 Java 程序员准备的** | 解析 XML 文件时，统一面向 JAXP 接口调用方法，不需要关心底层具体的解析器是用的哪个团队的，和 JDBC 一样。常见接口如下：
 ● `DocumentBuilderFactory/DocumentBuilder`【DOM 解析顶级接口】
@@ -466,7 +466,7 @@ XML解析主要有以下三种方式：DOM 解析、SAX 解析、StAX 解析
 | **实现库名称** | **实现的规范** | **支持解析方式** | **开发团队** | **JDK 内置** | **特点** |
 | --- | --- | --- | --- | --- | --- |
 | **DOM4J** | DOM (扩展) | DOM + XPath | MetaStuff | 否 | API 更友好，性能优于 W3C DOM，Hibernate 等框架曾使用 |
-| **JDOM** | DOM (简化版) | DOM | Jason Hunter 等 | 否 | 专为 Java 优化，使用 `**List**`等集合类简化操作 |
+| **JDOM** | DOM (简化版) | DOM | Jason Hunter 等 | 否 | 专为 Java 优化，使用 `List`等集合类简化操作 |
 | **XOM** | DOM (严格规范) | DOM | Elliotte Rusty Harold | 否 | 严格遵循 XML 规范，轻量级 |
 | **Woodstox** | StAX | StAX（推拉模型） | FasterXML | 否 | 高性能 StAX 实现，适合大数据流式解析 |
 | **Xerces** | SAX, DOM | SAX, DOM | Apache | 否 | 历史最久，JDK 早期默认实现 |
@@ -836,7 +836,7 @@ public class StAXParserExample {
 
 ```
 
-`**SAX**`**解析和 **`**StAX**`**解析最大的区别是**：
+`SAX`**解析和 `StAX`解析最大的区别是**：
 
 + SAX是“解析器主动推事件给你”的推模式，StAX是“你主动从解析器拉事件”的拉模式，本质区别在于控制权的归属。
 + `SAX` 是被动接受事件处理，解析过程停不下来【除非暴力抛异常】，会从头进行到末尾。控制权不再我们手中。

@@ -306,7 +306,7 @@ RAG 的核心是"检索最相似的文本"。**如果整篇文章存成一个向
 ## **大模型**
 **大模型在 RAG 里负责"最后一步"——把检索到的资料和用户问题一起读进去，生成最终的自然语言回答。**
 
-**我们项目中选择使用 **`**deepseek**`**。**
+**我们项目中选择使用 `deepseek`。**
 
 # 项目中哪些功能需要 RAG
 ## 当前 AI 健康助手的能力边界
@@ -1134,7 +1134,7 @@ public class RagConfig {
 
 
 
-**获取 **`**api-key**`**进行如下配置：**
+**获取 `api-key`进行如下配置：**
 
 ```yaml
 spring:
@@ -1156,9 +1156,9 @@ spring:
 
 | **类名** | **作用** | **官方 API 文档地址** |
 | --- | --- | --- |
-| `**TikaDocumentReader**` | 读取 PDF/Word/TXT 等文档 | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/reader/tika/TikaDocumentReader.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/reader/tika/TikaDocumentReader.html) |
-| `**TokenTextSplitter**` | 把长文档切成小块 (chunk) | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/transformer/splitter/TokenTextSplitter.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/transformer/splitter/TokenTextSplitter.html) |
-| `**VectorStore**` | 向量库操作接口（增删查） | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/vectorstore/VectorStore.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/vectorstore/VectorStore.html)
+| `TikaDocumentReader` | 读取 PDF/Word/TXT 等文档 | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/reader/tika/TikaDocumentReader.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/reader/tika/TikaDocumentReader.html) |
+| `TokenTextSplitter` | 把长文档切成小块 (chunk) | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/transformer/splitter/TokenTextSplitter.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/transformer/splitter/TokenTextSplitter.html) |
+| `VectorStore` | 向量库操作接口（增删查） | [https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/vectorstore/VectorStore.html](https://docs.spring.io/spring-ai/docs/1.1.8/api/org/springframework/ai/vectorstore/VectorStore.html)
   |
 
 

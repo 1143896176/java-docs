@@ -50,7 +50,7 @@ _持久化型_：如 RocksDB（支持长期存储）。
 
 ![](/images/8a35ec93e25f14b9.png)
 
-**优点：**进行上面那个“**计算平均年龄**”的分析时，数据库**只需要读取**`**年龄**`**这一个列文件**，极大地减少了I/O，计算速度飙升。
+**优点：**进行上面那个“**计算平均年龄**”的分析时，数据库**只需要读取`年龄`这一个列文件**，极大地减少了I/O，计算速度飙升。
 
 **缺点：**查询“用户ID=1的全部信息”反而变慢，因为它需要从多个列文件中分别读取数据再拼装起来。
 
@@ -125,7 +125,7 @@ Redis 的典型应用场景，包括但不限于：缓存、会话存储、排�
 
 Redis 官方在 3.2 版本 之后已不再支持 windows。因此我们将在Linux中安装Redis。
 
-以下演示在`**CentOS Stream 10**`版本上安装`**redis 7.4.2**`版本。
+以下演示在`CentOS Stream 10`版本上安装`redis 7.4.2`版本。
 
 
 
@@ -151,9 +151,9 @@ wget https://download.redis.io/releases/redis-7.4.2.tar.gz
 ### 第二步：安装C编译器和 C++编译器
 Redis是C语言实现的，因此编译Redis源码需要C语言编译器。(新版本 redis 也用了 C++动态链接库，因此也需要安装 C++编译器。)
 
-**测试 **`**gcc**`** 编译器是否可以用**：`**gcc --version**`
+**测试 `gcc` 编译器是否可以用**：`gcc --version`
 
-**测试 **`**g++**`**编译器是否可以用：**`**g++ --version**`
+**测试 `g++`编译器是否可以用：**`g++ --version`
 
 ### 第三步：编译Redis源码
 解压源码：tar -zxvf redis-7.4.2.tar.gz
@@ -257,7 +257,7 @@ WARNING Memory overcommit must be enabled! Without it, a background save or repl
 sysctl vm.overcommit_memory=1
 ```
 
-`**1**`**表示内核不再进行检查**。只要程序申请内存，内核就一律回答“好的，给你”
+`1`**表示内核不再进行检查**。只要程序申请内存，内核就一律回答“好的，给你”
 
 ## Redis默认数据库数量
 1. Redis默认数据库数量是16个（index：0 ~ 15）
@@ -990,10 +990,10 @@ Redis ACL (**Access Control List**) 是 Redis 6.0 引入的访问控制系统，
 ## 什么是 Redis ACL
 Redis ACL 允许你：
 
-+ 定义多个用户，每个用户有独立的密码（**以前 Redis 只有一个 **`**default**`**用户**）
++ 定义多个用户，每个用户有独立的密码（**以前 Redis 只有一个 `default`用户**）
 + 为每个用户分配特定的命令权限
 + 控制用户对特定键的访问，例如执行 `ACL SETUSER username ~order:* ~product:*`，用户只能访问以 "order:" 或 "product:" 开头的键
-    - `**~**`** 符号表示"键模式匹配"的权限前缀**
+    - `~`** 符号表示"键模式匹配"的权限前缀**
 
 ## 如何开启 ACL
 1. **Redis 6.0+ 默认支持** ACL，但默认只有一个默认用户：default
@@ -1240,7 +1240,7 @@ cd utils
 
 
 
-**第二步**：‌在Redis的配置文件中添加以下内容：**把配置文件中的 **`**port 6379**`**注释掉，然后添加以下配置**
+**第二步**：‌在Redis的配置文件中添加以下内容：**把配置文件中的 `port 6379`注释掉，然后添加以下配置**
 
 ```shell
 port 0            # port 0 表示完全禁用非加密的普通端口
@@ -1261,7 +1261,7 @@ redis-server /etc/redis.conf
 
 
 
-**第四步**：将redis证书导入Java信任库：**使用 **`**Windows PowerShell**`**，并且使用管理员身份打开**
+**第四步**：将redis证书导入Java信任库：**使用 `Windows PowerShell`，并且使用管理员身份打开**
 
 1. 将生成的 `/root/redis-7.4.2/utils/tests/tls/redis.crt` 文件从centos系统中传送到windows环境下，放到 IDEA 项目的resources目录下。并拷贝该文件的绝对路径。
 2. 使用**管理员身份**启动dos命令窗口，执行以下命令：
@@ -1274,7 +1274,7 @@ keytool.exe -importcert -file /path/redis.crt -alias redis-tls-cert -keystore "J
 
 
 
-**注意：当你开启了 SSL 之后，使用 **`**redis-cli**`**再次登录 redis 的时候和之前的方式就不同了：**
+**注意：当你开启了 SSL 之后，使用 `redis-cli`再次登录 redis 的时候和之前的方式就不同了：**
 
 ```shell
 redis-cli --tls -u redis://default:123456@localhost:6379 --insecure
@@ -2190,11 +2190,11 @@ public class RedisConfig {
 
 ```
 
-1. `**RedisCacheConfiguration.defaultCacheConfig()**`：创建一个默认的缓存配置构建器。
-2. `**.entryTtl(Duration.ofMinutes(30))**`：设置缓存数据的**生存时间（TTL）为30分钟**，30分钟后缓存自动失效。
-3. `**.serializeKeysWith(...new StringRedisSerializer())**`：指定**缓存Key**使用**字符串**方式序列化（存为普通文本）。
-4. `**.serializeValuesWith(...new GenericJackson2JsonRedisSerializer())**`：指定**缓存Value**使用 **JSON格式** 序列化（存为JSON字符串，方便阅读且支持复杂对象）。
-5. `**.disableCachingNullValues()**`：**禁止缓存null值**。当查询结果为空时，不将该null值存入Redis
+1. `RedisCacheConfiguration.defaultCacheConfig()`：创建一个默认的缓存配置构建器。
+2. `.entryTtl(Duration.ofMinutes(30))`：设置缓存数据的**生存时间（TTL）为30分钟**，30分钟后缓存自动失效。
+3. `.serializeKeysWith(...new StringRedisSerializer())`：指定**缓存Key**使用**字符串**方式序列化（存为普通文本）。
+4. `.serializeValuesWith(...new GenericJackson2JsonRedisSerializer())`：指定**缓存Value**使用 **JSON格式** 序列化（存为JSON字符串，方便阅读且支持复杂对象）。
+5. `.disableCachingNullValues()`：**禁止缓存null值**。当查询结果为空时，不将该null值存入Redis
 
 
 
@@ -2789,10 +2789,10 @@ redis.call('DECRBY', key, num)
 return 1        -- 扣减成功
 ```
 
-1. `**KEYS[1]**`**和 **`**ARGV[1]**`**什么意思？例如：**`**EVAL "return {KEYS[1], KEYS[2], ARGV[1], ARGV[2]}" 2 name age 18 male**`
+1. `KEYS[1]`**和 `ARGV[1]`什么意思？例如：**`EVAL "return {KEYS[1], KEYS[2], ARGV[1], ARGV[2]}" 2 name age 18 male`
     1. 2 代表两个 key，第一个 key 是：name，第二个 key 是：age。key 参数使用 `KEYS[1]`语法来获取。
     2. 后面的 18 和 male 都是普通参数，普通参数使用 `ARGV[1]`语法来获取。
-2. `**tonumber**`**是什么？**
+2. `tonumber`**是什么？**
     1. `tonumber`是 Lua 语言的内置函数，把**字符串**或**其他类型**转换成**数字类型**。
 3. **现代开发中 Lua 脚本怎么写？**
     1. 把业务告诉 AI，让 AI 帮你写。

@@ -149,7 +149,7 @@ public interface CarMapper extends BaseMapper<Car> {
 }
 ```
 
-`**BaseMapper**`**已经将CRUD相关的方法全部实现了，该类中有大量的 insert、delete、update、select 等方法。**
+`BaseMapper`**已经将CRUD相关的方法全部实现了，该类中有大量的 insert、delete、update、select 等方法。**
 
 
 
@@ -247,11 +247,11 @@ class Mp01ApplicationTests {
 
 ![](/images/890001415b8c6480.png)
 
-**然后通过反射机制获取**`**Car**`**类的类名以及字段名，遵循**`**约定大于配置**`**的方式完成了**`**实体类**`**与**`**表**`**的对应，约定如下：**
+**然后通过反射机制获取`Car`类的类名以及字段名，遵循`约定大于配置`的方式完成了`实体类`与`表`的对应，约定如下：**
 
-+ **类名驼峰转下划线作为表名，例如：类名**`**UserInfo**`**，对应的表名**`**user_info**`
-+ **自动将名字为**`**id**`**的字段作为主键**
-+ **属性名驼峰转下划线作为字段名，例如：属性名**`**carType**`**，对应的字段名**`**car_type**`
++ **类名驼峰转下划线作为表名，例如：类名`UserInfo`，对应的表名**`user_info`
++ **自动将名字为`id`的字段作为主键**
++ **属性名驼峰转下划线作为字段名，例如：属性名`carType`，对应的字段名**`car_type`
 
 **如果不符合约定就需要自己通过注解的方式来指定表名和字段名。**
 
@@ -291,7 +291,7 @@ class Mp01ApplicationTests {
 + IdType.AUTO：数据库自增，这种方式需要在 MySQL 建表时指定 `auto_increment`，**不指定会失败**。
 + IdType.ASSIGN_ID：雪花算法生成分布式ID（**默认策略**），主键的类型可以是 Long、Integer、String。这是mp自己提供的，底层调用了`IdentifierGenerator`接口的`nextId()`方法，实现类是`DefaultIdentifierGenerator`，雪花算法实现的（**雪花算法是一种分布式ID生成算法，通过组合****时间戳、机器ID和序列号****生成全局唯一、趋势递增的64位ID。占 8 个字节，****时钟回拨****或****机器 ID 全局不唯一****可能会导致 id 重复，但概率较低**）。
 
-**需要注意的是：当你使用这种方式时，即使主键是 **`**auto_increment**`**，仍然会采用雪花算法生成 ID。**
+**需要注意的是：当你使用这种方式时，即使主键是 `auto_increment`，仍然会采用雪花算法生成 ID。**
 
 ![](/images/993f32792feba287.png)
 
@@ -389,7 +389,7 @@ mp默认生成的CRUD的SQL语句，都是基于主键id的，例如：deleteByI
 ![](/images/1259df0e9a53a29e.png)
 
 ## QueryWrapper的使用
-**注意：MP 中提供的**`**QueryWrapper**`** 与 **`**LambdaQueryWrapper**`**适合于单表查询，如果多表连接查询建议大家使用 MyBatis 原生配置文件。当然，MP 也可以实现多表连接查询，只是代码会变的很难维护、很难阅读。官方最佳实践是：采用 MP 做单表查询。**
+**注意：MP 中提供的`QueryWrapper` 与 `LambdaQueryWrapper`适合于单表查询，如果多表连接查询建议大家使用 MyBatis 原生配置文件。当然，MP 也可以实现多表连接查询，只是代码会变的很难维护、很难阅读。官方最佳实践是：采用 MP 做单表查询。**
 
 ### 案例1
 查询出汽车品牌中带有 '宝' 的，厂商指导价大于20万的，要求查询 id、car_num、brand、guide_price 字段。
@@ -438,7 +438,7 @@ void testLambdaQueryWrapper(){
 
 
 
-`**Car::getId**`**是如何转换成 **`**"id"**`**的呢？感兴趣的同学可以研究一下以下代码：**
+`Car::getId`**是如何转换成 `"id"`的呢？感兴趣的同学可以研究一下以下代码：**
 
 ```java
 import java.lang.invoke.SerializedLambda;
@@ -945,7 +945,7 @@ public interface CarDao extends BaseMapper<Car> {
 
 ```
 
-**在SpringBoot入口程序上添加**`**@MapperScan**`**扫描**
+**在SpringBoot入口程序上添加`@MapperScan`扫描**
 
 @MapperScan("com.jkweilai.mp.dao")
 
@@ -1274,7 +1274,7 @@ public class CarQuery {
 
 在`CarController`中提供`queryByMultiCondition`方法：
 
-**查询操作如果参数不多，RESTful 接口应设计为 get 请求，请求在请求行上提交，以下代码中 **`**@ParameterObject**`**是 swagger 的注解，和 SpringMVC 无关。使用这个注解，swagger 在生成文档的时候，会将 **`**CarQuery**`**对象的属性拆开在文档中显示。**
+**查询操作如果参数不多，RESTful 接口应设计为 get 请求，请求在请求行上提交，以下代码中 `@ParameterObject`是 swagger 的注解，和 SpringMVC 无关。使用这个注解，swagger 在生成文档的时候，会将 `CarQuery`对象的属性拆开在文档中显示。**
 
 ```java
 @GetMapping("/cars/conditions")
@@ -1496,7 +1496,7 @@ void testSaveBatch() {
 
 可以看到以上的方法基本上都是`IService`接口中的方法。
 
-**静态工具类 Db 中的方法一般比 IService 接口中的方法多一个**`**Class**`**参数。这是因为 IService 接口可以通过泛型来指定类型，而静态工具类 Db 是无法指定泛型的。**
+**静态工具类 Db 中的方法一般比 IService 接口中的方法多一个`Class`参数。这是因为 IService 接口可以通过泛型来指定类型，而静态工具类 Db 是无法指定泛型的。**
 
 ## 什么情况下需要Db
 既然方法一样，为什么还要再提供一个静态工具类Db呢？
@@ -1879,7 +1879,7 @@ mybatis-plus:
 
 ![](/images/36dc1b85dad828d7.png)
 
-**重点注意事项****：当添加了 **`**@JsonValue**`**注解之后，前端系统提交 JSON 给 DTO 对象时，JSON 字符串中的 **`**status**`**需要使用中文：**`**"status":"在售"**`**，这样才能解决新增时的报错问题。**
+**重点注意事项****：当添加了 `@JsonValue`注解之后，前端系统提交 JSON 给 DTO 对象时，JSON 字符串中的 `status`需要使用中文：`"status":"在售"`，这样才能解决新增时的报错问题。**
 
 # json 处理器
 

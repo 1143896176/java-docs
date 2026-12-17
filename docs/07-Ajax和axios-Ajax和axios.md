@@ -83,9 +83,9 @@ psw：可选的密码 |
 | ontimeout | 请求超时时触发，需要先设置超时时间：xhr.timeout = 5000; // 5 秒超时
 超时后请求会自动终止，触发ontimeout后不会再触发onload或onerror |
 | **readyState** | 保存 XMLHttpRequest 的状态：
-**0：**`**XMLHttpRequest**`** 对象已创建，但尚未调用 **`**open()**`** 方法。**
-**1：****已调用 **`**open()**`** 方法，但尚未调用 **`**send()**`** 方法。**
-**2：****已调用 **`**send()**`** 方法，且服务器返回了响应头和状态码。**** **
+**0：`XMLHttpRequest` 对象已创建，但尚未调用 `open()` 方法。**
+**1：****已调用 `open()` 方法，但尚未调用 `send()` 方法。**
+**2：****已调用 `send()` 方法，且服务器返回了响应头和状态码。**** **
 **3：****正在接收服务器返回的响应体数据（可能处于传输过程中）**
 **4：整个请求/响应过程已全部完成（无论成功或失败）** |
 | **responseText** | 以字符串返回响应数据 |
@@ -415,7 +415,7 @@ xhr.send();
 
 注意：
 
-1. 以上代码中的 `encodeURIComponent`是对提交的数据进行编码，防止请求提交的数据到服务器端无法正常获取。（**假设用户填写的用户名是 **`**lucy&age=20**`**，在服务器端获取时，用户名只能获取到 **`**lucy**`**，因此需要对数据进行编码，这样 **`**lucy&age=20**`**才能被当做一个完整的用户名。**）
+1. 以上代码中的 `encodeURIComponent`是对提交的数据进行编码，防止请求提交的数据到服务器端无法正常获取。（**假设用户填写的用户名是 `lucy&age=20`，在服务器端获取时，用户名只能获取到 `lucy`，因此需要对数据进行编码，这样 `lucy&age=20`才能被当做一个完整的用户名。**）
 2. 以上代码中 `Date.now()`是给 URL 后面添加时间戳，解决 GET 请求缓存问题。（旧版浏览器可能存在 GET 缓存问题。）
 
 ## XHR 发送 POST 请求
@@ -790,12 +790,12 @@ fetchData().then(result => {
 ### `await` 的作用
 **功能：**
 
-+ `**await**`** 只能在 **`**async**`** 函数内部使用。**
-+ `**await**`**出现会****暂停 **`**async**`** 函数的执行**
-+ `**await**`**关键字后面通常是一个 **`**Promise**`
-+ `**await**`**会等 **`**Promise**`**的完成，只有 **`**await**`**后面的 **`**Promise**`**完成后，**`**async**`**函数才能继续往下执行。**
-+ `**await**`**后面的 **`**Promise**`**执行成功后，**`**await**`**会返回成功的值。**
-+ `**await**`**后面的 **`**Promise**`**执行抛出错误时，**`**await**`**会抛出错误，可以使用 try/catch 捕获。**
++ `await`** 只能在 `async` 函数内部使用。**
++ `await`**出现会****暂停 `async` 函数的执行**
++ `await`关键字后面通常是一个 `Promise`
++ `await`**会等 `Promise`的完成，只有 `await`后面的 `Promise`完成后，`async`函数才能继续往下执行。**
++ `await`**后面的 `Promise`执行成功后，`await`会返回成功的值。**
++ `await`**后面的 `Promise`执行抛出错误时，`await`会抛出错误，可以使用 try/catch 捕获。**
 
 **使用 async/await 改造上面的代码：**
 
@@ -830,7 +830,7 @@ checkAndSaveUser(username);
 
 ### 总结
 + `async`：让函数返回 `Promise`，使其支持 `await`。
-+ `await`：让 `async` 函数 **等待 **`Promise`** 完成**，避免回调嵌套。
++ `await`：让 `async` 函数 **等待 `Promise` 完成**，避免回调嵌套。
 + `try/catch`：替代 `.catch()`，更直观地处理错误。
 
 `async/await`** 是 JavaScript 异步编程的终极解决方案**，让代码更清晰、更易维护！
@@ -869,7 +869,7 @@ fetch(`check?username=${encodeURIComponent(username)}`)
 
 
 
-**第一个 **`**.then()**`**的参数 response**：由 fetch() 返回的 Promise 解析后得到，表示 HTTP 响应，包含**状态码、头信息、响应体**等，常用方法如下：
+**第一个 `.then()`的参数 response**：由 fetch() 返回的 Promise 解析后得到，表示 HTTP 响应，包含**状态码、头信息、响应体**等，常用方法如下：
 
 ```javascript
 .then(response => {
@@ -884,11 +884,11 @@ fetch(`check?username=${encodeURIComponent(username)}`)
 
 
 
-**第二个 **`**.then()**`**的参数 data**：是解析后的实际内容，类型由解析方法决定（如 response.json()的时候 data 是 json，response.text()的时候 data 是普通文本）。
+**第二个 `.then()`的参数 data**：是解析后的实际内容，类型由解析方法决定（如 response.json()的时候 data 是 json，response.text()的时候 data 是普通文本）。
 
 
 
-**第三个 **`**.catch()**`**的参数 error**：可能是多种错误类型，需根据 `error.name` 或 `error.message`区分处理。
+**第三个 `.catch()`的参数 error**：可能是多种错误类型，需根据 `error.name` 或 `error.message`区分处理。
 
 ### GET 请求的参数提交问题
 第一种方式：直接在 URL 后面使用 `?`追加。（不推荐）
@@ -1044,32 +1044,32 @@ axios.get('check', {
 
 **关于 axios 库的 then() 中回调函数的 response 参数：**
 
-当请求成功（HTTP 状态码为 2xx）时，`**response**` 包含以下属性：
+当请求成功（HTTP 状态码为 2xx）时，`response` 包含以下属性：
 
 | **属性** | **说明** |
 | --- | --- |
-| `**data**` | 服务器返回的响应体（自动解析为 JSON 对象或字符串）。 |
-| `**status**` | HTTP 状态码（如 `**200**`）。 |
-| `**statusText**` | HTTP 状态描述（如 `**"OK"**`）。 |
-| `**headers**` | 响应头（是一个对象，如 `**{ 'content-type': 'application/json' }**`）。 |
-| `**config**` | 本次请求的 Axios 配置（包括 URL、方法、参数等）。 |
-| `**request**` | 浏览器中的 `**XMLHttpRequest**`实例 |
+| `data` | 服务器返回的响应体（自动解析为 JSON 对象或字符串）。 |
+| `status` | HTTP 状态码（如 `200`）。 |
+| `statusText` | HTTP 状态描述（如 `"OK"`）。 |
+| `headers` | 响应头（是一个对象，如 `{ 'content-type': 'application/json' }`）。 |
+| `config` | 本次请求的 Axios 配置（包括 URL、方法、参数等）。 |
+| `request` | 浏览器中的 `XMLHttpRequest`实例 |
 
 
 
 
 **关于 axios 库的 catch() 中回调函数的 error 参数：**
 
-当请求失败（网络错误、超时或状态码非 2xx）时，`**error**` 是 `**AxiosError**` 类型的对象，包含以下关键属性：
+当请求失败（网络错误、超时或状态码非 2xx）时，`error` 是 `AxiosError` 类型的对象，包含以下关键属性：
 
 | **属性** | **说明** |
 | --- | --- |
-| `**response**` | 如果服务器有响应（如 404、500），此属性会包含完整的 `**response**`对象。 |
-| `**request**` | 浏览器中为 `**XMLHttpRequest**`实例 |
-| `**config**` | 本次请求的 Axios 配置。 |
-| `**message**` | 错误描述（如网络错误时的 `**"Network Error"**`）。 |
-| `**code**` | 错误代码（如 `**"ECONNABORTED"**`表示超时）。 |
-| `**name**` | 错误的类型名。 |
+| `response` | 如果服务器有响应（如 404、500），此属性会包含完整的 `response`对象。 |
+| `request` | 浏览器中为 `XMLHttpRequest`实例 |
+| `config` | 本次请求的 Axios 配置。 |
+| `message` | 错误描述（如网络错误时的 `"Network Error"`）。 |
+| `code` | 错误代码（如 `"ECONNABORTED"`表示超时）。 |
+| `name` | 错误的类型名。 |
 
 
 ## 发送 POST 请求
@@ -1725,7 +1725,7 @@ server {
 ### 方案四：开发环境代理（开发）
 这是通过前端构建工具（如 Vite 或 Webpack）的开发服务器实现的 本地请求转发，**仅在开发阶段生效**，与生产环境的 Nginx/CORS 是分离的。
 
-**Vite 项目（**`**vite.config.js**`**）**
+**Vite 项目（`vite.config.js`）**
 
 ```javascript
 export default defineConfig({

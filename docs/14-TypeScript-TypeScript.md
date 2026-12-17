@@ -65,7 +65,7 @@ TypeScript 文件扩展名通常以 `.ts`结尾。在 ts 文件中编写以上�
 
 
 
-提示：如果提示信息不是中文的，可以在 VS Code 中安装简体中文插件：`**Chinese (Simplified) Language Pack for Visual Studio Code**`
+提示：如果提示信息不是中文的，可以在 VS Code 中安装简体中文插件：`Chinese (Simplified) Language Pack for Visual Studio Code`
 
 # TypeScript 存在的核心原因
 
@@ -97,7 +97,7 @@ obj.undefinedMethod();       // 方法不存在
 
 + JavaScript=**动态类型**（运行时检查）+**弱类型**（允许隐式转换，例如：`let result = "10" - 5;`）
 + TypeScript=**静态类型**（编译时检查）+**弱类型**（运行时依然允许隐式转换）
-    - **TypeScript 引入了编译阶段，**`**tsc**`**是 **`**ts**`**的编译器，**`**tsc**`** 在编译报错后，****默认****情况下依然会正常生成 **`**.js**`** 文件**。
+    - **TypeScript 引入了编译阶段，`tsc`是 `ts`的编译器，`tsc` 在编译报错后，****默认****情况下依然会正常生成 `.js` 文件**。
 + Java=**静态类型**（编译时检查）+**强类型**（不允许隐式转换）
 
 
@@ -265,7 +265,7 @@ npm install -g <包名>    # 全局安装（整个系统）
 **实际场景**：你想找一个日期格式化工具
 
 1. 访问 [npmjs.com](https://www.npmjs.com/) → 搜索 dayjs。
-2. 复制安装命令：`npm i dayjs`**（注意：安装时当前目录会自动生成 **`**node_modules**`**目录，下载的依赖就存在这个目录下，另外在**`**node_modules**`**目录之外生成了两个文件 :**`**package.json**`**和 **`**package-lock.json**`**，其中 **`**package.json**`**文件中描述了当前项目中引入了哪些依赖以及依赖的版本范围，例如下图中的 **`**^1.11.19**`**表示此项目允许的依赖版本为 **`**1.x.x**`**，**`**package-lock.json**`**中描述了当前项目使用该依赖时具体引入的精确版本。npm 在执行 **`**npm install**`**时，先找 **`**package-lock.json**`**文件，如果有精确版本号就安装精确版本号的，如果没有则找 **`**package.json**`**计算出兼容版本号，自动联网下载安装）**
+2. 复制安装命令：`npm i dayjs`（注意：安装时当前目录会自动生成 `**node_modules`目录，下载的依赖就存在这个目录下，另外在`node_modules`目录之外生成了两个文件 :`package.json`和 `package-lock.json`，其中 `package.json`文件中描述了当前项目中引入了哪些依赖以及依赖的版本范围，例如下图中的 `^1.11.19`表示此项目允许的依赖版本为 `1.x.x`，`package-lock.json`中描述了当前项目使用该依赖时具体引入的精确版本。npm 在执行 `npm install`时，先找 `package-lock.json`文件，如果有精确版本号就安装精确版本号的，如果没有则找 `package.json**`**计算出兼容版本号，自动联网下载安装）**
 3. 在 js 代码中使用：
 
 ```javascript
@@ -278,7 +278,7 @@ console.log(dayjs().format("YYYY-MM-DD HH:mm:ss"));
 
 ![](/images/b2badb286d4caebb.png)
 
-4. 然后在控制台执行：`**node xxx.js**`就可以运行程序了。
+4. 然后在控制台执行：`node xxx.js`就可以运行程序了。
 
 ## 命令行编译和运行
 ### 创建 ts 文件并编写代码
@@ -341,10 +341,10 @@ node hello.js
 
 **作用：**
 
-1. **创建**** **`**tsconfig.json**`  
+1. **创建**** **`tsconfig.json`  
 在当前目录生成一个默认的 TypeScript 配置文件，用于定义编译选项、文件包含规则等。
 2. **初始化 TypeScript 项目**  
-标记当前目录为 TypeScript 项目的根目录，后续的 `**tsc**` 命令会依据该文件的配置进行编译。
+标记当前目录为 TypeScript 项目的根目录，后续的 `tsc` 命令会依据该文件的配置进行编译。
 
 
 
@@ -375,24 +375,24 @@ tsconfig.json 文件内容：
 
 | **配置项** | **作用** |
 | --- | --- |
-| `**"target": "es6"**` | 编译后的 JavaScript 目标版本（如 es5、es6、es2015 等）。 |
-| `**"module": "es2015"**` | 指定模块系统（如 `**commonjs**`、`**es2015**`等）。
-`**commonjs**`**:**
+| `"target": "es6"` | 编译后的 JavaScript 目标版本（如 es5、es6、es2015 等）。 |
+| `"module": "es2015"` | 指定模块系统（如 `commonjs`、`es2015`等）。
+`commonjs`**:**
 导出的语法：module.exports = { ... }
 导入的语法：const lib = require('lib')
-`**es2015**`**:**
+`es2015`**:**
 导出的语法：export const func = () => {}
 导入的语法：import { func } from 'lib'
 未来趋势（ES 标准） |
-| `**"strict": true**` | 启用所有严格类型检查（推荐开启）。 |
-| `**"outDir": "./dist"**` | 指定编译后的 JS 文件输出目录（默认是注释掉的，需手动取消注释）。 |
-| `**"rootDir": "./src"**` | 指定 TypeScript 源文件目录（默认是注释掉的，需手动取消注释）。
-**设置 outDir 和 rootDir 后，执行 **`**tsc**`**命令会直接将编译的结果输出 **`**./dist**`**目录下。注意：使用 **`**tsc**`** 命令时后面不要写具体的 **`**ts**`**文件名。** |
+| `"strict": true` | 启用所有严格类型检查（推荐开启）。 |
+| `"outDir": "./dist"` | 指定编译后的 JS 文件输出目录（默认是注释掉的，需手动取消注释）。 |
+| `"rootDir": "./src"` | 指定 TypeScript 源文件目录（默认是注释掉的，需手动取消注释）。
+**设置 outDir 和 rootDir 后，执行 `tsc`命令会直接将编译的结果输出 `./dist`目录下。注意：使用 `tsc` 命令时后面不要写具体的 `ts`文件名。** |
 
 
 
 
-**注意：本课程要求将 **`**target**`**设置为 **`**es6**`**，将 **`**module**`**设置为 **`**es2015**`**。**
+**注意：本课程要求将 `target`设置为 `es6`，将 `module`设置为 `es2015`。**
 
 ### tsc --watch
 ```bash
@@ -401,13 +401,13 @@ tsc --watch
 
 ![](/images/4f6445e9bddef727.png)
 
-`**tsc --watch**`（或简写为 `**tsc -w**`）是 TypeScript 编译器提供的一个**实时监控并自动编译**的命令。
+`tsc --watch`（或简写为 `tsc -w`）是 TypeScript 编译器提供的一个**实时监控并自动编译**的命令。
 
-启动后，`**tsc**` 会持续监视你的 TypeScript 文件（如 `**.ts**`、`**.tsx**`），当文件内容被修改并保存时，**自动重新编译**为 JavaScript。仅重新编译修改过的文件（提升速度）。
+启动后，`tsc` 会持续监视你的 TypeScript 文件（如 `.ts`、`.tsx`），当文件内容被修改并保存时，**自动重新编译**为 JavaScript。仅重新编译修改过的文件（提升速度）。
 
 
 
-**注意：**`**tsc --watch 具体目录或文件**`通过这种语法可以监控某些具体的目录或具体的文件。
+**注意：**`tsc --watch 具体目录或文件`通过这种语法可以监控某些具体的目录或具体的文件。
 
 
 
@@ -574,7 +574,7 @@ let userCode: UserCode = '101';
 **关于 typeof 运算符：**
 
 1. **typeof **运算符如果出现在“**类型位置（凡是编译后都会消失的位置都是类型位置）**”，则属于 `TypeScript`中的运算符。它的作用是做类型查询。属于编译阶段的运算符，运行阶段不起作用。可以通过查看编译后生成的 js 文件来验证这一点。
-    1. **类型位置就是所有“写在 **`**:**`**、**`**<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);"><></font>**`**、**`**type**`**、**`**interface**`**、**`**extends**`** 这些 TS 语法结构里，且编译成 JS 后会完全消失”的代码区域。**
+    1. **类型位置就是所有“写在 `:`、`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);"><></font>`、`type`、`interface`、`extends` 这些 TS 语法结构里，且编译成 JS 后会完全消失”的代码区域。**
 2. **typeof** 运算符如果出现在“**值位置（值位置编译后不会消失）**”，则属于 `JavaScript`中的运算符。它的作用是在运行阶段动态获取某个值的类型。
 
 
@@ -844,7 +844,7 @@ console.log((x as string).toUpperCase());
 ```
 
 ## ts 特殊类型之 never
-`**never**` 类型表示那些永远不会存在的值。`undefined`、`null`、`''`、`0` 都不行。
+`never` 类型表示那些永远不会存在的值。`undefined`、`null`、`''`、`0` 都不行。
 
 
 
@@ -908,7 +908,7 @@ function crash(): never {
 
 
 
-`**never**`**的实际意义**
+`never`**的实际意义**
 
 1. **类型安全性**：明确告诉其他开发者这个函数不会正常返回
 2. **编译器检查**：TypeScript 会确保这类函数确实不会正常返回，如果你编写的代码能够正常执行结束，编译器会报错。
@@ -980,7 +980,7 @@ function sayHello(username: string): void{
 
 
 
-**当一个函数的返回值类型设置为 **`**void**`**和设置为 **`**undefined**`**有什么本质上的区别？**
+**当一个函数的返回值类型设置为 `void`和设置为 `undefined`有什么本质上的区别？**
 
 + 如果返回值类型设置为 void 表示这个方法结束的时候不返回任何值。
 + 如果返回值类型设置为 undefined 表示这个方法结束的时候必须返回 undefined 值。
@@ -1459,7 +1459,7 @@ gender = 'f';
 ```
 
 ### 交叉类型
-交叉类型（`**&**`）将多个类型合并为一个类型，新类型将包含**所有原类型的属性**。
+交叉类型（`&`）将多个类型合并为一个类型，新类型将包含**所有原类型的属性**。
 
 ```typescript
 // A类型
@@ -2149,7 +2149,7 @@ student.detail();
 
 **类型定义文件**是 ts 中的一种特殊文件，通常以 `.d.ts`作为扩展名，作用是为现有的 javascript 代码提供类型信息，让 ts 能够在使用这些 javascript 库或模块时进行类型检查和提示。
 
-**注意：以下所有文件放到同一个目录中，另外将 **`**tsconfig.json**`**配置文件中的 **`**"noEmitOnError": false,**`**设置为 false：有语法错误也编译。**
+**注意：以下所有文件放到同一个目录中，另外将 `tsconfig.json`配置文件中的 `"noEmitOnError": false,`设置为 false：有语法错误也编译。**
 
 ## ts 中引入 js 文件
 ts 中可以引入 js 文件。示例如下：
@@ -2276,10 +2276,10 @@ class User{}
 function User(){}
 ```
 
-所以 `**target**`的类型是 `**Function**`是完全正确的。
+所以 `target`的类型是 `Function`是完全正确的。
 
 ### 应用示例
-需求：定义一个装饰器，实现 `**User**`实例调用 `**toString**`时返回 `**JSON.stringify**`的执行结果。
+需求：定义一个装饰器，实现 `User`实例调用 `toString`时返回 `JSON.stringify`的执行结果。
 
 不用装饰器也能实现：
 
@@ -2318,9 +2318,9 @@ console.log(user.toString());
 
 
 
-**番外篇：**关于 `**Object.seal()**`简单说一下：**禁止新增/删除属性**：密封后的对象无法添加新属性，也无法删除现有属性。例如以下代码：
+**番外篇：**关于 `Object.seal()`简单说一下：**禁止新增/删除属性**：密封后的对象无法添加新属性，也无法删除现有属性。例如以下代码：
 
-在没有使用 `**Object.seal()**`方法之前，对象是可以动态添加属性的，如下：
+在没有使用 `Object.seal()`方法之前，对象是可以动态添加属性的，如下：
 
 ```typescript
 // 定义类

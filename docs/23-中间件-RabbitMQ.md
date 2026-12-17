@@ -620,7 +620,7 @@ public class Producer {
 ![](/images/8051f34d5c8bfb6a.png)
 
 ### 编写两个消费者端
-**消费者 1：**`**Consumer1**`
+**消费者 1：**`Consumer1`
 
 ```java
 package com.jkweilai.rabbitmq.work;
@@ -657,7 +657,7 @@ public class Consumer1 {
 
 ****
 
-**消费者 2：**`**Consumer2**`
+**消费者 2：**`Consumer2`
 
 ```java
 package com.jkweilai.rabbitmq.work;
@@ -1363,7 +1363,7 @@ class SpringbootRabbitmqProducerApplicationTests {
 
 ## 解决故障情况 1 的具体实践
 ### 方案 1：生产端确认机制
-**第一步：**创建生产端的 SpringBoot 项目 `**producer-confirm**`，引入依赖。操作和之前相同。
+**第一步：**创建生产端的 SpringBoot 项目 `producer-confirm`，引入依赖。操作和之前相同。
 
 ```xml
 <dependencies>
@@ -1662,7 +1662,7 @@ spring:
         acknowledge-mode: manual # 把消息确认默认修改为手动确认
 ```
 
-**对于 SpringBoot 项目来说，****不设置 **`**acknowledge-mode: manual**`** 的后果就是：**
+**对于 SpringBoot 项目来说，****不设置 `acknowledge-mode: manual` 的后果就是：**
 
 + Spring Boot 会自动管理消息确认
 + 方法正常完成 → **自动ACK**（消息被删除）
@@ -1726,7 +1726,7 @@ public class MyMessageListener {
 
 
 
-**第四步：**启动消费端，然后打开 web 管理界面，手动在管理界面上找到对应的交换机 `**exchange.direct.order**` 发消息给 `**queue.order**` 队列。
+**第四步：**启动消费端，然后打开 web 管理界面，手动在管理界面上找到对应的交换机 `exchange.direct.order` 发消息给 `queue.order` 队列。
 
 ![](/images/3e4af4460901ad43.png)
 
@@ -1851,7 +1851,7 @@ spring:
 
 
 
-**在 **`**producer_confirm**`**项目中编写测试代码，生产端发送 100 条消息到队列，看看超时之后，消息是否全部删除：**
+**在 `producer_confirm`项目中编写测试代码，生产端发送 100 条消息到队列，看看超时之后，消息是否全部删除：**
 
 ```java
 public static final String EXCHANGE_TIMEOUT = "exchange.timeout";
@@ -1873,7 +1873,7 @@ void test02() {
 ![](/images/71462144870f119d.png)
 
 ## 通过代码设置某条消息的超时时间
-**在 **`**producer_confirm**`**项目中编写测试代码，生产端发送 1 条****设置了超时时间****的消息到队列，看看超时之后，消息是否全部删除：**
+**在 `producer_confirm`项目中编写测试代码，生产端发送 1 条****设置了超时时间****的消息到队列，看看超时之后，消息是否全部删除：**
 
 ```java
 @Test
@@ -1942,7 +1942,7 @@ channel.basicNack(deliveryTag, false, false);
 
 
 
-**找到 **`**consumer_confirm**`**项目中的 **`**MyMessageListener**`**类。编写两个监听**。
+**找到 `consumer_confirm`项目中的 `MyMessageListener`类。编写两个监听**。
 
 
 
@@ -2006,7 +2006,7 @@ public void processMessageDead(String dataString, Message message, Channel chann
 
 
 
-**找到 **`**producer_confirm**`**项目**，找到测试类，编写测试方法，发送 20 条消息：（**记得把消费端的程序先停掉**）
+**找到 `producer_confirm`项目**，找到测试类，编写测试方法，发送 20 条消息：（**记得把消费端的程序先停掉**）
 
 ```java
 public static final String EXCHANGE_NORMAL = "exchange.normal.video";
@@ -2204,7 +2204,7 @@ public class RabbitConfig {
 
 **这个配置类的作用是：启用 RabbitMQ 的事务支持，让 RabbitTemplate 的操作能够参与到 Spring 的事务管理中。**
 
-简单说就是：**让 RabbitMQ 消息发送支持 Spring 的**** **`**@Transactional**`** ****事务控制。**
+简单说就是：**让 RabbitMQ 消息发送支持 Spring 的**** `@Transactional` ****事务控制。**
 
 这样配置后，就可以在方法上使用 `@Transactional`，其中的 RabbitMQ 消息发送就会在事务提交时一起提交，回滚时一起回滚。
 
@@ -2271,7 +2271,7 @@ class ProducerTxApplicationTests {
 
 以上三个单元测试方法分别去执行，然后去 web 管理界面看数据是否和预期数据相同。
 
-**注意：对于单元测试类中的单元测试方法来说，使用 **`**@Transactional**`**注解时需要配合 **`**@Rollback(true/false)**`**注解使用，如果不是单元测试类，这个 **`**@Rollback(true/false)**`**可以省略。**
+**注意：对于单元测试类中的单元测试方法来说，使用 `@Transactional`注解时需要配合 `@Rollback(true/false)`注解使用，如果不是单元测试类，这个 `@Rollback(true/false)`可以省略。**
 
 # 优先级队列
 默认情况下，消息队列的特点是：FIFO 结构（先进先出），在某些特定业务场景中，我们可能需要某些消息先被消费，怎么办？
@@ -2991,11 +2991,11 @@ docker exec -it rabbitmq-shanghai rabbitmq-plugins enable rabbitmq_federation_ma
 ### 下游配置 Federation 交换机策略
 在下游配置交换机策略：
 
-**这个策略的作用是：自动将匹配 **`**^federation\.**`** 的下游交换机设置为联邦交换机（Federation Exchange），并连接到北京的上游集群。**
+**这个策略的作用是：自动将匹配 `^federation\.` 的下游交换机设置为联邦交换机（Federation Exchange），并连接到北京的上游集群。**
 
-**针对下游所有以 **`**federation\**`** 开头的交换机，系统会自动从名为 **`**beijing.upstream**`** 的上游节点，单向同步数据到当前节点。**
+**针对下游所有以 `federation\` 开头的交换机，系统会自动从名为 `beijing.upstream` 的上游节点，单向同步数据到当前节点。**
 
-`**^federation\.**`** 是正则表达式：表示交换机名字以 **`**federation.**`**开头的都设置为联邦交换机。**
+`^federation\.`** 是正则表达式：表示交换机名字以 `federation.`开头的都设置为联邦交换机。**
 
 ![](/images/ec702adfd2a8910f.png)
 

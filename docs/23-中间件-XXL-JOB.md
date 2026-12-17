@@ -152,7 +152,7 @@ executor.schedule(() -> {
 
 
 
-`**Timer**`**和**`**ScheduledExecutorService**`**的区别：**
+`Timer`**和`ScheduledExecutorService`的区别：**
 
 ![](/images/1f1221b2097ae1cb.png)
 
@@ -411,7 +411,7 @@ server.port=8088
 ## 执行器组件配置
 编写一个配置类，来进行执行器组件的配置：
 
-**这是 xxl-job 执行器的配置类，把配置文件里的参数读出来，创建一个 **`**XxlJobSpringExecutor**`** 并交给 Spring 管理，让我们的应用变成 xxl-job 的一个执行器，能接收并执行调度中心下发的任务。**
+**这是 xxl-job 执行器的配置类，把配置文件里的参数读出来，创建一个 `XxlJobSpringExecutor` 并交给 Spring 管理，让我们的应用变成 xxl-job 的一个执行器，能接收并执行调度中心下发的任务。**
 
 ```java
 @Configuration
@@ -556,7 +556,7 @@ public class HelloService {
 
 
 
-**编写代码，导入**`**Autowired**`**和**`**HelloService**`
+**编写代码，导入`Autowired`和**`HelloService`
 
 ![](/images/b33555b06fcf8918.png)
 
@@ -631,7 +631,7 @@ public class DemoGlueJobHandler extends IJobHandler {
 
 ![](/images/daa0d4eca3f28313.png)
 
-`**-Dserver.port=8088 -Dxxl.job.executor.port=9998**`
+`-Dserver.port=8088 -Dxxl.job.executor.port=9998`
 
 
 
@@ -639,7 +639,7 @@ public class DemoGlueJobHandler extends IJobHandler {
 
 ![](/images/b47647c801c0507c.png)
 
-`**-Dserver.port=8089 -Dxxl.job.executor.port=9999**`
+`-Dserver.port=8089 -Dxxl.job.executor.port=9999`
 
 
 

@@ -2164,7 +2164,7 @@ public void testUtil(){
 ## 基于XML的自动装配
 Spring还可以完成自动化的注入，自动化注入又被称为自动装配。它可以根据**名字**进行自动装配，也可以根据**类型**进行自动装配。
 
-**基于 XML 的自动装配底层都是基于 **`**setter**`**方法，因此要求必须提供 **`**setter**`**方法。**
+**基于 XML 的自动装配底层都是基于 `setter`方法，因此要求必须提供 `setter`方法。**
 
 ### 根据名称自动装配
 ```java
@@ -5850,11 +5850,11 @@ execution([访问控制权限修饰符] 返回值类型 [全限定类名]方法�
 execution(public * com.jkweilai.mall.service.*.delete*(..))
 ```
 
-+ `**public**`：只匹配public方法
-+ `*****`：返回值类型任意
-+ `**com.jkweilai.mall.service.***`：`com.jkweilai.mall.service`包下的**直接子类**（不包含子包）
-+ `**delete***`：方法名以`delete`开头
-+ `**(..)**`：参数任意（0个或多个）
++ `public`：只匹配public方法
++ `*`：返回值类型任意
++ `com.jkweilai.mall.service.*`：`com.jkweilai.mall.service`包下的**直接子类**（不包含子包）
++ `delete*`：方法名以`delete`开头
++ `(..)`：参数任意（0个或多个）
 
 
 
@@ -5862,10 +5862,10 @@ execution(public * com.jkweilai.mall.service.*.delete*(..))
 execution(* com.jkweilai.mall..*(..))
 ```
 
-+ `*****`：返回值类型任意
-+ `**com.jkweilai.mall..**`：`com.jkweilai.mall`包及其**所有子包**下的所有类（**没有指定类名时代表所有的类**）
-+ `*****`：所有方法
-+ `**(..)**`：参数任意（0个或多个）
++ `*`：返回值类型任意
++ `com.jkweilai.mall..`：`com.jkweilai.mall`包及其**所有子包**下的所有类（**没有指定类名时代表所有的类**）
++ `*`：所有方法
++ `(..)`：参数任意（0个或多个）
 
 
 
@@ -5873,10 +5873,10 @@ execution(* com.jkweilai.mall..*(..))
 execution(* *(..))
 ```
 
-+ `*****`：返回值类型任意
-+ `** **`：所有类
-+ `*****`：所有方法
-+ `**(..)**`：参数任意（0个或多个）
++ `*`：返回值类型任意
++ ` `：所有类
++ `*`：所有方法
++ `(..)`：参数任意（0个或多个）
 
 
 
@@ -6042,11 +6042,11 @@ public class MyAspect {
 </beans>
 ```
 
-`**<font style="color:#E8323C;"><aop:aspectj-autoproxy proxy-target-class="true"/></font>**`** 开启自动代理之后，凡是带有@Aspect注解的bean都会生成代理对象。**
+`<font style="color:#E8323C;"><aop:aspectj-autoproxy proxy-target-class="true"/></font>`** 开启自动代理之后，凡是带有@Aspect注解的bean都会生成代理对象。**
 
-`**proxy-target-class="true"**`** 表示采用cglib动态代理。**
+`proxy-target-class="true"`** 表示采用cglib动态代理。**
 
-`**proxy-target-class="false"**`** 表示采用jdk动态代理。默认值是false。即使写成false，当没有接口的时候，也会自动选择cglib生成代理类。**
+`proxy-target-class="false"`** 表示采用jdk动态代理。默认值是false。即使写成false，当没有接口的时候，也会自动选择cglib生成代理类。**
 
 测试程序：
 
@@ -7481,7 +7481,7 @@ public class AccountServiceImpl implements AccountService {
 @Transactional(propagation = Propagation.REQUIRED)
 ```
 
-可以编写程序测试一下传播行为：**需要分成两个类来进行测试，在一个类中测不出来，主要原因是Spring的事务管理是基于AOP代理的，而在同一个类内部的方法调用不会经过事务拦截器（不会经过代理）。****本类中的 A 调用 B，一切以 A 的事务状态为准****（或者说：B 的事务注解在本类内部调用时完全失效）。可以在上面银行账户转账的 **`**AccountService**`**中添加一个方法 **`**transfer2()**`**，该方法上不添加 **`**@Transactional**`**注解，让它调用 **`**transfer()**`**方法，然后再测试类中调用 **`**transfer2()**`**方法，你会发现即使**`**transfer()**`**方法上有 **`**@Transactional**`**注解，事务也是无效的，因为 **`**transfer2()**`**上没有事务。**
+可以编写程序测试一下传播行为：**需要分成两个类来进行测试，在一个类中测不出来，主要原因是Spring的事务管理是基于AOP代理的，而在同一个类内部的方法调用不会经过事务拦截器（不会经过代理）。****本类中的 A 调用 B，一切以 A 的事务状态为准****（或者说：B 的事务注解在本类内部调用时完全失效）。可以在上面银行账户转账的 `AccountService`中添加一个方法 `transfer2()`，该方法上不添加 `@Transactional`注解，让它调用 `transfer()`方法，然后再测试类中调用 `transfer2()`方法，你会发现即使`transfer()`方法上有 `@Transactional`注解，事务也是无效的，因为 `transfer2()`上没有事务。**
 
 ```java
 @Transactional(propagation = Propagation.REQUIRED)
@@ -7659,7 +7659,7 @@ public class IsolationService2 {
 @Transactional(readOnly = true)
 ```
 
-**面试题：Spring 的事务如果设置为 **`**readOnly=true**`**有什么用？**
+**面试题：Spring 的事务如果设置为 `readOnly=true`有什么用？**
 
 **核心答案：**  
 “设置 `readOnly=true` 主要有两个核心作用：第一是为了**性能优化**，第二是为了**声明代码意图**。”
@@ -8093,7 +8093,7 @@ public class B {
 
 **为什么偏要添加一个三级缓存？**
 
-**因为 Spring 要支持 AOP（比如**** **`**@Transactional**`**）。**
+**因为 Spring 要支持 AOP（比如**** `@Transactional`）。**
 
 在 Spring 中，**代理对象不是在实例化时生成的，而是在“初始化后”才能生成代理对象的**。
 

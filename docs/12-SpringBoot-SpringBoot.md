@@ -16,7 +16,7 @@ title: "SpringBoot"
 
 
 
-Spring Boot倡导`**约定优于配置**`，将`**简化开发**`发挥到极致。使用Spring Boot框架可以快速构建Spring应用，再也不需要`大量的繁琐的`的各种配置。Spring Boot框架设计的目标是：程序员关注业务逻辑就行了，环境方面的事儿交给Spring Boot就行。
+Spring Boot倡导`约定优于配置`，将`简化开发`发挥到极致。使用Spring Boot框架可以快速构建Spring应用，再也不需要`大量的繁琐的`的各种配置。Spring Boot框架设计的目标是：程序员关注业务逻辑就行了，环境方面的事儿交给Spring Boot就行。
 
 
 
@@ -84,7 +84,7 @@ Spring Boot4 要求JDK最低版本是17，建议 JDK 21
 
 
 
-**思考：使用 springboot 框架为什么和之前框架感觉不一样，以前我们学习框架的的时候，用它就引入它的依赖，但 springboot 这里是继承方式，而不是直接引入它的依赖。为什么呢？这就要看你之前的 Maven 继承有没有学好。想必这个父项目的 **`**packaging**`**打包方式为 **`**pom**`**，并且这个父项目中应该有 **`**<font style="color:#DF2A3F;"><dependencyManagement></font>**`**标签来统一管理依赖的版本、**`**properties**`**标签集中管理版本号。想起来了吗？**
+**思考：使用 springboot 框架为什么和之前框架感觉不一样，以前我们学习框架的的时候，用它就引入它的依赖，但 springboot 这里是继承方式，而不是直接引入它的依赖。为什么呢？这就要看你之前的 Maven 继承有没有学好。想必这个父项目的 `packaging`打包方式为 `pom`，并且这个父项目中应该有 `<font style="color:#DF2A3F;"><dependencyManagement></font>`标签来统一管理依赖的版本、`properties`标签集中管理版本号。想起来了吗？**
 
 ## 第六步：添加Spring Boot的web starter
 **如果要做 web 开发，引入 web 开发场景，只需要添加一个 web 启动器，相关的依赖和默认的配置就有了。**
@@ -559,7 +559,7 @@ Spring Boot 的启动器本质上就是一组预定义的依赖集合，它们�
 
 
 
-**启动器 starter 引入时，会引入具体依赖的。**`**<font style="color:#DF2A3F;"><dependencyManagement></font>**`**只声明/锁定依赖的版本，但它不会引入具体的依赖。**
+**启动器 starter 引入时，会引入具体依赖的。`<font style="color:#DF2A3F;"><dependencyManagement></font>`只声明/锁定依赖的版本，但它不会引入具体的依赖。**
 
 **引入一个启动器，就是引入这个开发场景下对应的一套依赖。**
 
@@ -600,12 +600,12 @@ Spring Boot 的启动器本质上就是一组预定义的依赖集合，它们�
 4. 当然，一个启动器，可以关联依赖其他启动器。不要把它想的太高端，就把一个启动器当做一个依赖就行了。和引入 mysql 驱动没啥区别。
 5. 启动器中的子依赖的每一个版本是人工管理的，这个怎么理解？
     1. 启动器的开发人员在指定该启动器**子依赖**的版本时，参照 SpringBoot 的 BOM（物料清单（Bill of Materials））。
-    2. 什么是 BOM？**如果一个POM文件中主要包含**`**dependencyManagement**`**，并且被设计为供其他项目**`**import**`**使用，那么它就可以被称为BOM。**
+    2. 什么是 BOM？**如果一个POM文件中主要包含`dependencyManagement`，并且被设计为供其他项目`import`使用，那么它就可以被称为BOM。**
         1. 一个真正的BOM应该具备：
-            1. `**<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">pom</font>**` - 声明这是一个POM类型项目
-            2. **主要/唯一内容是**`**dependencyManagement**` - 定义版本
-            3. **很少或没有**`**<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);"><dependencies></font>**` - 不直接引入依赖
-            4. **被其他项目**`**import**` - 设计目的就是被引用
+            1. `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">pom</font>` - 声明这是一个POM类型项目
+            2. **主要/唯一内容是**`dependencyManagement` - 定义版本
+            3. **很少或没有**`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);"><dependencies></font>` - 不直接引入依赖
+            4. **被其他项目**`import` - 设计目的就是被引用
     3. SpringBoot 的 BOM 是：`spring-boot-dependencies-3.5.8.pom`
 
 ![](/images/0df92873abd1fd61.png)
@@ -637,7 +637,7 @@ Spring Boot 的启动器本质上就是一组预定义的依赖集合，它们�
 + SpringBoot官方提供的启动器
 + 非官方提供的启动器
 
-**注意：无论官方启动器还是非官方启动器，启动器大部分都是依赖最基础的启动器：**`**spring-boot-starter**`**。**
+**注意：无论官方启动器还是非官方启动器，启动器大部分都是依赖最基础的启动器：`spring-boot-starter`。**
 
 ### 官方提供的启动器
 启动器命名特点：spring-boot-starter-*
@@ -994,11 +994,11 @@ SpringBoot支持多种外部化配置方式，包括但不限于：
 
 Spring Boot 框架在启动时会尝试从以下位置加载 `application.properties` 配置文件：
 
-1. `**file:./config/**`：首先在Spring Boot 当前工作目录下的 `config` 文件夹中查找。
-    1. **注意：如果没有找到**`**application.properties**`**会继续找**`**application.yml**`**，如果这两个都没有找到，才会进入以下位置查找，以此类推。**
-2. `**file:./**`：如果在当前工作目录下`config`目录中找不到时，再从当前工作目录中查找。
-3. `**classpath:/config/**`： 如果从工作目录中找不到，会从类路径中找，先从类路径的 `/config/` 目录下寻找配置文件。
-4. `**classpath:/**`：如果在 `/config/` 下没有找到，它会在类路径的根目录下查找。
+1. `file:./config/`：首先在Spring Boot 当前工作目录下的 `config` 文件夹中查找。
+    1. **注意：如果没有找到`application.properties`会继续找`application.yml`，如果这两个都没有找到，才会进入以下位置查找，以此类推。**
+2. `file:./`：如果在当前工作目录下`config`目录中找不到时，再从当前工作目录中查找。
+3. `classpath:/config/`： 如果从工作目录中找不到，会从类路径中找，先从类路径的 `/config/` 目录下寻找配置文件。
+4. `classpath:/`：如果在 `/config/` 下没有找到，它会在类路径的根目录下查找。
 
 **覆盖规则**：
 
@@ -1023,10 +1023,10 @@ java -jar sb3-01-first-web-1.0-SNAPSHOT.jar --spring.config.location=file:///E:\
 ## 使用@Value注解
 **知识点列表：**
 
-1. `**@Value("${key}")**`**可以取配置文件中的配置信息。**
-2. `**@Value("${key}")**`**如果指定的 key 不存在，会报错。**
-3. `**@Value("${key: defalut}")**`**语法可以指定默认值。**
-4. `**@Value("${APP_KEY}")**`**语法也可以取操作系统的环境变量值。**
+1. `@Value("${key}")`**可以取配置文件中的配置信息。**
+2. `@Value("${key}")`**如果指定的 key 不存在，会报错。**
+3. `@Value("${key: defalut}")`**语法可以指定默认值。**
+4. `@Value("${APP_KEY}")`**语法也可以取操作系统的环境变量值。**
 
 
 
@@ -1140,7 +1140,7 @@ myapp.password=888888
 
 
 
-**另外，使用 **`**@Value**`**注解也可以读取系统的环境变量，例如 windows 系统有一个环境变量 **`**APP_KEY**`**，那么使用 **`**@Value("${APP_KEY}")**`**是可以读取到的。但配置文件 **`**APP_KEY**`**之后，一定要重启 windows 系统才行。 **
+**另外，使用 `@Value`注解也可以读取系统的环境变量，例如 windows 系统有一个环境变量 `APP_KEY`，那么使用 `@Value("${APP_KEY}")`是可以读取到的。但配置文件 `APP_KEY`之后，一定要重启 windows 系统才行。 **
 
 ## YAML
 ### YAML概述
@@ -1150,7 +1150,7 @@ SpringBoot采用**集中式**配置管理，所有的配置都编写到一个配
 
 YAML（YAML Ain't Markup Language）是一种人类可读的数据序列化格式，它通常用于配置文件，在各种编程语言中作为一种存储或传输数据的方式。YAML的设计目标是易于阅读和编写，同时保持足够的表达能力来表示复杂的数据结构。
 
-**YAML文件的扩展名可以是**`**.yaml**`**或**`**.yml**`**。**
+**YAML文件的扩展名可以是`.yaml`或`.yml`。**
 
 ### 常见的数据存储和交换格式
 `properties`、`XML`、`JSON`、`YAML`这几种格式确实是用来存储和交换数据的常见方式，但它们各有特点和适用场景：
@@ -1246,7 +1246,7 @@ myapp:
 ### application.yml
 Spring Boot框架同时支持`properties`和`yaml`。
 
-**强调：在同一个目录下同时存在**`**application.properties**`**和**`**application.yml**`**时，SpringBoot优先解析**`**application.properties**`**文件。**
+**强调：在同一个目录下同时存在`application.properties`和`application.yml`时，SpringBoot优先解析`application.properties`文件。**
 
 在`resources/config`目录下新建`application.yml`文件，进行如下配置：
 
@@ -1366,8 +1366,8 @@ spring:
 **知识点列表：**
 
 1. **springboot 支持多配置文件切换**
-2. **例如有 3 个配置文件：**`**application-x.properties**`**、**`**application-y.properties**`**、**`**application-z.properties**`
-3. **在 **`**application.properties**`**中配置 **`**spring.profiles.active=x**`**则自动启用**`**application-x.properties**`**配置。**
+2. **例如有 3 个配置文件：`application-x.properties`、`application-y.properties`、**`application-z.properties`
+3. **在 `application.properties`中配置 `spring.profiles.active=x`则自动启用`application-x.properties`配置。**
 4. **也可以通过命令行参数来指定启动哪个：--spring.profiles.active=x**
 
 
@@ -1421,8 +1421,8 @@ spring.datasource.url=jdbc:mysql://localhost:3306/prod
 ### 绑定简单bean
 **知识点列表：**
 
-1. **使用 **`**@Component**`**+**`**@ConfigurationProperties(prefix = "app")**`**可以将配置文件中的配置一次性绑定到 Bean 上。**
-2. **如果没有前缀，**`**prefix**`**可以省略。**
+1. **使用 `@Component`+`@ConfigurationProperties(prefix = "app")`可以将配置文件中的配置一次性绑定到 Bean 上。**
+2. **如果没有前缀，`prefix`可以省略。**
 3. **绑定时，配置文件中的 key 需要和 Bean 的属性名对应上，并且给属性提供 setter 方法。**
 4. **bean 的属性需要是非静态的。**
 
@@ -1518,9 +1518,9 @@ public class AppBean {
 ### @Configuration注解
 **知识点列表：**
 
-1. **如果是一个配置类的话，建议使用 **`**@Configuration**`**注解代替 **`**@Component**`**，语义更加明确。**
-2. **使用 **`**@Configuration**`**注解后，输出对象的地址是一个代理对象地址（使用@Component 不会生成代理对象），生成代理对象效率较低，可以添加 **`**proxyBeanMethods = false**`**属性不生成代理对象。**
-3. `**proxyBeanMethods = false**`**和 **`**proxyBeanMethods = true**`**的区别：**
+1. **如果是一个配置类的话，建议使用 `@Configuration`注解代替 `@Component`，语义更加明确。**
+2. **使用 `@Configuration`注解后，输出对象的地址是一个代理对象地址（使用@Component 不会生成代理对象），生成代理对象效率较低，可以添加 `proxyBeanMethods = false`属性不生成代理对象。**
+3. `proxyBeanMethods = false`**和 `proxyBeanMethods = true`的区别：**
 
 **true：当前配置类生成代理对象，虽然效率低，可以保证配置类中的 bean 是单例。【****如果类中有@Bean 标注的方法，建议使用 true，反之 false****】**
 
@@ -1726,9 +1726,9 @@ public class Address {
 ### @EnableConfigurationProperties与@ConfigurationPropertiesScan
 **知识点列表：**
 
-1. **之前的代码是这样写的：**** **`**@Component**`**+**`**@ConfigurationProperties(prefix = "app")**`
-2. **或者是这样写的： **`**@Configuration**`**+**`**@ConfigurationProperties(prefix = "app")**`
-3. **有了以下这两个注解（任意一个都行，****建议****写到主入口类上），**`**@Component**`**/**`**@Configuration**`**可以省略了【@ConfigurationProperties 不能省】：**
+1. **之前的代码是这样写的：**** `@Component`+**`@ConfigurationProperties(prefix = "app")`
+2. **或者是这样写的： `@Configuration`+**`@ConfigurationProperties(prefix = "app")`
+3. **有了以下这两个注解（任意一个都行，****建议****写到主入口类上），`@Component`/`@Configuration`可以省略了【@ConfigurationProperties 不能省】：**
     1. **@EnableConfigurationProperties(Bean.class)**
     2. **@****ConfigurationPropertiesScan(basePackages="")**
 
@@ -1774,7 +1774,7 @@ public class Sb307ExternalConfigApplication {
 ### 将配置赋值到Bean的Map/List/Array属性上
 **知识点列表：**
 
-1. **关键在于 **`**application.yml**`**中如何配置 Map/List/Array**
+1. **关键在于 `application.yml`中如何配置 Map/List/Array**
 
 ```yaml
 # 数组
@@ -1955,7 +1955,7 @@ vips:
 **知识点列表：**
 
 1. **如果 Bean 的源码我们接触不到，无法编辑源码，如何将配置文件的信息绑定到这个对象上？**
-2. **使用 **`**@Bean**`**+**`**@ConfigurationProperties**`**可以实现。你只需要这么做，其他注解都不需要：**
+2. **使用 `@Bean`+`@ConfigurationProperties`可以实现。你只需要这么做，其他注解都不需要：**
 
 ```java
 @Bean
@@ -2055,7 +2055,7 @@ public class ApplicationConfig {
 ### 指定数据来源
 **知识点列表：**
 
-1. **如果需要加载的配置不是 **`**application.properties**`**中的，可以使用 **`**@PropertySource**`**来指定数据的来源。**
+1. **如果需要加载的配置不是 `application.properties`中的，可以使用 `@PropertySource`来指定数据的来源。**
 2. **@PropertySource("classpath:a/b/group-info.properties")**
 
 
@@ -2140,7 +2140,7 @@ public class Group {
 ## @ImportResource注解
 **知识点列表：**
 
-1. **如果 Bean 的配置编写在 **`**XML**`**文件中，如果在SpringBoot框架中应该怎么实现呢？在入口类上使用@ImportResource注解实现**
+1. **如果 Bean 的配置编写在 `XML`文件中，如果在SpringBoot框架中应该怎么实现呢？在入口类上使用@ImportResource注解实现**
 2. **@ImportResource("classpath:applicationContext.xml")**
 
 
@@ -2233,13 +2233,13 @@ class Sb307ExternalConfigApplicationTests {
 ## Environment
 **知识点列表：**
 
-1. `**Environment**`**是 SpringBoot 框架提供的环境对象。**
-2. `**Environment**`**封装了什么信息？**
-3. **在程序可以直接注入**`**Environment**`**对象，然后调用相关方法来获取各种配置信息。**
+1. `Environment`**是 SpringBoot 框架提供的环境对象。**
+2. `Environment`**封装了什么信息？**
+3. **在程序可以直接注入`Environment`对象，然后调用相关方法来获取各种配置信息。**
 
 
 
-**SpringBoot框架在启动的时候会将系统配置，环境信息全部封装到**`**Environment**`**对象中，如果要获取这些环境信息，可以调用**`**Environment**`**接口的方法。**
+**SpringBoot框架在启动的时候会将系统配置，环境信息全部封装到`Environment`对象中，如果要获取这些环境信息，可以调用`Environment`接口的方法。**
 
 在Spring Boot中，`Environment`接口提供了访问应用程序环境信息的方法，比如活动配置文件、系统环境变量、命令行参数等。`Environment`接口由Spring框架提供，Spring Boot应用程序通常会使用Spring提供的实现类`AbstractEnvironment`及其子类来实现具体的环境功能。
 
@@ -2447,7 +2447,7 @@ class Sb308AopApplicationTests {
 
 ![](/images/8e656762c947a1ca.png)
 
-**注意：在 springboot 中启用了 AOP 的自动配置，也就是说：**`**@EnableAspectJAutoProxy**`**注解是自动启用的。该注解有 proxyTargetClass 属性，默认为 false（JDK动态代理），但 Spring Boot 的自动配置会通过 **`**spring.aop.proxy-target-class**`** 属性将其覆盖为 true，所以实际使用的是CGLIB代理。**
+**注意：在 springboot 中启用了 AOP 的自动配置，也就是说：`@EnableAspectJAutoProxy`注解是自动启用的。该注解有 proxyTargetClass 属性，默认为 false（JDK动态代理），但 Spring Boot 的自动配置会通过 `spring.aop.proxy-target-class` 属性将其覆盖为 true，所以实际使用的是CGLIB代理。**
 
 
 
@@ -2883,7 +2883,7 @@ public class Sb305SpringbootMybatisApplication {
 
 
 ## 总结 SpringBoot 整合 MyBatis 的配置
-**注意：以下的配置项中通过 **`**logging.level.com.jkweilai.demo.mapper=DEBUG**`**添加显示 SQL 的日志。**
+**注意：以下的配置项中通过 `logging.level.com.jkweilai.demo.mapper=DEBUG`添加显示 SQL 的日志。**
 
 ```properties
 # 数据源的配置（默认使用HikariCP）
@@ -3054,12 +3054,12 @@ public class com.jkweilai.lomboktest.entity.User {
 **@RequiredArgsConstructor**：
 
 + 生成包含所有被 `final` 修饰符修饰的实例变量的构造方法。
-+ **如果没有**`**final**`**的实例变量，则自动生成无参数构造方法。**
++ **如果没有`final`的实例变量，则自动生成无参数构造方法。**
 
 **@ToString** / **@EqualsAndHashCode**：
 
 + 用于生成 toString 和 equals/hashCode 方法。
-+ **这两个注解都有**`**exclude**`**属性，通过这个属性可以定制toString、hashCode、equals方法。**
++ **这两个注解都有`exclude`属性，通过这个属性可以定制toString、hashCode、equals方法。**
 
 ****
 
@@ -4011,12 +4011,12 @@ SpringBoot提供了非常多的自动配置类，有的是`web`相关的自动�
 ## 默认配置及自动配置类去哪里加载配置
 **知识点清单：**
 
-1. **SpringBoot 提供了很多默认配置。在 **`**spring-boot-autoconfigure-3.5.8.jar**`**的 **`**spring-configuration-metadata.json**`**文件中。**
-2. **web 端口号的默认配置是 **`**server.port=8080**`**，搜 **`**8080**`**就可以找到。**
-3. **模板文件的前缀默认配置是：**`**classpath:/templates/**`**，搜 **`**spring.thymeleaf.prefix**`** 就可以找到。**
-4. **模板文件的后缀默认配置是：**`**.html**`**，搜 **`**.html**`**就可以找到。**
-5. **静态资源路径的配置是：**`**classpath:/static/**`**，搜 **`**spring.web.resources.static-locations**`** 就可以找到。**
-6. **想改这些配置也简单：默认提供了很多属性类，名字叫做 XxxxProperties，不知道是哪个属性类，也可以从**`**spring-configuration-metadata.json**`**找。然后就可以参考这个属性类在 **`**application.properties**`**中进行配置了。**
+1. **SpringBoot 提供了很多默认配置。在 `spring-boot-autoconfigure-3.5.8.jar`的 `spring-configuration-metadata.json`文件中。**
+2. **web 端口号的默认配置是 `server.port=8080`，搜 `8080`就可以找到。**
+3. **模板文件的前缀默认配置是：`classpath:/templates/`，搜 `spring.thymeleaf.prefix` 就可以找到。**
+4. **模板文件的后缀默认配置是：`.html`，搜 `.html`就可以找到。**
+5. **静态资源路径的配置是：`classpath:/static/`，搜 `spring.web.resources.static-locations` 就可以找到。**
+6. **想改这些配置也简单：默认提供了很多属性类，名字叫做 XxxxProperties，不知道是哪个属性类，也可以从`spring-configuration-metadata.json`找。然后就可以参考这个属性类在 `application.properties`中进行配置了。**
 
 
 
@@ -4077,7 +4077,7 @@ Spring Boot框架中的@ConditionalOnXxx系列注解属于条件注解（Conditi
 
 使用这些注解可以帮助开发者根据不同的运行环境或配置来灵活地控制Bean的创建，从而实现更智能、更自动化的配置过程。这对于构建可插拔的模块化系统特别有用，因为可以根据实际需求选择性地启用或禁用某些功能。
 
-假设我们来实现这样一个功能：如果IoC容器当中**存在**`**A**`**Bean**，就创建`B`Bean，代码如下：
+假设我们来实现这样一个功能：如果IoC容器当中**存在`A`Bean**，就创建`B`Bean，代码如下：
 
 ```java
 @Configuration
@@ -4098,7 +4098,7 @@ public class AppConfig {
 
 
 
-如果IoC容器当中**不存在**`**A**`**Bean**，就创建`B`Bean，代码如下：
+如果IoC容器当中**不存在`A`Bean**，就创建`B`Bean，代码如下：
 
 ```java
 @Configuration
@@ -4449,7 +4449,7 @@ boolean[] match = filter.match(candidates, this.autoConfigurationMetadata);
 
 
 
-`**914**`**个条件是写在配置文件中的，在 **`**spring-boot-autoconfigure-3.5.8.jar**`**的 **`**META-INF/spring-autoconfigure-metadata.properties**`**文件中。该文件一共 914 行，每一行都是一个条件，这些条件是用来约束那 156 个自动配置类的。**
+`914`**个条件是写在配置文件中的，在 `spring-boot-autoconfigure-3.5.8.jar`的 `META-INF/spring-autoconfigure-metadata.properties`文件中。该文件一共 914 行，每一行都是一个条件，这些条件是用来约束那 156 个自动配置类的。**
 
 ****
 
@@ -4569,7 +4569,7 @@ boolean[] match = filter.match(candidates, this.autoConfigurationMetadata);
 + **包括 ContentNegotiatingViewResolver 和 BeanNameViewResolver 的 Bean。**
     - **ContentNegotiatingViewResolver**：自动根据 HTTP 请求头中 Accept 字段来选择合适的视图技术渲染响应。
     - **BeanNameViewResolver**：根据视图名称找到视图 View 对象。
-+ ContentNegotiatingViewResolver 是个"调度员"，它自己不解析视图，它只负责去找合适的视图解析器，例如 `**BeanNameViewResolver**`。
++ ContentNegotiatingViewResolver 是个"调度员"，它自己不解析视图，它只负责去找合适的视图解析器，例如 `BeanNameViewResolver`。
 
 ## 静态资源支持
 + **自动支持提供静态资源，包括对 WebJars 的支持。**
@@ -4595,14 +4595,14 @@ boolean[] match = filter.match(candidates, this.autoConfigurationMetadata);
 ## 数据绑定初始化
 + **自动使用 ConfigurableWebBindingInitializer Bean。**
     - 用它来指定默认使用哪个转换器，默认使用哪个格式化器。在这个类当中都已经配好了。
-    - **“转换器”负责把传进来的字符串（如**`**"123"**`**）转成Java对象（如**`**Integer**`**）；“格式化器”负责把Java对象（如**`**Date**`**）转成特定格式的字符串（如**`**"2026-07-16"**`**）展示给前端看。**
+    - **“转换器”负责把传进来的字符串（如`"123"`）转成Java对象（如`Integer`）；“格式化器”负责把Java对象（如`Date`）转成特定格式的字符串（如`"2026-07-16"`）展示给前端看。**
 
 ## 自定义配置说明
 + 自己想完全控制 Spring MVC，使用 `@EnableWebMvc`+`@Configuration`，自己写一个配置类。（**不推荐！！！**）
-+ 如果你希望保留默认配置并进行扩展（如拦截器、格式化程序、视图控制器等其他功能），编写类实现`WebMvcConfigurer`接口+`@Configuration` 类。**但不能使用 **`@EnableWebMvc`** 注解。**
++ 如果你希望保留默认配置并进行扩展（如拦截器、格式化程序、视图控制器等其他功能），编写类实现`WebMvcConfigurer`接口+`@Configuration` 类。**但不能使用 `@EnableWebMvc` 注解。**
 + **最佳实践：**
     - **对 springboot 提供的默认配置不满意，想修改它，怎么办？重新在 application.properties/application.yml 中配置即可**
-    - **如果 springboot 中没有提供对应的配置，你想扩展怎么办？编写类实现**`**WebMvcConfigurer**`**接口+**`**@Configuration**`** 类，重写对应的方法。**
+    - **如果 springboot 中没有提供对应的配置，你想扩展怎么办？编写类实现`WebMvcConfigurer`接口+`@Configuration` 类，重写对应的方法。**
 
 # WebMvcAutoConfiguration 源码解释
 
@@ -4654,10 +4654,10 @@ public OrderedFormContentFilter formContentFilter() {
 ## WebMvc自动配置生效后引入了WebMvcConfigurer接口的实现类
 **知识点清单：**
 
-1. `**WebMvcAutoConfiguration**`**类中的静态内部类**`**WebMvcAutoConfigurationAdapter**`**实现了WebMvcConfigurer 接口。**
+1. `WebMvcAutoConfiguration`**类中的静态内部类`WebMvcAutoConfigurationAdapter`实现了WebMvcConfigurer 接口。**
 2. **这个接口的实现我们之前写过，在 SpringMVC 全注解开发时写过。因此 SpringBoot 对 MVC 的默认配置都在这个内部类中。**
-3. **想修改默认配置：在 application.yml 文件中配置 **`**spring.mvc**`**、**`**spring.web**`
-4. **想对默认配置进行扩展，例如添加拦截器：编写类实现**`**WebMvcConfigurer**`**接口+**`**@Configuration**`
+3. **想修改默认配置：在 application.yml 文件中配置 `spring.mvc`、**`spring.web`
+4. **想对默认配置进行扩展，例如添加拦截器：编写类实现`WebMvcConfigurer`接口+**`@Configuration`
 
 
 
@@ -4751,7 +4751,7 @@ public interface WebMvcConfigurer {
 + `WebMvcAutoConfigurationAdapter`作用是：**基础配置**：静态资源、视图解析器、格式化器、消息代码解析器。
 + `EnableWebMvcConfiguration`作用是：**高级配置**：`RequestMappingHandlerMapping`、`HandlerAdapter`、`Validator`、`WelcomePage` 等核心 MVC 组件。
 
-**总结：**`**Adapter**`** 提供基础配置，并通过 **`**@Import**`** 把 **`**EnableWebMvcConfiguration**`** 拉进来提供高级配置，两者共同组成 SpringBoot 的默认 MVC 配置。**
+**总结：`Adapter` 提供基础配置，并通过 `@Import` 把 `EnableWebMvcConfiguration` 拉进来提供高级配置，两者共同组成 SpringBoot 的默认 MVC 配置。**
 
 # 自动配置中的静态资源处理
 
@@ -4763,9 +4763,9 @@ webjars 是：**将前端资源（如jQuery、Bootstrap）打包成Java的JAR包
 **知识点清单：**
 
 1. **通过spring.web.resources.add-mappings=false 可以关闭默认的静态资源配置。**
-2. **当请求路径是 **`**/webjars/****`**格式时，会去 **`**/META-INF/resources/webjars/**`**目录下找静态资源。**
-3. **当请求路径是 **`**/****`**格式时（优先匹配控制器，如果匹配不到控制器，才会...），会去 **`**{ "classpath:/META-INF/resources/","classpath:/resources/", "classpath:/static/", "classpath:/public/" }**`**目录下找。**
-4. **通过 **`**spring.mvc.static-path-pattern=...**`**配置 URL，通过 **`**spring.web.resources.static-locations=...,...,...,...**`**配置物理路径。**
+2. **当请求路径是 `/webjars/**`格式时，会去 `/META-INF/resources/webjars/`目录下找静态资源。**
+3. **当请求路径是 `/**`格式时（优先匹配控制器，如果匹配不到控制器，才会...），会去 `{ "classpath:/META-INF/resources/","classpath:/resources/", "classpath:/static/", "classpath:/public/" }`目录下找。**
+4. **通过 `spring.mvc.static-path-pattern=...`配置 URL，通过 `spring.web.resources.static-locations=...,...,...,...`配置物理路径。**
 
 
 
@@ -4814,7 +4814,7 @@ public void addResourceHandlers(ResourceHandlerRegistry registry) {
 ## 关于WebJars静态资源处理
 **知识点清单：**
 
-1. **默认规则是：当请求路径是**`**/webjars/****`**，则会去**`**classpath:/META-INF/resources/webjars/**`**找。**
+1. **默认规则是：当请求路径是`/webjars/**`，则会去`classpath:/META-INF/resources/webjars/`找。**
 
 
 
@@ -5457,7 +5457,7 @@ WebMvcAutoConfiguration.EnableWebMvcConfiguration extends **DelegatingWebMvcConf
 
 
 
-**这6个**`**HttpMessageConverter**`**作用如下：**
+**这6个`HttpMessageConverter`作用如下：**
 
 1. **ByteArrayHttpMessageConverter** —— 读取/写入`byte[]`数据，支持所有媒体类型（`*/*`），将HTTP请求体转为字节数组，或将字节数组直接写入响应体。
 2. **StringHttpMessageConverter** —— 读取/写入字符串数据，默认支持`text/plain`和`*/*`，使用指定的字符集（默认ISO-8859-1）将HTTP请求体转换为`String`，或将`String`写入响应体。
@@ -6011,7 +6011,7 @@ springboot默认嵌入的web服务器是Tomcat，如何切换到jetty服务器�
 
 实现方式：排除Tomcat，添加Jetty依赖
 
-**修改 **`pom.xml`** 文件**：在 `pom.xml` 中，确保你使用 `spring-boot-starter-web` 并排除 Tomcat，然后添加 Jetty 依赖。
+**修改 `pom.xml` 文件**：在 `pom.xml` 中，确保你使用 `spring-boot-starter-web` 并排除 Tomcat，然后添加 Jetty 依赖。
 
 ```xml
 <!-- 排除 Tomcat -->
@@ -6550,7 +6550,7 @@ debug=true
 
 这个配置项用于控制 **Spring Boot 框架自身**的启动期日志与诊断信息，**不影响**应用程序的业务日志。
 
-+ `**debug=true**`：启用调试模式，输出更详细的启动日志，并显示自动配置报告。
++ `debug=true`：启用调试模式，输出更详细的启动日志，并显示自动配置报告。
 
 **仅作用于框架启动阶段**，启动完成后不再生效。
 
@@ -6578,19 +6578,19 @@ logging.level.mybusiness=DEBUG
 ### SpringBoot 内置的日志组
 | **日志组名称** | **包含的日志记录器 (Loggers)** |
 | --- | --- |
-| `**web**` | `org.springframework.core.codec`
+| `web` | `org.springframework.core.codec`
 , `org.springframework.http`
 , `org.springframework.web`
 , `org.springframework.boot.actuate.endpoint.web`
 , `org.springframework.boot.web.servlet.ServletContextInitializerBeans` |
-| `**sql**` | `org.springframework.jdbc.core`
+| `sql` | `org.springframework.jdbc.core`
 , `org.hibernate.SQL`
 , `org.hibernate.type.descriptor.sql.BasicBinder` |
 
 
-`**sql**`**日志组**：统一配置 **JDBC Template** 和 **Hibernate** 这类与数据库交互的底层框架的日志，**它与 MyBatis 完全无关**
+`sql`**日志组**：统一配置 **JDBC Template** 和 **Hibernate** 这类与数据库交互的底层框架的日志，**它与 MyBatis 完全无关**
 
-`**web**`** 日志组：**记录了 **Spring MVC/WebFlux 框架处理 HTTP 请求、响应及内部组件的全链路调试信息**，是排查 Web 层问题的核心工具。
+`web`** 日志组：**记录了 **Spring MVC/WebFlux 框架处理 HTTP 请求、响应及内部组件的全链路调试信息**，是排查 Web 层问题的核心工具。
 
 
 
@@ -6756,7 +6756,7 @@ public class MyTask {
 
 ```
 
-所有定时任务共用**同一个线程**，一个任务执行时，其他任务只能等，哪怕到了触发时间也得排队。**想改成多线程**，加个配置就行：**默认单线程，多个任务会互相阻塞；配个 **`**TaskScheduler**`** 线程池就能并发跑。**
+所有定时任务共用**同一个线程**，一个任务执行时，其他任务只能等，哪怕到了触发时间也得排队。**想改成多线程**，加个配置就行：**默认单线程，多个任务会互相阻塞；配个 `TaskScheduler` 线程池就能并发跑。**
 
 ```java
 @Configuration

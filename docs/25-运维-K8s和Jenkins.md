@@ -182,7 +182,7 @@ poweroff
 
 ******重要：** 必须先启动 `master`，然后再启动 `node1` 和 `node2`。
 
-**针对 **`node1`** 的配置：**  
+**针对 `node1` 的配置：**  
 启动 `node1`，登录 root 账号。
 
 ```bash
@@ -203,7 +203,7 @@ nmcli connection up ens33
 ip a
 ```
 
-**针对 **`node2`** 的配置：**  
+**针对 `node2` 的配置：**  
 启动 `node2`，登录 root 账号。
 
 ```bash
@@ -259,7 +259,7 @@ containerd --version
 
 我们马上要搭建 K8s，K8s 需要直接和 `containerd` 对话。如果留着 Docker 一直自启，Docker 可能会产生干扰，导致 K8s 网络或配置冲突。因此，我们需要让 `containerd` 脱离 Docker 独立运行。
 
-**请在 **`master`**、**`node1`**、**`node2`** 三个节点上都执行以下命令：**
+**请在 **`master`、`node1`、`node2`** 三个节点上都执行以下命令：**
 
 ```bash
 # 1. 停止并禁用 Docker 自启（我们不再需要它）
@@ -549,12 +549,12 @@ sudo kubeadm init \
   --pod-network-cidr=10.244.0.0/16
 ```
 
-+ `**sudo kubeadm init**`：一键初始化集群的“大脑”（控制面），自动生成证书并拉起核心组件。
-+ `**--apiserver-advertise-address=192.168.48.200**`：指定 Master 节点的真实 IP，让其他节点能找到它。
-+ `**--image-repository=registry.aliyuncs.com/google_containers**`：指定阿里云镜像源，防止从国外拉取组件镜像时卡死。
-+ `**--kubernetes-version=v1.30.0**`：锁定当前安装的 K8s 版本。
-+ `**--service-cidr=10.96.0.0/12**`：分配 K8s 内部 Service（虚拟服务）的 IP 网段。
-+ `**--pod-network-cidr=10.244.0.0/16**`：分配所有 Pod（容器）的内部通信网段，必须与后续安装的网络插件匹配。
++ `sudo kubeadm init`：一键初始化集群的“大脑”（控制面），自动生成证书并拉起核心组件。
++ `--apiserver-advertise-address=192.168.48.200`：指定 Master 节点的真实 IP，让其他节点能找到它。
++ `--image-repository=registry.aliyuncs.com/google_containers`：指定阿里云镜像源，防止从国外拉取组件镜像时卡死。
++ `--kubernetes-version=v1.30.0`：锁定当前安装的 K8s 版本。
++ `--service-cidr=10.96.0.0/12`：分配 K8s 内部 Service（虚拟服务）的 IP 网段。
++ `--pod-network-cidr=10.244.0.0/16`：分配所有 Pod（容器）的内部通信网段，必须与后续安装的网络插件匹配。
 
 _结果类似下图：_
 
@@ -592,7 +592,7 @@ __
 kubeadm token create --print-join-command
 ```
 
-拿到“暗号”后，请在 `**node1**` 和 `**node2**` 上**分别**执行以下两步：
+拿到“暗号”后，请在 `node1` 和 `node2` 上**分别**执行以下两步：
 
 **第 1 步：执行加入集群的命令**
 
@@ -605,13 +605,13 @@ kubeadm join 192.168.48.200:6443 --token <你的token> \
 
 **第 2 步：回 master 验货**
 
-在 `node1` 和 `node2` 都执行完之后，回到你的 `**master**` 节点，执行：
+在 `node1` 和 `node2` 都执行完之后，回到你的 `master` 节点，执行：
 
 ```shell
 kubectl get nodes
 ```
 
-**为什么状态还是 **`**NotReady**`**？**
+**为什么状态还是 `NotReady`？**
 
 ![](/images/c5f0f13152b1fec9.png)  
 这是因为你还没有在集群里安装**网络插件（CNI）**。节点之间网络不通，K8s 就不敢把业务（Pod）调度上去。
@@ -623,7 +623,7 @@ kubectl get nodes
 
 由于国内网络环境无法直接拉取 `ghcr.io` 上的 Flannel 官方镜像，我们使用 DaoCloud 的代理源来完成安装。
 
-**在 **`master`** 节点执行：**
+**在 `master` 节点执行：**
 
 ```bash
 # 1. 下载 Flannel 官方 YAML 文件
@@ -679,7 +679,7 @@ kubectl taint nodes master node-role.kubernetes.io/control-plane:NoSchedule-
 > Kubernetes Dashboard 项目已归档，官方推荐使用 **Headlamp** 作为替代。Headlamp 由 Kubernetes SIG UI 维护，支持多集群管理、插件扩展等特性。
 >
 
-**在 **`master`** 节点执行以下所有操作。**
+**在 `master` 节点执行以下所有操作。**
 
 **步骤 1：安装 Helm**
 
@@ -699,7 +699,7 @@ helm version
 
 **步骤 2：配置 ghcr.io 镜像加速**
 
-Headlamp 的镜像位于 `ghcr.io`，国内无法直接拉取。需要在 containerd 层面配置 `ghcr.io` 的加速，否则 Headlamp 的 Pod 会卡在拉取镜像阶段。**在 **`master`**、**`node1`**、**`node2`** 三个节点上都执行以下步骤。**
+Headlamp 的镜像位于 `ghcr.io`，国内无法直接拉取。需要在 containerd 层面配置 `ghcr.io` 的加速，否则 Headlamp 的 Pod 会卡在拉取镜像阶段。**在 **`master`、`node1`、`node2`** 三个节点上都执行以下步骤。**
 
 ```bash
 # 1. 创建配置目录
@@ -1416,7 +1416,7 @@ kubectl create deployment my-dep --image=nginx --replicas=3
 
 
 
-**修改一下 **`**my-dep**`** 这 3 个 Pod 的 Nginx 首页内容，进入到控制台修改：**
+**修改一下 `my-dep` 这 3 个 Pod 的 Nginx 首页内容，进入到控制台修改：**
 
 ![](/images/69d7d26b0cbbfe5a.png)
 
@@ -1438,7 +1438,7 @@ echo nginx3 > /usr/share/nginx/html/index.html
 
 
 ### 暴露 Service：ClusterIP（集群内部访问）
-`**ClusterIP**`** **是 Service 默认的类型（你不指定时默认就是这个类型）。它分配的是一个只能在 K8s **集群内部**访问的虚拟 IP。外部网络无法直接访问。
+`ClusterIP`** **是 Service 默认的类型（你不指定时默认就是这个类型）。它分配的是一个只能在 K8s **集群内部**访问的虚拟 IP。外部网络无法直接访问。
 
 **1. 命令创建**
 
@@ -1809,7 +1809,7 @@ kubectl get pod,svc -n ingress-nginx
 
 ![](/images/72697bd4258429f0.png)
 
-这个 `10.104.253.135` 是 K8s 分配给 `ingress-nginx-controller` 这个 Service 的 **ClusterIP（集群内部虚拟 IP），**它是集群内部的“调度中心”。集群里的其他 Pod 如果想找 Ingress 办事，直接用这个 IP 就行。我们在 windows 上不能 ping 这个 IP，不能用。我们用`**192.168.48.200:30971**`
+这个 `10.104.253.135` 是 K8s 分配给 `ingress-nginx-controller` 这个 Service 的 **ClusterIP（集群内部虚拟 IP），**它是集群内部的“调度中心”。集群里的其他 Pod 如果想找 Ingress 办事，直接用这个 IP 就行。我们在 windows 上不能 ping 这个 IP，不能用。我们用`192.168.48.200:30971`
 
 
 
@@ -3634,7 +3634,7 @@ ssh root@node2 "hostname"
 ```
 
 ### 在 IDEA 中编写 Jenkinsfile
-在 `micro-k8s-demo` 的**项目根目录**下，新建一个名为 `Jenkinsfile`（无后缀）的文件。将以下完整内容粘贴进去，**仅需修改 **`GIT_URL`** 为你的仓库地址**，另外，新建文件后建议 IDEA 中安装插件：
+在 `micro-k8s-demo` 的**项目根目录**下，新建一个名为 `Jenkinsfile`（无后缀）的文件。将以下完整内容粘贴进去，**仅需修改 `GIT_URL` 为你的仓库地址**，另外，新建文件后建议 IDEA 中安装插件：
 
 ![](/images/243130e3d7f804da.png)
 
@@ -3726,9 +3726,9 @@ pipeline {
 ```
 
 ### 将代码推送到 Gitee
-**确保 **`**Jenkinsfile**`** 和之前写好的 **`**deploy-all.yaml**`** 都在项目根目录。**
+**确保 `Jenkinsfile` 和之前写好的 `deploy-all.yaml` 都在项目根目录。**
 
-**为什么 **`**deploy-all.yaml**`**也要放到项目根路径下？**
+**为什么 `deploy-all.yaml`也要放到项目根路径下？**
 
 因为Jenkins流水线在执行最后一步部署时，运行 `kubectl apply -f deploy-all.yaml` 命令是在项目根目录下寻找该文件的，放这里是为了让流水线能直接抓取并应用配置。
 

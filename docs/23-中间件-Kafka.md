@@ -133,7 +133,7 @@ mv kafka_2.13-3.8.0 /app/kafka/
 cd /app/kafka/kafka_2.13-3.8.0/bin
 ```
 
-执行以下命令，让 zookeeper 以后台运行的方式启动：`**nohup**`**的作用就是后台启动**。
+执行以下命令，让 zookeeper 以后台运行的方式启动：`nohup`**的作用就是后台启动**。
 
 ```shell
 nohup ./zookeeper-server-start.sh ../config/zookeeper.properties &
@@ -287,7 +287,7 @@ cd /app/kafka/kafka_2.13-3.8.0/bin
 
 **从 test 主题的 0 号分区，直接消费从偏移量 2 开始的消息。**
 
-`**partition**`**是分区。分区是真实存储消息的物理空间。**`**Topic**`**是逻辑空间。**
+`partition`**是分区。分区是真实存储消息的物理空间。`Topic`是逻辑空间。**
 
 **默认情况下分区的数量是 1 个。**
 
@@ -416,7 +416,7 @@ tar -zxvf apache-zookeeper-3.9.4-bin.tar.gz
 mkdir -p /app/zookeeper
 ```
 
-**将解压之后的**`**zookeeper**`**移动到**`**/app/zookeeper**`**目录下：**
+**将解压之后的`zookeeper`移动到`/app/zookeeper`目录下：**
 
 ```shell
 mv apache-zookeeper-3.9.4-bin /app/zookeeper
@@ -511,7 +511,7 @@ bin/zkServer.sh --config conf start
 到此为止 zookeeper 集群搭建完毕。
 
 ## 搭建 Kafka 集群
-**将 kafka 的安装包上传到母机到 **`**~/tools**`**目录下：**
+**将 kafka 的安装包上传到母机到 `~/tools`目录下：**
 
 ![](/images/e2715c511d603414.png)
 
@@ -660,7 +660,7 @@ jps
 
 
 
-**Kafka 集群的搭建原理：给每台 broker 分配唯一的 **`**broker.id**`**，让它们都连上同一个 ZooKeeper（或同一组 ZK 集群），Kafka 就会自动组成集群。**
+**Kafka 集群的搭建原理：给每台 broker 分配唯一的 `broker.id`，让它们都连上同一个 ZooKeeper（或同一组 ZK 集群），Kafka 就会自动组成集群。**
 
 ****
 
@@ -716,7 +716,7 @@ bin/kafka-topics.sh --bootstrap-server master:9092 --describe --topic disTopic
 
 
 
-**在 **`**clone1**`**机器上启动生产者，进行消息的生产：**
+**在 `clone1`机器上启动生产者，进行消息的生产：**
 
 ```shell
 bin/kafka-console-producer.sh --bootstrap-server clone1:9092 --topic disTopic
@@ -726,7 +726,7 @@ bin/kafka-console-producer.sh --bootstrap-server clone1:9092 --topic disTopic
 
 
 
-**在 **`**clone2**`**机器上启动消费者组进行消费：**
+**在 `clone2`机器上启动消费者组进行消费：**
 
 ```shell
 bin/kafka-console-consumer.sh --bootstrap-server clone2:9092 --topic disTopic --group testGroup
@@ -734,7 +734,7 @@ bin/kafka-console-consumer.sh --bootstrap-server clone2:9092 --topic disTopic --
 
 
 
-**在 **`**master**`**机器上查看消费者组的消费情况：**
+**在 `master`机器上查看消费者组的消费情况：**
 
 ```shell
 bin/kafka-consumer-groups.sh --bootstrap-server master:9092 --describe --group testGroup
@@ -1053,10 +1053,10 @@ props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, BOOTSTRAP_SERVERS);
 props.put(ConsumerConfig.GROUP_ID_CONFIG, GROUP_ID);
 ```
 
-`**group.id**`**的用途：**
+`group.id`**的用途：**
 
 + **用来标识消费者组**：这是消费者组的全局唯一标识符。所有属于同一个组的消费者必须设置相同`group.id`
-+ **使用了 **`**group.id**`**，就能够启用消费者组的功能**：只有设置了`group.id`，消费者才能使用。这是一个必须的配置。不是可选的。
++ **使用了 `group.id`，就能够启用消费者组的功能**：只有设置了`group.id`，消费者才能使用。这是一个必须的配置。不是可选的。
 
 ## 关于 `group.instance.id`配置
 **先理解重平衡（Rebalance）**：消费者组内**重新分配 partition** 的过程。
@@ -1084,7 +1084,7 @@ props.put(ConsumerConfig.GROUP_ID_CONFIG, GROUP_ID);
 public static final String GROUP_INSTANCE_ID_CONFIG = CommonClientConfigs.GROUP_INSTANCE_ID_CONFIG;
 ```
 
-`**group.instance.id**`** 是给消费者起的一个名字，不是必须配，但配了能避免重平衡风暴。**
+`group.instance.id`** 是给消费者起的一个名字，不是必须配，但配了能避免重平衡风暴。**
 
 1. **不配名字（动态成员）**：消费者挂了重启后，Kafka 会把它当**新成员**，于是触发一次重平衡，让组内所有消费者重新分配分区。如果频繁重启，就会频繁重平衡——这就是**重平衡风暴**。
 2. **配了名字（静态成员）**：相当于给消费者起了个固定名字。**如果它短暂挂了，只要在超时时间内重启回来**，Kafka 会认出它是**老成员**，把原来分给它的分区**原样还给它**，不再触发重平衡。这样就避免了重平衡风暴。
@@ -1744,7 +1744,7 @@ public class UserConsumer {
 
 
 
-**编写**`**Partitioner**`**接口实现类：**
+**编写`Partitioner`接口实现类：**
 
 ```java
 package com.jkweilai.kafka;
@@ -1785,7 +1785,7 @@ public class MyPartitioner implements Partitioner {
 
 
 
-**在生产端编写程序的时候指定**`**PARTITIONER_CLASS_CONFIG**`**配置：**
+**在生产端编写程序的时候指定`PARTITIONER_CLASS_CONFIG`配置：**
 
 ```java
 package com.jkweilai.kafka;
@@ -2117,31 +2117,31 @@ buffer.memory = 32MB
 
 需要在生产者端添加一个配置，**注意：是在生产者的客户端程序中添加配置**。
 
-**配置如下：**`**ProducerConfig.ACKS_CONFIG**`
+**配置如下：**`ProducerConfig.ACKS_CONFIG`
 
 ![](/images/74c46b6e0bfe2284.png)
 
 ## 配置中三种策略的应用场景
-**1. **`**acks=0**`**：最大吞吐量模式**
+**1. `acks=0`：最大吞吐量模式**
 
 + 心态：“发了就行，不管了”。【只管发，不管收没收到】
 + 场景：适用于日志采集、实时指标上报等允许极少量数据丢失，但对吞吐量和延迟要求极高的场景。例如，网站点击流分析，丢几条数据不影响整体趋势。
 
-**2. **`**acks=1**`**：默认的均衡模式**
+**2. `acks=1`：默认的均衡模式**
 
 + 心态：“只要老大（Leader）收到就行”。【确保 Leader Partition 收到就行，其他副本同步成功没，不关心。】
 + 场景：这是 Kafka 的默认设置。适用于大多数业务场景，在可靠性和性能之间取得了良好平衡。需要能容忍在 Leader 副本瞬间故障且未完成同步时的极小概率数据丢失。
 
-3.** **`**acks=all**`**：最高可靠性模式**
+3.** `acks=all`：最高可靠性模式**
 
-+ 心态：“所有**靠谱的兄弟**（ISR副本）都收到才行”。**注意：**`**all**`**并不是所有的副本**，副本的数量是可以在 Broker 端通过 `min.insync.replicas`进行配置的。
++ 心态：“所有**靠谱的兄弟**（ISR副本）都收到才行”。**注意：`all`并不是所有的副本**，副本的数量是可以在 Broker 端通过 `min.insync.replicas`进行配置的。
 + **follower** = 所有从副本。**ISR** = follower 中**没掉队、跟 leader 保持同步**的那部分（+ leader 本身）
 + 场景：适用于金融交易、关键业务状态变更等对数据零丢失有严格要求的场景。这也是启用幂等性和事务性Producer 的必需前提。
 
 ## 重要关联概念
 1. ISR：`acks=all` 中的 “all” 指的是所有 “In-Sync Replicas”，即与 Leader 保持同步的副本集合，而不是所有副本。
-2. 幂等性：为了防止消息在重试时重复写入，可以启用幂等性。具体配置为：`enable.idempotence=true`。 **启用幂等性必须设置 **`**acks=all**`。
-3. `min.insync.replicas`：它定义了 `acks=all` 时**最少需要多少个 ISR 副本确认写入成功**，低于这个数生产者就会收到异常，用来在可靠性和可用性之间做权衡。在Kafka 的 `**server.properties**` 文件中进行配置：
+2. 幂等性：为了防止消息在重试时重复写入，可以启用幂等性。具体配置为：`enable.idempotence=true`。 **启用幂等性必须设置 **`acks=all`。
+3. `min.insync.replicas`：它定义了 `acks=all` 时**最少需要多少个 ISR 副本确认写入成功**，低于这个数生产者就会收到异常，用来在可靠性和可用性之间做权衡。在Kafka 的 `server.properties` 文件中进行配置：
 
 ```properties
 min.insync.replicas=2
@@ -2154,12 +2154,12 @@ min.insync.replicas=2
 
 
 ## ACKS 机制返回了什么
-**API 层面，ACKS 机制的返回结果就是**** **`**RecordMetadata**`** ****对象**，具体通过两种方式拿到：
+**API 层面，ACKS 机制的返回结果就是**** `RecordMetadata` ****对象**，具体通过两种方式拿到：
 
 1. **同步**：`Future.get()` → 返回 `RecordMetadata`
 2. **异步**：`send(record, callback)` → 回调参数里带 `RecordMetadata`（成功）或 `Exception`（失败）
 
-`**RecordMetadata**`** ****里包含什么**（即确认回来的信息）：
+`RecordMetadata`** ****里包含什么**（即确认回来的信息）：
 
 + `topic` — 消息发到哪个 topic
 + `partition` — 发到哪个分区
@@ -2169,7 +2169,7 @@ min.insync.replicas=2
 
 **一句话总结**：
 
-ACKS 机制在 API 层返回的就是一个封装了消息写入位置和元数据的 `RecordMetadata`——拿到它，就说明 broker 已按 `acks` 级别确认写入成功。如果拿不到自然会抛异常，抛异常则代表 **broker 未按 **`**acks**`** 级别确认写入成功**
+ACKS 机制在 API 层返回的就是一个封装了消息写入位置和元数据的 `RecordMetadata`——拿到它，就说明 broker 已按 `acks` 级别确认写入成功。如果拿不到自然会抛异常，抛异常则代表 **broker 未按 `acks` 级别确认写入成功**
 
 ## ACKS 相关面试题
 ### 请解释 Kafka 生产者 `acks` 参数的含义及其三种配置的区别
@@ -2184,7 +2184,7 @@ ACKS 机制在 API 层返回的就是一个封装了消息写入位置和元数�
 不能 100% 保证，但在合理配置下可提供最强保证。关键限制因素有三：
 
 1. **ISR 会动态缩水**：`acks=all` 只等待当前 ISR 列表里的副本。副本滞后或宕机都会被踢出 ISR，当 ISR 缩到只剩 Leader 时，`acks=all` 实际退化成 `acks=1`，保护大打折扣。
-2. `**min.insync.replicas**`** ****是配套前提**：这是 Broker 端参数，定义了 `acks=all` 生效时所需的最少 ISR 数量。若 ISR 数量低于此值，生产者会收到 `NotEnoughReplicasException`，写入失败，需要应用层处理。
+2. `min.insync.replicas`** ****是配套前提**：这是 Broker 端参数，定义了 `acks=all` 生效时所需的最少 ISR 数量。若 ISR 数量低于此值，生产者会收到 `NotEnoughReplicasException`，写入失败，需要应用层处理。
 3. **确认不等于落盘**：副本确认只表示数据写入了操作系统页缓存，并未 `fsync` 到磁盘。若整机断电，页缓存中的数据仍可能丢失。
 
 ### 如果设置了 `acks=all`，但某个 Follower 副本同步很慢，会发生什么？
@@ -2252,13 +2252,13 @@ props.put("enable.idempotence", "true");  // 一行搞定
 ```
 
 + 面试官想听：你知道它自动设置了哪些关键参数。
-1. `**enable.idempotence=true**`  
+1. `enable.idempotence=true`  
 → 开启后，同样的消息发多次，Broker只存一次。
-2. `**acks=all**`（自动设置）  
+2. `acks=all`（自动设置）  
 → 必须等所有“靠谱副本”都确认，幂等性才安全。
-3. `**retries=Integer.MAX_VALUE**`（自动设置）  
+3. `retries=Integer.MAX_VALUE`（自动设置）  
 → 无限重试，直到成功，保证消息不因临时故障丢失。
-4. `**max.in.flight.requests.per.connection=5**`（自动设置）  
+4. `max.in.flight.requests.per.connection=5`（自动设置）  
 → 允许同时发5个请求不排队，提升吞吐但保证单分区内顺序不乱。（**允许同一个Producer向同一个Broker连接同时“在途”5个请求**）
 
 ```text

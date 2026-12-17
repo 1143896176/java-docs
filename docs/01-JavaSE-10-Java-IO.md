@@ -1633,14 +1633,14 @@ public class PrintWriterDemo {
 
 
 
-**另外 PrintWriter 也是自动刷新，在创建 PrintWriter 对象时，通过构造方法 **`**autoFlush**`** 指定自动刷新。当执行以下方法时会自动刷新：**
+**另外 PrintWriter 也是自动刷新，在创建 PrintWriter 对象时，通过构造方法 `autoFlush` 指定自动刷新。当执行以下方法时会自动刷新：**
 
-1. `**println()**`** 系列方法**
+1. `println()`** 系列方法**
     - `println()`
     - `println(String x)`
     - `println(int x)`
     - `println(boolean x)` 等所有重载版本
-2. `**printf()**`** ****和**** **`**format()**`** ****方法**
+2. `printf()`** ****和**** `format()` ****方法**
     - 当格式化输出时会自动刷新
     - `printf()`和 `format()`方法都是格式化输出，它俩完全一样，因为 `printf()`底层就是 `format()`实现的。
 
@@ -2177,7 +2177,7 @@ java.io.InvalidClassException: com.jkweilai.object.Student; local class incompat
 
 ![](/images/a1842f18f8efe041.png)
 
-**然后当你让一个类实现 **`**Serializable**`**接口时，IDEA 会自动报警告，然后在警告位置 **`**alt + enter**`**自动生成。**
+**然后当你让一个类实现 `Serializable`接口时，IDEA 会自动报警告，然后在警告位置 `alt + enter`自动生成。**
 
 
 

@@ -53,7 +53,7 @@ app.mount('#app')
 
 3. **添加 Volar 插件支持**
 
-如果你使用 Volar，请在 `**tsconfig.app.json**` 中通过 compilerOptions.type 指定全局组件类型。
+如果你使用 Volar，请在 `tsconfig.app.json` 中通过 compilerOptions.type 指定全局组件类型。
 
 ```json
 {
@@ -184,9 +184,9 @@ for(const [key, component] of Object.entries(ElementPlusIconsVue)){
 }
 ```
 
-**第一：遍历数组推荐用 **`**for...of**`
+**第一：遍历数组推荐用 **`for...of`
 
-**第二：**`**Object.entries()**`
+**第二：**`Object.entries()`
 
 ```javascript
 const obj = { a: 1, b: 2 };
@@ -268,9 +268,9 @@ Object.entries(obj);  // 结果：[['a', 1], ['b', 2]]
 # 提示框
 
 ## 三个常用的提示框组件
-1. 消息：`**ElMessage**`
-2. 确认框：`**ElMessageBox**`
-3. 通知：`**ElNotification**`
+1. 消息：`ElMessage`
+2. 确认框：`ElMessageBox`
+3. 通知：`ElNotification`
 
 ## 使用提示框
 ```vue
@@ -1482,7 +1482,7 @@ export default defineConfig({
 
 ```
 
-3. 使用图标时，前缀需要添加：`i-ep-`或 `IEp`或 `iEp`（`**i-ep-**`** 是 **`**unplugin-icons**`** 的约定前缀。**固定写法，不过可以修改以上的配置来设置前缀）
+3. 使用图标时，前缀需要添加：`i-ep-`或 `IEp`或 `iEp`（`i-ep-`** 是 `unplugin-icons` 的约定前缀。**固定写法，不过可以修改以上的配置来设置前缀）
 
 ```vue
 <template>

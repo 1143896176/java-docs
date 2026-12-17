@@ -381,8 +381,8 @@ public class OrderServiceConfig {
 ### 默认的超时配置
 在**超时机制中，OpenFeign 提供了两个重点的超时设置：**
 
-1. **连接超时：**`**connectTimeout**`**：控制的是连接创建的时间。****默认值 10 秒**
-2. **读取超时：**`**readTimeout**`**：控制的是发送请求到响应数据的时间（实际上就是业务处理的时间）。****默认值 60 秒**
+1. **连接超时：`connectTimeout`：控制的是连接创建的时间。****默认值 10 秒**
+2. **读取超时：`readTimeout`：控制的是发送请求到响应数据的时间（实际上就是业务处理的时间）。****默认值 60 秒**
 
 ![](/images/db6403b1f27f4df5.png)
 
@@ -510,7 +510,7 @@ spring:
 
 
 ### 配置默认的重试器
-Feign 内置了重试器，如下图：`**feign.Retryer.Default**`
+Feign 内置了重试器，如下图：`feign.Retryer.Default`
 
 ![](/images/b1a5b9c162e10bc4.png)
 
@@ -624,14 +624,14 @@ OpenFeign 在设计的时候，还为请求和响应设置了拦截器机制（*
 
 **拦截器包括**：
 
-+ **请求拦截器**（`**RequestInterceptor**`）：在Feign请求**被编码且尚未发送**前介入，适合添加**公共头/签名/日志**
-+ **响应拦截器**（自定义`**Decoder**`+`**ErrorDecoder**`）：在收到响应后介入，处理**统一响应格式/错误码转换**
++ **请求拦截器**（`RequestInterceptor`）：在Feign请求**被编码且尚未发送**前介入，适合添加**公共头/签名/日志**
++ **响应拦截器**（自定义`Decoder`+`ErrorDecoder`）：在收到响应后介入，处理**统一响应格式/错误码转换**
 
 ****
 
 **典型应用场景**：
 
-+ 添加公共Headers（如`**Authorization**`、`**Trace-ID**`）
++ 添加公共Headers（如`Authorization`、`Trace-ID`）
 + 请求体加密/签名
 + 响应解密或统一错误处理
 
@@ -895,7 +895,7 @@ public interface ProductFeignClient {
 
 **第三步：整合 Sentinel**
 
-引入 Sentinel 的依赖（**在 **`**jike-services**`**中引入**）
+引入 Sentinel 的依赖（**在 `jike-services`中引入**）
 
 ```xml
 <dependency>
