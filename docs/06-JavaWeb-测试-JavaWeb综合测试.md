@@ -162,7 +162,7 @@ Product 2: 2026-06-26 出库 2台  管理员B
 
 ### 九、静态页面
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">

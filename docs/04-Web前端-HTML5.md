@@ -340,7 +340,7 @@ HTML 的学习可以参考官方文档：[**MDN Web Docs**](https://developer.mo
 创建`index.html`文件，并编写如下代码：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">

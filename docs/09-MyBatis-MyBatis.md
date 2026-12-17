@@ -201,8 +201,8 @@ INSERT INTO `t_car` VALUES (2, '京A66666', '劳斯莱斯泡影', 300.00, '2025-
 在 `resources` 根目录下新建 `mybatis-config.xml` 配置文件（可以参考mybatis手册拷贝）
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE configuration
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
         PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-config.dtd">
 <configuration>
@@ -230,8 +230,8 @@ INSERT INTO `t_car` VALUES (2, '京A66666', '劳斯莱斯泡影', 300.00, '2025-
 在resources根目录下新建CarMapper.xml配置文件，在该文件中编写 SQL 语句（可以参考mybatis手册拷贝）
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <!--namespace先随意写一个-->
@@ -498,8 +498,8 @@ mybatis-config.xml和SqlMapper.xml文件可以在IDEA中提前创建好模板，
 分析以下SQL映射文件中SQL语句存在的问题
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -569,8 +569,8 @@ public class CarMapperTest {
 SQL语句这样写：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -587,8 +587,8 @@ SQL语句这样写：
 如果#{}里写的是map集合中不存在的key会有什么问题？
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -625,8 +625,8 @@ map.put("carType", "燃油车");
 SQL语句做如下修改，这样可以增强程序的可读性：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="car">
@@ -899,8 +899,8 @@ public void testSelectCarAll(){
 创建CarMapper2.xml文件，代码如下：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -971,8 +971,8 @@ public void testNamespace(){
 # MyBatis核心配置文件详解
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE configuration
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
         PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-config.dtd">
 <configuration>
@@ -1031,8 +1031,8 @@ public void testNamespace(){
 mybatis-003-configuration
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE configuration
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
         PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-config.dtd">
 <configuration>
@@ -1068,8 +1068,8 @@ mybatis-003-configuration
 ```
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -1124,8 +1124,8 @@ public class ConfigurationTest {
 ## dataSource
 ### 测试POOLED和UNPOOLED
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE configuration
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
         PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-config.dtd">
 <configuration>
@@ -1191,8 +1191,8 @@ Java测试程序不需要修改，直接执行，看控制台输出：
 type="POOLED"的时候，它的属性有哪些？
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE configuration
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
         PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-config.dtd">
 <configuration>
@@ -1252,8 +1252,8 @@ jdbc.url=jdbc:mysql://localhost:3306/mybatis
 在mybatis核心配置文件中引入并使用：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE configuration
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
         PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-config.dtd">
 <configuration>
@@ -1446,8 +1446,8 @@ jdbc.password=root
 ```
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE configuration
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
         PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-config.dtd">
 <configuration>
@@ -1473,8 +1473,8 @@ jdbc.password=root
 ```
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -1485,7 +1485,7 @@ jdbc.password=root
 
 ### 第二步：前端页面index.html
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -1639,8 +1639,8 @@ public class AccountDaoImpl implements AccountDao {
 
 ### 第六步：AccountDaoImpl中编写了mybatis代码，需要编写SQL映射文件了
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -2159,8 +2159,8 @@ public interface CarMapper {
 CarMapper.xml：**注意namespace必须和接口名一致。id必须和接口中方法名一致**。
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -2222,8 +2222,8 @@ public class CarMapperTest {
 CarMapper.xml文件修改如下：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -2253,8 +2253,8 @@ CarMapper.xml文件修改如下：
 修改：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -2369,8 +2369,8 @@ public void testSelectAllByTableName(){
 我们来观察一下CarMapper.xml中的配置信息：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -2427,8 +2427,8 @@ package也可以配置多个的。
 
 ### 在SQL映射文件中用一下
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -2654,8 +2654,8 @@ public interface StudentMapper {
 ```
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -3017,8 +3017,8 @@ public interface CarMapper {
 ```
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -3448,8 +3448,8 @@ public interface CarMapper {
 ```
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -4119,8 +4119,8 @@ public class Student {
 ```
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -4226,8 +4226,8 @@ public interface ClazzMapper {
 第三处：在ClazzMapper.xml文件中进行配置
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -4533,8 +4533,8 @@ public interface CarMapper {
 ```
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -4756,8 +4756,8 @@ public void testSelectById2() throws Exception{
 该文件必须放在类的根路径下。
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;!DOCTYPE generatorConfiguration
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE generatorConfiguration
         PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
         "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
 
@@ -4946,8 +4946,8 @@ public interface CarMapper {
 ```
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 

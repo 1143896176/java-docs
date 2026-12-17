@@ -990,7 +990,7 @@ SELECT COUNT(*) AS total, COUNT(DISTINCT name) AS uniq_name FROM `tb_house`;
 **第二步：引入依赖**
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
     
@@ -4266,7 +4266,7 @@ docker run -d --name mq \
 
 ### `pom.xml`
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
     
@@ -4677,7 +4677,7 @@ GET http://localhost:8081/house/1
 ## 实现 house-demo 服务（消费端）
 ### `pom.xml`
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
     

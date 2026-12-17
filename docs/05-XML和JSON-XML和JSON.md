@@ -20,7 +20,7 @@ XML（eXtensible Markup Language，可扩展标记语言）是一种用于存储
 
 ## 基本语法规则
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 <rootElement>
   <childElement attribute="value">
     Content text
@@ -39,7 +39,7 @@ XML（eXtensible Markup Language，可扩展标记语言）是一种用于存储
 以下是一个完整的声明：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" standalone="yes"?&gt;
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 ```
 
 | **属性** | **说明** | **是否可选** |
@@ -76,8 +76,8 @@ DTD（Document Type Definition）是XML文档的一种模式定义方式，它�
 
 ### 内嵌DTD的XML文档示例
 ```xml
-&lt;?xml version="1.0"?&gt;
-&lt;!DOCTYPE 书店 [
+<?xml version="1.0"?>
+<!DOCTYPE 书店 [
   <!ELEMENT 书店 (书+)>
   <!ELEMENT 书 (书名, 作者, 价格)>
   <!ELEMENT 书名 (#PCDATA)>
@@ -118,8 +118,8 @@ DTD（Document Type Definition）是XML文档的一种模式定义方式，它�
 **引用外部DTD的XML文件**：
 
 ```xml
-&lt;?xml version="1.0"?&gt;
-&lt;!DOCTYPE 书店 SYSTEM "books.dtd">
+<?xml version="1.0"?>
+<!DOCTYPE 书店 SYSTEM "books.dtd">
 <书店>
   <书 类别="科技" 库存="有">
     <书名>XML高级编程</书名>
@@ -143,7 +143,7 @@ XSD（XML Schema Definition）是比DTD更强大、更灵活的XML模式定义�
 
 ### 基础XSD示例（books.xsd）
 ```xml
-&lt;?xml version="1.0"?&gt;
+<?xml version="1.0"?>
 
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
   <!-- 定义根元素"书店" -->
@@ -183,7 +183,7 @@ XSD（XML Schema Definition）是比DTD更强大、更灵活的XML模式定义�
 
 ### 引用XSD的XML示例
 ```xml
-&lt;?xml version="1.0"?&gt;
+<?xml version="1.0"?>
 <!-- noNamespaceSchemaLocation 告诉XML解析器去哪里找校验文件-->
 <书店 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:noNamespaceSchemaLocation="books.xsd">
@@ -256,8 +256,8 @@ XSLT（Extensible Stylesheet Language Transformations）是一种用于将 XML �
 ## 简单 XSLT 示例
 ### 输入 XML (books.xml)
 ```xml
-&lt;?xml version="1.0"?&gt;
-&lt;?xml-stylesheet type="text/xsl" href="transform.xsl"?&gt;
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="transform.xsl"?>
 <books>
     <book category="technology">
         <title>XML Basics</title>
@@ -274,7 +274,7 @@ XSLT（Extensible Stylesheet Language Transformations）是一种用于将 XML �
 
 ### XSLT 样式表 (transform.xsl)
 ```xml
-&lt;?xml version="1.0"?&gt;
+<?xml version="1.0"?>
 <xsl:stylesheet version="1.0" 
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
@@ -512,7 +512,7 @@ XPath（XML Path Language）是一种用于在XML文档中定位节点的查询�
 XML 文件：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 <bookstore>
     <book category="COOKING">
         <title lang="en">Everyday Italian</title>
@@ -607,7 +607,7 @@ public class Dom4jXpathExample {
 XML 文件：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 <bookstore>
     <book category="COOKING">
         <title lang="en">Everyday Italian</title>
@@ -730,7 +730,7 @@ class BookHandler extends DefaultHandler {
 XML 文件：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 <library>
     <book id="101">
         <title>Java Programming</title>
@@ -928,7 +928,7 @@ import java.io.StringReader;
 public class XMLToJavaObject {
     public static void main(String[] args) throws Exception {
         String xmlString = """
-                &lt;?xml version="1.0" encoding="UTF-8" standalone="yes"?&gt;
+                <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
                 <user>
                     <age>30</age>
                     <name>admin</name>

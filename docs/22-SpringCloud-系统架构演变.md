@@ -294,7 +294,7 @@ Java系统架构的演变经历了从简单到复杂的过程，主要可以分�
 5. **编写 pom.xml**
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
     
@@ -372,7 +372,7 @@ Java系统架构的演变经历了从简单到复杂的过程，主要可以分�
 2. **编写 pom.xml 文件**
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
     

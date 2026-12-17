@@ -58,7 +58,7 @@ System.out.println(clazz);
 
 ```java
 // 通过全类名来获得Class对象
-Class<?&gt; clazz = Class.forName("com.jkweilai.reflect.Tiger");
+Class<?> clazz = Class.forName("com.jkweilai.reflect.Tiger");
 System.out.println(clazz);
 ```
 
@@ -69,7 +69,7 @@ System.out.println(clazz);
 // 获得系统类加载器
 ClassLoader classLoader = ClassLoader.getSystemClassLoader();
 // 通过类加载器来获得Class对象
-Class<?&gt; clazz = classLoader.loadClass("com.jkweilai.reflect.Tiger");
+Class<?> clazz = classLoader.loadClass("com.jkweilai.reflect.Tiger");
 System.out.println(clazz);
 ```
 
@@ -120,14 +120,14 @@ Class<? extends Tiger> clazz02 = tiger.getClass();
 System.out.println(clazz02.hashCode()); // 输出：1163157884
 
 // 3.通过forName()方法获得
-Class<?&gt; clazz03 = Class.forName("com.jkweilai.reflection.Tiger");
+Class<?> clazz03 = Class.forName("com.jkweilai.reflection.Tiger");
 System.out.println(clazz03.hashCode()); // 输出：1163157884
 
 // 4.通过类加载器来获取
 // 获得类加载器
 ClassLoader classLoader = ClassLoader.getSystemClassLoader();
 // 通过类加载器获得Class对象
-Class<?&gt; clazz04 = classLoader.loadClass("com.jkweilai.reflection.Tiger");
+Class<?> clazz04 = classLoader.loadClass("com.jkweilai.reflection.Tiger");
 System.out.println(clazz04.hashCode()); // 输出：1163157884
 ```
 
@@ -326,7 +326,7 @@ public class Test02 {
             // 获取配置文件中的类名
             String className = properties.getProperty("className");
             // 通过类名获得Class对象
-            Class<?&gt; clazz = Class.forName(className);
+            Class<?> clazz = Class.forName(className);
             // 通过Class对象调用newInstance()方法来创建对象
             Object obj = clazz.newInstance();
             System.out.println(obj);
@@ -363,7 +363,7 @@ className=com.jkweilai.p2.reflection.instance.Tiger
 public static void main(String[] args) {
     try {
         // 获得Tiger类的class对象
-        Class<?&gt; clazz = Class.forName("com.reflection.Tiger");
+        Class<?> clazz = Class.forName("com.reflection.Tiger");
         // 获得带包名的类
         String name = clazz.getName();
         System.out.println(name); // 输出：com.reflection.Tiger
@@ -374,11 +374,11 @@ public static void main(String[] args) {
         Package clazzPackage = clazz.getPackage();
         System.out.println(clazzPackage.getName()); // 输出：com.reflection
         // 获得该类的父类
-        Class<?&gt; sClass = clazz.getSuperclass();
+        Class<?> sClass = clazz.getSuperclass();
         System.out.println(sClass.getName()); // 输出：com.reflection.Animal
         // 获得当前类实现的接口
-        Class<?&gt;[] interfaces = clazz.getInterfaces();
-        for (Class<?&gt; anInterface : interfaces) {
+        Class<?>[] interfaces = clazz.getInterfaces();
+        for (Class<?> anInterface : interfaces) {
             System.out.println(anInterface.getName()); 
         }
     } catch (ClassNotFoundException e) {
@@ -523,9 +523,9 @@ public static void main(String[] args) {
         // 方法名
         System.out.print(method.getName() + "(");
         // 形参列表
-        Class<?&gt;[] parameterTypes = method.getParameterTypes();
+        Class<?>[] parameterTypes = method.getParameterTypes();
         for (int i = 0; i < parameterTypes.length; i++) {
-            Class<?&gt; parameterType = parameterTypes[i];
+            Class<?> parameterType = parameterTypes[i];
             // 如果是最后一个形参，则直接拼接类型
             if (i == parameterTypes.length - 1) {
                 System.out.print(parameterType.getSimpleName());
@@ -558,16 +558,16 @@ public static void main(String[] args) {
 public static void main(String[] args) {
     Class<Tiger> clazz = Tiger.class;
     // 获得当前类的公开构造方法
-    Constructor<?&gt;[] constructors = clazz.getConstructors();
-    for (Constructor<?&gt; constructor : constructors) {
+    Constructor<?>[] constructors = clazz.getConstructors();
+    for (Constructor<?> constructor : constructors) {
         System.out.println(constructor.getName());
     }
 
     System.out.println("-----------------------------");
 
     // 获得当前类所有权限的构造方法
-    Constructor<?&gt;[] dConstructors = clazz.getDeclaredConstructors();
-    for (Constructor<?&gt; constructor : dConstructors) {
+    Constructor<?>[] dConstructors = clazz.getDeclaredConstructors();
+    for (Constructor<?> constructor : dConstructors) {
         System.out.println(constructor.getName() );
     }
 }
@@ -588,8 +588,8 @@ public static void main(String[] args) {
 public static void main(String[] args) {
     Class<Tiger> clazz = Tiger.class;
     // 获得当前类所有权限的构造方法
-    Constructor<?&gt;[] dConstructors = clazz.getDeclaredConstructors();
-    for (Constructor<?&gt; constructor : dConstructors) {
+    Constructor<?>[] dConstructors = clazz.getDeclaredConstructors();
+    for (Constructor<?> constructor : dConstructors) {
         /**
          * 修饰符    十进制     二进制
          * public      1         1
@@ -605,9 +605,9 @@ public static void main(String[] args) {
         // 获得构造方法名
         System.out.print(constructor.getName() + "(");
         // 形参列表
-        Class<?&gt;[] parameterTypes = constructor.getParameterTypes();
+        Class<?>[] parameterTypes = constructor.getParameterTypes();
         for (int i = 0; i < parameterTypes.length; i++) {
-            Class<?&gt; parameterType = parameterTypes[i];
+            Class<?> parameterType = parameterTypes[i];
             // 如果是最后一个形参，则直接拼接类型
             if (i == parameterTypes.length - 1) {
                 System.out.print(parameterType.getSimpleName());
@@ -653,7 +653,7 @@ public static void main(String[] args) {
 public static void main(String[] args) {
     try {
         // 获得Tiger类的Class对象
-        Class<?&gt; clazz = Class.forName("com.jkweilai.reflection.Tiger");
+        Class<?> clazz = Class.forName("com.jkweilai.reflection.Tiger");
         // 获得Tiger类中公开的的name属性
         Field nameField = clazz.getField("name");
         // 通过反射机制来实例化Tiger对象
@@ -685,7 +685,7 @@ public static void main(String[] args) {
 public static void main(String[] args) {
     try {
         // 获得Tiger类的Class对象
-        Class<?&gt; clazz = Class.forName("com.jkweilai.reflection.Tiger");
+        Class<?> clazz = Class.forName("com.jkweilai.reflection.Tiger");
         // 获得私有的color属性
         Field colorField = clazz.getDeclaredField("color");
         // 通过反射来实例化Tiger对象
@@ -717,7 +717,7 @@ public static void main(String[] args) {
 public static void main(String[] args) {
     try {
         // 获得Tiger类的Class对象
-        Class<?&gt; clazz = Class.forName("com.jkweilai.reflection.Tiger");
+        Class<?> clazz = Class.forName("com.jkweilai.reflection.Tiger");
         // 获得私有的classRoom属性
         Field colorField = clazz.getDeclaredField("classRoom");
         // 设置允许操作私有权限的属性
@@ -763,7 +763,7 @@ public static void main(String[] args) {
 public static void main(String[] args) {
     try {
         // 获得Tiger类对应的Class对象
-        Class<?&gt; clazz = Class.forName("com.jkweilai.reflection.Tiger");
+        Class<?> clazz = Class.forName("com.jkweilai.reflection.Tiger");
         // 获得公开的eat(String)方法
         Method eatMethod = clazz.getMethod("eat", String.class);
         // 通过反射机制来创建Tiger对象
@@ -796,7 +796,7 @@ public static void main(String[] args) {
 public static void main(String[] args) {
     try {
         // 获得Tiger类对应的Class对象
-        Class<?&gt; clazz = Class.forName("com.jkweilai.reflection.Tiger");
+        Class<?> clazz = Class.forName("com.jkweilai.reflection.Tiger");
         // 获得私有的show(String, int)方法
         Method showMethod = clazz.getDeclaredMethod("show", String.class, int.class);
         // 通过反射机制来创建Tiger对象
@@ -829,7 +829,7 @@ public static void main(String[] args) {
 public static void main(String[] args) {
     try {
         // 获得Tiger类对应的Class对象
-        Class<?&gt; clazz = Class.forName("com.jkweilai.reflection.Tiger");
+        Class<?> clazz = Class.forName("com.jkweilai.reflection.Tiger");
         // 获得私有的sleep(String)方法
         Method showMethod = clazz.getDeclaredMethod("sleep", String.class);
         // 设置私有的静态方法可以调用
@@ -876,9 +876,9 @@ public static void main(String[] args) {
 public static void main(String[] args) {
     try {
         // 获得Tiger类对应的Class对象
-        Class<?&gt; clazz = Class.forName("com.jkweilai.reflection.Tiger");
+        Class<?> clazz = Class.forName("com.jkweilai.reflection.Tiger");
         // 获得公开权限的有参构造方法
-        Constructor<?&gt; constructor = clazz.getConstructor(String.class);
+        Constructor<?> constructor = clazz.getConstructor(String.class);
         // 调用有参构造方法来创建对象
         Tiger tiger = (Tiger) constructor.newInstance("母老虎");
         System.out.println(tiger);
@@ -906,9 +906,9 @@ public static void main(String[] args) {
 public static void main(String[] args) {
     try {
         // 获得Tiger类对应的Class对象
-        Class<?&gt; clazz = Class.forName("com.jkweilai.reflection.Tiger");
+        Class<?> clazz = Class.forName("com.jkweilai.reflection.Tiger");
         // 获得私有权限的有参构造方法
-        Constructor<?&gt; constructor = clazz.getDeclaredConstructor(String.class, double.class);
+        Constructor<?> constructor = clazz.getDeclaredConstructor(String.class, double.class);
         // 设置允许操作私有权限的构造方法
         constructor.setAccessible(true);
         // 调用有参构造方法来创建对象
@@ -1267,7 +1267,7 @@ public class Test01 {
             ResourceBundle bundle = ResourceBundle.getBundle("classinfo");
             String className = bundle.getString("className");
             // 通过反射来实例化水果对象
-            Class<?&gt; clazz = Class.forName(className);
+            Class<?> clazz = Class.forName(className);
             Fruit fruit = (Fruit) clazz.newInstance();
             // 创建榨汁机对象，并开启榨汁
             new Juicer().run(fruit);
@@ -1341,8 +1341,8 @@ public class Test01 {
             String userName = properties.getProperty("className");
             String methodName = properties.getProperty("methodName");
             // 通过反射来创建对象
-            Class<?&gt; clazz = Class.forName(userName);
-            Constructor<?&gt; constructor = clazz.getDeclaredConstructor();
+            Class<?> clazz = Class.forName(userName);
+            Constructor<?> constructor = clazz.getDeclaredConstructor();
             Object obj = constructor.newInstance();
             // 通过反射来调用方法
             Method method = clazz.getDeclaredMethod(methodName);

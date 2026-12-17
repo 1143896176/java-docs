@@ -399,7 +399,7 @@ public class Test02 {
      * 无限定通配符，此处“？”可以为任意类型。
      * @param list
      */
-    public static void test01(ArrayList<?&gt; list) { }
+    public static void test01(ArrayList<?> list) { }
 }
 ```
 

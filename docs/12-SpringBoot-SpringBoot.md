@@ -334,7 +334,7 @@ Spring Initializr：[https://start.spring.io](https://start.spring.io)
 
 ### 脚手架生成的pom.xml文件
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
 	<modelVersion>4.0.0</modelVersion>
 	
@@ -2186,7 +2186,7 @@ public class Person {
 在`resources`目录下新建`applicationContext.xml`配置文件：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
@@ -2712,8 +2712,8 @@ public interface VipMapper {
 接下来就是编写SQL语句了，最终`VipMapper.xml`文件的配置如下：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 <mapper namespace="com.jkweilai.sb305springbootmybatis.repository.VipMapper">
     <insert id="insert">
         insert into t_vip(id,name,card_number,birth) values(null,#{name},#{cardNumber},#{birth})
@@ -3643,7 +3643,7 @@ Spring Boot 提供了一系列的 Starter，每个启动器都是一组**预定�
 **以前 Spring 集成 mybatis 要写这么多配置：**
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
@@ -4227,7 +4227,7 @@ protected List<String> getCandidateConfigurations(AnnotationMetadata metadata, A
 继续进入 `ImportCandidates`类 `load`方法：
 
 ```java
-public static ImportCandidates load(Class<?&gt; annotation, ClassLoader classLoader) {
+public static ImportCandidates load(Class<?> annotation, ClassLoader classLoader) {
     Assert.notNull(annotation, "'annotation' must not be null");
     ClassLoader classLoaderToUse = decideClassloader(classLoader);
     // 从location变量可以捕捉到是从 META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports 文件中加载的。
@@ -4683,7 +4683,7 @@ public interface WebMvcConfigurer {
     // 用于定制 Spring MVC 解析视图的方式，以确定如何将控制器返回的视图名称转换为实际的视图资源。
     default void configureViewResolvers(ViewResolverRegistry registry) {}
     // 用于定制 Spring MVC 如何处理 HTTP 请求和响应的数据格式，包括 JSON、XML 等内容类型的转换
-    default void configureMessageConverters(List<HttpMessageConverter<?&gt;> converters) {}
+    default void configureMessageConverters(List<HttpMessageConverter<?>> converters) {}
     // 用于定制 Spring MVC 如何处理控制器方法中发生的异常，并提供相应的错误处理逻辑。
     default void configureHandlerExceptionResolvers(List<HandlerExceptionResolver> resolvers) {}
 
@@ -4703,7 +4703,7 @@ public interface WebMvcConfigurer {
     default void addReturnValueHandlers(List<HandlerMethodReturnValueHandler> handlers) {}
 
     // 用于定制 Spring MVC 如何处理 HTTP 请求和响应的数据格式，允许你添加或调整默认的消息转换器，以支持特定的数据格式。
-    default void extendMessageConverters(List<HttpMessageConverter<?&gt;> converters) {}
+    default void extendMessageConverters(List<HttpMessageConverter<?>> converters) {}
     // 用于定制 Spring MVC 如何处理控制器方法中抛出的异常，允许你添加额外的异常处理逻辑。
     default void extendHandlerExceptionResolvers(List<HandlerExceptionResolver> resolvers) {}
 }
@@ -5562,14 +5562,14 @@ public class YamlHttpMessageConverter extends AbstractHttpMessageConverter<Objec
     }
 
     @Override
-    protected boolean supports(Class<?&gt; clazz) {
+    protected boolean supports(Class<?> clazz) {
         // 表示User类型的数据支持yaml，其他类型不支持
         return User.class.isAssignableFrom(clazz);
     }
 
     // 处理 @RequestBody（将提交的yaml格式数据转换为java对象）
     @Override
-    protected Object readInternal(Class<?&gt; clazz, HttpInputMessage inputMessage) throws IOException, HttpMessageNotReadableException {
+    protected Object readInternal(Class<?> clazz, HttpInputMessage inputMessage) throws IOException, HttpMessageNotReadableException {
         return null;
     }
 
@@ -5597,7 +5597,7 @@ import java.util.List;
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
     @Override
-    public void configureMessageConverters(List<HttpMessageConverter<?&gt;> converters) {
+    public void configureMessageConverters(List<HttpMessageConverter<?>> converters) {
         converters.add(new YamlHttpMessageConverter());
     }
 }
@@ -5692,7 +5692,7 @@ public class HelloController {
 **第四步：**编写thymeleaf模板页面
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -5939,7 +5939,7 @@ welcome.message=Bienvenue dans notre application !
 语法格式为：#{welcome.message}
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -8032,11 +8032,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ConstraintViolationException.class)
     public Result<Void> handleConstraintViolationException(ConstraintViolationException e) {
         // 获取所有校验失败的约束违规信息集合
-        Set<ConstraintViolation<?&gt;> violations = e.getConstraintViolations();
+        Set<ConstraintViolation<?>> violations = e.getConstraintViolations();
         // 创建列表用于存储所有错误信息
         List<String> errorMessages = new ArrayList<>();
         // 遍历每个违规信息，提取错误提示
-        for (ConstraintViolation<?&gt; violation : violations) {
+        for (ConstraintViolation<?> violation : violations) {
             // 获取校验注解中的message信息，如"用户名不能为空"
             errorMessages.add(violation.getMessage());
         }

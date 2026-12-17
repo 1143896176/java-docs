@@ -449,7 +449,7 @@ windows 环境中执行 shutdown.bat 来关闭 Tomcat：
 
 ### index.html
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -557,7 +557,7 @@ windows 环境中执行 shutdown.bat 来关闭 Tomcat：
 
 ### list.html
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -731,7 +731,7 @@ windows 环境中执行 shutdown.bat 来关闭 Tomcat：
 
 ### add.html
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -857,7 +857,7 @@ windows 环境中执行 shutdown.bat 来关闭 Tomcat：
 
 ### edit.html
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -1003,7 +1003,7 @@ windows 环境中执行 shutdown.bat 来关闭 Tomcat：
 
 ### detail.html
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -1155,7 +1155,7 @@ windows 环境中执行 shutdown.bat 来关闭 Tomcat：
 4. 我以 list.html 为例添加超链接，其它页面自己完成：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -1674,7 +1674,7 @@ Tomcat 服务器 webapps 目录下自带了几个项目，这些项目当中都�
 在 `web01\WEB-INF\`目录下新建 `web.xml`文件，进行以下的配置：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
@@ -1720,7 +1720,7 @@ Tomcat 服务器 webapps 目录下自带了几个项目，这些项目当中都�
 在上面测试时，浏览器地址栏上直接输入的地址是：`http://localhost:8080/web01/hello`，也可以采用用户点击超链接的方式发送请求。在 `web01`目录下新建 `index.html`。然后编写如下代码：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -2021,7 +2021,7 @@ Artifact 是构件的意思，通常指代** 可部署的输出文件**。
 
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
@@ -2173,7 +2173,7 @@ Content-Length: 1234
 Connection: keep-alive          
 Set-Cookie: session_id=abc123; HttpOnly; SameSite=Strict
                                  # 空行
-&lt;!DOCTYPE html>                  # 响应体（实际数据）
+<!DOCTYPE html>                  # 响应体（实际数据）
 <html>...</html>
 ```
 
@@ -3858,7 +3858,7 @@ public class DeptListServlet extends HttpServlet {
         response.setContentType("text/html;charset=UTF-8");
         PrintWriter out = response.getWriter();
         out.print("""
-                &lt;!DOCTYPE html>
+                <!DOCTYPE html>
                 <html lang="zh-CN">
                 <head>
                     <meta charset="UTF-8">
@@ -4106,7 +4106,7 @@ public class DeptDetailServlet extends HttpServlet {
         String deptno = request.getParameter("deptno");
 
         out.print("""
-                &lt;!DOCTYPE html>
+                <!DOCTYPE html>
                 <html lang='zh-CN'>
                 <head>
                     <meta charset='UTF-8'>
@@ -4390,7 +4390,7 @@ public class DeptEditServlet extends HttpServlet {
         String deptno = request.getParameter("deptno");
 
         out.print("""
-                &lt;!DOCTYPE html>
+                <!DOCTYPE html>
                 <html lang="zh-CN">
                 <head>
                     <meta charset="UTF-8">
@@ -5625,7 +5625,7 @@ public class HelloServlet extends HttpServlet {
 在`WEB-INF/templates/`下创建`hello.html`:
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <!--必须添加 th 命名空间-->
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -5685,7 +5685,7 @@ thymeleaf 添加日志框架 `logback`。这样 thymeleaf 运行出错时会自�
 ## Thymeleaf 的必要语法
 ### **基础模板结构（必须掌握）**
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">  <!-- 启用Thymeleaf命名空间 -->
 <head>
     <title th:text="${pageTitle}">默认标题</title>  <!-- 静态默认值会被动态替换 -->
@@ -6189,7 +6189,7 @@ public class DeptListServlet extends HttpServlet {
 Thymeleaf 的模板页面`**WEB-INF/templates/list.html**`来负责数据展示：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
@@ -6261,7 +6261,7 @@ Thymeleaf 的模板页面`**WEB-INF/templates/list.html**`来负责数据展示�
 添加部门页面 `add.html`代码如下：（记得把 css 单独提取出来）
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
@@ -6414,7 +6414,7 @@ public class DeptDetailServlet extends HttpServlet {
 编写 `WEB-INF/templates/detail.html`：（记得将 css 单独提取出来）
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -6515,7 +6515,7 @@ public class DeptEditServlet extends HttpServlet {
 编写 `WEB-INF/templates/edit.html`，代码如下：（记得把 css 单独提取出来）
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -6785,7 +6785,7 @@ dept 项目的管理员用户名是：`admin`，密码是：`Abc_%*123-dEf`
 把之前开发静态网站时的 `index.html`代码拷贝过来放到 `WEB-INF/templates/index.html`文件中：记得把 css 单独写到 `css/index.css`文件中。
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
@@ -7178,7 +7178,7 @@ public class CheckLoginFilter implements Filter {
 如果我希望把 `http://localhost:8080/dept/index`作为欢迎页的话，应该这样配置：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
@@ -8337,7 +8337,7 @@ select * from t_tran;
 ### DeepSeek 生成前端页面
 #### 转账页面
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -8528,7 +8528,7 @@ select * from t_tran;
 
 #### 转账成功页面
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -8670,7 +8670,7 @@ select * from t_tran;
 
 #### 转账失败页面
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">

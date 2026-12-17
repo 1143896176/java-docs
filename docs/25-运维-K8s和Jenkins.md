@@ -2805,7 +2805,7 @@ kubectl exec -it redis-volume-pod -- cat /etc/redis-secret/redis-password
 删除 `src` 目录，只保留 `pom.xml`，完整内容如下：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
     
@@ -2847,7 +2847,7 @@ kubectl exec -it redis-volume-pod -- cat /etc/redis-secret/redis-password
 `item-service/pom.xml` 完整内容：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     
         <artifactId>micro-k8s-demo</artifactId>
@@ -2917,7 +2917,7 @@ server:
 `order-service/pom.xml` 完整内容：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     
         <artifactId>micro-k8s-demo</artifactId>
@@ -3502,7 +3502,7 @@ mvn -v
 ```bash
 # 直接覆盖 Maven 的 settings.xml，配置阿里云镜像加速依赖下载
 cat <<'EOF' > /usr/local/maven/conf/settings.xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 <settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
           xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0 https://maven.apache.org/xsd/settings-1.2.0.xsd">

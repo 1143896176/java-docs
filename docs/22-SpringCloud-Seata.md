@@ -128,7 +128,7 @@ public class AccountServiceImpl implements AccountService{
 5. **编写 pom.xml**
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
     
@@ -205,7 +205,7 @@ public class AccountServiceImpl implements AccountService{
 2. **编写 pom.xml 文件**
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
     
@@ -755,8 +755,8 @@ public class OrderMainApplication {
 在 `resources`目录下新建 `mapper`目录，新建配置文件 `PurchaseOrderMapper.xml`，编写以下配置：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -955,8 +955,8 @@ public interface InventoryStockMapper {
 
 ### 编写 mapper xml
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
@@ -1172,8 +1172,8 @@ public interface AccountPayableMapper {
 
 ### 编写 mapper xml
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 

@@ -144,7 +144,7 @@ console.log(transformUsers(users));
 **HTML 结构：**
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">

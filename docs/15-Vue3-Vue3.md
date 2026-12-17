@@ -244,7 +244,7 @@ npm run build
 入口程序如下：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />

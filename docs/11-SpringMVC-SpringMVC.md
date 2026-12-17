@@ -144,7 +144,7 @@ Spring MVC是一个web框架，在javaweb中谁来负责接收请求，处理请
 在SpringMVC框架中已经为我们写好了一个Servlet，它的名字叫做：DispatcherServlet，我们称其为前端控制器。既然是Servlet，那么它就需要在web.xml文件中进行配置：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
@@ -207,7 +207,7 @@ public class FirstController {
 SpringMVC框架有它自己的配置文件，该配置文件的名字默认为：&lt;servlet-name&gt;-servlet.xml，**默认存放的位置是WEB-INF 目录下**：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
@@ -263,7 +263,7 @@ SpringMVC框架有它自己的配置文件，该配置文件的名字默认为�
 在WEB-INF目录下新建templates目录，在templates目录中新建html文件，例如：first.html，并提供以下代码：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <!--指定 th 命名空间，让 Thymeleaf 标准表达式可以被解析和执行-->
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -349,7 +349,7 @@ public class FirstController {
 提供 other.html 文件
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -364,7 +364,7 @@ public class FirstController {
 在 first.html 文件中，添加超链接，用超链接发送 /other 请求：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -397,7 +397,7 @@ public class FirstController {
 重点：SpringMVC配置文件的名字和路径是可以手动设置的，如下：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
@@ -455,7 +455,7 @@ public class IndexController {
 ![](/images/fd4f87dd8d49d043.png)
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -553,7 +553,7 @@ public String toDetail(){
 ![](/images/5ea86aa616fa9776.png)
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -566,7 +566,7 @@ public String toDetail(){
 ```
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -581,7 +581,7 @@ public String toDetail(){
 在首页面添加两个超链接：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -686,7 +686,7 @@ public class RequestMappingTestController {
 提供视图页面：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -701,7 +701,7 @@ public class RequestMappingTestController {
 在index.html文件中添加两个超链接：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -756,7 +756,7 @@ public String testValueAnt(){
 提供视图页面：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -907,7 +907,7 @@ public String testRESTful(
 提供视图页面：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -988,7 +988,7 @@ public String testMethod(){
 提供视图页面：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -1186,7 +1186,7 @@ public String testParams(){
 提供视图页面：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -1280,7 +1280,7 @@ public String testHeaders(){
 提供视图页面：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -1356,7 +1356,7 @@ public class UserController {
 
 ### 提供一个注册页面
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -2385,7 +2385,7 @@ public class RequestScopeTestController {
 页面：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -2402,7 +2402,7 @@ public class RequestScopeTestController {
 超链接：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -2835,7 +2835,7 @@ public String toIndex(){
 springmvc.xml配置内容如下：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
@@ -2885,7 +2885,7 @@ public class IndexController {
 视图页面：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -2933,7 +2933,7 @@ public class IndexController {
 springmvc.xml配置如下：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
@@ -3049,7 +3049,7 @@ public class IndexController {
 视图页面：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -3112,7 +3112,7 @@ public class IndexController {
 视图页面：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -3302,7 +3302,7 @@ RESTful规范中规定，如果要查询数据，需要发送GET请求。
 
 ### 根据id查询(GET /api/user/1)
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:context="http://www.springframework.org/schema/context"
@@ -3343,7 +3343,7 @@ RESTful规范中规定，如果要查询数据，需要发送GET请求。
 首页index.html
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -3390,7 +3390,7 @@ public class UserController {
 视图页面：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -3645,7 +3645,7 @@ a {
 
 ### user_index.html
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -3667,7 +3667,7 @@ a {
 
 ### user_list.html
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -3722,7 +3722,7 @@ a {
 
 ### user_add.html
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -3755,7 +3755,7 @@ a {
 
 ### user_edit.html
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -3830,7 +3830,7 @@ a {
 
 ### 添加web支持，配置web.xml文件
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
@@ -3895,7 +3895,7 @@ a {
 
 ### 配置springmvc.xml文件
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:mvc="http://www.springframework.org/schema/mvc"
        xmlns:context="http://www.springframework.org/schema/context"
@@ -3974,7 +3974,7 @@ a {
 修改user_index.html中的超链接：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
@@ -4087,7 +4087,7 @@ public class UserController {
 将user_list.html拷贝到thymeleaf目录下，并进行代码修改，显示用户列表：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
@@ -4141,7 +4141,7 @@ public class UserController {
 将user_add.html拷贝到thymeleaf目录下，并进行代码修改如下：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http:www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
@@ -4188,7 +4188,7 @@ public class UserController {
 前端页面发送POST请求，提交表单，user_add.html代码如下：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http:www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
@@ -4286,7 +4286,7 @@ public User selectById(Long id){
 将user_edit.html拷贝thymeleaf目录下，并修改代码如下：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -4378,7 +4378,7 @@ public void update(User user){
 在user_list.html页面添加form表单，并且点击超链接时应该提交表单，代码如下：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
@@ -4537,7 +4537,7 @@ public void deleteById(Long id){
 **第一步：前端 axios 发送 ajax post 请求**
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -4655,7 +4655,7 @@ public class ResponseBodyController {
 **第四步：编写 axios 发送 ajax post 请求**
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -4762,7 +4762,7 @@ public class ResponseBodyController {
 **第四步：编写 axios 发送 ajax post 请求**
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -4807,7 +4807,7 @@ public class ResponseBodyController {
 **思考：如果前端发送 ajax 请求时，提交的 **`**name1=value1&name2=value2**`**格式的数据，后端使用的是哪个消息转换器？答案是：不走任何消息转换器。**
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -4950,7 +4950,7 @@ axios.delete('/api/users', {
 前端页面：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -5179,7 +5179,7 @@ DefaultHandlerExceptionResolver 是默认的异常处理器。
 在视图页面上展示异常信息：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -5781,7 +5781,7 @@ public interface ViewResolver {
 
 ```java
 public interface View {
-    void render(@Nullable Map<String, ?&gt; model, HttpServletRequest request, HttpServletResponse response)
+    void render(@Nullable Map<String, ?> model, HttpServletRequest request, HttpServletResponse response)
 			throws Exception;
 }
 ```
@@ -5962,13 +5962,13 @@ public class WebConfig extends AbstractAnnotationConfigDispatcherServletInitiali
 
     // 指定Spring的配置
     @Override
-    protected Class<?&gt;[] getRootConfigClasses() {
+    protected Class<?>[] getRootConfigClasses() {
         return new Class[]{SpringConfig.class};
     }
 
     // 指定SpringMVC的配置
     @Override
-    protected Class<?&gt;[] getServletConfigClasses() {
+    protected Class<?>[] getServletConfigClasses() {
         return new Class[]{SpringMvcConfig.class};
     }
 
@@ -6178,7 +6178,7 @@ public void addInterceptors(InterceptorRegistry registry) {
 `**index.html**`
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -6196,7 +6196,7 @@ public void addInterceptors(InterceptorRegistry registry) {
 `**success.html**`
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -6434,8 +6434,8 @@ public class User {
 在 `resources`目录下创建目录：`com/jkweilai/ssm/dao`，并创建 `UserDao.xml`配置文件：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.jkweilai.ssm.dao.UserDao">
@@ -6523,7 +6523,7 @@ public class UserController {
 7. **编写页面**
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -6545,7 +6545,7 @@ public class UserController {
 ```
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">

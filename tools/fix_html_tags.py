@@ -58,13 +58,10 @@ def process_md(text: str) -> str:
             out.append(line)
             continue
         if in_block:
-            # 代码块内：VitePress 默认给 <pre> 加 v-pre，代码块内容不会被 Vue 编译
-            # 只转义会触发 markdown-it/Shiki 解析问题的特殊序列
-            # 不转义 <select> <mapper> 等 XML 标签（markdown-it 会正确 HTML escape 成 &lt; 显示）
-            # 只转义 <?xml ?> 和 <!DOCTYPE 这类处理指令（会触发 Vue SFC parser 报错）
-            line = re.sub(r'<\?(\w+)', '&lt;?\\1', line)
-            line = line.replace('?>', '?&gt;')
-            line = re.sub(r'<!DOCTYPE', '&lt;!DOCTYPE', line, flags=re.IGNORECASE)
+            # 代码块内一律原样保留：VitePress 会给 <pre> 加 v-pre，代码块内容不会被
+            # Vue 编译，Shiki 也能正确高亮并转义 < >，无需任何手动转义。
+            # 此前对 <?xml ?>、<!DOCTYPE 的转义会产生 &lt;?xml 双重转义（页面直接显示实体），
+            # 且 ?> → ?&gt; 会误伤 Java 泛型通配符 <?>。
             out.append(line)
             continue
         # 代码块外：保护行内代码 `xxx`，其他部分转义

@@ -310,7 +310,7 @@ DDD 要解决的核心问题是：**代码结构怎么对齐业务结构**。这
 ## 商品域（product-service）完整代码
 ### pom.xml
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
     
@@ -613,7 +613,7 @@ spring:
 ## 订单域（order-service）完整代码
 ### pom.xml
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
     

@@ -60,7 +60,7 @@ public class IndexController {
 在 `templates`目录下新建 `home.html`，并编写以下代码：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="https://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
@@ -647,8 +647,8 @@ public interface UserMapper extends BaseMapper<User> {
 `resources/mapper/UserMapper.xml`
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="com.example.demo.mapper.UserMapper">
@@ -1228,7 +1228,7 @@ public class LoginController {
 resources/templates/login.html
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xml:ns="https://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -1287,7 +1287,7 @@ resources/templates/login.html
 在`login.html`添加登录表单，保证能够提交登录的用户名和密码：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xml:ns="https://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -1341,7 +1341,7 @@ resources/templates/login.html
 在 `login.html`中添加错误处理代码
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xml:ns="https://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -1736,7 +1736,7 @@ Access Token 过期 → 用 Refresh Token 换新
 
 ## 项目依赖（pom.xml）
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
     
@@ -3322,7 +3322,7 @@ public R<Void> delete() { ... }
 // 方法级：某个接口只要管理员
 @PreAuthorize("hasRole('ADMIN')")
 @GetMapping("/admin/dashboard")
-public R<?&gt; dashboard() { ... }
+public R<?> dashboard() { ... }
 ```
 
 ### `hasAnyAuthority('a','b')`
@@ -3334,7 +3334,7 @@ public R<?&gt; dashboard() { ... }
 // 查看订单：有 order:list 或 order:manage 任一即可
 @PreAuthorize("hasAnyAuthority('order:list', 'order:manage')")
 @GetMapping("/order/list")
-public R<?&gt; list() { ... }
+public R<?> list() { ... }
 ```
 
 ### `hasAnyRole('A','B')`
@@ -3349,7 +3349,7 @@ public R<?&gt; list() { ... }
 // 方法级
 @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
 @GetMapping("/manage/report")
-public R<?&gt; report() { ... }
+public R<?> report() { ... }
 ```
 
 ### `isAuthenticated()`
@@ -3361,7 +3361,7 @@ public R<?&gt; report() { ... }
 // 只要登录就能看自己的信息
 @PreAuthorize("isAuthenticated()")
 @GetMapping("/me")
-public R<?&gt; me() { ... }
+public R<?> me() { ... }
 
 // URL 级：兜底
 .anyRequest().authenticated()
@@ -3376,12 +3376,12 @@ public R<?&gt; me() { ... }
 // 只能查看自己的订单：URL 里的 userId 必须等于当前登录用户的 userId
 @PreAuthorize("#userId == authentication.principal.userId")
 @GetMapping("/user/{userId}/orders")
-public R<?&gt; myOrders(@PathVariable Integer userId) { ... }
+public R<?> myOrders(@PathVariable Integer userId) { ... }
 
 // 或者：只能改自己的资料
 @PreAuthorize("#id == authentication.principal.userId")
 @PutMapping("/user/{id}")
-public R<?&gt; update(@PathVariable Integer id) { ... }
+public R<?> update(@PathVariable Integer id) { ... }
 ```
 
 `**authentication.principal**`** 的作用是“从当前认证对象里取出用户主体（principal）”，也就是拿到登录成功后放进 **`**SecurityContextHolder**`** 的那个 **`**UserDetails**`** 对象。**

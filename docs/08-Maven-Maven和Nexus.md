@@ -518,7 +518,7 @@ maven-001
 第二步：编写pom文件
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
 
@@ -670,7 +670,7 @@ public class HelloTest {
 
 #### 提供web.xml配置
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
@@ -707,7 +707,7 @@ public class HelloTest {
 
 #### 修改web.xml（可选）
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
@@ -898,7 +898,7 @@ Maven的依赖构件包含一个依赖范围的属性。这个属性描述的是
 `maven-003`工程的`pom.xml`：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
 
@@ -952,7 +952,7 @@ Maven的依赖构件包含一个依赖范围的属性。这个属性描述的是
 `maven-004`工程的`pom.xml`文件：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
 
@@ -1008,7 +1008,7 @@ Maven可以通过以下途径解决依赖冲突。
 `maven-parent`工程中的`pom.xml`文件：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
 
@@ -1048,7 +1048,7 @@ Maven可以通过以下途径解决依赖冲突。
 `maven-son`工程的`pom.xml`文件：（**注意：maven-son 工程需要创建到 maven-parent 工程内**）
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
     <!--继承父工程-->
@@ -1090,7 +1090,7 @@ Maven可以通过以下途径解决依赖冲突。
 在`maven-son`子工程的`pom.xml`文件中指定版本号：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
     <!--继承父工程-->
@@ -1133,7 +1133,7 @@ Maven可以通过以下途径解决依赖冲突。
 `maven-parent`父工程中不再使用`<dependencyManagement>`：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
 
@@ -1172,7 +1172,7 @@ Maven可以通过以下途径解决依赖冲突。
 `maven-son`子工程不做任何引入，只是继承父工程：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
     <!--继承父工程-->
@@ -1211,7 +1211,7 @@ Maven可以通过以下途径解决依赖冲突。
 `maven-005`的`pom.xml`：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
 
@@ -1240,7 +1240,7 @@ Maven可以通过以下途径解决依赖冲突。
 `maven-006`的`pom.xml`：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
 
@@ -1289,7 +1289,7 @@ Maven可以通过以下途径解决依赖冲突。
 `maven-007`的`pom.xml`文件：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
 
@@ -1318,7 +1318,7 @@ Maven可以通过以下途径解决依赖冲突。
 `maven-008`的`pom.xml`文件：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
 
@@ -1347,7 +1347,7 @@ Maven可以通过以下途径解决依赖冲突。
 `maven-009`的`pom.xml`文件：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
 
@@ -1389,7 +1389,7 @@ Maven可以通过以下途径解决依赖冲突。
 `maven-010`的`pom.xml`：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
 
@@ -1439,7 +1439,7 @@ maven项目有权利决定自己的直接依赖或者间接依赖是否继续传
 `maven-011`项目的`pom.xml`:
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
 
@@ -1472,7 +1472,7 @@ maven项目有权利决定自己的直接依赖或者间接依赖是否继续传
 `maven-012`项目的`pom.xml`文件：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
 
@@ -1511,7 +1511,7 @@ maven项目有权利决定自己的直接依赖或者间接依赖是否继续传
 `maven-013`项目的`pom.xml`：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
 
@@ -1542,7 +1542,7 @@ maven项目有权利决定自己的直接依赖或者间接依赖是否继续传
 `maven-014`项目的`pom.xml`文件：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
 
@@ -1684,7 +1684,7 @@ Maven 在设计时，借鉴了 Java 面向对象中的继承思想，提出了 P
 
 ## 父工程示例
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
 
@@ -1754,7 +1754,7 @@ Maven 在设计时，借鉴了 Java 面向对象中的继承思想，提出了 P
 
 ## 子工程示例
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
     
@@ -1813,7 +1813,7 @@ Maven 在设计时，借鉴了 Java 面向对象中的继承思想，提出了 P
 使用 Maven 聚合功能对项目进行构建时，需要在该项目中额外创建一个的聚合模块，然后通过这个模块构建整个项目的所有模块。聚合模块仅仅是帮助聚合其他模块的工具，其本身并无任何实质内容，对于一个`**纯聚合模块**`中只有一个 POM 文件，不包含 src 等目录。聚合模块的打包方式`packaging`也是 `pom`，可以在其 POM 中通过 `modules` 下的 `module` 子元素来添加需要聚合的模块的目录路径，以下是一个`**纯聚合模块**`的`pom`：
 
 ```xml
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<?xml version="1.0" encoding="UTF-8"?>
 
     <modelVersion>4.0.0</modelVersion>
 

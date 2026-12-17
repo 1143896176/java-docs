@@ -151,7 +151,7 @@ _对比：内联CSS（写在HTML中）每次访问页面都需重新加载。_
 对 em 的理解，可以参考下面代码：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
 <style>
@@ -303,7 +303,7 @@ CSS选择器主要包括：
 
 ### 标签选择器
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -332,7 +332,7 @@ CSS选择器主要包括：
 第二步：选中该元素再添加样式 `.类名 { 属性: 值; }`
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -358,7 +358,7 @@ CSS选择器主要包括：
 第二步：选中该元素添加样式 `#id { 属性: 值; }`
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -387,7 +387,7 @@ CSS选择器主要包括：
 CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空格）**，它用于选中**同时满足两个条件**的元素。
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -416,7 +416,7 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 并集选择器是由**多个选择器通过逗号**`**,**`**连接在一起**的，这些选择器分别是：标签选择器、类选择器或id选择器等。
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -448,7 +448,7 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 后代选择器又称为包含选择器，选择所有被`E元素`包含的`F元素`，**中间用**`**空格**`**隔开**。
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -479,7 +479,7 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 选择所有作为`E元素`的直接`子元素F`，**对**`**孙子元素**`**不起作用，用**`**大于号**`**表示。**
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -510,7 +510,7 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 请看下面这个效果就有点意思了：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -601,7 +601,7 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 我们可以添加一个不能被继承的样式测试一下，比如 `border`就不支持继承，测试一下：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -643,7 +643,7 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 选择具有attr属性的E元素，不用去管attr属性的值是什么。
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -665,7 +665,7 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 选择具有attr属性且属性值等于val的E元素。
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -689,7 +689,7 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 伪类选择器选择的**已经不是普通的元素，而是元素的状态**。这样就可以给元素的某个状态来设置样式了。例如：鼠标按下时这个元素的状态，鼠标悬停时这个元素的状态。
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -790,7 +790,7 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 + **示例**：
 
 ```css
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -817,7 +817,7 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 + **示例**：
 
 ```css
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -844,7 +844,7 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 + **示例**：
 
 ```css
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -870,7 +870,7 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 + **示例**：
 
 ```css
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -897,7 +897,7 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 + **示例**：
 
 ```css
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -929,7 +929,7 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 + **示例**：
 
 ```css
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -954,7 +954,7 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 ```
 
 ```css
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -987,7 +987,7 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 ```
 
 ```css
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -1017,7 +1017,7 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 + **示例**：
 
 ```css
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -1070,7 +1070,7 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 + 如果复合选择器中的`class选择器`出现的次数相同，则比较`标签选择器`出现的次数，谁出现的次数多，则优先级更高，反之则优先级低。
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
 <style>
@@ -1097,7 +1097,7 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 优先级相同时，则采用就近原则，选择最后出现的样式。
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
 <style>
@@ -1123,7 +1123,7 @@ CSS交集选择器是由**两个选择器紧密连接组成的（中间没有空
 # CSS常用属性
 ## 边框样式
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -1178,7 +1178,7 @@ CSS 允许应用纯色作为背景，也允许使用背景图像创建相当复�
 使用 background-color 属性为元素设置背景色，其默认值是 transparent 也就是“透明”的意思，可使用`颜色名称、RGB、十六进制数`来指定颜色。
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -1199,7 +1199,7 @@ CSS 允许应用纯色作为背景，也允许使用背景图像创建相当复�
 如果需要设置一个背景图像，需要为这个属性设置URL或设置一个图片路径。
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -1225,7 +1225,7 @@ CSS 允许应用纯色作为背景，也允许使用背景图像创建相当复�
 + no-repeat 不重复平铺
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -1252,7 +1252,7 @@ CSS 允许应用纯色作为背景，也允许使用背景图像创建相当复�
 可以使用一些关键字：top、bottom、left、right 和 center，不能超过两个关键字，一个对应水平方向，另一个对应垂直方向。
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -1280,7 +1280,7 @@ CSS 允许应用纯色作为背景，也允许使用背景图像创建相当复�
 + fixed 不滚动
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -1322,7 +1322,7 @@ opacity 用来设置透明度，默认值为1，1为不透明，0为完全透明
 
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -1356,7 +1356,7 @@ opacity 用来设置透明度，默认值为1，1为不透明，0为完全透明
 
 
 ```css
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
   <head>
     <style>
@@ -1414,7 +1414,7 @@ opacity 用来设置透明度，默认值为1，1为不透明，0为完全透明
 
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -1441,7 +1441,7 @@ opacity 用来设置透明度，默认值为1，1为不透明，0为完全透明
 设置字与字之间的间距
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -1462,7 +1462,7 @@ line-height 属性设置行间的距离（行高），属性值可以为数值�
 line-height妙用：当 line-height 的值等于容器高度时，文本会自然垂直居中。
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -1493,7 +1493,7 @@ line-height妙用：当 line-height 的值等于容器高度时，文本会自�
 overflow 属性规定当内容溢出元素框时发生的事情。
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -1525,7 +1525,7 @@ overflow 属性规定当内容溢出元素框时发生的事情。
 让溢出的文字以省略号显示。
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -1552,7 +1552,7 @@ overflow 属性规定当内容溢出元素框时发生的事情。
 `**padding**`** 设置元素**内部**（内容区与边框之间）的内间距**，用于控制内容距离边框的远近。
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -1604,7 +1604,7 @@ overflow 属性规定当内容溢出元素框时发生的事情。
 
 ## 复合样式
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -1645,7 +1645,7 @@ list-style-type，列表样式，类型属性值可以为：
 + none (无列表项标记，针对无序列表)
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -1700,7 +1700,7 @@ list-style-type，列表样式，类型属性值可以为：
 通过`display:block`可以将元素显示设置为块级元素。如下的代码就是将`内联元素a`转成`块级元素`，从而使a元素具有块元素的特点：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -1742,7 +1742,7 @@ list-style-type，列表样式，类型属性值可以为：
 通过`display:inline`可以将元素显示设置为内联元素，如下的代码就是将块级元素div转成内联元素，从而使div元素具有内联元素的特点：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -1775,7 +1775,7 @@ list-style-type，列表样式，类型属性值可以为：
 通过`display:inline-block`可以将元素设置为内联块级元素，如下的代码就是将块级元素div转成内联块级元素，从而使div元素具有内联块级元素的特点：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -1814,7 +1814,7 @@ list-style-type，列表样式，类型属性值可以为：
 它俩的区别是：`visibility`隐藏时，物理空间不会消失。`display`隐藏时，物理空间会消失。
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -1890,7 +1890,7 @@ list-style-type，列表样式，类型属性值可以为：
 `**float: right;**`** 是相对于最近的块级父容器的内容区向右侧进行浮动。**
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
 <style>
@@ -1940,7 +1940,7 @@ list-style-type，列表样式，类型属性值可以为：
 【示例】
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
 <style>
@@ -1974,7 +1974,7 @@ list-style-type，列表样式，类型属性值可以为：
 存在高度塌陷问题：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
 <style>
@@ -2004,7 +2004,7 @@ list-style-type，列表样式，类型属性值可以为：
 解决高度塌陷问题：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
 <style>
@@ -2042,7 +2042,7 @@ list-style-type，列表样式，类型属性值可以为：
 如下代码：**无文字环绕**
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -2100,7 +2100,7 @@ list-style-type，列表样式，类型属性值可以为：
 如下代码：**有文字环绕**
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -2351,7 +2351,7 @@ z-index 属性控制定位元素在垂直于屏幕方向（z轴）上的堆叠�
 flex 布局是用来代替 float 布局的。Flex布局更直观、更易控制，不需要处理浮动带来的布局塌陷问题。
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
 <style>
@@ -2382,7 +2382,7 @@ flex 布局是用来代替 float 布局的。Flex布局更直观、更易控制�
 ![](/images/e10466a72266ade4.png)
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">

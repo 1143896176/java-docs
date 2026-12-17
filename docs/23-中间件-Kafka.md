@@ -1249,7 +1249,7 @@ public class MyProducerInterceptor implements ProducerInterceptor<String, String
 
     // 拦截器初始化时调用，只会调用一次
     @Override
-    public void configure(Map<String, ?&gt; configs) {
+    public void configure(Map<String, ?> configs) {
         // 可以在这里读取配置参数
         // configs 就是生产者配置的Properties
     }
@@ -1504,7 +1504,7 @@ import java.util.Map;
 public class UserSerializer implements Serializer<User> {
 
     @Override
-    public void configure(Map<String, ?&gt; configs, boolean isKey) {
+    public void configure(Map<String, ?> configs, boolean isKey) {
         // 可以读取配置，这里简单实现
     }
 
@@ -1548,7 +1548,7 @@ import java.util.Map;
 public class UserDeserializer implements Deserializer<User> {
 
     @Override
-    public void configure(Map<String, ?&gt; configs, boolean isKey) {
+    public void configure(Map<String, ?> configs, boolean isKey) {
         // 可以读取配置
     }
 
@@ -1776,7 +1776,7 @@ public class MyPartitioner implements Partitioner {
     }
 
     @Override
-    public void configure(Map<String, ?&gt; configs) {
+    public void configure(Map<String, ?> configs) {
 
     }
 }

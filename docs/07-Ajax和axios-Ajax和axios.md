@@ -105,7 +105,7 @@ psw：可选的密码 |
 
 ### 准备页面
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -1137,7 +1137,7 @@ axios.post('check', {username: username}, {
 
 ### 提交图片数据
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -1228,7 +1228,7 @@ BOM 编程中的 history.pushState()方法可以模拟历史记录，并且修�
 例如以下代码：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -1294,7 +1294,7 @@ BOM 编程中的 history.pushState()方法可以模拟历史记录，并且修�
 ## 实现无刷新路由
 ### 前端代码
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -1431,7 +1431,7 @@ public class PageServlet extends HttpServlet {
 + a应用的前端代码如下：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -1498,7 +1498,7 @@ public class HelloServlet extends HttpServlet {
 + a站点客户端代码：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -1775,7 +1775,7 @@ Vite把数据返回给浏览器
 页面给大家：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -2088,7 +2088,7 @@ Vite把数据返回给浏览器
 前端页面给大家：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">

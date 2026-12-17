@@ -891,7 +891,7 @@ JavaScript 在非严格模式下允许隐式创建全局变量，这是语言早
 有这样一段 JS 代码：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -918,7 +918,7 @@ F12 打开调试面板，点击 `Console`控制台面板，直接在控制台上
 有这样一段代码：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -3235,7 +3235,7 @@ document.getElementById('parent').addEventListener('click', function(event) {
 
 ### 手动调用事件方法
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -3267,7 +3267,7 @@ document.getElementById('parent').addEventListener('click', function(event) {
 
 #### 派发事件
 ```javascript
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -3607,7 +3607,7 @@ str.match(/^a\d/gm);  // ["a1", "a2", "a3"]
 页面如下：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -3870,7 +3870,7 @@ textInput.addEventListener('input', function() {
 + 获取当前元素的父元素：`element.parentNode`
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8">
@@ -3931,7 +3931,7 @@ textInput.addEventListener('input', function() {
 + 判断是否存在某属性：`element.hasAttribute("属性名")`
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
   <head>
     <title>DOM属性操作示例</title>
@@ -3969,7 +3969,7 @@ textInput.addEventListener('input', function() {
 + 删除当前元素：`element.remove()`
 
 ```javascript
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <body>
     <button id="btn">元素</button>
@@ -3990,7 +3990,7 @@ textInput.addEventListener('input', function() {
 淡入淡出的效果主要是改变元素 `opacity`的样式。
 
 ```javascript
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
   <style>
     .box{
@@ -4041,7 +4041,7 @@ textInput.addEventListener('input', function() {
 主要掌握：setInterval 周期性的执行某个任务。
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <body>
     
@@ -4066,7 +4066,7 @@ textInput.addEventListener('input', function() {
 + 行中添加单元格：`表格行对象.insertCell()`
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <body>
     <input id="name" placeholder="姓名">
@@ -4115,7 +4115,7 @@ textInput.addEventListener('input', function() {
 主要是掌握元素的：`display 样式`。
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <body>
     <button id="control">显示</button>
@@ -4146,7 +4146,7 @@ textInput.addEventListener('input', function() {
 
 ## 表单验证
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <body>
     <form id="form">
@@ -4208,7 +4208,7 @@ textInput.addEventListener('input', function() {
 
 ## 全选和取消全选
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <body>
     <input type="checkbox" id="selectAll"> 全选/取消全选
@@ -4242,7 +4242,7 @@ textInput.addEventListener('input', function() {
 
 ## 轮播图
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <body>
     <!-- overflow:hidden 隐藏超出容器范围的内容-->
@@ -4283,7 +4283,7 @@ textInput.addEventListener('input', function() {
 
 ## 可编辑表格
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <body>
     <button onclick="addRow()">添加行</button>
@@ -4451,7 +4451,7 @@ JSON的特点：
 
 ## JS 对象转 JSON 字符串
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -4481,7 +4481,7 @@ JSON的特点：
 
 ## JSON 字符串转 JS 对象
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -4634,7 +4634,7 @@ http://hacker.com/steal?cookie=sessionId=abc123; userId=456
 
 ### 记住用户登录状态
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -4740,7 +4740,7 @@ console.log(storedUser.name); // "John"
 
 ### 保存用户主题偏好
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <body class="light">
     <button onclick="toggleTheme()">切换主题</button>
@@ -4768,7 +4768,7 @@ console.log(storedUser.name); // "John"
 
 ### 表单草稿保存
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <body>
     <input id="n" placeholder="姓名">
@@ -5831,7 +5831,7 @@ console.log(Object.prototype.toString.call(instance)); // [object MyCustomClass]
 当 JavaScript 需要将对象转为原始值（如字符串、数字）时，会自动调用 `Symbol.toPrimitive` 方法（如果存在）。因此使用它可以重新定义对象在转换为原始值时的转换规则，例如以下代码：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />

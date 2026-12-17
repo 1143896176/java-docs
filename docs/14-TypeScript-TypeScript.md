@@ -2180,7 +2180,7 @@ console.log(mul(1, 2));
 以上的 `index.ts`编译生成 `index.js`，这个时候编写 `index.html`，在 `index.html`中引入 `index.js`，代码如下：
 
 ```html
-&lt;!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
