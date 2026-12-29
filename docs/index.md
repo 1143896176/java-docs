@@ -39,8 +39,8 @@ features:
     details: Linux / Redis / Docker / Git & GitHub
     link: /17-Linux-Linux
   - title: 21-美年大健康项目
-    details: 11 章项目实战 + MCP/RAG 集成 + 重点功能总结
-    link: /21-美年大健康项目-项目-1
+    details: 11 章项目实战 + PRD / 可点击原型 / 技术方案 + MCP/RAG 集成
+    link: /21-美年大健康项目-产品方案与原型
   - title: 22-Spring Cloud
     details: 系统架构 / Nacos / OpenFeign / Sentinel / Gateway / Seata
     link: /22-SpringCloud-系统架构演变
