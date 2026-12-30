@@ -438,6 +438,60 @@
     ]
   },
   {
+    "text": "Docker Compose 编排知识网",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "知识网总览与学习路线",
+        "link": "/knowledge/"
+      },
+      {
+        "text": "D1 Docker Compose 工程化",
+        "link": "/knowledge/01-docker-compose-engineering"
+      },
+      {
+        "text": "D2 MySQL MGR 与 GTID",
+        "link": "/knowledge/02-mysql-mgr-gtid"
+      },
+      {
+        "text": "D3 ShardingSphere-Proxy 5.5",
+        "link": "/knowledge/03-shardingsphere-proxy"
+      },
+      {
+        "text": "D4 高可用控制回路",
+        "link": "/knowledge/04-ha-controller-design"
+      },
+      {
+        "text": "D5 Redis 与 Sentinel",
+        "link": "/knowledge/05-redis-sentinel"
+      },
+      {
+        "text": "D6 MongoDB 副本集",
+        "link": "/knowledge/06-mongodb-replicaset"
+      },
+      {
+        "text": "D7 MinIO 对象存储",
+        "link": "/knowledge/07-minio-ec-storage"
+      },
+      {
+        "text": "D8 接入层网关 Nginx/HAProxy",
+        "link": "/knowledge/08-gateway-haproxy-nginx"
+      },
+      {
+        "text": "D9 可观测性与 SRE",
+        "link": "/knowledge/09-observability-sre"
+      },
+      {
+        "text": "D10 安全容灾与业务架构",
+        "link": "/knowledge/10-security-compliance-business"
+      },
+      {
+        "text": "附册 · 代码精读 7 个实战细节",
+        "link": "/knowledge/11-code-review-findings"
+      }
+    ]
+  },
+  {
     "text": "22-SpringCloud",
     "collapsed": false,
     "items": [

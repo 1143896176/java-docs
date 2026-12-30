@@ -41,6 +41,9 @@ features:
   - title: 21-美年大健康项目
     details: 11 章项目实战 + PRD / 可点击原型 / 技术方案 + MCP/RAG 集成
     link: /21-美年大健康项目-产品方案与原型
+  - title: Docker Compose 知识网
+    details: 企业级编排方案 10 大知识域 · 80 个节点 · 交互式知识网与 8 张高清结构图 + 原型直达
+    link: /knowledge/
   - title: 22-Spring Cloud
     details: 系统架构 / Nacos / OpenFeign / Sentinel / Gateway / Seata
     link: /22-SpringCloud-系统架构演变
